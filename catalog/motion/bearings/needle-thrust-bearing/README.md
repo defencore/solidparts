@@ -1,17 +1,17 @@
 # Needle thrust bearing
 
-Align +Z with the shaft. The rollers sit between Z = 0 and Z = `Width`. This model includes the steel cage and individual radial rollers. Budget additional space for separate race washers when required.
+Select an AXK assembly for a 10–120 mm shaft. The default AXK1528 measures 15 × 28 × 2 mm. The shaft follows +Z. The steel needles lie radially in the cage and project above and below it. The lower roller surface touches the Z = 0 plane.
 
-## Nominal sizes
+## Edit in SolidCraft
 
-| Shaft × outside diameter × thickness (mm) | Native file |
-| --- | --- |
-| 15 × 28 × 2 | [Default](model.sc) |
-| 10 × 24 × 2 | [10 mm shaft](variants/d10.sc) |
-| 12 × 26 × 2 | [12 mm shaft](variants/d12.sc) |
-| 17 × 30 × 2 | [17 mm shaft](variants/d17.sc) |
-| 20 × 35 × 2 | [20 mm shaft](variants/d20.sc) |
+Choose a bearing number in **Config Table** first. Changing rows resets all three dimensions. To adjust a custom size, open **Parameters → Named → Key Parameters** and edit the **Expression** column.
 
-This original model uses nominal `Bore`, `Outside` and `Width` dimensions. Roller count and length, cage windows, edge breaks and internal clearances are illustrative. The file contains no joints or load ratings. Verify fits and race surfaces against the engineering drawing.
+- `Bore` sets the nominal shaft diameter.
+- `OuterDiameter` sets the outer edge of the cage.
+- `Width` sets the roller diameter and total axial thickness. For example, AXK5070 has a 50 mm bore, 70 mm outside diameter and 3 mm thickness.
 
-Rebuild and check all five sizes with `python3 tools/cad/bearings.py needle-thrust-bearing`.
+`RollerStart`, `RollerLength`, cage windows and `ElementCount` follow the selected dimensions. Leave room for a complete needle and both cage rims. Save the edited design as a copy.
+
+The listed axial space covers the cage and rollers. Budget extra thickness for any separate race washers. Roller count, cage windows and internal clearances illustrate the layout. Confirm actual fits and race surfaces against the purchased part.
+
+Rebuild and verify the presets with `python3 tools/cad/bearings.py needle-thrust-bearing`. The original five presets keep their short file IDs.

@@ -1,75 +1,80 @@
 name: Ball bearing
-standard: 60 series
+standard: 60 / 62 / 63 series
 source: Purchased
-description: Open, single-row deep groove bearing with two steel races, steel balls and a bronze crown cage.
-application: Support a rotating shaft in a bored housing. Leave room for both rings to seat against their shoulders.
-principle: The balls roll between two curved tracks. A cage keeps them evenly spaced around the pitch circle.
-keywords:
-  - radial
-  - deep groove
-  - open bearing
+family: bearing
+description: An open single-row deep groove ball bearing with two grooved races and a bronze crown cage.
+application: Use the matching shaft and housing diameters for rollers, motors and rotating shafts.
+principle: The inner and outer rings carry the load through a row of evenly spaced balls. Internal profiles, clearances and ball counts are illustrative.
+keywords: ["deep groove", "ball", "радіальний", "кульковий", "шарикопідшипник", "open", "radial", "standard", "відкритий", "радіальний"]
 variants:
-  - id: "608"
-    seatModel: seats/608.sc
-    options:
-      Bearing number: "608"
-    specs:
-      Bore: 8 mm
-      Outside diameter: 22 mm
-      Width: 7 mm
-      Balls: "7"
-      Ball diameter: 3.92 mm
-      Cage: Bronze
-      Material: Steel
-    seat:
-      Shaft diameter: 8 mm
-      Housing bore: 22 mm
-      Seat width: 7 mm
-  - id: "6000"
-    seatModel: seats/6000.sc
-    options:
-      Bearing number: "6000"
-    specs:
-      Bore: 10 mm
-      Outside diameter: 26 mm
-      Width: 8 mm
-      Balls: "8"
-      Ball diameter: 4.48 mm
-      Cage: Bronze
-      Material: Steel
-    seat:
-      Shaft diameter: 10 mm
-      Housing bore: 26 mm
-      Seat width: 8 mm
-  - id: "6001"
-    seatModel: seats/6001.sc
-    options:
-      Bearing number: "6001"
-    specs:
-      Bore: 12 mm
-      Outside diameter: 28 mm
-      Width: 8 mm
-      Balls: "8"
-      Ball diameter: 4.48 mm
-      Cage: Bronze
-      Material: Steel
-    seat:
-      Shaft diameter: 12 mm
-      Housing bore: 28 mm
-      Seat width: 8 mm
-  - id: "6002"
-    seatModel: seats/6002.sc
-    options:
-      Bearing number: "6002"
-    specs:
-      Bore: 15 mm
-      Outside diameter: 32 mm
-      Width: 9 mm
-      Balls: "9"
-      Ball diameter: 4.76 mm
-      Cage: Bronze
-      Material: Steel
-    seat:
-      Shaft diameter: 15 mm
-      Housing bore: 32 mm
-      Seat width: 9 mm
+  - {"id": "608", "options": {"Bearing number": "608"}, "specs": {"Bore": "8 mm", "Outside diameter": "22 mm", "Width": "7 mm", "Material": "Steel", "Cage": "Bronze", "Closure": "Open"}, "seatModel": "seats/608.sc", "seat": {"Shaft diameter": "8 mm", "Housing bore": "22 mm", "Seat width": "7 mm"}}
+  - {"id": "6000", "options": {"Bearing number": "6000"}, "specs": {"Bore": "10 mm", "Outside diameter": "26 mm", "Width": "8 mm", "Material": "Steel", "Cage": "Bronze", "Closure": "Open"}, "seatModel": "seats/6000.sc", "seat": {"Shaft diameter": "10 mm", "Housing bore": "26 mm", "Seat width": "8 mm"}}
+  - {"id": "6001", "options": {"Bearing number": "6001"}, "specs": {"Bore": "12 mm", "Outside diameter": "28 mm", "Width": "8 mm", "Material": "Steel", "Cage": "Bronze", "Closure": "Open"}, "seatModel": "seats/6001.sc", "seat": {"Shaft diameter": "12 mm", "Housing bore": "28 mm", "Seat width": "8 mm"}}
+  - {"id": "6002", "options": {"Bearing number": "6002"}, "specs": {"Bore": "15 mm", "Outside diameter": "32 mm", "Width": "9 mm", "Material": "Steel", "Cage": "Bronze", "Closure": "Open"}, "seatModel": "seats/6002.sc", "seat": {"Shaft diameter": "15 mm", "Housing bore": "32 mm", "Seat width": "9 mm"}}
+  - {"id": "6003", "options": {"Bearing number": "6003"}, "specs": {"Bore": "17 mm", "Outside diameter": "35 mm", "Width": "10 mm", "Material": "Steel", "Cage": "Bronze", "Closure": "Open"}, "seatModel": "seats/6003.sc", "seat": {"Shaft diameter": "17 mm", "Housing bore": "35 mm", "Seat width": "10 mm"}}
+  - {"id": "6004", "options": {"Bearing number": "6004"}, "specs": {"Bore": "20 mm", "Outside diameter": "42 mm", "Width": "12 mm", "Material": "Steel", "Cage": "Bronze", "Closure": "Open"}, "seatModel": "seats/6004.sc", "seat": {"Shaft diameter": "20 mm", "Housing bore": "42 mm", "Seat width": "12 mm"}}
+  - {"id": "6005", "options": {"Bearing number": "6005"}, "specs": {"Bore": "25 mm", "Outside diameter": "47 mm", "Width": "12 mm", "Material": "Steel", "Cage": "Bronze", "Closure": "Open"}, "seatModel": "seats/6005.sc", "seat": {"Shaft diameter": "25 mm", "Housing bore": "47 mm", "Seat width": "12 mm"}}
+  - {"id": "6006", "options": {"Bearing number": "6006"}, "specs": {"Bore": "30 mm", "Outside diameter": "55 mm", "Width": "13 mm", "Material": "Steel", "Cage": "Bronze", "Closure": "Open"}, "seatModel": "seats/6006.sc", "seat": {"Shaft diameter": "30 mm", "Housing bore": "55 mm", "Seat width": "13 mm"}}
+  - {"id": "6007", "options": {"Bearing number": "6007"}, "specs": {"Bore": "35 mm", "Outside diameter": "62 mm", "Width": "14 mm", "Material": "Steel", "Cage": "Bronze", "Closure": "Open"}, "seatModel": "seats/6007.sc", "seat": {"Shaft diameter": "35 mm", "Housing bore": "62 mm", "Seat width": "14 mm"}}
+  - {"id": "6008", "options": {"Bearing number": "6008"}, "specs": {"Bore": "40 mm", "Outside diameter": "68 mm", "Width": "15 mm", "Material": "Steel", "Cage": "Bronze", "Closure": "Open"}, "seatModel": "seats/6008.sc", "seat": {"Shaft diameter": "40 mm", "Housing bore": "68 mm", "Seat width": "15 mm"}}
+  - {"id": "6009", "options": {"Bearing number": "6009"}, "specs": {"Bore": "45 mm", "Outside diameter": "75 mm", "Width": "16 mm", "Material": "Steel", "Cage": "Bronze", "Closure": "Open"}, "seatModel": "seats/6009.sc", "seat": {"Shaft diameter": "45 mm", "Housing bore": "75 mm", "Seat width": "16 mm"}}
+  - {"id": "6010", "options": {"Bearing number": "6010"}, "specs": {"Bore": "50 mm", "Outside diameter": "80 mm", "Width": "16 mm", "Material": "Steel", "Cage": "Bronze", "Closure": "Open"}, "seatModel": "seats/6010.sc", "seat": {"Shaft diameter": "50 mm", "Housing bore": "80 mm", "Seat width": "16 mm"}}
+  - {"id": "6011", "options": {"Bearing number": "6011"}, "specs": {"Bore": "55 mm", "Outside diameter": "90 mm", "Width": "18 mm", "Material": "Steel", "Cage": "Bronze", "Closure": "Open"}, "seatModel": "seats/6011.sc", "seat": {"Shaft diameter": "55 mm", "Housing bore": "90 mm", "Seat width": "18 mm"}}
+  - {"id": "6012", "options": {"Bearing number": "6012"}, "specs": {"Bore": "60 mm", "Outside diameter": "95 mm", "Width": "18 mm", "Material": "Steel", "Cage": "Bronze", "Closure": "Open"}, "seatModel": "seats/6012.sc", "seat": {"Shaft diameter": "60 mm", "Housing bore": "95 mm", "Seat width": "18 mm"}}
+  - {"id": "6013", "options": {"Bearing number": "6013"}, "specs": {"Bore": "65 mm", "Outside diameter": "100 mm", "Width": "18 mm", "Material": "Steel", "Cage": "Bronze", "Closure": "Open"}, "seatModel": "seats/6013.sc", "seat": {"Shaft diameter": "65 mm", "Housing bore": "100 mm", "Seat width": "18 mm"}}
+  - {"id": "6014", "options": {"Bearing number": "6014"}, "specs": {"Bore": "70 mm", "Outside diameter": "110 mm", "Width": "20 mm", "Material": "Steel", "Cage": "Bronze", "Closure": "Open"}, "seatModel": "seats/6014.sc", "seat": {"Shaft diameter": "70 mm", "Housing bore": "110 mm", "Seat width": "20 mm"}}
+  - {"id": "6015", "options": {"Bearing number": "6015"}, "specs": {"Bore": "75 mm", "Outside diameter": "115 mm", "Width": "20 mm", "Material": "Steel", "Cage": "Bronze", "Closure": "Open"}, "seatModel": "seats/6015.sc", "seat": {"Shaft diameter": "75 mm", "Housing bore": "115 mm", "Seat width": "20 mm"}}
+  - {"id": "6016", "options": {"Bearing number": "6016"}, "specs": {"Bore": "80 mm", "Outside diameter": "125 mm", "Width": "22 mm", "Material": "Steel", "Cage": "Bronze", "Closure": "Open"}, "seatModel": "seats/6016.sc", "seat": {"Shaft diameter": "80 mm", "Housing bore": "125 mm", "Seat width": "22 mm"}}
+  - {"id": "6017", "options": {"Bearing number": "6017"}, "specs": {"Bore": "85 mm", "Outside diameter": "130 mm", "Width": "22 mm", "Material": "Steel", "Cage": "Bronze", "Closure": "Open"}, "seatModel": "seats/6017.sc", "seat": {"Shaft diameter": "85 mm", "Housing bore": "130 mm", "Seat width": "22 mm"}}
+  - {"id": "6018", "options": {"Bearing number": "6018"}, "specs": {"Bore": "90 mm", "Outside diameter": "140 mm", "Width": "24 mm", "Material": "Steel", "Cage": "Bronze", "Closure": "Open"}, "seatModel": "seats/6018.sc", "seat": {"Shaft diameter": "90 mm", "Housing bore": "140 mm", "Seat width": "24 mm"}}
+  - {"id": "6019", "options": {"Bearing number": "6019"}, "specs": {"Bore": "95 mm", "Outside diameter": "145 mm", "Width": "24 mm", "Material": "Steel", "Cage": "Bronze", "Closure": "Open"}, "seatModel": "seats/6019.sc", "seat": {"Shaft diameter": "95 mm", "Housing bore": "145 mm", "Seat width": "24 mm"}}
+  - {"id": "6020", "options": {"Bearing number": "6020"}, "specs": {"Bore": "100 mm", "Outside diameter": "150 mm", "Width": "24 mm", "Material": "Steel", "Cage": "Bronze", "Closure": "Open"}, "seatModel": "seats/6020.sc", "seat": {"Shaft diameter": "100 mm", "Housing bore": "150 mm", "Seat width": "24 mm"}}
+  - {"id": "6022", "options": {"Bearing number": "6022"}, "specs": {"Bore": "110 mm", "Outside diameter": "170 mm", "Width": "28 mm", "Material": "Steel", "Cage": "Bronze", "Closure": "Open"}, "seatModel": "seats/6022.sc", "seat": {"Shaft diameter": "110 mm", "Housing bore": "170 mm", "Seat width": "28 mm"}}
+  - {"id": "6024", "options": {"Bearing number": "6024"}, "specs": {"Bore": "120 mm", "Outside diameter": "180 mm", "Width": "28 mm", "Material": "Steel", "Cage": "Bronze", "Closure": "Open"}, "seatModel": "seats/6024.sc", "seat": {"Shaft diameter": "120 mm", "Housing bore": "180 mm", "Seat width": "28 mm"}}
+  - {"id": "6026", "options": {"Bearing number": "6026"}, "specs": {"Bore": "130 mm", "Outside diameter": "200 mm", "Width": "33 mm", "Material": "Steel", "Cage": "Bronze", "Closure": "Open"}, "seatModel": "seats/6026.sc", "seat": {"Shaft diameter": "130 mm", "Housing bore": "200 mm", "Seat width": "33 mm"}}
+  - {"id": "6028", "options": {"Bearing number": "6028"}, "specs": {"Bore": "140 mm", "Outside diameter": "210 mm", "Width": "33 mm", "Material": "Steel", "Cage": "Bronze", "Closure": "Open"}, "seatModel": "seats/6028.sc", "seat": {"Shaft diameter": "140 mm", "Housing bore": "210 mm", "Seat width": "33 mm"}}
+  - {"id": "6030", "options": {"Bearing number": "6030"}, "specs": {"Bore": "150 mm", "Outside diameter": "225 mm", "Width": "35 mm", "Material": "Steel", "Cage": "Bronze", "Closure": "Open"}, "seatModel": "seats/6030.sc", "seat": {"Shaft diameter": "150 mm", "Housing bore": "225 mm", "Seat width": "35 mm"}}
+  - {"id": "6036", "options": {"Bearing number": "6036"}, "specs": {"Bore": "180 mm", "Outside diameter": "280 mm", "Width": "46 mm", "Material": "Steel", "Cage": "Bronze", "Closure": "Open"}, "seatModel": "seats/6036.sc", "seat": {"Shaft diameter": "180 mm", "Housing bore": "280 mm", "Seat width": "46 mm"}}
+  - {"id": "6040", "options": {"Bearing number": "6040"}, "specs": {"Bore": "200 mm", "Outside diameter": "310 mm", "Width": "51 mm", "Material": "Steel", "Cage": "Bronze", "Closure": "Open"}, "seatModel": "seats/6040.sc", "seat": {"Shaft diameter": "200 mm", "Housing bore": "310 mm", "Seat width": "51 mm"}}
+  - {"id": "6200", "options": {"Bearing number": "6200"}, "specs": {"Bore": "10 mm", "Outside diameter": "30 mm", "Width": "9 mm", "Material": "Steel", "Cage": "Bronze", "Closure": "Open"}, "seatModel": "seats/6200.sc", "seat": {"Shaft diameter": "10 mm", "Housing bore": "30 mm", "Seat width": "9 mm"}}
+  - {"id": "6201", "options": {"Bearing number": "6201"}, "specs": {"Bore": "12 mm", "Outside diameter": "32 mm", "Width": "10 mm", "Material": "Steel", "Cage": "Bronze", "Closure": "Open"}, "seatModel": "seats/6201.sc", "seat": {"Shaft diameter": "12 mm", "Housing bore": "32 mm", "Seat width": "10 mm"}}
+  - {"id": "6202", "options": {"Bearing number": "6202"}, "specs": {"Bore": "15 mm", "Outside diameter": "35 mm", "Width": "11 mm", "Material": "Steel", "Cage": "Bronze", "Closure": "Open"}, "seatModel": "seats/6202.sc", "seat": {"Shaft diameter": "15 mm", "Housing bore": "35 mm", "Seat width": "11 mm"}}
+  - {"id": "6203", "options": {"Bearing number": "6203"}, "specs": {"Bore": "17 mm", "Outside diameter": "40 mm", "Width": "12 mm", "Material": "Steel", "Cage": "Bronze", "Closure": "Open"}, "seatModel": "seats/6203.sc", "seat": {"Shaft diameter": "17 mm", "Housing bore": "40 mm", "Seat width": "12 mm"}}
+  - {"id": "6204", "options": {"Bearing number": "6204"}, "specs": {"Bore": "20 mm", "Outside diameter": "47 mm", "Width": "14 mm", "Material": "Steel", "Cage": "Bronze", "Closure": "Open"}, "seatModel": "seats/6204.sc", "seat": {"Shaft diameter": "20 mm", "Housing bore": "47 mm", "Seat width": "14 mm"}}
+  - {"id": "6205", "options": {"Bearing number": "6205"}, "specs": {"Bore": "25 mm", "Outside diameter": "52 mm", "Width": "15 mm", "Material": "Steel", "Cage": "Bronze", "Closure": "Open"}, "seatModel": "seats/6205.sc", "seat": {"Shaft diameter": "25 mm", "Housing bore": "52 mm", "Seat width": "15 mm"}}
+  - {"id": "6206", "options": {"Bearing number": "6206"}, "specs": {"Bore": "30 mm", "Outside diameter": "62 mm", "Width": "16 mm", "Material": "Steel", "Cage": "Bronze", "Closure": "Open"}, "seatModel": "seats/6206.sc", "seat": {"Shaft diameter": "30 mm", "Housing bore": "62 mm", "Seat width": "16 mm"}}
+  - {"id": "6207", "options": {"Bearing number": "6207"}, "specs": {"Bore": "35 mm", "Outside diameter": "72 mm", "Width": "17 mm", "Material": "Steel", "Cage": "Bronze", "Closure": "Open"}, "seatModel": "seats/6207.sc", "seat": {"Shaft diameter": "35 mm", "Housing bore": "72 mm", "Seat width": "17 mm"}}
+  - {"id": "6208", "options": {"Bearing number": "6208"}, "specs": {"Bore": "40 mm", "Outside diameter": "80 mm", "Width": "18 mm", "Material": "Steel", "Cage": "Bronze", "Closure": "Open"}, "seatModel": "seats/6208.sc", "seat": {"Shaft diameter": "40 mm", "Housing bore": "80 mm", "Seat width": "18 mm"}}
+  - {"id": "6209", "options": {"Bearing number": "6209"}, "specs": {"Bore": "45 mm", "Outside diameter": "85 mm", "Width": "19 mm", "Material": "Steel", "Cage": "Bronze", "Closure": "Open"}, "seatModel": "seats/6209.sc", "seat": {"Shaft diameter": "45 mm", "Housing bore": "85 mm", "Seat width": "19 mm"}}
+  - {"id": "6210", "options": {"Bearing number": "6210"}, "specs": {"Bore": "50 mm", "Outside diameter": "90 mm", "Width": "20 mm", "Material": "Steel", "Cage": "Bronze", "Closure": "Open"}, "seatModel": "seats/6210.sc", "seat": {"Shaft diameter": "50 mm", "Housing bore": "90 mm", "Seat width": "20 mm"}}
+  - {"id": "6211", "options": {"Bearing number": "6211"}, "specs": {"Bore": "55 mm", "Outside diameter": "100 mm", "Width": "21 mm", "Material": "Steel", "Cage": "Bronze", "Closure": "Open"}, "seatModel": "seats/6211.sc", "seat": {"Shaft diameter": "55 mm", "Housing bore": "100 mm", "Seat width": "21 mm"}}
+  - {"id": "6212", "options": {"Bearing number": "6212"}, "specs": {"Bore": "60 mm", "Outside diameter": "110 mm", "Width": "22 mm", "Material": "Steel", "Cage": "Bronze", "Closure": "Open"}, "seatModel": "seats/6212.sc", "seat": {"Shaft diameter": "60 mm", "Housing bore": "110 mm", "Seat width": "22 mm"}}
+  - {"id": "6213", "options": {"Bearing number": "6213"}, "specs": {"Bore": "65 mm", "Outside diameter": "120 mm", "Width": "23 mm", "Material": "Steel", "Cage": "Bronze", "Closure": "Open"}, "seatModel": "seats/6213.sc", "seat": {"Shaft diameter": "65 mm", "Housing bore": "120 mm", "Seat width": "23 mm"}}
+  - {"id": "6214", "options": {"Bearing number": "6214"}, "specs": {"Bore": "70 mm", "Outside diameter": "125 mm", "Width": "24 mm", "Material": "Steel", "Cage": "Bronze", "Closure": "Open"}, "seatModel": "seats/6214.sc", "seat": {"Shaft diameter": "70 mm", "Housing bore": "125 mm", "Seat width": "24 mm"}}
+  - {"id": "6215", "options": {"Bearing number": "6215"}, "specs": {"Bore": "75 mm", "Outside diameter": "130 mm", "Width": "25 mm", "Material": "Steel", "Cage": "Bronze", "Closure": "Open"}, "seatModel": "seats/6215.sc", "seat": {"Shaft diameter": "75 mm", "Housing bore": "130 mm", "Seat width": "25 mm"}}
+  - {"id": "6216", "options": {"Bearing number": "6216"}, "specs": {"Bore": "80 mm", "Outside diameter": "140 mm", "Width": "26 mm", "Material": "Steel", "Cage": "Bronze", "Closure": "Open"}, "seatModel": "seats/6216.sc", "seat": {"Shaft diameter": "80 mm", "Housing bore": "140 mm", "Seat width": "26 mm"}}
+  - {"id": "6217", "options": {"Bearing number": "6217"}, "specs": {"Bore": "85 mm", "Outside diameter": "150 mm", "Width": "28 mm", "Material": "Steel", "Cage": "Bronze", "Closure": "Open"}, "seatModel": "seats/6217.sc", "seat": {"Shaft diameter": "85 mm", "Housing bore": "150 mm", "Seat width": "28 mm"}}
+  - {"id": "6218", "options": {"Bearing number": "6218"}, "specs": {"Bore": "90 mm", "Outside diameter": "160 mm", "Width": "30 mm", "Material": "Steel", "Cage": "Bronze", "Closure": "Open"}, "seatModel": "seats/6218.sc", "seat": {"Shaft diameter": "90 mm", "Housing bore": "160 mm", "Seat width": "30 mm"}}
+  - {"id": "6219", "options": {"Bearing number": "6219"}, "specs": {"Bore": "95 mm", "Outside diameter": "170 mm", "Width": "32 mm", "Material": "Steel", "Cage": "Bronze", "Closure": "Open"}, "seatModel": "seats/6219.sc", "seat": {"Shaft diameter": "95 mm", "Housing bore": "170 mm", "Seat width": "32 mm"}}
+  - {"id": "6220", "options": {"Bearing number": "6220"}, "specs": {"Bore": "100 mm", "Outside diameter": "180 mm", "Width": "34 mm", "Material": "Steel", "Cage": "Bronze", "Closure": "Open"}, "seatModel": "seats/6220.sc", "seat": {"Shaft diameter": "100 mm", "Housing bore": "180 mm", "Seat width": "34 mm"}}
+  - {"id": "6300", "options": {"Bearing number": "6300"}, "specs": {"Bore": "10 mm", "Outside diameter": "35 mm", "Width": "11 mm", "Material": "Steel", "Cage": "Bronze", "Closure": "Open"}, "seatModel": "seats/6300.sc", "seat": {"Shaft diameter": "10 mm", "Housing bore": "35 mm", "Seat width": "11 mm"}}
+  - {"id": "6301", "options": {"Bearing number": "6301"}, "specs": {"Bore": "12 mm", "Outside diameter": "37 mm", "Width": "12 mm", "Material": "Steel", "Cage": "Bronze", "Closure": "Open"}, "seatModel": "seats/6301.sc", "seat": {"Shaft diameter": "12 mm", "Housing bore": "37 mm", "Seat width": "12 mm"}}
+  - {"id": "6302", "options": {"Bearing number": "6302"}, "specs": {"Bore": "15 mm", "Outside diameter": "42 mm", "Width": "13 mm", "Material": "Steel", "Cage": "Bronze", "Closure": "Open"}, "seatModel": "seats/6302.sc", "seat": {"Shaft diameter": "15 mm", "Housing bore": "42 mm", "Seat width": "13 mm"}}
+  - {"id": "6303", "options": {"Bearing number": "6303"}, "specs": {"Bore": "17 mm", "Outside diameter": "47 mm", "Width": "14 mm", "Material": "Steel", "Cage": "Bronze", "Closure": "Open"}, "seatModel": "seats/6303.sc", "seat": {"Shaft diameter": "17 mm", "Housing bore": "47 mm", "Seat width": "14 mm"}}
+  - {"id": "6304", "options": {"Bearing number": "6304"}, "specs": {"Bore": "20 mm", "Outside diameter": "52 mm", "Width": "15 mm", "Material": "Steel", "Cage": "Bronze", "Closure": "Open"}, "seatModel": "seats/6304.sc", "seat": {"Shaft diameter": "20 mm", "Housing bore": "52 mm", "Seat width": "15 mm"}}
+  - {"id": "6305", "options": {"Bearing number": "6305"}, "specs": {"Bore": "25 mm", "Outside diameter": "62 mm", "Width": "17 mm", "Material": "Steel", "Cage": "Bronze", "Closure": "Open"}, "seatModel": "seats/6305.sc", "seat": {"Shaft diameter": "25 mm", "Housing bore": "62 mm", "Seat width": "17 mm"}}
+  - {"id": "6306", "options": {"Bearing number": "6306"}, "specs": {"Bore": "30 mm", "Outside diameter": "72 mm", "Width": "19 mm", "Material": "Steel", "Cage": "Bronze", "Closure": "Open"}, "seatModel": "seats/6306.sc", "seat": {"Shaft diameter": "30 mm", "Housing bore": "72 mm", "Seat width": "19 mm"}}
+  - {"id": "6307", "options": {"Bearing number": "6307"}, "specs": {"Bore": "35 mm", "Outside diameter": "80 mm", "Width": "21 mm", "Material": "Steel", "Cage": "Bronze", "Closure": "Open"}, "seatModel": "seats/6307.sc", "seat": {"Shaft diameter": "35 mm", "Housing bore": "80 mm", "Seat width": "21 mm"}}
+  - {"id": "6308", "options": {"Bearing number": "6308"}, "specs": {"Bore": "40 mm", "Outside diameter": "90 mm", "Width": "23 mm", "Material": "Steel", "Cage": "Bronze", "Closure": "Open"}, "seatModel": "seats/6308.sc", "seat": {"Shaft diameter": "40 mm", "Housing bore": "90 mm", "Seat width": "23 mm"}}
+  - {"id": "6309", "options": {"Bearing number": "6309"}, "specs": {"Bore": "45 mm", "Outside diameter": "100 mm", "Width": "25 mm", "Material": "Steel", "Cage": "Bronze", "Closure": "Open"}, "seatModel": "seats/6309.sc", "seat": {"Shaft diameter": "45 mm", "Housing bore": "100 mm", "Seat width": "25 mm"}}
+  - {"id": "6310", "options": {"Bearing number": "6310"}, "specs": {"Bore": "50 mm", "Outside diameter": "110 mm", "Width": "27 mm", "Material": "Steel", "Cage": "Bronze", "Closure": "Open"}, "seatModel": "seats/6310.sc", "seat": {"Shaft diameter": "50 mm", "Housing bore": "110 mm", "Seat width": "27 mm"}}
+  - {"id": "6311", "options": {"Bearing number": "6311"}, "specs": {"Bore": "55 mm", "Outside diameter": "120 mm", "Width": "29 mm", "Material": "Steel", "Cage": "Bronze", "Closure": "Open"}, "seatModel": "seats/6311.sc", "seat": {"Shaft diameter": "55 mm", "Housing bore": "120 mm", "Seat width": "29 mm"}}
+  - {"id": "6312", "options": {"Bearing number": "6312"}, "specs": {"Bore": "60 mm", "Outside diameter": "130 mm", "Width": "31 mm", "Material": "Steel", "Cage": "Bronze", "Closure": "Open"}, "seatModel": "seats/6312.sc", "seat": {"Shaft diameter": "60 mm", "Housing bore": "130 mm", "Seat width": "31 mm"}}
+  - {"id": "6313", "options": {"Bearing number": "6313"}, "specs": {"Bore": "65 mm", "Outside diameter": "140 mm", "Width": "33 mm", "Material": "Steel", "Cage": "Bronze", "Closure": "Open"}, "seatModel": "seats/6313.sc", "seat": {"Shaft diameter": "65 mm", "Housing bore": "140 mm", "Seat width": "33 mm"}}
+  - {"id": "6314", "options": {"Bearing number": "6314"}, "specs": {"Bore": "70 mm", "Outside diameter": "150 mm", "Width": "35 mm", "Material": "Steel", "Cage": "Bronze", "Closure": "Open"}, "seatModel": "seats/6314.sc", "seat": {"Shaft diameter": "70 mm", "Housing bore": "150 mm", "Seat width": "35 mm"}}
+  - {"id": "6315", "options": {"Bearing number": "6315"}, "specs": {"Bore": "75 mm", "Outside diameter": "160 mm", "Width": "37 mm", "Material": "Steel", "Cage": "Bronze", "Closure": "Open"}, "seatModel": "seats/6315.sc", "seat": {"Shaft diameter": "75 mm", "Housing bore": "160 mm", "Seat width": "37 mm"}}
+  - {"id": "6316", "options": {"Bearing number": "6316"}, "specs": {"Bore": "80 mm", "Outside diameter": "170 mm", "Width": "39 mm", "Material": "Steel", "Cage": "Bronze", "Closure": "Open"}, "seatModel": "seats/6316.sc", "seat": {"Shaft diameter": "80 mm", "Housing bore": "170 mm", "Seat width": "39 mm"}}
+  - {"id": "6317", "options": {"Bearing number": "6317"}, "specs": {"Bore": "85 mm", "Outside diameter": "180 mm", "Width": "41 mm", "Material": "Steel", "Cage": "Bronze", "Closure": "Open"}, "seatModel": "seats/6317.sc", "seat": {"Shaft diameter": "85 mm", "Housing bore": "180 mm", "Seat width": "41 mm"}}
+  - {"id": "6318", "options": {"Bearing number": "6318"}, "specs": {"Bore": "90 mm", "Outside diameter": "190 mm", "Width": "43 mm", "Material": "Steel", "Cage": "Bronze", "Closure": "Open"}, "seatModel": "seats/6318.sc", "seat": {"Shaft diameter": "90 mm", "Housing bore": "190 mm", "Seat width": "43 mm"}}
+  - {"id": "6319", "options": {"Bearing number": "6319"}, "specs": {"Bore": "95 mm", "Outside diameter": "200 mm", "Width": "45 mm", "Material": "Steel", "Cage": "Bronze", "Closure": "Open"}, "seatModel": "seats/6319.sc", "seat": {"Shaft diameter": "95 mm", "Housing bore": "200 mm", "Seat width": "45 mm"}}
+  - {"id": "6320", "options": {"Bearing number": "6320"}, "specs": {"Bore": "100 mm", "Outside diameter": "215 mm", "Width": "47 mm", "Material": "Steel", "Cage": "Bronze", "Closure": "Open"}, "seatModel": "seats/6320.sc", "seat": {"Shaft diameter": "100 mm", "Housing bore": "215 mm", "Seat width": "47 mm"}}

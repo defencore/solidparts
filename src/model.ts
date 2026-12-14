@@ -56,7 +56,10 @@ export type Params = Record<string, string>
 export const byNumber = new Intl.Collator('en', { numeric: true, sensitivity: 'base' }).compare
 export const sizes = (values: string[]) => Array.from(new Set(values))
   .sort((a,b) => parseFloat(a) - parseFloat(b) || byNumber(a,b))
-export const describe = (v: Variant) => Object.values(v.options).join(' × ')
+export const bearingKeys = ['Bore', 'Outside diameter', 'Width']
+export const bearingEnvelope = (v: Variant) => bearingKeys.map(k => parseFloat(v.specs[k])).join(' × ') + ' mm'
+export const describe = (v: Variant) => v.options['Bearing number'] ?
+  v.options['Bearing number'] + ' · ' + bearingEnvelope(v) : Object.values(v.options).join(' × ')
 export const driveGroups = ['motion/gear-drives', 'motion/belt-drives', 'motion/chain-drives']
 export const isDrive = (item: Part) => item.source === 'Assembly' && driveGroups.includes(item.group)
 
@@ -125,19 +128,22 @@ export function matchingVariant(item: Part, preferred: Values, changed?: string)
   const priority = drive ? ['Module', 'Pitch', 'Ratio'] : []
   for (const key of [changed, ...priority, ...Object.keys(preferred)]) {
     if (!key || !preferred[key]) continue
-    const matches = possible.filter(v => (drive ? driveChoices(item, v) : v.options)[key] === preferred[key])
+    const matches = possible.filter(v => (drive ? driveChoices(item, v)[key] :
+      item.family === 'bearing' && bearingKeys.includes(key) ? v.specs[key] : v.options[key]) === preferred[key])
     if (matches.length) possible = matches
   }
   return possible[0]
 }
 
-export const filterNames = ['source', 'standard', 'thread', 'diameter', 'length', 'material', 'module', 'ratio', 'pitch']
+export const bearingFilters = ['bore','outside','width']
+export const filterNames = ['source', 'standard', 'thread', 'diameter', 'length', ...bearingFilters, 'material', 'module', 'ratio', 'pitch']
 export const filterValue = (p: Part, v: Variant, key: string) => {
   if (key === 'source') return p.source
   if (key === 'standard') return p.standard
   if (key === 'thread') return v.options.Thread || v.options['Screw size']
   if (key === 'diameter') return v.options.Diameter || v.specs['Shoulder diameter']
   if (key === 'length') return v.options.Length || v.options['Shoulder length']
+  if (bearingFilters.includes(key)) return p.family === 'bearing' ? v.specs[bearingKeys[bearingFilters.indexOf(key)]] : undefined
   if (key === 'module') return v.options.Module
   if (key === 'pitch') return v.options.Pitch
   if (key === 'ratio') return v.options.Ratio || v.specs.Ratio
@@ -145,6 +151,8 @@ export const filterValue = (p: Part, v: Variant, key: string) => {
 }
 
 const foldUnits = (s: string) => s.normalize('NFC').toLowerCase().replace(/['’ʼ]/g, '')
+  .replace(/\b(nu|hk|axk|lm|ge)\s*(\d+)\s*(uu|es|e)?\b/g, '$1$2$3 ')
+  .replace(/(\d)\s*[-‐‑–]?\s*(zz|2z|2rs)\b/g, (_, n, suffix) => n + (suffix === '2z' ? 'zz' : suffix))
   .replace(/\bv[\s-]+belt/g, 'vbelt')
   .replace(/(?<!\p{L})[мm]\s*(?=\d)/gu, 'm').replace(/ø\s*(?=\d)/g, '')
   .replace(/(\d),(?=\d)/g, '$1.').replace(/(iso|din)\s+(?=\d)/g, '$1')
@@ -182,7 +190,8 @@ export function createIndex({items, groups}: Catalog) {
   return items.map(item => {
     const names = groups.filter(g => inGroup(item, g.id)).map(g => g.name)
     const title = normalize([item.name, item.standard, ...item.keywords, item.head, item.id].join(' '))
-    const aliases = item.family === 'nut' ? 'гайка гайки гайок шестигранна' :
+    const aliases = item.family === 'bearing' ? 'підшипник підшипники підшипників вальниця вальниці' :
+      item.family === 'nut' ? 'гайка гайки гайок шестигранна' :
       item.family === 'washer' ? 'шайба шайби шайб' :
       item.family === 'pin' ? 'штифт штифти штифтів' :
       item.family === 'set-screw' ? 'установний гвинт установчий гвинт установчі гвинти стопорні гвинти гужон без головки' :
@@ -195,7 +204,8 @@ export function createIndex({items, groups}: Catalog) {
     const common = normalize([title, item.source, ...names, aliases].join(' '))
     const variants = item.variants.map(variant => ({
       variant,
-      dimensions: normalize([gearTerms(variant), ...Object.values(variant.options), variant.specs['Shoulder diameter'],
+      dimensions: normalize([gearTerms(variant), ...Object.values(variant.options),
+        item.family === 'bearing' ? bearingEnvelope(variant) : '', variant.specs['Shoulder diameter'],
         variant.specs.Drive, variant.specs.Material].join(' ')),
       specs: normalize(Object.values(variant.specs).join(' ')),
     }))
@@ -206,6 +216,7 @@ export function createIndex({items, groups}: Catalog) {
 export function search(index: ReturnType<typeof createIndex>, params: Params): Result[] {
   const tokens = normalize(params.q || '').split(/\s+/).filter(Boolean)
   const size = fastenerSize(params.q || '')
+  const envelope = foldUnits(params.q || '').match(/(?<![\p{L}\d.])(\d+(?:\.\d+)?)\s*[xх×]\s*(\d+(?:\.\d+)?)(?:\s*[xх×]\s*(\d+(?:\.\d+)?))?/u)
   const filters = filterNames.filter(key => params[key])
   const hits = (where: string, token: string) => /^([mмzp]?\d+(\.\d+)?(:\d+(\.\d+)?)?)$/.test(token) ?
     where.split(' ').includes(token) : where.includes(token)
@@ -213,7 +224,9 @@ export function search(index: ReturnType<typeof createIndex>, params: Params): R
   for (const {item, title, common, variants} of index) {
     if (!inGroup(item, params.group)) continue
     const terms = tokens.filter(term => !hits(common, term))
-    const checkSize = inGroup(item, 'fastening') ? size : undefined
+    const checkSize = item.family === 'bearing' && envelope ?
+      (v: Variant) => bearingKeys.every((key,i) => !envelope[i+1] || parseFloat(v.specs[key]) === Number(envelope[i+1])) :
+      inGroup(item, 'fastening') ? size : undefined
     const candidates = filters.length || checkSize ? variants.filter(({variant}) =>
       (!checkSize || checkSize(variant)) && filters.every(key => filterValue(item, variant, key) === params[key])) : variants
     const exact = candidates.find(({dimensions}) => terms.every(term => hits(dimensions, term)))

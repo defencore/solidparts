@@ -1,63 +1,31 @@
 name: Needle thrust bearing
-standard: DIN 5405-2
+standard: AXK series
 source: Purchased
+family: bearing
 description: A low-profile steel cage with radial needle rollers for axial loads.
-application: Reserve space for separate race washers if needed. The listed thickness covers the cage and rollers alone.
-principle: Each roller spins about its own radial axis. Roller count and pocket geometry are illustrative.
-keywords: [axial, roller bearing, needle roller, cage, thrust bearing]
+application: Reserve a flat raceway on both sides. Add the thickness of any separate thrust washers to the installation space.
+principle: Width is the roller diameter. Adjusting it resizes the cage windows and recalculates the number of rollers. The model includes the roller and cage assembly alone.
+keywords: [axial, roller bearing, needle roller, cage, thrust bearing, DIN 5405-2, упорний, осьовий, голчастий, голчасті, роликовий, роликові, сепаратор, підшипник, підшипники, упорні]
 variants:
-  - id: d15
-    options:
-      Shaft diameter: 15 mm
-    specs:
-      Outside diameter: 28 mm
-      Material: Steel
-      Thickness: 2 mm
-      Cage: Steel
-      Thrust washers: Not included
-    seat:
-      Axial space: 2 mm
-  - id: d10
-    options:
-      Shaft diameter: 10 mm
-    specs:
-      Outside diameter: 24 mm
-      Material: Steel
-      Thickness: 2 mm
-      Cage: Steel
-      Thrust washers: Not included
-    seat:
-      Axial space: 2 mm
-  - id: d12
-    options:
-      Shaft diameter: 12 mm
-    specs:
-      Outside diameter: 26 mm
-      Material: Steel
-      Thickness: 2 mm
-      Cage: Steel
-      Thrust washers: Not included
-    seat:
-      Axial space: 2 mm
-  - id: d17
-    options:
-      Shaft diameter: 17 mm
-    specs:
-      Outside diameter: 30 mm
-      Material: Steel
-      Thickness: 2 mm
-      Cage: Steel
-      Thrust washers: Not included
-    seat:
-      Axial space: 2 mm
-  - id: d20
-    options:
-      Shaft diameter: 20 mm
-    specs:
-      Outside diameter: 35 mm
-      Material: Steel
-      Thickness: 2 mm
-      Cage: Steel
-      Thrust washers: Not included
-    seat:
-      Axial space: 2 mm
+  - {"id": "d15", "options": {"Bearing number": "AXK1528"}, "specs": {"Bore": "15 mm", "Outside diameter": "28 mm", "Width": "2 mm", "Material": "Steel", "Cage": "Steel", "Thrust washers": "Not included"}, "seat": {"Shaft diameter": "15 mm", "Axial space": "2 mm"}}
+  - {"id": "d10", "options": {"Bearing number": "AXK1024"}, "specs": {"Bore": "10 mm", "Outside diameter": "24 mm", "Width": "2 mm", "Material": "Steel", "Cage": "Steel", "Thrust washers": "Not included"}, "seat": {"Shaft diameter": "10 mm", "Axial space": "2 mm"}}
+  - {"id": "d12", "options": {"Bearing number": "AXK1226"}, "specs": {"Bore": "12 mm", "Outside diameter": "26 mm", "Width": "2 mm", "Material": "Steel", "Cage": "Steel", "Thrust washers": "Not included"}, "seat": {"Shaft diameter": "12 mm", "Axial space": "2 mm"}}
+  - {"id": "d17", "options": {"Bearing number": "AXK1730"}, "specs": {"Bore": "17 mm", "Outside diameter": "30 mm", "Width": "2 mm", "Material": "Steel", "Cage": "Steel", "Thrust washers": "Not included"}, "seat": {"Shaft diameter": "17 mm", "Axial space": "2 mm"}}
+  - {"id": "d20", "options": {"Bearing number": "AXK2035"}, "specs": {"Bore": "20 mm", "Outside diameter": "35 mm", "Width": "2 mm", "Material": "Steel", "Cage": "Steel", "Thrust washers": "Not included"}, "seat": {"Shaft diameter": "20 mm", "Axial space": "2 mm"}}
+  - {"id": "axk2542", "options": {"Bearing number": "AXK2542"}, "specs": {"Bore": "25 mm", "Outside diameter": "42 mm", "Width": "2 mm", "Material": "Steel", "Cage": "Steel", "Thrust washers": "Not included"}, "seat": {"Shaft diameter": "25 mm", "Axial space": "2 mm"}}
+  - {"id": "axk3047", "options": {"Bearing number": "AXK3047"}, "specs": {"Bore": "30 mm", "Outside diameter": "47 mm", "Width": "2 mm", "Material": "Steel", "Cage": "Steel", "Thrust washers": "Not included"}, "seat": {"Shaft diameter": "30 mm", "Axial space": "2 mm"}}
+  - {"id": "axk3552", "options": {"Bearing number": "AXK3552"}, "specs": {"Bore": "35 mm", "Outside diameter": "52 mm", "Width": "2 mm", "Material": "Steel", "Cage": "Steel", "Thrust washers": "Not included"}, "seat": {"Shaft diameter": "35 mm", "Axial space": "2 mm"}}
+  - {"id": "axk4060", "options": {"Bearing number": "AXK4060"}, "specs": {"Bore": "40 mm", "Outside diameter": "60 mm", "Width": "3 mm", "Material": "Steel", "Cage": "Steel", "Thrust washers": "Not included"}, "seat": {"Shaft diameter": "40 mm", "Axial space": "3 mm"}}
+  - {"id": "axk4565", "options": {"Bearing number": "AXK4565"}, "specs": {"Bore": "45 mm", "Outside diameter": "65 mm", "Width": "3 mm", "Material": "Steel", "Cage": "Steel", "Thrust washers": "Not included"}, "seat": {"Shaft diameter": "45 mm", "Axial space": "3 mm"}}
+  - {"id": "axk5070", "options": {"Bearing number": "AXK5070"}, "specs": {"Bore": "50 mm", "Outside diameter": "70 mm", "Width": "3 mm", "Material": "Steel", "Cage": "Steel", "Thrust washers": "Not included"}, "seat": {"Shaft diameter": "50 mm", "Axial space": "3 mm"}}
+  - {"id": "axk5578", "options": {"Bearing number": "AXK5578"}, "specs": {"Bore": "55 mm", "Outside diameter": "78 mm", "Width": "3 mm", "Material": "Steel", "Cage": "Steel", "Thrust washers": "Not included"}, "seat": {"Shaft diameter": "55 mm", "Axial space": "3 mm"}}
+  - {"id": "axk6085", "options": {"Bearing number": "AXK6085"}, "specs": {"Bore": "60 mm", "Outside diameter": "85 mm", "Width": "3 mm", "Material": "Steel", "Cage": "Steel", "Thrust washers": "Not included"}, "seat": {"Shaft diameter": "60 mm", "Axial space": "3 mm"}}
+  - {"id": "axk6590", "options": {"Bearing number": "AXK6590"}, "specs": {"Bore": "65 mm", "Outside diameter": "90 mm", "Width": "3 mm", "Material": "Steel", "Cage": "Steel", "Thrust washers": "Not included"}, "seat": {"Shaft diameter": "65 mm", "Axial space": "3 mm"}}
+  - {"id": "axk7095", "options": {"Bearing number": "AXK7095"}, "specs": {"Bore": "70 mm", "Outside diameter": "95 mm", "Width": "4 mm", "Material": "Steel", "Cage": "Steel", "Thrust washers": "Not included"}, "seat": {"Shaft diameter": "70 mm", "Axial space": "4 mm"}}
+  - {"id": "axk75100", "options": {"Bearing number": "AXK75100"}, "specs": {"Bore": "75 mm", "Outside diameter": "100 mm", "Width": "4 mm", "Material": "Steel", "Cage": "Steel", "Thrust washers": "Not included"}, "seat": {"Shaft diameter": "75 mm", "Axial space": "4 mm"}}
+  - {"id": "axk80105", "options": {"Bearing number": "AXK80105"}, "specs": {"Bore": "80 mm", "Outside diameter": "105 mm", "Width": "4 mm", "Material": "Steel", "Cage": "Steel", "Thrust washers": "Not included"}, "seat": {"Shaft diameter": "80 mm", "Axial space": "4 mm"}}
+  - {"id": "axk85110", "options": {"Bearing number": "AXK85110"}, "specs": {"Bore": "85 mm", "Outside diameter": "110 mm", "Width": "4 mm", "Material": "Steel", "Cage": "Steel", "Thrust washers": "Not included"}, "seat": {"Shaft diameter": "85 mm", "Axial space": "4 mm"}}
+  - {"id": "axk90120", "options": {"Bearing number": "AXK90120"}, "specs": {"Bore": "90 mm", "Outside diameter": "120 mm", "Width": "4 mm", "Material": "Steel", "Cage": "Steel", "Thrust washers": "Not included"}, "seat": {"Shaft diameter": "90 mm", "Axial space": "4 mm"}}
+  - {"id": "axk100135", "options": {"Bearing number": "AXK100135"}, "specs": {"Bore": "100 mm", "Outside diameter": "135 mm", "Width": "4 mm", "Material": "Steel", "Cage": "Steel", "Thrust washers": "Not included"}, "seat": {"Shaft diameter": "100 mm", "Axial space": "4 mm"}}
+  - {"id": "axk110145", "options": {"Bearing number": "AXK110145"}, "specs": {"Bore": "110 mm", "Outside diameter": "145 mm", "Width": "4 mm", "Material": "Steel", "Cage": "Steel", "Thrust washers": "Not included"}, "seat": {"Shaft diameter": "110 mm", "Axial space": "4 mm"}}
+  - {"id": "axk120155", "options": {"Bearing number": "AXK120155"}, "specs": {"Bore": "120 mm", "Outside diameter": "155 mm", "Width": "4 mm", "Material": "Steel", "Cage": "Steel", "Thrust washers": "Not included"}, "seat": {"Shaft diameter": "120 mm", "Axial space": "4 mm"}}

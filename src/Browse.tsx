@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { ArrowDownWideNarrow, ArrowRight, Bookmark, ChevronDown, ChevronLeft, ChevronRight, Clock3, LayoutGrid, List, SearchX, SlidersHorizontal, X } from 'lucide-react'
-import { byNumber, describe, driveGroups, filterNames, filterValue, getItem, href, inGroup, ref, route, sizes } from './model'
+import { bearingFilters, bearingKeys, byNumber, describe, driveGroups, filterNames, filterValue, getItem, href, inGroup, ref, route, sizes } from './model'
 import type { Catalog, Part, Result } from './model'
 import type { Shared } from './App'
 
@@ -72,8 +72,10 @@ export function Select({label, value, choices, onSelect, placeholder}: {
 }
 
 export function PartMeta({part}: {part: Part}) {
+  const bores = part.family === 'bearing' ? part.variants.map(v => parseFloat(v.specs.Bore)) : []
   return <div className="meta">
     <span>{part.standard || part.source}</span>
+    {!!bores.length && <span>Ø{Math.min(...bores)}–{Math.max(...bores)} mm</span>}
     <span>{part.variants.length} {part.variants.length === 1 ? 'size' : 'sizes'}</span>
   </div>
 }
@@ -96,7 +98,7 @@ export default function Browse({data, params, saved, toggleSave, change, results
   if (params.sort === 'size') list.sort((a,b) => b.item.variants.length - a.item.variants.length)
   const scoped = data.items.filter(i => inGroup(i, params.group))
   const sizesFor = (key: string) => sizes(scoped
-    .flatMap(p => p.variants.map(v => filterValue(p, v, key))).filter(Boolean))
+    .flatMap(p => p.variants.map(v => filterValue(p, v, key))).filter((value): value is string => !!value))
   return <>
     {!group && !isCollection && !params.q && !count && <Feature data={data}/>}
     {group && <div className="category-head">
@@ -142,7 +144,8 @@ export default function Browse({data, params, saved, toggleSave, change, results
     {filters && !isCollection && <div className="filters">
       {filterNames.map(key => {
         const values = sizesFor(key)
-        return values.length ? <Select key={key} label={key[0].toUpperCase() + key.slice(1)} value={params[key]}
+        const label = bearingKeys[bearingFilters.indexOf(key)] || key[0].toUpperCase() + key.slice(1)
+        return values.length ? <Select key={key} label={label} value={params[key]}
           choices={values} placeholder="Any" onSelect={value => change({...params,[key]:value},true)}/> : null
       })}
     </div>}

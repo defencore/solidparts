@@ -1,9 +1,20 @@
 name: Bearings & bushings
-description: Radial and axial supports for rotating or oscillating shafts, including sleeve bearings and thrust washers.
+description: Find bearings by number or by bore × outside diameter × width in millimeters. Try 608-2RS, NU 206, LM8UU or 8 × 22 × 7.
 items:
   - ball-bearing/item.yml
+  - miniature-ball-bearing/item.yml
+  - thin-section-bearing/item.yml
+  - sealed-ball-bearing/item.yml
+  - shielded-ball-bearing/item.yml
+  - angular-contact-bearing/item.yml
+  - self-aligning-ball-bearing/item.yml
+  - cylindrical-roller-bearing/item.yml
+  - tapered-roller-bearing/item.yml
+  - drawn-cup-needle-bearing/item.yml
+  - thrust-ball-bearing/item.yml
+  - needle-thrust-bearing/item.yml
+  - linear-ball-bearing/item.yml
+  - spherical-plain-bearing/item.yml
   - flanged-bushing/item.yml
   - bronze-sleeve-bearing/item.yml
   - bronze-thrust-washer/item.yml
-  - thrust-ball-bearing/item.yml
-  - needle-thrust-bearing/item.yml

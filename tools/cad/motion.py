@@ -59,39 +59,6 @@ def bushing(bore, od, length, flange, thickness):
     return p
 
 
-def bearing(bore, od, width, balls):
-    p = Part(Bore=bore, OuterDiameter=od, Width=width, BallDiameter='(OuterDiameter - Bore) * 0.28',
-             Pitch='(OuterDiameter + Bore) / 2', InnerRace='Pitch - BallDiameter * 0.64',
-             OuterRace='Pitch + BallDiameter * 0.64', EdgeBreak='Width * 0.04')
-    pitch = (od + bore)/2
-    ball = (od-bore)*.28
-    p.cylinder('Inner race blank', 'InnerRace', 'Width', body_name='Inner race')
-    p.bore('Width')
-    p.chamfer('Shaft lead-ins', [(d, z) for d in (bore, pitch-ball*.64) for z in (0, width)])
-    p.cylinder('Outer race blank', 'OuterDiameter', 'Width', body_name='Outer race')
-    p.bore('Width', 'OuterRace', targets=['Outer race'])
-    p.chamfer('Housing lead-ins', [(d, z) for d in (od, pitch+ball*.64) for z in (0, width)])
-    p.add('solid.torus', name='Groove both races', operation='cut', major='Pitch / 2',
-          minor='BallDiameter * 0.51', center=[0, 0, 'Width / 2'])
-    p.finish(['Inner race', 'Outer race'], STEEL)
-    p.cylinder('Retainer blank', 'Pitch + BallDiameter * 0.47', 'BallDiameter * 0.72',
-               'Width / 2 - BallDiameter * 0.64', body_name='Bronze cage')
-    p.bore('Width', 'Pitch - BallDiameter * 0.47', targets=['Bronze cage'])
-    p.chamfer('Retainer deburr', [(pitch+i*ball*.47, width/2+j*ball)
-                                 for i in (-1, 1) for j in (-.64, .08)], 'BallDiameter * 0.04')
-    center = ['Pitch / 2', 0, 'Width / 2']
-    p.add('solid.sphere', name='Ball pocket', operation='cut', center=center,
-          diameter='BallDiameter * 1.045', targets=['Bronze cage'])
-    p.add('solid.pattern.circular', name='Pocket array', features=['Ball pocket'], axis='Z', count=balls)
-    p.finish('Bronze cage', BRONZE)
-    p.add('solid.sphere', name='Rolling element', operation='new', center=center,
-          diameter='BallDiameter', body_name='Ball 1')
-    p.add('solid.pattern.circular', name='Rolling elements', bodies=['Ball 1'], axis='Z',
-          count=balls, body_name_template='Ball {i}', body_name_start=2)
-    p.finish([f'Ball {i}' for i in range(1, balls+1)], CHROME, .14)
-    return p
-
-
 def spur_blank(p, name, body, teeth, module, width, backlash=.04):
     # Scale the native involute with Module before cutting the independent shaft seat.
     p.add('gear.insert', name=name, module=module, teeth=teeth, pressure_angle=20,
@@ -230,8 +197,6 @@ def write_spur_sizes(path):
 
 # Variant IDs correspond to the item.yml entries. The first is model.sc.
 PARTS = {
-    'bearings/ball-bearing': (bearing, 'Width', {
-        '608': (8, 22, 7, 7), '6000': (10, 26, 8, 8), '6001': (12, 28, 8, 8), '6002': (15, 32, 9, 9)}),
     'bearings/flanged-bushing': (bushing, 'Length', {
         'd12': (12, 16, 20, 22, 2), 'd8': (8, 12, 12, 18, 2),
         'd10': (10, 14, 16, 20, 2), 'd15': (15, 20, 25, 26, 3)}),
@@ -254,8 +219,6 @@ def targets(build, values):
         teeth, bore, width = values
         return 3*teeth/math.pi + 2.28, width+10, width, bore, 1, 'Pulley'
     bore, od, length = values[:3]
-    if build is bearing:
-        return od, length, length, bore, values[3]+3, 'Inner race'
     if build is bushing:
         return values[3], length, length, bore, 1, 'Bronze sleeve'
     return od, length, length, bore, 1, 'Clamp collar' if build is collar else 'Coupling'
@@ -366,15 +329,18 @@ def generate(build, param, values, path, title):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--item', choices=[Path(key).name for key in PARTS])
+    parser.add_argument('--item', choices=['ball-bearing', *(Path(key).name for key in PARTS)])
     opts = parser.parse_args()
+    if not opts.item or opts.item == 'ball-bearing':
+        from radial_balls import generate_radial
+        generate_radial('ball-bearing')
     for key, (build, param, variants) in PARTS.items():
         if not opts.item or Path(key).name == opts.item:
             for i, (variant, dimensions) in enumerate(variants.items()):
                 filename = 'model.sc' if i == 0 else f'variants/{variant}.sc'
                 title = Path(key).name.replace('-', ' ').capitalize() + ' ' + variant.upper()
                 generate(build, param, dimensions, ROOT / key / filename, title)
-                if build in (bearing, bushing):
+                if build is bushing:
                     seat_tool(build, dimensions, ROOT / key / 'seats' / f'{variant}.sc', title)
             if build is gear:
                 write_spur_sizes(ROOT / key / 'item.yml')

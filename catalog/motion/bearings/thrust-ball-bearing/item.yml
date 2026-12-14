@@ -1,63 +1,36 @@
 name: Thrust ball bearing
-standard: Metric
+standard: F / 511 series
 source: Purchased
-description: A bronze cage guides a ring of steel balls between two grooved steel washers.
-application: Allow space for the full stack between a rotating shoulder and its support.
-principle: The balls roll between the washers to transmit axial load. The internal geometry and ball count are illustrative.
-keywords: [axial, ball race, rolling, bronze retainer, open bearing]
+family: bearing
+description: A single-direction axial bearing with two grooved steel washers and a bronze ball cage.
+application: Fit the stack between a rotating shaft shoulder and a stationary support. Check each washer against its mating face.
+principle: Width includes both washers. Hide the upper race to see the rolling elements. Changing Bore or OuterDiameter recalculates the ball diameter, pitch circle and pocket count.
+keywords: [axial, thrust, ball race, rolling, bronze retainer, open bearing, miniature, single direction, упорний, осьовий, кульковий, кулькові, мініатюрний, підшипник, підшипники, упорні, однобічний]
 variants:
-  - id: d8
-    options:
-      Shaft diameter: 8 mm
-    specs:
-      Outside diameter: 16 mm
-      Material: Steel
-      Thickness: 5 mm
-      Cage: Bronze
-      Thrust washers: Two included
-    seat:
-      Axial space: 5 mm
-  - id: d5
-    options:
-      Shaft diameter: 5 mm
-    specs:
-      Outside diameter: 12 mm
-      Material: Steel
-      Thickness: 4 mm
-      Cage: Bronze
-      Thrust washers: Two included
-    seat:
-      Axial space: 4 mm
-  - id: d6
-    options:
-      Shaft diameter: 6 mm
-    specs:
-      Outside diameter: 14 mm
-      Material: Steel
-      Thickness: 5 mm
-      Cage: Bronze
-      Thrust washers: Two included
-    seat:
-      Axial space: 5 mm
-  - id: d7
-    options:
-      Shaft diameter: 7 mm
-    specs:
-      Outside diameter: 17 mm
-      Material: Steel
-      Thickness: 6 mm
-      Cage: Bronze
-      Thrust washers: Two included
-    seat:
-      Axial space: 6 mm
-  - id: d9
-    options:
-      Shaft diameter: 9 mm
-    specs:
-      Outside diameter: 20 mm
-      Material: Steel
-      Thickness: 7 mm
-      Cage: Bronze
-      Thrust washers: Two included
-    seat:
-      Axial space: 7 mm
+  - {"id": "d8", "options": {"Bearing number": "F8-16M"}, "specs": {"Bore": "8 mm", "Outside diameter": "16 mm", "Width": "5 mm", "Material": "Steel", "Cage": "Bronze", "Thrust washers": "Two included"}, "seat": {"Shaft diameter": "8 mm", "Axial space": "5 mm"}}
+  - {"id": "d5", "options": {"Bearing number": "F5-12M"}, "specs": {"Bore": "5 mm", "Outside diameter": "12 mm", "Width": "4 mm", "Material": "Steel", "Cage": "Bronze", "Thrust washers": "Two included"}, "seat": {"Shaft diameter": "5 mm", "Axial space": "4 mm"}}
+  - {"id": "d6", "options": {"Bearing number": "F6-14M"}, "specs": {"Bore": "6 mm", "Outside diameter": "14 mm", "Width": "5 mm", "Material": "Steel", "Cage": "Bronze", "Thrust washers": "Two included"}, "seat": {"Shaft diameter": "6 mm", "Axial space": "5 mm"}}
+  - {"id": "d7", "options": {"Bearing number": "F7-17M"}, "specs": {"Bore": "7 mm", "Outside diameter": "17 mm", "Width": "6 mm", "Material": "Steel", "Cage": "Bronze", "Thrust washers": "Two included"}, "seat": {"Shaft diameter": "7 mm", "Axial space": "6 mm"}}
+  - {"id": "d9", "options": {"Bearing number": "F9-20M"}, "specs": {"Bore": "9 mm", "Outside diameter": "20 mm", "Width": "7 mm", "Material": "Steel", "Cage": "Bronze", "Thrust washers": "Two included"}, "seat": {"Shaft diameter": "9 mm", "Axial space": "7 mm"}}
+  - {"id": "51100", "options": {"Bearing number": "51100"}, "specs": {"Bore": "10 mm", "Outside diameter": "24 mm", "Width": "9 mm", "Material": "Steel", "Cage": "Bronze", "Thrust washers": "Two included"}, "seat": {"Shaft diameter": "10 mm", "Axial space": "9 mm"}}
+  - {"id": "51101", "options": {"Bearing number": "51101"}, "specs": {"Bore": "12 mm", "Outside diameter": "26 mm", "Width": "9 mm", "Material": "Steel", "Cage": "Bronze", "Thrust washers": "Two included"}, "seat": {"Shaft diameter": "12 mm", "Axial space": "9 mm"}}
+  - {"id": "51102", "options": {"Bearing number": "51102"}, "specs": {"Bore": "15 mm", "Outside diameter": "28 mm", "Width": "9 mm", "Material": "Steel", "Cage": "Bronze", "Thrust washers": "Two included"}, "seat": {"Shaft diameter": "15 mm", "Axial space": "9 mm"}}
+  - {"id": "51103", "options": {"Bearing number": "51103"}, "specs": {"Bore": "17 mm", "Outside diameter": "30 mm", "Width": "9 mm", "Material": "Steel", "Cage": "Bronze", "Thrust washers": "Two included"}, "seat": {"Shaft diameter": "17 mm", "Axial space": "9 mm"}}
+  - {"id": "51104", "options": {"Bearing number": "51104"}, "specs": {"Bore": "20 mm", "Outside diameter": "35 mm", "Width": "10 mm", "Material": "Steel", "Cage": "Bronze", "Thrust washers": "Two included"}, "seat": {"Shaft diameter": "20 mm", "Axial space": "10 mm"}}
+  - {"id": "51105", "options": {"Bearing number": "51105"}, "specs": {"Bore": "25 mm", "Outside diameter": "42 mm", "Width": "11 mm", "Material": "Steel", "Cage": "Bronze", "Thrust washers": "Two included"}, "seat": {"Shaft diameter": "25 mm", "Axial space": "11 mm"}}
+  - {"id": "51106", "options": {"Bearing number": "51106"}, "specs": {"Bore": "30 mm", "Outside diameter": "47 mm", "Width": "11 mm", "Material": "Steel", "Cage": "Bronze", "Thrust washers": "Two included"}, "seat": {"Shaft diameter": "30 mm", "Axial space": "11 mm"}}
+  - {"id": "51107", "options": {"Bearing number": "51107"}, "specs": {"Bore": "35 mm", "Outside diameter": "52 mm", "Width": "12 mm", "Material": "Steel", "Cage": "Bronze", "Thrust washers": "Two included"}, "seat": {"Shaft diameter": "35 mm", "Axial space": "12 mm"}}
+  - {"id": "51108", "options": {"Bearing number": "51108"}, "specs": {"Bore": "40 mm", "Outside diameter": "60 mm", "Width": "13 mm", "Material": "Steel", "Cage": "Bronze", "Thrust washers": "Two included"}, "seat": {"Shaft diameter": "40 mm", "Axial space": "13 mm"}}
+  - {"id": "51109", "options": {"Bearing number": "51109"}, "specs": {"Bore": "45 mm", "Outside diameter": "65 mm", "Width": "14 mm", "Material": "Steel", "Cage": "Bronze", "Thrust washers": "Two included"}, "seat": {"Shaft diameter": "45 mm", "Axial space": "14 mm"}}
+  - {"id": "51110", "options": {"Bearing number": "51110"}, "specs": {"Bore": "50 mm", "Outside diameter": "70 mm", "Width": "14 mm", "Material": "Steel", "Cage": "Bronze", "Thrust washers": "Two included"}, "seat": {"Shaft diameter": "50 mm", "Axial space": "14 mm"}}
+  - {"id": "51111", "options": {"Bearing number": "51111"}, "specs": {"Bore": "55 mm", "Outside diameter": "78 mm", "Width": "16 mm", "Material": "Steel", "Cage": "Bronze", "Thrust washers": "Two included"}, "seat": {"Shaft diameter": "55 mm", "Axial space": "16 mm"}}
+  - {"id": "51112", "options": {"Bearing number": "51112"}, "specs": {"Bore": "60 mm", "Outside diameter": "85 mm", "Width": "17 mm", "Material": "Steel", "Cage": "Bronze", "Thrust washers": "Two included"}, "seat": {"Shaft diameter": "60 mm", "Axial space": "17 mm"}}
+  - {"id": "51113", "options": {"Bearing number": "51113"}, "specs": {"Bore": "65 mm", "Outside diameter": "90 mm", "Width": "18 mm", "Material": "Steel", "Cage": "Bronze", "Thrust washers": "Two included"}, "seat": {"Shaft diameter": "65 mm", "Axial space": "18 mm"}}
+  - {"id": "51114", "options": {"Bearing number": "51114"}, "specs": {"Bore": "70 mm", "Outside diameter": "95 mm", "Width": "18 mm", "Material": "Steel", "Cage": "Bronze", "Thrust washers": "Two included"}, "seat": {"Shaft diameter": "70 mm", "Axial space": "18 mm"}}
+  - {"id": "51115", "options": {"Bearing number": "51115"}, "specs": {"Bore": "75 mm", "Outside diameter": "100 mm", "Width": "19 mm", "Material": "Steel", "Cage": "Bronze", "Thrust washers": "Two included"}, "seat": {"Shaft diameter": "75 mm", "Axial space": "19 mm"}}
+  - {"id": "51116", "options": {"Bearing number": "51116"}, "specs": {"Bore": "80 mm", "Outside diameter": "105 mm", "Width": "19 mm", "Material": "Steel", "Cage": "Bronze", "Thrust washers": "Two included"}, "seat": {"Shaft diameter": "80 mm", "Axial space": "19 mm"}}
+  - {"id": "51117", "options": {"Bearing number": "51117"}, "specs": {"Bore": "85 mm", "Outside diameter": "110 mm", "Width": "19 mm", "Material": "Steel", "Cage": "Bronze", "Thrust washers": "Two included"}, "seat": {"Shaft diameter": "85 mm", "Axial space": "19 mm"}}
+  - {"id": "51118", "options": {"Bearing number": "51118"}, "specs": {"Bore": "90 mm", "Outside diameter": "120 mm", "Width": "22 mm", "Material": "Steel", "Cage": "Bronze", "Thrust washers": "Two included"}, "seat": {"Shaft diameter": "90 mm", "Axial space": "22 mm"}}
+  - {"id": "51120", "options": {"Bearing number": "51120"}, "specs": {"Bore": "100 mm", "Outside diameter": "135 mm", "Width": "25 mm", "Material": "Steel", "Cage": "Bronze", "Thrust washers": "Two included"}, "seat": {"Shaft diameter": "100 mm", "Axial space": "25 mm"}}
+  - {"id": "51122", "options": {"Bearing number": "51122"}, "specs": {"Bore": "110 mm", "Outside diameter": "145 mm", "Width": "25 mm", "Material": "Steel", "Cage": "Bronze", "Thrust washers": "Two included"}, "seat": {"Shaft diameter": "110 mm", "Axial space": "25 mm"}}
+  - {"id": "51124", "options": {"Bearing number": "51124"}, "specs": {"Bore": "120 mm", "Outside diameter": "155 mm", "Width": "25 mm", "Material": "Steel", "Cage": "Bronze", "Thrust washers": "Two included"}, "seat": {"Shaft diameter": "120 mm", "Axial space": "25 mm"}}

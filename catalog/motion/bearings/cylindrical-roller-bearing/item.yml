@@ -1,0 +1,25 @@
+name: Cylindrical roller bearing
+standard: NU 2 series
+source: Purchased
+family: bearing
+description: A single row of cylindrical rollers between a ribless inner ring and a double-ribbed outer ring. The cage keeps the rollers spaced around the shaft.
+application: Use as a floating radial support where the shaft needs room to expand axially relative to the housing.
+principle: Two ribs on the outer ring guide the rollers. The inner ring can slide axially beneath them. The model illustrates the rolling elements and cage for layout work.
+keywords: [NU, cylindrical, roller, radial, floating, single row, bearing, роликовий, роликові, циліндричний, циліндричними, роликами, радіальний, плаваючий, однорядний, підшипник, підшипники]
+variants:
+  - {"id": "nu206", "options": {"Bearing number": "NU206"}, "specs": {"Bore": "30 mm", "Outside diameter": "62 mm", "Width": "16 mm", "Material": "Steel"}, "seatModel": "seats/nu206.sc", "seat": {"Shaft diameter": "30 mm", "Housing bore": "62 mm", "Seat width": "16 mm"}}
+  - {"id": "nu202", "options": {"Bearing number": "NU202"}, "specs": {"Bore": "15 mm", "Outside diameter": "35 mm", "Width": "11 mm", "Material": "Steel"}, "seatModel": "seats/nu202.sc", "seat": {"Shaft diameter": "15 mm", "Housing bore": "35 mm", "Seat width": "11 mm"}}
+  - {"id": "nu203", "options": {"Bearing number": "NU203"}, "specs": {"Bore": "17 mm", "Outside diameter": "40 mm", "Width": "12 mm", "Material": "Steel"}, "seatModel": "seats/nu203.sc", "seat": {"Shaft diameter": "17 mm", "Housing bore": "40 mm", "Seat width": "12 mm"}}
+  - {"id": "nu204", "options": {"Bearing number": "NU204"}, "specs": {"Bore": "20 mm", "Outside diameter": "47 mm", "Width": "14 mm", "Material": "Steel"}, "seatModel": "seats/nu204.sc", "seat": {"Shaft diameter": "20 mm", "Housing bore": "47 mm", "Seat width": "14 mm"}}
+  - {"id": "nu205", "options": {"Bearing number": "NU205"}, "specs": {"Bore": "25 mm", "Outside diameter": "52 mm", "Width": "15 mm", "Material": "Steel"}, "seatModel": "seats/nu205.sc", "seat": {"Shaft diameter": "25 mm", "Housing bore": "52 mm", "Seat width": "15 mm"}}
+  - {"id": "nu207", "options": {"Bearing number": "NU207"}, "specs": {"Bore": "35 mm", "Outside diameter": "72 mm", "Width": "17 mm", "Material": "Steel"}, "seatModel": "seats/nu207.sc", "seat": {"Shaft diameter": "35 mm", "Housing bore": "72 mm", "Seat width": "17 mm"}}
+  - {"id": "nu208", "options": {"Bearing number": "NU208"}, "specs": {"Bore": "40 mm", "Outside diameter": "80 mm", "Width": "18 mm", "Material": "Steel"}, "seatModel": "seats/nu208.sc", "seat": {"Shaft diameter": "40 mm", "Housing bore": "80 mm", "Seat width": "18 mm"}}
+  - {"id": "nu209", "options": {"Bearing number": "NU209"}, "specs": {"Bore": "45 mm", "Outside diameter": "85 mm", "Width": "19 mm", "Material": "Steel"}, "seatModel": "seats/nu209.sc", "seat": {"Shaft diameter": "45 mm", "Housing bore": "85 mm", "Seat width": "19 mm"}}
+  - {"id": "nu210", "options": {"Bearing number": "NU210"}, "specs": {"Bore": "50 mm", "Outside diameter": "90 mm", "Width": "20 mm", "Material": "Steel"}, "seatModel": "seats/nu210.sc", "seat": {"Shaft diameter": "50 mm", "Housing bore": "90 mm", "Seat width": "20 mm"}}
+  - {"id": "nu212", "options": {"Bearing number": "NU212"}, "specs": {"Bore": "60 mm", "Outside diameter": "110 mm", "Width": "22 mm", "Material": "Steel"}, "seatModel": "seats/nu212.sc", "seat": {"Shaft diameter": "60 mm", "Housing bore": "110 mm", "Seat width": "22 mm"}}
+  - {"id": "nu214", "options": {"Bearing number": "NU214"}, "specs": {"Bore": "70 mm", "Outside diameter": "125 mm", "Width": "24 mm", "Material": "Steel"}, "seatModel": "seats/nu214.sc", "seat": {"Shaft diameter": "70 mm", "Housing bore": "125 mm", "Seat width": "24 mm"}}
+  - {"id": "nu216", "options": {"Bearing number": "NU216"}, "specs": {"Bore": "80 mm", "Outside diameter": "140 mm", "Width": "26 mm", "Material": "Steel"}, "seatModel": "seats/nu216.sc", "seat": {"Shaft diameter": "80 mm", "Housing bore": "140 mm", "Seat width": "26 mm"}}
+  - {"id": "nu220", "options": {"Bearing number": "NU220"}, "specs": {"Bore": "100 mm", "Outside diameter": "180 mm", "Width": "34 mm", "Material": "Steel"}, "seatModel": "seats/nu220.sc", "seat": {"Shaft diameter": "100 mm", "Housing bore": "180 mm", "Seat width": "34 mm"}}
+  - {"id": "nu224", "options": {"Bearing number": "NU224"}, "specs": {"Bore": "120 mm", "Outside diameter": "215 mm", "Width": "40 mm", "Material": "Steel"}, "seatModel": "seats/nu224.sc", "seat": {"Shaft diameter": "120 mm", "Housing bore": "215 mm", "Seat width": "40 mm"}}
+  - {"id": "nu230", "options": {"Bearing number": "NU230"}, "specs": {"Bore": "150 mm", "Outside diameter": "270 mm", "Width": "45 mm", "Material": "Steel"}, "seatModel": "seats/nu230.sc", "seat": {"Shaft diameter": "150 mm", "Housing bore": "270 mm", "Seat width": "45 mm"}}
+  - {"id": "nu240", "options": {"Bearing number": "NU240"}, "specs": {"Bore": "200 mm", "Outside diameter": "360 mm", "Width": "58 mm", "Material": "Steel"}, "seatModel": "seats/nu240.sc", "seat": {"Shaft diameter": "200 mm", "Housing bore": "360 mm", "Seat width": "58 mm"}}

@@ -1,17 +1,17 @@
-# Thrust ball bearing
+# Single-direction thrust ball bearing
 
-Align the shaft with +Z. The bottom steel washer starts at Z = 0 and the upper washer ends at Z = `Width`. The bronze cage and its balls are separate solid bodies. Hide the upper washer to inspect the ball pockets and raceways.
+Select a miniature F-series bearing for 5–9 mm shafts or a 511-series bearing for 10–120 mm shafts. The default F8-16M measures 8 × 16 × 5 mm. The Z axis follows the shaft. The steel washers sit at the bottom and top of the stack. Hide the upper race to inspect the bronze cage, its pockets and the steel balls.
 
-## Nominal sizes
+## Edit in SolidCraft
 
-| Shaft × outside diameter × thickness (mm) | Native file |
-| --- | --- |
-| 8 × 16 × 5 | [Default](model.sc) |
-| 5 × 12 × 4 | [5 mm shaft](variants/d5.sc) |
-| 6 × 14 × 5 | [6 mm shaft](variants/d6.sc) |
-| 7 × 17 × 6 | [7 mm shaft](variants/d7.sc) |
-| 9 × 20 × 7 | [9 mm shaft](variants/d9.sc) |
+Select a bearing number in **Config Table** first. This sets all three dimensions and replaces earlier manual edits. For custom sizes open **Parameters → Named → Key Parameters** and edit the **Expression** column.
 
-This original model uses nominal `Bore`, `Outside` and `Width` dimensions. The ball count, internal geometry, race profiles, chamfers and clearances illustrate the mechanism. Confirm individual washer fits against the engineering drawing. The file contains no joints or load ratings.
+- `Bore` sets the nominal shaft diameter.
+- `OuterDiameter` sets the radial envelope.
+- `Width` includes both washers. For example, 51110 has a 50 mm bore, 70 mm outside diameter and 14 mm total height.
 
-Rebuild and check all five sizes with `python3 tools/cad/bearings.py thrust-ball-bearing`.
+`Pitch`, `BallDia`, `Race` and `ElementCount` follow the envelope. Keep the width greater than the ball diameter and leave enough metal for both race grooves. Save the edited design as a copy.
+
+The model shows the assembled envelope. The two washers share nominal boundary diameters. Internal fits, rolling elements and clearances illustrate the layout. Confirm shaft and housing washer fits separately before manufacture.
+
+Rebuild and verify the presets with `python3 tools/cad/bearings.py thrust-ball-bearing`. The original miniature presets keep their short file IDs.

@@ -32,6 +32,12 @@ export default function ParameterGuide({item, variant, edit}: {item:Part, varian
         <>Select <b>Include pilot tool</b> to adjust the hole diameter and depth in the same file.</>}</p>}
     </> : <>
       <p>Adjust <Dimensions names={names}/>. {edit.example && <>This size starts with <code>{edit.example}</code>. Keep the units shown in the field.</>}</p>
+      {item.family === 'bearing' && <p>Start with <code>{variant.options['Bearing number']}</code> in the table. <code>Bore</code> sets the shaft diameter, <code>OuterDiameter</code> the outside diameter and <code>Width</code> the full axial size.
+        {names.includes('CupWidth') && <> Set <code>CupWidth</code> and <code>ConeWidth</code> for the outer and inner rings separately.</>}
+        {names.includes('RingWidth') && <> <code>RingWidth</code> controls the narrower outer ring.</>}
+        {names.includes('GrooveSpacing') && <> <code>GrooveSpacing</code> spans the outer flanks of the two retaining grooves.</>}
+        {variant.seatModel && <> Choose the same number in the seat tool. Set <code>SeatDepth</code> for the shoulder and add <code>DiameterAllowance</code> once across the diameter.</>}
+      </p>}
       {item.family === 'shoulder-screw' && <p>Use <code>ShoulderLength</code> for the distance from the head to the stop, and <code>ShoulderDiameter</code> for the pivot diameter. <code>ThreadLength</code> sets the reduced end including its relief. The shoulder stays smooth.</p>}
       {item.family === 'washer' && names.includes('Outer') && <p>Set <code>Bore</code> to the clearance diameter and <code>Outer</code> to the contact envelope. <code>Height</code> is the washer thickness.{names.includes('Chamfer') && <> <code>Chamfer</code> changes the bevel on the outer rim.</>}</p>}
       {item.family === 'pin' && <p>

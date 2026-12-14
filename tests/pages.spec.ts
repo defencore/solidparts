@@ -32,6 +32,9 @@ test('Pages opens the same editable file that the user downloads', async ({page,
     ['grade-c-hex-nut','grade-c-hex-nut/model.sc',['Width','Height']],
     ['large-grade-c-washer&size=m3p5','large-grade-c-washer/variants/m3p5.sc',['Bore','Outer','Height']],
     ['headless-clevis-pin','headless-clevis-pin/model.sc',['EndDistance','HoleDiameter']],
+    ['miniature-ball-bearing','miniature-ball-bearing/model.sc',['Bore','OuterDiameter','Width']],
+    ['ball-bearing&size=6040','ball-bearing/variants/6040.sc',['Bore','OuterDiameter','Width']],
+    ['tapered-roller-bearing','tapered-roller-bearing/model.sc',['CupWidth','ConeWidth']],
     ['planetary-gear-set','planetary-gear-set/model.sc',['Module','Ratio','PlanetBore','SunBore','FaceWidth','3.2:1']]
   ] as const) {
     await page.goto(host + '#part=' + slug)

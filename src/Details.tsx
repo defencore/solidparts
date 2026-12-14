@@ -4,7 +4,7 @@ import { CustomForm, supportsCustom, type Design } from './Custom'
 import { Save, Select } from './Browse'
 import ParameterGuide from './ParameterGuide'
 import type { Shared } from './App'
-import { describe, driveChoices, driveGroups, driveSizes, driveSpeed, getItem, href, inGroup, isDrive, lineSpeed, matchingVariant, ref, route, sizes, solidcraft } from './model'
+import { bearingKeys, describe, driveChoices, driveGroups, driveSizes, driveSpeed, getItem, href, inGroup, isDrive, lineSpeed, matchingVariant, ref, route, sizes, solidcraft } from './model'
 import type { Catalog, EditControls, Part, Result, Values } from './model'
 
 const Viewer = lazy(() => import('./Viewer'))
@@ -101,6 +101,8 @@ export default function Details({data, item, variant, kit, change, saved, toggle
   const family = item.family && data.items.filter(p => item.group === 'fastening/screws'
     ? p.group === item.group : p.family === item.family)
   const point = item.family === 'set-screw'
+  const bearing = item.family === 'bearing'
+  const bearingSize = bearing ? Object.fromEntries(bearingKeys.map(key => [key,variant.specs[key]])) : {}
   const drive = isDrive(item)
   const gears = item.group === 'motion/gears' ? data.items.filter(p => p.group === item.group) : []
   const settings = driveChoices(item, variant)
@@ -123,7 +125,8 @@ export default function Details({data, item, variant, kit, change, saved, toggle
     setCopied(false)
   }
   function selectPart(next: Part) {
-    const preferred = drive && variant.specs.Ratio ? {...settings, Ratio:variant.specs.Ratio} : settings
+    const preferred = bearing ? bearingSize :
+      drive && variant.specs.Ratio ? {...settings, Ratio:variant.specs.Ratio} : settings
     const selected = matchingVariant(next, preferred)
     if (custom && supportsCustom(next)) change({...route(next,selected),mode:'custom'},true)
     else choose({item:next, variant:selected})
@@ -179,7 +182,9 @@ export default function Details({data, item, variant, kit, change, saved, toggle
         {gears.length > 1 && <Select label="Gear type" choices={gears.map(p => p.name)}
           value={item.name} onSelect={name => selectPart(gears.find(p => p.name === name)!)}/>}
         {!custom && family && family.length > 1 && <>
-          {!plastic && <label className="field">Standard
+          {bearing && <Select label="Bearing type" choices={family.map(p => p.name)} value={item.name}
+            onSelect={name => selectPart(family.find(p => p.name === name)!)}/>}
+          {!plastic && !bearing && <label className="field">Standard
             <span className="select-box">
               <select value={item.standard} onChange={e => selectPart(family.find(p => p.standard === e.target.value)!)}>
                 {family.map(p => <option key={p.id} value={p.standard}>
@@ -194,6 +199,14 @@ export default function Details({data, item, variant, kit, change, saved, toggle
             </button>)}</div>
           </div>}
         </>}
+        {bearing && <div className="dimension-fields bearing-fields">
+          {bearingKeys.map((key,i) => {
+            const choices = sizes(item.variants.filter(v => bearingKeys.slice(0,i).every(k => v.specs[k] === variant.specs[k]))
+              .map(v => v.specs[key]))
+            return <Select key={key} label={key} value={variant.specs[key]} choices={choices} onSelect={value =>
+              choose({item,variant:matchingVariant(item,{...bearingSize,[key]:value})})}/>
+          })}
+        </div>}
         {custom ? <CustomForm key={formKey} item={item} base={variant} design={design} edit={setDirty}
           build={(part,size)=>change({part,size,kit:item.family==='screw' && params.kit==='yes'?'yes':''},true)}/> :
         <div className="dimension-fields">

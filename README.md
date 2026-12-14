@@ -135,6 +135,21 @@ Hash links preserve the chosen variant, including the optional `&kit=yes` flag. 
 - Source images are renders of the original geometry. To update a high-resolution card after editing a model, run `python3 tools/render.py socket-head-cap` with the SolidCraft CLI, a C++20 compiler and ImageMagick 7. Omit the ID to rebuild all images. If the folder has no image, the regular site build uses a transparent SolidCraft snapshot.
 - The site loads the catalog once and filters locally. It fetches a compressed mesh only for the selected configuration. The mesh contains exported normals and appearance colors. Manufacturing data and feature history stay in the native file.
 
+## Bearings and bushings
+
+Search by designation (`608-2RS`, `NU 206`, `AXK 1528`, `LM8UU`) or by shaft diameter × outside diameter × overall width in millimeters. For drawn cups the first dimension is the shaft envelope inside the needles. Use **Bearing type** to compare families at the current bore. Check the displayed dimensions after switching, since each family has its own list of sizes.
+
+Choose a row in **Config Table** before editing `Bore`, `OuterDiameter` or `Width`. For a tapered bearing, `Width` is the total assembly width and `CupWidth` is the outer ring width. Select the same number in the housing tool and set `DiameterAllowance` once across the diameter. The thrust families use flat axial seats. The internal profiles and rolling elements are representative, with no load or service life calculations.
+
+| Family | Generator under `tools/cad/` |
+| --- | --- |
+| Open, miniature, thin-section, sealed and shielded ball bearings | `radial_balls.py` |
+| Angular contact and self-aligning ball bearings | `angular_bearings.py` |
+| Cylindrical rollers and drawn cups | `radial_rollers.py` |
+| Tapered rollers | `tapered_rollers.py` |
+| Linear ball bushings and spherical plain bearings | `special_bearings.py` |
+| Ball and needle thrust bearings | `thrust_series.py` |
+
 ## Gears, belts and chains
 
 Browse [individual gears](catalog/motion/gears/index.yml), [gear drives](catalog/motion/gear-drives/index.yml), [belt drives](catalog/motion/belt-drives/index.yml) and [chain drives](catalog/motion/chain-drives/index.yml). Use **Drive type** to compare assemblies at the same input speed. The configurator keeps compatible settings across families. The ring and planetary drives synchronize the ratio and tooth count selectors. Every selection resolves to a complete native assembly.

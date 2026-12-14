@@ -8,6 +8,7 @@ import { basename, join, resolve } from 'node:path'
 import { promisify } from 'node:util'
 import { pathToFileURL } from 'node:url'
 import { gzip } from 'node:zlib'
+import { unzipSync, strFromU8 } from 'fflate'
 import { compactChain } from './chain-mesh.mjs'
 
 const run = promisify(execFile)
@@ -57,7 +58,16 @@ export async function exportMesh(file, key, folder = cache, chain = file.include
 }
 
 async function writeMesh(file, obj, mtl, out, chain) {
-  const result = await solidcraft(['run', file, '--chord', '0.018', '--out', obj])
+  let chord = .018
+  if (file.includes('/bearings/')) {
+    // The same screen space may represent a 3 mm miniature or a 360 mm outer ring.
+    // Scale display tessellation with the envelope. The native solid is unchanged.
+    const archive = unzipSync(await readFile(file), {filter: entry => entry.name === 'document.json'})
+    const doc = JSON.parse(strFromU8(archive['document.json']))
+    const diameter = parseFloat(doc.params.find(p => p.name === 'OuterDiameter')?.expr)
+    if (diameter > 0) chord = Math.max(.004, diameter * .001)
+  }
+  const result = await solidcraft(['run', file, '--chord', String(chord), '--out', obj])
   const report = JSON.parse(result.stdout)
   if (!report.bodies.length || report.bodies.some(b => !b.closed || !(b.volume_mm3 > 0))) {
     throw new Error('Expected closed solid bodies in ' + file)

@@ -1,30 +1,19 @@
-# Ball bearing · 60 series
+# Ball bearing · 60 / 62 / 63 series
 
-Open, single-row deep groove bearing with two steel races, steel balls and a bronze crown cage. Support a rotating shaft in a bored housing. Leave room for both rings to seat against their shoulders.
+An open single-row deep groove ball bearing with two grooved races and a bronze crown cage. Use the matching shaft and housing diameters for rollers, motors and rotating shafts.
 
-The balls roll between two curved tracks. A cage keeps them evenly spaced around the pitch circle.
+## Edit the model
 
-## Placement
+Choose a bearing number in **Config Table** before editing. Each row sets the shaft bore, housing diameter and axial width together. Activating a different row replaces the dimensions you entered.
 
-The axis is +Z. The bottom face lies on Z = 0 mm.
+In **Parameters → Named → Key Parameters**, edit the **Expression** fields in millimeters. `Bore` sets the shaft diameter, `OuterDiameter` sets the housing diameter and `Width` sets the axial envelope. Keep the bore smaller than the outside diameter. Use a nearby preset as a starting point. The ring profiles, pitch circle, rolling elements and retainer follow the envelope. Save a copy after editing.
 
-Use the inner ring bore for the shaft and the outer cylindrical face for the housing. Align the outside of each ring against its own shoulder. The rolling elements, crown cage, race grooves and running clearances are illustrative. The design represents a single purchased component with multiple independent solids. It has no motion constraints or load rating.
+## Housing seat
 
-Check the actual envelope, fits and tolerances against the bearing drawing.
+The bearing and its separate seat tool share the +Z axis and the z = 0 mounting face. Choose the same number in both files. Edit `SeatDepth` to leave the required shoulder and set `DiameterAllowance` for the intended fit. The tool adds this allowance once across the diameter. Subtract the tool from the housing and provide a separate shaft opening.
 
-## Housing seat tool
+The catalog gives nominal mounting dimensions. The rolling elements, contact profiles and clearances are illustrative. Check actual fits and tolerances separately.
 
-Use `seats/<id>.sc` for the matching solid cutter. Place it on the same axis and
-origin as the part and subtract it from the housing only. The default
-`DiameterAllowance` is zero. Set this diametral offset to the required fit before
-subtracting. Adjust `SeatDepth` to match the housing. The cutter removes a pocket matching the outer race. Provide a separate shaft opening and leave a shoulder for the outer race.
+## Regenerate
 
-## Variants and verification
-
-The default [model.sc](model.sc) uses bearing number 608. Other [listed sizes](item.yml)
-are stored as `variants/<id>.sc`. The `Width` parameter controls the axial size.
-
-To regenerate and check these models with SolidCraft CLI, run
-`python3 tools/cad/motion.py --item ball-bearing` from the repository root.
-The script checks solid bodies, the nominal envelope and bore, interference,
-and a 1 mm increase in `Width` after reopening each native document.
+Run `python3 tools/cad/radial_balls.py ball-bearing` and `python3 tools/render.py ball-bearing` from the repository root.
