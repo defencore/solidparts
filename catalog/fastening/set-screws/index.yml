@@ -1,0 +1,7 @@
+name: Set screws
+description: Headless hex socket screws with flat, cone, dog or cup points for locating shafts, collars and hubs.
+items:
+  - flat-point-set-screw/item.yml
+  - cone-point-set-screw/item.yml
+  - dog-point-set-screw/item.yml
+  - cup-point-set-screw/item.yml

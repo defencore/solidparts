@@ -1,6 +1,7 @@
 name: "Large flat washer"
 standard: "ISO 7093-1"
 source: "Purchased"
+family: washer
 description: "A large-series stainless washer with a wide contact face."
 application: "Cover a slot in a bracket or distribute a fastener load on a thin panel."
 principle: "The large outside diameter increases the contact area while retaining a standard clearance bore."

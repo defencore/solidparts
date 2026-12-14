@@ -22,6 +22,7 @@
 .dimension-fields { display:flex; flex-wrap:wrap; gap:13px }
 .field { display:flex; flex-direction:column; gap:7px; font-weight:600; font-size:13px; line-height:1.4; color:var(--text); min-width:0 }
 .dimension-fields .field { flex:1 1 124px }
+.fastener-links { display:flex; flex-wrap:wrap; column-gap:20px }
 .category-head .text-action { margin-top:10px }
 .category-head .text-action svg { width:15px }
 .pitch,.speed { background:var(--surface); padding:14px; border-radius:10px; font-size:13px }

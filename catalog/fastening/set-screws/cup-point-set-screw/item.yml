@@ -1,0 +1,82 @@
+name: "Cup point set screw"
+standard: "ISO 4029"
+family: "set-screw"
+source: "Purchased"
+head: "Cup"
+description: "A headless socket screw with a recessed conical cup and a circular contact edge."
+application: "Use on a pulley or shaft collar where a small circular indentation on the shaft is acceptable."
+principle: "The 120° recess leaves a contact rim. PointDiameter sets the outside diameter of that rim."
+keywords: ["DIN 916", "grub screw", "Allen", "hex socket", "headless", "гвинт установочний", "установлювальний гвинт", "стопорний гвинт", "гвинт без головки", "гвинт під шестигранник", "hollow point", "cup tip", "чашковий", "лунка", "з лункою", "увігнутий", "з чашковим кінцем"]
+variants:
+  - id: m6-12
+    options: {Thread: M6, Length: 12 mm}
+    specs: {"Pitch": "1 mm", "Hex key": "3 mm", "Socket width": "3.04 mm", "Socket depth": "3.5 mm", "Point diameter": "3 mm", "Material": "Steel", "Cup angle": "120°"}
+  - id: m3-4
+    options: {Thread: M3, Length: 4 mm}
+    specs: {"Pitch": "0.5 mm", "Hex key": "1.5 mm", "Socket width": "1.54 mm", "Socket depth": "1.2 mm", "Point diameter": "1.4 mm", "Material": "Steel", "Cup angle": "120°"}
+  - id: m3-6
+    options: {Thread: M3, Length: 6 mm}
+    specs: {"Pitch": "0.5 mm", "Hex key": "1.5 mm", "Socket width": "1.54 mm", "Socket depth": "2 mm", "Point diameter": "1.4 mm", "Material": "Steel", "Cup angle": "120°"}
+  - id: m3-8
+    options: {Thread: M3, Length: 8 mm}
+    specs: {"Pitch": "0.5 mm", "Hex key": "1.5 mm", "Socket width": "1.54 mm", "Socket depth": "2 mm", "Point diameter": "1.4 mm", "Material": "Steel", "Cup angle": "120°"}
+  - id: m3-12
+    options: {Thread: M3, Length: 12 mm}
+    specs: {"Pitch": "0.5 mm", "Hex key": "1.5 mm", "Socket width": "1.54 mm", "Socket depth": "2 mm", "Point diameter": "1.4 mm", "Material": "Steel", "Cup angle": "120°"}
+  - id: m4-6
+    options: {Thread: M4, Length: 6 mm}
+    specs: {"Pitch": "0.7 mm", "Hex key": "2 mm", "Socket width": "2.04 mm", "Socket depth": "2.5 mm", "Point diameter": "2 mm", "Material": "Steel", "Cup angle": "120°"}
+  - id: m4-8
+    options: {Thread: M4, Length: 8 mm}
+    specs: {"Pitch": "0.7 mm", "Hex key": "2 mm", "Socket width": "2.04 mm", "Socket depth": "2.5 mm", "Point diameter": "2 mm", "Material": "Steel", "Cup angle": "120°"}
+  - id: m4-10
+    options: {Thread: M4, Length: 10 mm}
+    specs: {"Pitch": "0.7 mm", "Hex key": "2 mm", "Socket width": "2.04 mm", "Socket depth": "2.5 mm", "Point diameter": "2 mm", "Material": "Steel", "Cup angle": "120°"}
+  - id: m4-12
+    options: {Thread: M4, Length: 12 mm}
+    specs: {"Pitch": "0.7 mm", "Hex key": "2 mm", "Socket width": "2.04 mm", "Socket depth": "2.5 mm", "Point diameter": "2 mm", "Material": "Steel", "Cup angle": "120°"}
+  - id: m5-6
+    options: {Thread: M5, Length: 6 mm}
+    specs: {"Pitch": "0.8 mm", "Hex key": "2.5 mm", "Socket width": "2.54 mm", "Socket depth": "3 mm", "Point diameter": "2.5 mm", "Material": "Steel", "Cup angle": "120°"}
+  - id: m5-8
+    options: {Thread: M5, Length: 8 mm}
+    specs: {"Pitch": "0.8 mm", "Hex key": "2.5 mm", "Socket width": "2.54 mm", "Socket depth": "3 mm", "Point diameter": "2.5 mm", "Material": "Steel", "Cup angle": "120°"}
+  - id: m5-10
+    options: {Thread: M5, Length: 10 mm}
+    specs: {"Pitch": "0.8 mm", "Hex key": "2.5 mm", "Socket width": "2.54 mm", "Socket depth": "3 mm", "Point diameter": "2.5 mm", "Material": "Steel", "Cup angle": "120°"}
+  - id: m5-12
+    options: {Thread: M5, Length: 12 mm}
+    specs: {"Pitch": "0.8 mm", "Hex key": "2.5 mm", "Socket width": "2.54 mm", "Socket depth": "3 mm", "Point diameter": "2.5 mm", "Material": "Steel", "Cup angle": "120°"}
+  - id: m6-8
+    options: {Thread: M6, Length: 8 mm}
+    specs: {"Pitch": "1 mm", "Hex key": "3 mm", "Socket width": "3.04 mm", "Socket depth": "3.5 mm", "Point diameter": "3 mm", "Material": "Steel", "Cup angle": "120°"}
+  - id: m6-10
+    options: {Thread: M6, Length: 10 mm}
+    specs: {"Pitch": "1 mm", "Hex key": "3 mm", "Socket width": "3.04 mm", "Socket depth": "3.5 mm", "Point diameter": "3 mm", "Material": "Steel", "Cup angle": "120°"}
+  - id: m6-16
+    options: {Thread: M6, Length: 16 mm}
+    specs: {"Pitch": "1 mm", "Hex key": "3 mm", "Socket width": "3.04 mm", "Socket depth": "3.5 mm", "Point diameter": "3 mm", "Material": "Steel", "Cup angle": "120°"}
+  - id: m8-10
+    options: {Thread: M8, Length: 10 mm}
+    specs: {"Pitch": "1.25 mm", "Hex key": "4 mm", "Socket width": "4.04 mm", "Socket depth": "5 mm", "Point diameter": "5 mm", "Material": "Steel", "Cup angle": "120°"}
+  - id: m8-12
+    options: {Thread: M8, Length: 12 mm}
+    specs: {"Pitch": "1.25 mm", "Hex key": "4 mm", "Socket width": "4.04 mm", "Socket depth": "5 mm", "Point diameter": "5 mm", "Material": "Steel", "Cup angle": "120°"}
+  - id: m8-16
+    options: {Thread: M8, Length: 16 mm}
+    specs: {"Pitch": "1.25 mm", "Hex key": "4 mm", "Socket width": "4.04 mm", "Socket depth": "5 mm", "Point diameter": "5 mm", "Material": "Steel", "Cup angle": "120°"}
+  - id: m8-20
+    options: {Thread: M8, Length: 20 mm}
+    specs: {"Pitch": "1.25 mm", "Hex key": "4 mm", "Socket width": "4.04 mm", "Socket depth": "5 mm", "Point diameter": "5 mm", "Material": "Steel", "Cup angle": "120°"}
+  - id: m10-12
+    options: {Thread: M10, Length: 12 mm}
+    specs: {"Pitch": "1.5 mm", "Hex key": "5 mm", "Socket width": "5.04 mm", "Socket depth": "6 mm", "Point diameter": "6 mm", "Material": "Steel", "Cup angle": "120°"}
+  - id: m10-16
+    options: {Thread: M10, Length: 16 mm}
+    specs: {"Pitch": "1.5 mm", "Hex key": "5 mm", "Socket width": "5.04 mm", "Socket depth": "6 mm", "Point diameter": "6 mm", "Material": "Steel", "Cup angle": "120°"}
+  - id: m10-20
+    options: {Thread: M10, Length: 20 mm}
+    specs: {"Pitch": "1.5 mm", "Hex key": "5 mm", "Socket width": "5.04 mm", "Socket depth": "6 mm", "Point diameter": "6 mm", "Material": "Steel", "Cup angle": "120°"}
+  - id: m10-25
+    options: {Thread: M10, Length: 25 mm}
+    specs: {"Pitch": "1.5 mm", "Hex key": "5 mm", "Socket width": "5.04 mm", "Socket depth": "6 mm", "Point diameter": "6 mm", "Material": "Steel", "Cup angle": "120°"}

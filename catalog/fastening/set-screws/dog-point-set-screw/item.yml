@@ -1,0 +1,82 @@
+name: "Dog point set screw"
+standard: "ISO 4028"
+family: "set-screw"
+source: "Purchased"
+head: "Dog"
+description: "A socket set screw with a reduced cylindrical point below a tapered shoulder."
+application: "Use the dog point in a matching hole or groove when the shaft and hub need positive location."
+principle: "The cylindrical point engages the recess. Check its diameter, depth and running clearance independently of the thread."
+keywords: ["DIN 915", "grub screw", "Allen", "hex socket", "headless", "гвинт установочний", "установлювальний гвинт", "стопорний гвинт", "гвинт без головки", "гвинт під шестигранник", "full dog", "spigot", "pin point", "цапфа", "з циліндричним кінцем", "циліндричний виступ"]
+variants:
+  - id: m6-12
+    options: {Thread: M6, Length: 12 mm}
+    specs: {"Pitch": "1 mm", "Hex key": "3 mm", "Socket width": "3.04 mm", "Socket depth": "3.5 mm", "Point diameter": "4 mm", "Material": "Steel", "Dog length": "3 mm"}
+  - id: m3-4
+    options: {Thread: M3, Length: 4 mm}
+    specs: {"Pitch": "0.5 mm", "Hex key": "1.5 mm", "Socket width": "1.54 mm", "Socket depth": "2 mm", "Point diameter": "2 mm", "Material": "Steel", "Dog length": "1.5 mm"}
+  - id: m3-6
+    options: {Thread: M3, Length: 6 mm}
+    specs: {"Pitch": "0.5 mm", "Hex key": "1.5 mm", "Socket width": "1.54 mm", "Socket depth": "2 mm", "Point diameter": "2 mm", "Material": "Steel", "Dog length": "1.5 mm"}
+  - id: m3-8
+    options: {Thread: M3, Length: 8 mm}
+    specs: {"Pitch": "0.5 mm", "Hex key": "1.5 mm", "Socket width": "1.54 mm", "Socket depth": "2 mm", "Point diameter": "2 mm", "Material": "Steel", "Dog length": "1.5 mm"}
+  - id: m3-12
+    options: {Thread: M3, Length: 12 mm}
+    specs: {"Pitch": "0.5 mm", "Hex key": "1.5 mm", "Socket width": "1.54 mm", "Socket depth": "2 mm", "Point diameter": "2 mm", "Material": "Steel", "Dog length": "1.5 mm"}
+  - id: m4-6
+    options: {Thread: M4, Length: 6 mm}
+    specs: {"Pitch": "0.7 mm", "Hex key": "2 mm", "Socket width": "2.04 mm", "Socket depth": "2.5 mm", "Point diameter": "2.5 mm", "Material": "Steel", "Dog length": "2 mm"}
+  - id: m4-8
+    options: {Thread: M4, Length: 8 mm}
+    specs: {"Pitch": "0.7 mm", "Hex key": "2 mm", "Socket width": "2.04 mm", "Socket depth": "2.5 mm", "Point diameter": "2.5 mm", "Material": "Steel", "Dog length": "2 mm"}
+  - id: m4-10
+    options: {Thread: M4, Length: 10 mm}
+    specs: {"Pitch": "0.7 mm", "Hex key": "2 mm", "Socket width": "2.04 mm", "Socket depth": "2.5 mm", "Point diameter": "2.5 mm", "Material": "Steel", "Dog length": "2 mm"}
+  - id: m4-12
+    options: {Thread: M4, Length: 12 mm}
+    specs: {"Pitch": "0.7 mm", "Hex key": "2 mm", "Socket width": "2.04 mm", "Socket depth": "2.5 mm", "Point diameter": "2.5 mm", "Material": "Steel", "Dog length": "2 mm"}
+  - id: m5-6
+    options: {Thread: M5, Length: 6 mm}
+    specs: {"Pitch": "0.8 mm", "Hex key": "2.5 mm", "Socket width": "2.54 mm", "Socket depth": "3 mm", "Point diameter": "3.5 mm", "Material": "Steel", "Dog length": "2.5 mm"}
+  - id: m5-8
+    options: {Thread: M5, Length: 8 mm}
+    specs: {"Pitch": "0.8 mm", "Hex key": "2.5 mm", "Socket width": "2.54 mm", "Socket depth": "3 mm", "Point diameter": "3.5 mm", "Material": "Steel", "Dog length": "2.5 mm"}
+  - id: m5-10
+    options: {Thread: M5, Length: 10 mm}
+    specs: {"Pitch": "0.8 mm", "Hex key": "2.5 mm", "Socket width": "2.54 mm", "Socket depth": "3 mm", "Point diameter": "3.5 mm", "Material": "Steel", "Dog length": "2.5 mm"}
+  - id: m5-12
+    options: {Thread: M5, Length: 12 mm}
+    specs: {"Pitch": "0.8 mm", "Hex key": "2.5 mm", "Socket width": "2.54 mm", "Socket depth": "3 mm", "Point diameter": "3.5 mm", "Material": "Steel", "Dog length": "2.5 mm"}
+  - id: m6-8
+    options: {Thread: M6, Length: 8 mm}
+    specs: {"Pitch": "1 mm", "Hex key": "3 mm", "Socket width": "3.04 mm", "Socket depth": "3.5 mm", "Point diameter": "4 mm", "Material": "Steel", "Dog length": "3 mm"}
+  - id: m6-10
+    options: {Thread: M6, Length: 10 mm}
+    specs: {"Pitch": "1 mm", "Hex key": "3 mm", "Socket width": "3.04 mm", "Socket depth": "3.5 mm", "Point diameter": "4 mm", "Material": "Steel", "Dog length": "3 mm"}
+  - id: m6-16
+    options: {Thread: M6, Length: 16 mm}
+    specs: {"Pitch": "1 mm", "Hex key": "3 mm", "Socket width": "3.04 mm", "Socket depth": "3.5 mm", "Point diameter": "4 mm", "Material": "Steel", "Dog length": "3 mm"}
+  - id: m8-10
+    options: {Thread: M8, Length: 10 mm}
+    specs: {"Pitch": "1.25 mm", "Hex key": "4 mm", "Socket width": "4.04 mm", "Socket depth": "5 mm", "Point diameter": "5.5 mm", "Material": "Steel", "Dog length": "4 mm"}
+  - id: m8-12
+    options: {Thread: M8, Length: 12 mm}
+    specs: {"Pitch": "1.25 mm", "Hex key": "4 mm", "Socket width": "4.04 mm", "Socket depth": "5 mm", "Point diameter": "5.5 mm", "Material": "Steel", "Dog length": "4 mm"}
+  - id: m8-16
+    options: {Thread: M8, Length: 16 mm}
+    specs: {"Pitch": "1.25 mm", "Hex key": "4 mm", "Socket width": "4.04 mm", "Socket depth": "5 mm", "Point diameter": "5.5 mm", "Material": "Steel", "Dog length": "4 mm"}
+  - id: m8-20
+    options: {Thread: M8, Length: 20 mm}
+    specs: {"Pitch": "1.25 mm", "Hex key": "4 mm", "Socket width": "4.04 mm", "Socket depth": "5 mm", "Point diameter": "5.5 mm", "Material": "Steel", "Dog length": "4 mm"}
+  - id: m10-12
+    options: {Thread: M10, Length: 12 mm}
+    specs: {"Pitch": "1.5 mm", "Hex key": "5 mm", "Socket width": "5.04 mm", "Socket depth": "6 mm", "Point diameter": "7 mm", "Material": "Steel", "Dog length": "5 mm"}
+  - id: m10-16
+    options: {Thread: M10, Length: 16 mm}
+    specs: {"Pitch": "1.5 mm", "Hex key": "5 mm", "Socket width": "5.04 mm", "Socket depth": "6 mm", "Point diameter": "7 mm", "Material": "Steel", "Dog length": "5 mm"}
+  - id: m10-20
+    options: {Thread: M10, Length: 20 mm}
+    specs: {"Pitch": "1.5 mm", "Hex key": "5 mm", "Socket width": "5.04 mm", "Socket depth": "6 mm", "Point diameter": "7 mm", "Material": "Steel", "Dog length": "5 mm"}
+  - id: m10-25
+    options: {Thread: M10, Length: 25 mm}
+    specs: {"Pitch": "1.5 mm", "Hex key": "5 mm", "Socket width": "5.04 mm", "Socket depth": "6 mm", "Point diameter": "7 mm", "Material": "Steel", "Dog length": "5 mm"}

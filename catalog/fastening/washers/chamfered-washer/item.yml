@@ -1,0 +1,45 @@
+name: Chamfered washer
+standard: ISO 7090
+source: Purchased
+family: washer
+description: A normal-series grade A washer with a chamfer around the outside of one face.
+application: Place the broad flat face against the part and the chamfer toward the screw head or nut.
+principle: The outside bevel leaves the clearance bore cylindrical. Chamfer sets the width and depth of the 45° cut.
+keywords: [plain, flat, normal series, beveled, bevelled, DIN 125 B, шайба, шайби, з фаскою, плоска, нормальна]
+variants:
+  - id: m6
+    options: {Screw size: M6}
+    specs: {"Bore": "6.4 mm", "Outside diameter": "12 mm", "Thickness": "1.6 mm", "Series": "Normal", "Product grade": "A", "Material": "Steel", "Outer chamfer": "0.64 mm × 45°"}
+    seat: {"Screw size": "M6", "Radial clearance": "0.2 mm", "Stack height": "1.6 mm"}
+  - id: m5
+    options: {Screw size: M5}
+    specs: {"Bore": "5.3 mm", "Outside diameter": "10 mm", "Thickness": "1 mm", "Series": "Normal", "Product grade": "A", "Material": "Steel", "Outer chamfer": "0.4 mm × 45°"}
+    seat: {"Screw size": "M5", "Radial clearance": "0.15 mm", "Stack height": "1 mm"}
+  - id: m8
+    options: {Screw size: M8}
+    specs: {"Bore": "8.4 mm", "Outside diameter": "16 mm", "Thickness": "1.6 mm", "Series": "Normal", "Product grade": "A", "Material": "Steel", "Outer chamfer": "0.64 mm × 45°"}
+    seat: {"Screw size": "M8", "Radial clearance": "0.2 mm", "Stack height": "1.6 mm"}
+  - id: m10
+    options: {Screw size: M10}
+    specs: {"Bore": "10.5 mm", "Outside diameter": "20 mm", "Thickness": "2 mm", "Series": "Normal", "Product grade": "A", "Material": "Steel", "Outer chamfer": "0.8 mm × 45°"}
+    seat: {"Screw size": "M10", "Radial clearance": "0.25 mm", "Stack height": "2 mm"}
+  - id: m12
+    options: {Screw size: M12}
+    specs: {"Bore": "13 mm", "Outside diameter": "24 mm", "Thickness": "2.5 mm", "Series": "Normal", "Product grade": "A", "Material": "Steel", "Outer chamfer": "1 mm × 45°"}
+    seat: {"Screw size": "M12", "Radial clearance": "0.5 mm", "Stack height": "2.5 mm"}
+  - id: m14
+    options: {Screw size: M14}
+    specs: {"Bore": "15 mm", "Outside diameter": "28 mm", "Thickness": "2.5 mm", "Series": "Normal", "Product grade": "A", "Material": "Steel", "Outer chamfer": "1 mm × 45°"}
+    seat: {"Screw size": "M14", "Radial clearance": "0.5 mm", "Stack height": "2.5 mm"}
+  - id: m16
+    options: {Screw size: M16}
+    specs: {"Bore": "17 mm", "Outside diameter": "30 mm", "Thickness": "3 mm", "Series": "Normal", "Product grade": "A", "Material": "Steel", "Outer chamfer": "1.2 mm × 45°"}
+    seat: {"Screw size": "M16", "Radial clearance": "0.5 mm", "Stack height": "3 mm"}
+  - id: m18
+    options: {Screw size: M18}
+    specs: {"Bore": "19 mm", "Outside diameter": "34 mm", "Thickness": "3 mm", "Series": "Normal", "Product grade": "A", "Material": "Steel", "Outer chamfer": "1.2 mm × 45°"}
+    seat: {"Screw size": "M18", "Radial clearance": "0.5 mm", "Stack height": "3 mm"}
+  - id: m20
+    options: {Screw size: M20}
+    specs: {"Bore": "21 mm", "Outside diameter": "37 mm", "Thickness": "3 mm", "Series": "Normal", "Product grade": "A", "Material": "Steel", "Outer chamfer": "1.2 mm × 45°"}
+    seat: {"Screw size": "M20", "Radial clearance": "0.5 mm", "Stack height": "3 mm"}

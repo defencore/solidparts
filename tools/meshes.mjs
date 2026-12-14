@@ -2,7 +2,7 @@
 import { execFile } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { existsSync } from 'node:fs'
-import { mkdir, readFile, readdir, rename, rm, writeFile } from 'node:fs/promises'
+import { mkdir, mkdtemp, readFile, readdir, rename, rm, writeFile } from 'node:fs/promises'
 import { availableParallelism } from 'node:os'
 import { basename, join, resolve } from 'node:path'
 import { promisify } from 'node:util'
@@ -43,12 +43,15 @@ export async function exportMesh(file, key, folder = cache, chain = file.include
   const out = join(folder, key + '.bin')
   if (existsSync(out)) return out
   await mkdir(folder, { recursive: true })
-  const obj = join(folder, key + '.obj')
-  const mtl = join(folder, key + '.mtl')
+  // Independent CLI runs may request the same uncached part concurrently.
+  // Keep intermediates private and expose only a complete preview by atomic rename.
+  const work = await mkdtemp(join(folder, '.export-'))
   try {
-    await writeMesh(file, obj, mtl, out, chain)
+    const result = join(work, key + '.bin')
+    await writeMesh(file, join(work, key + '.obj'), join(work, key + '.mtl'), result, chain)
+    await rename(result, out)
   } finally {
-    await Promise.all([obj, mtl, out + '.tmp'].map(path => rm(path, {force:true})))
+    await rm(work, {recursive:true, force:true})
   }
   return out
 }
@@ -72,8 +75,7 @@ async function writeMesh(file, obj, mtl, out, chain) {
   const text = source.replace(/^(v|vn) (.+)$/gm, (_, type, values) =>
     type + ' ' + values.split(' ').map(x => +Number(x).toFixed(type === 'v' ? 3 : 5)).join(' '))
   const bytes = await compress(JSON.stringify(colors) + '\n' + text)
-  await writeFile(out + '.tmp', bytes)
-  await rename(out + '.tmp', out)
+  await writeFile(out, bytes)
 }
 
 // Only content-addressed preview files in our build cache are disposable.

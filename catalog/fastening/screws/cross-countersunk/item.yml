@@ -1,0 +1,142 @@
+name: "Cross recessed countersunk screw"
+standard: "ISO 7046-1"
+source: "Purchased"
+family: "screw"
+head: "PH flat"
+description: "A steel screw with a flat top, a 90° countersunk bearing face and a deep type H cross recess."
+application: "Use for a flush finish on panels and moving surfaces."
+principle: "Length includes the entire head. The seat tool extends the 90° cone to the top face."
+keywords: ["cross recess", "phillips", "PH", "type H", "хрестовий шліц", "хрестоподібний", "під хрест", "flat head", "flush", "потайний гвинт", "потайна головка", "з потайною головкою"]
+variants:
+  - id: m6-20
+    options: {Thread: M6, Length: 20 mm}
+    specs: {"Pitch": "1 mm", "Head diameter": "11.3 mm", "Head height": "3.3 mm", "Drive": "PH3", "Cross span": "6.8 mm", "Recess depth": "3.25 mm", "Length datum": "Top of head", "Material": "Steel"}
+    seat: {"Clearance hole": "6.6 mm", "Countersink diameter": "12.6 mm", "Countersink angle": "90°"}
+    seatModel: seats/m6.sc
+    kitModel: kits/m6-20.sc
+  - id: m3-6
+    options: {Thread: M3, Length: 6 mm}
+    specs: {"Pitch": "0.5 mm", "Head diameter": "5.5 mm", "Head height": "1.65 mm", "Drive": "PH1", "Cross span": "3.2 mm", "Recess depth": "1.9 mm", "Length datum": "Top of head", "Material": "Steel"}
+    seat: {"Clearance hole": "3.4 mm", "Countersink diameter": "6.3 mm", "Countersink angle": "90°"}
+    seatModel: seats/m3.sc
+    kitModel: kits/m3-6.sc
+  - id: m3-8
+    options: {Thread: M3, Length: 8 mm}
+    specs: {"Pitch": "0.5 mm", "Head diameter": "5.5 mm", "Head height": "1.65 mm", "Drive": "PH1", "Cross span": "3.2 mm", "Recess depth": "1.9 mm", "Length datum": "Top of head", "Material": "Steel"}
+    seat: {"Clearance hole": "3.4 mm", "Countersink diameter": "6.3 mm", "Countersink angle": "90°"}
+    seatModel: seats/m3.sc
+    kitModel: kits/m3-8.sc
+  - id: m3-10
+    options: {Thread: M3, Length: 10 mm}
+    specs: {"Pitch": "0.5 mm", "Head diameter": "5.5 mm", "Head height": "1.65 mm", "Drive": "PH1", "Cross span": "3.2 mm", "Recess depth": "1.9 mm", "Length datum": "Top of head", "Material": "Steel"}
+    seat: {"Clearance hole": "3.4 mm", "Countersink diameter": "6.3 mm", "Countersink angle": "90°"}
+    seatModel: seats/m3.sc
+    kitModel: kits/m3-10.sc
+  - id: m3-12
+    options: {Thread: M3, Length: 12 mm}
+    specs: {"Pitch": "0.5 mm", "Head diameter": "5.5 mm", "Head height": "1.65 mm", "Drive": "PH1", "Cross span": "3.2 mm", "Recess depth": "1.9 mm", "Length datum": "Top of head", "Material": "Steel"}
+    seat: {"Clearance hole": "3.4 mm", "Countersink diameter": "6.3 mm", "Countersink angle": "90°"}
+    seatModel: seats/m3.sc
+    kitModel: kits/m3-12.sc
+  - id: m3-16
+    options: {Thread: M3, Length: 16 mm}
+    specs: {"Pitch": "0.5 mm", "Head diameter": "5.5 mm", "Head height": "1.65 mm", "Drive": "PH1", "Cross span": "3.2 mm", "Recess depth": "1.9 mm", "Length datum": "Top of head", "Material": "Steel"}
+    seat: {"Clearance hole": "3.4 mm", "Countersink diameter": "6.3 mm", "Countersink angle": "90°"}
+    seatModel: seats/m3.sc
+    kitModel: kits/m3-16.sc
+  - id: m3-20
+    options: {Thread: M3, Length: 20 mm}
+    specs: {"Pitch": "0.5 mm", "Head diameter": "5.5 mm", "Head height": "1.65 mm", "Drive": "PH1", "Cross span": "3.2 mm", "Recess depth": "1.9 mm", "Length datum": "Top of head", "Material": "Steel"}
+    seat: {"Clearance hole": "3.4 mm", "Countersink diameter": "6.3 mm", "Countersink angle": "90°"}
+    seatModel: seats/m3.sc
+    kitModel: kits/m3-20.sc
+  - id: m4-6
+    options: {Thread: M4, Length: 6 mm}
+    specs: {"Pitch": "0.7 mm", "Head diameter": "8.4 mm", "Head height": "2.7 mm", "Drive": "PH2", "Cross span": "4.6 mm", "Recess depth": "2.35 mm", "Length datum": "Top of head", "Material": "Steel"}
+    seat: {"Clearance hole": "4.5 mm", "Countersink diameter": "9.4 mm", "Countersink angle": "90°"}
+    seatModel: seats/m4.sc
+    kitModel: kits/m4-6.sc
+  - id: m4-8
+    options: {Thread: M4, Length: 8 mm}
+    specs: {"Pitch": "0.7 mm", "Head diameter": "8.4 mm", "Head height": "2.7 mm", "Drive": "PH2", "Cross span": "4.6 mm", "Recess depth": "2.35 mm", "Length datum": "Top of head", "Material": "Steel"}
+    seat: {"Clearance hole": "4.5 mm", "Countersink diameter": "9.4 mm", "Countersink angle": "90°"}
+    seatModel: seats/m4.sc
+    kitModel: kits/m4-8.sc
+  - id: m4-10
+    options: {Thread: M4, Length: 10 mm}
+    specs: {"Pitch": "0.7 mm", "Head diameter": "8.4 mm", "Head height": "2.7 mm", "Drive": "PH2", "Cross span": "4.6 mm", "Recess depth": "2.35 mm", "Length datum": "Top of head", "Material": "Steel"}
+    seat: {"Clearance hole": "4.5 mm", "Countersink diameter": "9.4 mm", "Countersink angle": "90°"}
+    seatModel: seats/m4.sc
+    kitModel: kits/m4-10.sc
+  - id: m4-12
+    options: {Thread: M4, Length: 12 mm}
+    specs: {"Pitch": "0.7 mm", "Head diameter": "8.4 mm", "Head height": "2.7 mm", "Drive": "PH2", "Cross span": "4.6 mm", "Recess depth": "2.35 mm", "Length datum": "Top of head", "Material": "Steel"}
+    seat: {"Clearance hole": "4.5 mm", "Countersink diameter": "9.4 mm", "Countersink angle": "90°"}
+    seatModel: seats/m4.sc
+    kitModel: kits/m4-12.sc
+  - id: m4-16
+    options: {Thread: M4, Length: 16 mm}
+    specs: {"Pitch": "0.7 mm", "Head diameter": "8.4 mm", "Head height": "2.7 mm", "Drive": "PH2", "Cross span": "4.6 mm", "Recess depth": "2.35 mm", "Length datum": "Top of head", "Material": "Steel"}
+    seat: {"Clearance hole": "4.5 mm", "Countersink diameter": "9.4 mm", "Countersink angle": "90°"}
+    seatModel: seats/m4.sc
+    kitModel: kits/m4-16.sc
+  - id: m4-20
+    options: {Thread: M4, Length: 20 mm}
+    specs: {"Pitch": "0.7 mm", "Head diameter": "8.4 mm", "Head height": "2.7 mm", "Drive": "PH2", "Cross span": "4.6 mm", "Recess depth": "2.35 mm", "Length datum": "Top of head", "Material": "Steel"}
+    seat: {"Clearance hole": "4.5 mm", "Countersink diameter": "9.4 mm", "Countersink angle": "90°"}
+    seatModel: seats/m4.sc
+    kitModel: kits/m4-20.sc
+  - id: m5-8
+    options: {Thread: M5, Length: 8 mm}
+    specs: {"Pitch": "0.8 mm", "Head diameter": "9.3 mm", "Head height": "2.7 mm", "Drive": "PH2", "Cross span": "5.2 mm", "Recess depth": "2.95 mm", "Length datum": "Top of head", "Material": "Steel"}
+    seat: {"Clearance hole": "5.5 mm", "Countersink diameter": "10.4 mm", "Countersink angle": "90°"}
+    seatModel: seats/m5.sc
+    kitModel: kits/m5-8.sc
+  - id: m5-10
+    options: {Thread: M5, Length: 10 mm}
+    specs: {"Pitch": "0.8 mm", "Head diameter": "9.3 mm", "Head height": "2.7 mm", "Drive": "PH2", "Cross span": "5.2 mm", "Recess depth": "2.95 mm", "Length datum": "Top of head", "Material": "Steel"}
+    seat: {"Clearance hole": "5.5 mm", "Countersink diameter": "10.4 mm", "Countersink angle": "90°"}
+    seatModel: seats/m5.sc
+    kitModel: kits/m5-10.sc
+  - id: m5-12
+    options: {Thread: M5, Length: 12 mm}
+    specs: {"Pitch": "0.8 mm", "Head diameter": "9.3 mm", "Head height": "2.7 mm", "Drive": "PH2", "Cross span": "5.2 mm", "Recess depth": "2.95 mm", "Length datum": "Top of head", "Material": "Steel"}
+    seat: {"Clearance hole": "5.5 mm", "Countersink diameter": "10.4 mm", "Countersink angle": "90°"}
+    seatModel: seats/m5.sc
+    kitModel: kits/m5-12.sc
+  - id: m5-16
+    options: {Thread: M5, Length: 16 mm}
+    specs: {"Pitch": "0.8 mm", "Head diameter": "9.3 mm", "Head height": "2.7 mm", "Drive": "PH2", "Cross span": "5.2 mm", "Recess depth": "2.95 mm", "Length datum": "Top of head", "Material": "Steel"}
+    seat: {"Clearance hole": "5.5 mm", "Countersink diameter": "10.4 mm", "Countersink angle": "90°"}
+    seatModel: seats/m5.sc
+    kitModel: kits/m5-16.sc
+  - id: m5-20
+    options: {Thread: M5, Length: 20 mm}
+    specs: {"Pitch": "0.8 mm", "Head diameter": "9.3 mm", "Head height": "2.7 mm", "Drive": "PH2", "Cross span": "5.2 mm", "Recess depth": "2.95 mm", "Length datum": "Top of head", "Material": "Steel"}
+    seat: {"Clearance hole": "5.5 mm", "Countersink diameter": "10.4 mm", "Countersink angle": "90°"}
+    seatModel: seats/m5.sc
+    kitModel: kits/m5-20.sc
+  - id: m6-10
+    options: {Thread: M6, Length: 10 mm}
+    specs: {"Pitch": "1 mm", "Head diameter": "11.3 mm", "Head height": "3.3 mm", "Drive": "PH3", "Cross span": "6.8 mm", "Recess depth": "3.25 mm", "Length datum": "Top of head", "Material": "Steel"}
+    seat: {"Clearance hole": "6.6 mm", "Countersink diameter": "12.6 mm", "Countersink angle": "90°"}
+    seatModel: seats/m6.sc
+    kitModel: kits/m6-10.sc
+  - id: m6-12
+    options: {Thread: M6, Length: 12 mm}
+    specs: {"Pitch": "1 mm", "Head diameter": "11.3 mm", "Head height": "3.3 mm", "Drive": "PH3", "Cross span": "6.8 mm", "Recess depth": "3.25 mm", "Length datum": "Top of head", "Material": "Steel"}
+    seat: {"Clearance hole": "6.6 mm", "Countersink diameter": "12.6 mm", "Countersink angle": "90°"}
+    seatModel: seats/m6.sc
+    kitModel: kits/m6-12.sc
+  - id: m6-16
+    options: {Thread: M6, Length: 16 mm}
+    specs: {"Pitch": "1 mm", "Head diameter": "11.3 mm", "Head height": "3.3 mm", "Drive": "PH3", "Cross span": "6.8 mm", "Recess depth": "3.25 mm", "Length datum": "Top of head", "Material": "Steel"}
+    seat: {"Clearance hole": "6.6 mm", "Countersink diameter": "12.6 mm", "Countersink angle": "90°"}
+    seatModel: seats/m6.sc
+    kitModel: kits/m6-16.sc
+  - id: m6-25
+    options: {Thread: M6, Length: 25 mm}
+    specs: {"Pitch": "1 mm", "Head diameter": "11.3 mm", "Head height": "3.3 mm", "Drive": "PH3", "Cross span": "6.8 mm", "Recess depth": "3.25 mm", "Length datum": "Top of head", "Material": "Steel"}
+    seat: {"Clearance hole": "6.6 mm", "Countersink diameter": "12.6 mm", "Countersink angle": "90°"}
+    seatModel: seats/m6.sc
+    kitModel: kits/m6-25.sc

@@ -7,6 +7,8 @@ from pathlib import Path
 import subprocess
 import tempfile
 import zipfile
+from collections.abc import Callable
+from dataclasses import dataclass
 
 from thread_controls import install, settings
 from screws import CLI, CUTTER, DEFAULT, ROOT, THREADS, Script, mm, model_path
@@ -154,7 +156,7 @@ def design(style, d=6, length=20, thread_length=None):
     return script
 
 
-def add_tool(script, style, kit, d=6, through=40):
+def add_tool(script, style, kit, d=6, through=40, *, screw_body=None):
     add, param = script.add, script.parameter
     for key, value in seat_values(style, d).items():
         param(key, value, 'Tool dimension for the selected screw size.')
@@ -172,14 +174,53 @@ def add_tool(script, style, kit, d=6, through=40):
             diameter='BoreDiameter', height='BoreDepth')
     add('appearance.assign', bodies=[CUTTER], color='#0AA5C9', opacity=.35)
     if kit:
-        add('inspect.interference', exclude_pairs=[[LABELS[style][1], CUTTER, 'The tool encloses the screw.']])
+        add('inspect.interference', exclude_pairs=[[screw_body or LABELS[style][1], CUTTER, 'The tool encloses the screw.']])
         add('browser.visibility', visible=False, items=[CUTTER])
 
 
-def template(style, mode, folder):
-    script = Script() if mode == 'seat' else design(style)
+DESCRIPTIONS = {
+    CHEESE: (
+        'A cylindrical steel head with a straight slot and a slight radius around the top edge.',
+        'Use in covers and machine housings with room for a flat blade.',
+        'The shoulder supports the head inside a counterbore. The seat tool recesses the head 0.4 mm below the surface.',
+        ['slotted', 'flat blade', 'cheese head', 'cylindrical', 'прямий шліц', 'гвинт з циліндричною головкою']),
+    PAN: (
+        'A wide slotted head with a rounded outer edge and a flat bearing surface.',
+        'Use on brackets and panels that can accommodate a projecting screw head.',
+        'The head rests on the top surface of the panel. The tool forms the clearance hole for the shank.',
+        ['slotted', 'flat blade', 'pan head', 'прямий шліц', 'гвинт з напівкруглою головкою']),
+    FLAT: (
+        'A slotted screw with a 90° countersunk head. The overall length includes the head.',
+        'Use in panels that need a flush outer face and access with a flat blade.',
+        'The seat tool extends the bearing cone to the flush face. Its theoretical diameter exceeds the actual head diameter.',
+        ['slotted', 'flat head', 'countersink', 'flush', 'потайний гвинт', 'прямий шліц', 'потайна головка']),
+    COLLAR: (
+        'A low button head with a hex socket and an integral circular collar.',
+        'Use for a wider bearing surface where a separate washer would be hard to handle.',
+        'The tool forms a small entry bevel to clear the radius under the collar. Check the reduced loadability of this head style before use.',
+        ['Allen', 'hex socket', 'button flange', 'flanged', 'collar', 'гвинт з фланцем', 'гвинт з буртиком', 'шестигранник']),
+}
+
+
+@dataclass(frozen=True)
+class ScrewSeries:
+    """Head-specific data and geometry for families using the same M3–M6 presets."""
+    labels: dict
+    descriptions: dict
+    screw_values: Callable
+    seat_values: Callable
+    dimensions: Callable
+    design: Callable
+    add_tool: Callable
+
+
+STANDARD = ScrewSeries(LABELS, DESCRIPTIONS, screw_values, seat_values, dimensions, design, add_tool)
+
+
+def template(style, mode, folder, *, series=STANDARD):
+    script = Script() if mode == 'seat' else series.design(style)
     if mode != 'model':
-        add_tool(script, style, mode == 'kit')
+        series.add_tool(script, style, mode == 'kit')
     path = folder / f'{style}-{mode}.sc'
     result = subprocess.run([CLI, 'run', '-', '--param-check', 'strict', '--save', path],
                             input=script.to_json(), text=True, capture_output=True, timeout=120)
@@ -189,21 +230,21 @@ def template(style, mode, folder):
         return {name: z.read(name) for name in z.namelist() if not name.startswith('cache/')}
 
 
-def export(template_files, style, d, length, mode, path):
+def export(template_files, style, d, length, mode, path, *, series=STANDARD):
     """Select a native row before writing, retaining the same feature topology."""
     doc = json.loads(template_files['document.json'])
     params = {p['name']: p for p in doc['params']}
-    standard = LABELS[style][0]
+    standard = series.labels[style][0]
     if mode == 'seat':
-        values = seat_values(style, d)
+        values = series.seat_values(style, d)
         doc['name'] = f'{standard} M{d} seat tool'
         doc['favorites'] = ['ThroughDepth', 'Clearance']
     else:
         def config(d, length):
-            values = screw_values(style, d, length)
+            values = series.screw_values(style, d, length)
             values.update(settings(length))
             if mode == 'kit':
-                values.update(seat_values(style, d))
+                values.update(series.seat_values(style, d))
             return values
 
         values = config(d, length)
@@ -224,7 +265,7 @@ def export(template_files, style, d, length, mode, path):
         if key != 'FullThread':
             params[key]['expr'] = expr
     if mode != 'seat':
-        install(doc, screw_values(style, d, length)['ThreadLength'])
+        install(doc, series.screw_values(style, d, length)['ThreadLength'])
     path.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(path, 'w') as z:
         for name, data in template_files.items():
@@ -259,39 +300,15 @@ def verify(report, style, d, length, mode='model', through=40):
                    float(tool.get('BoreDepth', '0').split()[0]))
 
 
-DESCRIPTIONS = {
-    CHEESE: (
-        'A cylindrical steel head with a straight slot and a slight radius around the top edge.',
-        'Use in covers and machine housings with room for a flat blade.',
-        'The shoulder supports the head inside a counterbore. The seat tool recesses the head 0.4 mm below the surface.',
-        ['slotted', 'flat blade', 'cheese head', 'cylindrical', 'прямий шліц', 'гвинт з циліндричною головкою']),
-    PAN: (
-        'A wide slotted head with a rounded outer edge and a flat bearing surface.',
-        'Use on brackets and panels that can accommodate a projecting screw head.',
-        'The head rests on the top surface of the panel. The tool forms the clearance hole for the shank.',
-        ['slotted', 'flat blade', 'pan head', 'прямий шліц', 'гвинт з напівкруглою головкою']),
-    FLAT: (
-        'A slotted screw with a 90° countersunk head. The overall length includes the head.',
-        'Use in panels that need a flush outer face and access with a flat blade.',
-        'The seat tool extends the bearing cone to the flush face. Its theoretical diameter exceeds the actual head diameter.',
-        ['slotted', 'flat head', 'countersink', 'flush', 'потайний гвинт', 'прямий шліц', 'потайна головка']),
-    COLLAR: (
-        'A low button head with a hex socket and an integral circular collar.',
-        'Use for a wider bearing surface where a separate washer would be hard to handle.',
-        'The tool forms a small entry bevel to clear the radius under the collar. Check the reduced loadability of this head style before use.',
-        ['Allen', 'hex socket', 'button flange', 'flanged', 'collar', 'гвинт з фланцем', 'гвинт з буртиком', 'шестигранник']),
-}
-
-
-def metadata(style):
-    standard, body, label = LABELS[style]
-    description, application, principle, keywords = DESCRIPTIONS[style]
+def metadata(style, *, series=STANDARD):
+    standard, body, label = series.labels[style]
+    description, application, principle, keywords = series.descriptions[style]
     header = dict(name=body, standard=standard, source='Purchased', family='screw', head=label,
                   description=description, application=application, principle=principle, keywords=keywords)
     text = ''.join(f'{k}: {json.dumps(v, ensure_ascii=False)}\n' for k, v in header.items())
     text += 'variants:\n'
     for d, length in SIZES:
-        specs, seat = dimensions(style, d)
+        specs, seat = series.dimensions(style, d)
         key = f'm{d}-{length}'
         text += (f'  - id: {key}\n'
                  f'    options: {{Thread: M{d}, Length: {mm(length)}}}\n'
@@ -303,11 +320,11 @@ def metadata(style):
     (folder / 'item.yml').write_text(text)
 
 
-def verify_switch(style):
+def verify_switch(style, *, series=STANDARD):
     """Switch a kit across nominal threads, resize, then exercise the actual seat cut."""
     script = Script()
     add = script.add
-    add('config.activate', row=f'{LABELS[style][0]} M3 × 6', refuse_failures=True)
+    add('config.activate', row=f'{series.labels[style][0]} M3 × 6', refuse_failures=True)
     add('config.table')
     add('model.threads')
     add('parameters.change', changes={'Length': '12.5 mm', 'FullThread': '0', 'ThreadLength': '6.25 mm'})
@@ -329,10 +346,10 @@ def verify_switch(style):
                                                                'budget_exceeded', 'truncated')), fit
 
 
-def generate(style):
+def generate(style, *, series=STANDARD):
     with tempfile.TemporaryDirectory() as tmp:
         for mode in ('model', 'kit', 'seat'):
-            files = template(style, mode, Path(tmp))
+            files = template(style, mode, Path(tmp), series=series)
             pairs = [(d, None) for d in LENGTHS] if mode == 'seat' else SIZES
             for d, length in pairs:
                 if mode == 'model':
@@ -341,24 +358,24 @@ def generate(style):
                     path = ROOT / style / f'kits/m{d}-{length}.sc'
                 else:
                     path = ROOT / style / f'seats/m{d}.sc'
-                export(files, style, d, length, mode, path)
-    metadata(style)
+                export(files, style, d, length, mode, path, series=series)
+    metadata(style, series=series)
 
 
-if __name__ == '__main__':
-    parser = argparse.ArgumentParser(description=__doc__)
+def main(series=STANDARD, check=verify, description=__doc__):
+    parser = argparse.ArgumentParser(description=description)
     parser.add_argument('styles', nargs='*')
     parser.add_argument('--check-only', action='store_true')
     args = parser.parse_args()
-    styles = args.styles or list(LABELS)
-    if not set(styles) <= LABELS.keys():
-        parser.error(f'Available families: {", ".join(LABELS)}')
+    styles = args.styles or list(series.labels)
+    if not set(styles) <= series.labels.keys():
+        parser.error(f'Available families: {", ".join(series.labels)}')
     if not args.check_only:
         for style in styles:
-            generate(style)
+            generate(style, series=series)
             print(f'Built {style}', flush=True)
     for style in styles:
-        verify_switch(style)
+        verify_switch(style, series=series)
         print(f'Checked configuration switch and mounting cut for {style}', flush=True)
     for style in styles:
         for d, lengths in LENGTHS.items():
@@ -367,5 +384,9 @@ if __name__ == '__main__':
                 ('kit', lengths[-1], ROOT / style / f'kits/m{d}-{lengths[-1]}.sc'),
                 ('seat', None, ROOT / style / f'seats/m{d}.sc')
             ]:
-                verify(json.loads(subprocess.check_output([CLI, 'eval', path])), style, d, length, mode)
+                check(json.loads(subprocess.check_output([CLI, 'eval', path])), style, d, length, mode)
         print(f'Checked {style} at all diameters', flush=True)
+
+
+if __name__ == '__main__':
+    main()

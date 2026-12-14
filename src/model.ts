@@ -136,8 +136,8 @@ export const filterValue = (p: Part, v: Variant, key: string) => {
   if (key === 'source') return p.source
   if (key === 'standard') return p.standard
   if (key === 'thread') return v.options.Thread || v.options['Screw size']
-  if (key === 'diameter') return v.options.Diameter
-  if (key === 'length') return v.options.Length
+  if (key === 'diameter') return v.options.Diameter || v.specs['Shoulder diameter']
+  if (key === 'length') return v.options.Length || v.options['Shoulder length']
   if (key === 'module') return v.options.Module
   if (key === 'pitch') return v.options.Pitch
   if (key === 'ratio') return v.options.Ratio || v.specs.Ratio
@@ -166,7 +166,10 @@ export function createIndex({items, groups}: Catalog) {
     const names = groups.filter(g => inGroup(item, g.id)).map(g => g.name)
     const title = normalize([item.name, item.standard, ...item.keywords, item.head, item.id].join(' '))
     const aliases = item.family === 'nut' ? 'гайка гайки гайок шестигранна' :
-      item.family === 'screw' ? 'гвинт гвинти гвинтів болт болти' :
+      item.family === 'washer' ? 'шайба шайби шайб' :
+      item.family === 'pin' ? 'штифт штифти штифтів' :
+      item.family === 'set-screw' ? 'установний гвинт установчий гвинт установчі гвинти стопорні гвинти гужон без головки' :
+      item.family === 'screw' || item.family === 'shoulder-screw' ? 'гвинт гвинти гвинтів болт болти' :
       item.family === 'plastic-screw' ? 'самонаріз саморізи шурупи для пластику для 3д друку 3d друкованих деталей self tapping' :
       item.group === 'motion/gears' ? 'шестерні шестерня зубчасті колеса' :
       item.group === 'motion/gear-drives' ? 'зубчасті передачі зубчаста передача' :
@@ -175,7 +178,8 @@ export function createIndex({items, groups}: Catalog) {
     const common = normalize([title, item.source, ...names, aliases].join(' '))
     const variants = item.variants.map(variant => ({
       variant,
-      dimensions: normalize([gearTerms(variant), ...Object.values(variant.options), variant.specs.Material].join(' ')),
+      dimensions: normalize([gearTerms(variant), ...Object.values(variant.options), variant.specs['Shoulder diameter'],
+        variant.specs.Drive, variant.specs.Material].join(' ')),
       specs: normalize(Object.values(variant.specs).join(' ')),
     }))
     return {item, title, common, variants}

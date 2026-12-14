@@ -1,0 +1,45 @@
+name: Extra-large washer
+standard: ISO 7094
+source: Purchased
+family: washer
+description: An extra-large grade C steel washer with a broad bearing face for timber joints.
+application: Check the outside diameter against the distance to nearby edges, ribs and adjacent fasteners.
+principle: The wide annulus spreads the clamping force across the supporting face. The thickness adds to the required grip length.
+keywords: [plain, flat, timber, wood, extra large series, wide, DIN 440, шайба, шайби, плоска, для дерева, для деревини, надвелика, широка]
+variants:
+  - id: m6
+    options: {Screw size: M6}
+    specs: {"Bore": "6.6 mm", "Outside diameter": "22 mm", "Thickness": "2 mm", "Series": "Extra large", "Product grade": "C", "Material": "Steel"}
+    seat: {"Screw size": "M6", "Radial clearance": "0.3 mm", "Stack height": "2 mm"}
+  - id: m5
+    options: {Screw size: M5}
+    specs: {"Bore": "5.5 mm", "Outside diameter": "18 mm", "Thickness": "2 mm", "Series": "Extra large", "Product grade": "C", "Material": "Steel"}
+    seat: {"Screw size": "M5", "Radial clearance": "0.25 mm", "Stack height": "2 mm"}
+  - id: m8
+    options: {Screw size: M8}
+    specs: {"Bore": "9 mm", "Outside diameter": "28 mm", "Thickness": "3 mm", "Series": "Extra large", "Product grade": "C", "Material": "Steel"}
+    seat: {"Screw size": "M8", "Radial clearance": "0.5 mm", "Stack height": "3 mm"}
+  - id: m10
+    options: {Screw size: M10}
+    specs: {"Bore": "11 mm", "Outside diameter": "34 mm", "Thickness": "3 mm", "Series": "Extra large", "Product grade": "C", "Material": "Steel"}
+    seat: {"Screw size": "M10", "Radial clearance": "0.5 mm", "Stack height": "3 mm"}
+  - id: m12
+    options: {Screw size: M12}
+    specs: {"Bore": "13.5 mm", "Outside diameter": "44 mm", "Thickness": "4 mm", "Series": "Extra large", "Product grade": "C", "Material": "Steel"}
+    seat: {"Screw size": "M12", "Radial clearance": "0.75 mm", "Stack height": "4 mm"}
+  - id: m14
+    options: {Screw size: M14}
+    specs: {"Bore": "15.5 mm", "Outside diameter": "50 mm", "Thickness": "4 mm", "Series": "Extra large", "Product grade": "C", "Material": "Steel"}
+    seat: {"Screw size": "M14", "Radial clearance": "0.75 mm", "Stack height": "4 mm"}
+  - id: m16
+    options: {Screw size: M16}
+    specs: {"Bore": "17.5 mm", "Outside diameter": "56 mm", "Thickness": "5 mm", "Series": "Extra large", "Product grade": "C", "Material": "Steel"}
+    seat: {"Screw size": "M16", "Radial clearance": "0.75 mm", "Stack height": "5 mm"}
+  - id: m18
+    options: {Screw size: M18}
+    specs: {"Bore": "20 mm", "Outside diameter": "60 mm", "Thickness": "5 mm", "Series": "Extra large", "Product grade": "C", "Material": "Steel"}
+    seat: {"Screw size": "M18", "Radial clearance": "1 mm", "Stack height": "5 mm"}
+  - id: m20
+    options: {Screw size: M20}
+    specs: {"Bore": "22 mm", "Outside diameter": "72 mm", "Thickness": "6 mm", "Series": "Extra large", "Product grade": "C", "Material": "Steel"}
+    seat: {"Screw size": "M20", "Radial clearance": "1 mm", "Stack height": "6 mm"}

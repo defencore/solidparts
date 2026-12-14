@@ -6,18 +6,18 @@ from screws import ROOT
 
 
 def metric(style, neck):
-    # All eight families have an M6 x 20 kit. Verify both modes, restoration of
-    # the last manual value, and the limit when the shank becomes shorter.
-    kit = ROOT / style / 'kits/m6-20.sc'
+    # ISO 4014 needs a longer M6 starting size to leave a smooth grip.
+    length = 30 if style == 'hex-bolt' else 20
+    kit = ROOT / style / f'kits/m6-{length}.sc'
     part = Part()
     for change in [dict(FullThread='0', ThreadLength='12 mm'), dict(FullThread='1'),
-                   dict(Length='30 mm'), dict(FullThread='0'), dict(Length='10 mm')]:
+                   dict(Length='35 mm'), dict(FullThread='0'), dict(Length='10 mm')]:
         part.add('parameters.change', changes=change)
         part.add('model.threads')
     results = run(part.steps, '--in', kit)
     for change in results[::2]:
         assert not change['errors'], change
-    for result, expected in zip(results[1::2], [12, 20-neck, 30-neck, 12, 10-neck], strict=True):
+    for result, expected in zip(results[1::2], [12, length-neck, 35-neck, 12, 10-neck], strict=True):
         thread, = result['threads']
         assert thread['designation'] == 'M6'
         assert isclose(thread['end'] - thread['start'], expected, abs_tol=.001), (style, thread, expected)
@@ -52,7 +52,9 @@ def plastic(style):
 if __name__ == '__main__':
     for name, offset in [('socket-head-cap', .24), ('button-head', .24), ('hex-head', .24),
                          ('countersunk', 3.72), ('slotted-countersunk', 3.3),
-                         ('slotted-pan-head', .3), ('slotted-cheese-head', .3), ('flanged-button-head', .5)]:
+                         ('slotted-pan-head', .3), ('slotted-cheese-head', .3), ('flanged-button-head', .5),
+                         ('cross-pan-head', .3), ('cross-countersunk', 3.3),
+                         ('cross-raised-countersunk', 3.3), ('hex-bolt', .24)]:
         metric(name, offset)
     for name in ['plastic-pan-head', 'plastic-washer-head']:
         plastic(name)

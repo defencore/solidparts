@@ -1,11 +1,16 @@
 name: Screws & bolts
-description: Metric screws with socket, slotted, collared, countersunk or external hex heads and matching seat tools.
+description: Socket, slotted and cross recessed screws, shoulder screws and hex bolts with full or partial threads.
 items:
   - socket-head-cap/item.yml
   - button-head/item.yml
   - countersunk/item.yml
   - hex-head/item.yml
+  - hex-bolt/item.yml
+  - shoulder-screw/item.yml
   - slotted-cheese-head/item.yml
   - slotted-pan-head/item.yml
   - slotted-countersunk/item.yml
   - flanged-button-head/item.yml
+  - cross-pan-head/item.yml
+  - cross-countersunk/item.yml
+  - cross-raised-countersunk/item.yml

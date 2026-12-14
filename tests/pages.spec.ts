@@ -23,6 +23,12 @@ test('Pages opens the same editable file that the user downloads', async ({page,
     ['plastic-pan-head&kit=yes','plastic-pan-head/kits/d3-10.sc',['Pitch','FullThread','Grip','PilotDiameter']],
     ['pilot-test-strip','pilot-test-strip/model.sc',['HoleOffset']],
     ['nylon-lock-nut','nylon-lock-nut/model.sc',['Width','Height']],
+    ['hex-bolt&size=m16-80&kit=yes','hex-bolt/kits/m16-80.sc',['Length','FullThread','ThreadLength']],
+    ['dog-point-set-screw','dog-point-set-screw/model.sc',['DogLength','PointDiameter']],
+    ['cross-raised-countersunk','cross-raised-countersunk/model.sc',['ThreadLength']],
+    ['shoulder-screw','shoulder-screw/model.sc',['ShoulderLength','ShoulderDiameter']],
+    ['clevis-pin','clevis-pin/model.sc',['EndDistance','HoleDiameter']],
+    ['chamfered-washer','chamfered-washer/model.sc',['Bore','Chamfer']],
     ['planetary-gear-set','planetary-gear-set/model.sc',['Module','Ratio','PlanetBore','SunBore','FaceWidth','3.2:1']]
   ] as const) {
     await page.goto(host + '#part=' + slug)

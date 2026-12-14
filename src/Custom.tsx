@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { ChevronDown, LoaderCircle, RefreshCw } from 'lucide-react'
-import { decodeRecipe, encodeRecipe, fields, screwStandards } from './recipes'
+import { decodeRecipe, encodeRecipe, fields, screwStandardName, screwStandards } from './recipes'
 import { getItem, type Part, type Result, type Variant } from './model'
 
 // Only a local Vite preview has a CAD CLI. Published links always open static files.
@@ -25,7 +25,7 @@ export function customCard(items:Part[], key:string): Result | undefined {
   const options:Record<string,string> = {}
   for (const [i,f] of fields(slug).entries()) {
     const value = values[i]
-    if (f.label === 'Standard') options.Standard = screwStandards.find(s=>s.item===slug && s.code===value)!.name
+    if (f.label === 'Standard') options.Standard = screwStandardName(slug,value)!
     else if (f.choices) options[f.label] = f.choices.find(([n])=>n===value)![1]
     else if (value) options[f.label] = value+(f.unit === 'mm' ? ' mm' : f.unit)
   }
@@ -97,7 +97,7 @@ export function CustomForm({item,base,design,build,edit}:{
     setSlug(next)
     edit(next !== item.id || encodeRecipe(changed.map(Number)) !== design.code || !changed.every(Boolean))
   }
-  const selected = screwStandards.find(s=>s.item===slug && s.code===Number(values[3]))
+  const selected = screwStandardName(slug,Number(values[3]))
   const planetary = slug === 'planetary-gear-set'
   return <form className="custom-fields" onSubmit={event=>{
     event.preventDefault()
@@ -105,7 +105,7 @@ export function CustomForm({item,base,design,build,edit}:{
     else if (!ready) build(slug,code)
   }}>
     {screw && <label className="field">Standard<span className="select-box">
-      <select value={selected?.name} onChange={e=>{
+      <select value={selected} onChange={e=>{
         const s = screwStandards.find(entry=>entry.name===e.target.value)!
         set(3,String(s.code),s.item)
       }}>
@@ -113,7 +113,9 @@ export function CustomForm({item,base,design,build,edit}:{
           'socket-head-cap':s.name==='DIN 7984'?'Low head':'Socket cap',
           'button-head':'Button head',countersunk:'Countersunk','hex-head':'Hex head',
           'slotted-cheese-head':'Slotted cheese head','slotted-pan-head':'Slotted pan head',
-          'slotted-countersunk':'Slotted countersunk','flanged-button-head':'Button head with collar'
+          'slotted-countersunk':'Slotted countersunk','flanged-button-head':'Button head with collar',
+          'hex-bolt':'Partially threaded hex bolt','cross-pan-head':'Cross recessed pan',
+          'cross-countersunk':'Cross recessed flat','cross-raised-countersunk':'Cross recessed oval'
         }[s.item]}</option>)}
       </select><ChevronDown/>
     </span></label>}
@@ -133,7 +135,8 @@ export function CustomForm({item,base,design,build,edit}:{
         </label>)}
     </div>
     <div className="custom-note">{screw ?
-      (slug === 'countersunk' || slug === 'slotted-countersunk' ? 'Length includes the head. ' : 'Length is measured under the head. ') +
+      (slug === 'cross-raised-countersunk' ? 'Length includes the cone and excludes the crown. ' :
+        slug.endsWith('countersunk') ? 'Length includes the head. ' : 'Length is measured under the head. ') +
       'Leave thread length blank for automatic sizing.' :
       planetary ? 'Leave sun teeth blank to find the closest ratio for three equally spaced planets.' :
       schema.some(f=>f.label==='Target ratio') && !['flat-belt-drive','v-belt-drive'].includes(slug) ?

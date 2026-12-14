@@ -1,6 +1,7 @@
 name: "Dowel pin"
 standard: "ISO 2338"
 source: "Purchased"
+family: pin
 description: "A cylindrical steel locating pin with matching 15° lead-ins at both ends."
 application: "Register mating plates, fixture blocks or removable covers."
 principle: "The straight land locates the bore axes. The tapered ends guide the pin into the holes."

@@ -1,6 +1,7 @@
 name: "Flat washer"
 standard: "ISO 7089"
 source: "Purchased"
+family: washer
 description: "A normal-series steel washer with a plain clearance bore."
 application: "Place under a screw head or nut to protect the bearing surface."
 principle: "The annular face spreads the load. Its thickness adds to the clamped stack."

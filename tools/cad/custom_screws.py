@@ -4,6 +4,8 @@ from pathlib import Path
 import subprocess
 import tempfile
 
+import cross_screws as cross
+import hex_bolts as bolts
 import iso_screws as iso
 from thread_controls import settings
 from screws import (
@@ -41,14 +43,15 @@ def head_for(item, d, standard):
 
 
 def configuration(item, values):
-    standards = (iso.LABELS[item][0],) if item in iso.LABELS else STANDARDS.get(item)
+    series = cross if item in cross.LABELS else iso if item in iso.LABELS else None
+    standards = (series.LABELS[item][0],) if series else ('ISO 4014',) if item == bolts.BOLT else STANDARDS.get(item)
     if not standards or not isinstance(values, (list, tuple)) or len(values) != 4:
         raise ValueError('Choose a screw family, diameter, length, thread length and standard.')
     if any(type(v) not in (int, float) or not 0 <= v <= 125
            or round(v, 2) != v for v in values):
         raise ValueError('Enter nonnegative dimensions up to 125 mm with at most two decimal places.')
     d, length, thread, code = values
-    lengths = iso.LENGTHS if item in iso.LABELS else LENGTHS
+    lengths = series.LENGTHS if series else bolts.LENGTHS if item == bolts.BOLT else LENGTHS
     if d not in lengths:
         raise ValueError('Choose a supported thread size (' + ', '.join(f'M{i}' for i in lengths) + ').')
     if code not in range(len(standards)):
@@ -57,20 +60,31 @@ def configuration(item, values):
     if length < lengths[d][0]:
         raise ValueError(f'M{d} length must be between {lengths[d][0]} and 125 mm.')
     standard = standards[int(code)]
-    head = iso.HEADS[item][d] if item in iso.LABELS else head_for(item, d, standard)
-    if item in iso.LABELS:
-        # The thread can run only as far as the conical head or the neck fillet.
-        offset = head[1] if item == iso.FLAT else iso.COLLARS[d][2] if item == iso.COLLAR else .05*d
+    if item == bolts.BOLT:
+        width, height, pitch, _ = bolts.SIZES[d]
+        head = width, height, 0, 0
+        shank = length
+        specs, mounting = bolts.dimensions(d)
+    elif series:
+        head = series.HEADS[item][d]
+        pitch = THREADS[d][0]
+        if item in (iso.FLAT, cross.FLAT, cross.RAISED):
+            offset = head[1]
+        else:
+            offset = iso.COLLARS[d][2] if item == iso.COLLAR else .05*d
         shank = round(length - offset, 2)
+        specs, mounting = series.dimensions(item, d)
     else:
+        head = head_for(item, d, standard)
+        pitch = THREADS[d][0]
         shank = round(length - head[1], 2) if item == FLAT else length
-    pitch = THREADS[d][0]
+        specs, mounting = screw_dimensions(item, d, head=head)
 
     # Pick the starting extent. The native controls keep it editable after opening.
     if thread:
         if not 2 * pitch <= thread <= shank:
             raise ValueError(f'Thread length must be between {2*pitch:g} and {shank:g} mm, or 0 for automatic.')
-    elif item in iso.LABELS or standard in ('ISO 4017', 'DIN 933'):
+    elif series or standard in ('ISO 4017', 'DIN 933'):
         thread = shank
     else:
         extra = 6 if standard in ('ISO 4014', 'DIN 931', 'DIN 7991', 'DIN 7984') else 12
@@ -83,7 +97,6 @@ def configuration(item, values):
     if thread > 190 * pitch:
         raise ValueError(f'M{d} supports up to {190*pitch:g} mm of modeled thread. '
                          'Enter a shorter thread length or choose a larger diameter.')
-    specs, mounting = iso.dimensions(item, d) if item in iso.LABELS else screw_dimensions(item, d, head=head)
     specs.update({'Standard': standard, 'Thread setting': 'Custom' if values[2] else 'Automatic'})
     options = {'Thread': f'M{d}', 'Length': mm(length), 'Thread length': mm(thread)}
     return head, thread, dict(options=options, specs=specs, seat=mounting)
@@ -124,35 +137,44 @@ def generate(item, values, output):
     """Generate [M diameter, length, thread length (0 auto), standard code]."""
     head, _, metadata = configuration(item, values)
     d, length = int(values[0]), values[1]
+    series = cross if item in cross.LABELS else iso if item in iso.LABELS else None
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / f"{metadata['specs']['Standard']} M{d}x{length:g}.sc"
         cutter, kit = Path(tmp) / 'Seat.sc', Path(tmp) / 'Kit.sc'
         source = ROOT / item
-        default_kit = source / 'kits' / f'm{DEFAULT[0]}-{DEFAULT[1]}.sc'
+        default = bolts.DEFAULT if item == bolts.BOLT else DEFAULT
+        default_kit = source / 'kits' / f'm{default[0]}-{default[1]}.sc'
         row = f'Custom M{d} × {length:g}'
         for mode, target, template in [('model', path, source / 'model.sc'), ('kit', kit, default_kit)]:
-            if item in iso.LABELS:
-                params = iso.screw_values(item, d, length)
+            if item == bolts.BOLT:
+                params = bolts.values(d, length, mode, values[2])
+            elif series:
+                params = series.screw_values(item, d, length)
                 params.update(settings(length, values[2] or None))
                 if mode == 'kit':
-                    params.update(iso.seat_values(item, d))
+                    params.update(series.seat_values(item, d))
             else:
                 params = dimensions(item, d, length, int(values[3]), mode == 'kit', values[2])
             script = Script()
             script.add('config.row', name=row, values=params, reply='short')
             script.add('config.activate', row=row, refuse_failures=True)
             report = build(script.to_json(), target, '--in', template)
-            if item in iso.LABELS:
-                iso.verify(report, item, d, length, mode=mode)
+            if item == bolts.BOLT:
+                bolts.verify(report, d, length, mode)
+            elif series:
+                series.verify(report, item, d, length, mode=mode)
             elif mode == 'model':
                 check(item, d, length, report, head=head)
             else:
                 verify_seat(report, item, d, length, head=head)
-        if item in iso.LABELS:
+        if series or item == bolts.BOLT:
             tool = Script()
             tool.add('parameters.change', changes={'ThroughDepth': mm(length)})
             report = build(tool.to_json(), cutter, '--in', source / 'seats' / f'm{d}.sc')
-            iso.verify(report, item, d, length, mode='seat', through=length)
+            if series:
+                series.verify(report, item, d, length, mode='seat', through=length)
+            else:
+                bolts.verify(report, d, None, mode='seat', through=length)
         else:
             report = build(seat(item, d, kit=False, head=head, through=length), cutter)
             verify_seat(report, item, d, head=head, through=length)

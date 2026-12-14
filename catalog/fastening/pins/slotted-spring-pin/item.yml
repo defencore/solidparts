@@ -1,6 +1,7 @@
 name: Slotted spring pin
 standard: DIN 7346
 source: Purchased
+family: pin
 description: A hollow spring steel pin with a longitudinal slot and tapered ends.
 application: Align the pin with a pair of coaxial holes in a hinge or linkage.
 principle: The model shows the installed diameter. The slot width and lead-ins are approximate, and the model omits elastic deformation.

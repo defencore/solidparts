@@ -1,7 +1,8 @@
 name: Fastening & joining
-description: Metric screws, self-tapping screws for printed parts, nuts, washers, pins and spacers for removable joints and alignment.
+description: Metric bolts and screws, socket set screws, self-tapping screws for printed parts, nuts, washers, pins and spacers for removable joints and alignment.
 groups:
   - screws/index.yml
+  - set-screws/index.yml
   - self-tapping/index.yml
   - nuts/index.yml
   - washers/index.yml

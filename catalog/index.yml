@@ -12,12 +12,14 @@ featured:
   - flange-nut
   - rotary-shaft-seal
   - plastic-pan-head
+  - shoulder-screw
 order:
   - socket-head-cap
   - ball-bearing
   - flange-nut
   - spur-gear
   - plastic-pan-head
+  - cross-pan-head
   - needle-thrust-bearing
   - spur-gear-pair
   - v-belt-drive
@@ -28,12 +30,15 @@ order:
   - worm-gear-drive
   - hex-standoff
   - rotary-shaft-seal
+  - shoulder-screw
   - nylon-lock-nut
+  - cup-point-set-screw
   - countersunk
   - rack-and-pinion
   - spiral-bevel-gear-pair
   - hypoid-gear-pair
   - flat-washer
+  - clevis-pin
   - timing-belt-drive
   - herringbone-gear-pair
   - bevel-gear-pair
@@ -43,6 +48,8 @@ order:
   - slotted-spring-pin
   - hex-nut
   - hex-head
+  - hex-bolt
+  - chamfered-washer
   - shaft-collar
   - copper-sealing-washer
   - pivot-lever

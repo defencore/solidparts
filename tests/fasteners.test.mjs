@@ -21,13 +21,13 @@ function source(item, url) {
   return readFile(join('catalog', item.group, item.id, url.slice(base.length)))
 }
 
-async function parameters(item, url) {
+async function parameters(item, url, minRows = item.variants.length) {
   const files = unzipSync(await source(item, url), { filter: f => f.name === 'document.json' })
   const { params, configs } = JSON.parse(strFromU8(files['document.json']))
   const values = Object.fromEntries(params.map(p => [p.name, p.expr]))
   const active = configs.rows.find(row => row.name === configs.active)
   assert.deepEqual(active?.cells, configs.columns.map(col => values[col.param]), url)
-  assert.ok(configs.rows.length >= item.variants.length, url)
+  assert.ok(configs.rows.length >= minRows, url)
   return values
 }
 
@@ -144,4 +144,82 @@ test('binary STL trial holes match the native strip, smallest at the clipped cor
       checkSize(bores[i], v.specs[label], v.printModel)
     })
   }
+})
+
+const isoSeries = {
+  'hex-bolt':'4014', 'shoulder-screw':'7379',
+  'cross-pan-head':'7045', 'cross-countersunk':'7046-1', 'cross-raised-countersunk':'7047',
+  'flat-point-set-screw':'4026', 'cone-point-set-screw':'4027', 'dog-point-set-screw':'4028', 'cup-point-set-screw':'4029',
+  'chamfered-washer':'7090', 'grade-c-washer':'7091', 'small-washer':'7092', 'extra-large-washer':'7094',
+  'hardened-dowel-pin':'8734', 'heavy-spring-pin':'8752', 'clevis-pin':'2341',
+}
+
+test('ISO standard and size select the exact file and editable configuration for every new preset', async () => {
+  for (const [id,code] of Object.entries(isoSeries)) {
+    const item = items.get(id)
+    assert.equal(item.standard,'ISO '+code)
+    assert.ok(item.variants.length > 1)
+    for (const v of item.variants) {
+      const q = 'ISO '+code+' '+Object.values(v.options).join(' × ')
+      const hit = search(index,{q})[0]
+      assert.equal(hit?.item.id,id,q)
+      assert.equal(hit.variant.id,v.id,q)
+      assert.equal(v.edit.rows,item.variants.length,q)
+      assert.ok(v.edit.names.length >= 3,q)
+      const p = await parameters(item,v.model)
+      if (v.options.Thread) assert.equal(p.Nominal,v.options.Thread.slice(1)+' mm',q)
+      if (v.options.Length) assert.equal(p.Length,v.options.Length,q)
+      if (id === 'hex-bolt') {
+        assert.equal(p.FullThread,'0')
+        checkSize(parseFloat(p.Nominal)*2+6,p.ThreadLength,v.model)
+        checkSize(parseFloat(p.Length)-parseFloat(p.ThreadLength),v.specs['Nominal grip'],v.model)
+      }
+      if (item.family === 'washer') {
+        assert.equal(p.Outer,v.specs['Outside diameter'])
+        assert.equal(p.Bore,v.specs.Bore)
+        assert.equal(p.Height,v.specs.Thickness)
+        assert.ok(parseFloat(p.Outer)>parseFloat(p.Bore))
+      }
+      if (item.family === 'set-screw') {
+        assert.equal(p.FullThread,'1')
+        assert.equal(p.PointDiameter,v.specs['Point diameter'])
+        assert.deepEqual(v.edit.names.slice(0,3),['Length','FullThread','ThreadLength'])
+        assert.equal(v.edit.names.includes('DogLength'),code==='4028')
+        assert.ok(parseFloat(p.ThreadLength)>0 && parseFloat(p.ThreadLength)<parseFloat(p.Length))
+      }
+      if (item.family === 'shoulder-screw') {
+        assert.equal(p.ShoulderLength,v.options['Shoulder length'])
+        assert.equal(p.ShoulderDiameter,v.specs['Shoulder diameter'])
+        assert.equal(p.ThreadLength,v.specs['Threaded end'])
+        assert.ok(parseFloat(p.ShoulderDiameter)>parseFloat(p.Nominal))
+        assert.equal(p.FullThread,undefined)
+      }
+      if (item.family === 'pin') {
+        assert.equal(p.Diameter,v.options.Diameter)
+        const tool = await parameters(item,v.seatModel,1)
+        assert.equal(tool.Diameter,p.Diameter)
+        if (id === 'clevis-pin') {
+          assert.equal(p.HoleDiameter,v.seat['Split pin hole'])
+          checkSize(parseFloat(p.Length)-parseFloat(p.EndDistance),v.seat['Hole center from head'],v.model)
+        }
+      }
+    }
+  }
+})
+
+test('ISO filters and Ukrainian queries select matching fastener dimensions', () => {
+  for (const [params, family, size] of [
+    [{q:'болт ISO4014 М16х80'},'hex-bolt','m16-80'],
+    [{q:'ISO 7047 PH3 М6×20'},'cross-raised-countersunk','m6-20'],
+    [{q:'шайба ISO 7092 М12'},'small-washer','m12'],
+    [{q:'штифт ISO 8752 6×20'},'heavy-spring-pin','d6-20'],
+    [{q:'установчий гвинт ISO 4028 М6х12'},'dog-point-set-screw','m6-12'],
+    [{standard:'ISO 7379',diameter:'8 mm',length:'20 mm'},'shoulder-screw','m6-20'],
+  ]) {
+    const result = search(index,params)[0]
+    assert.equal(result?.item.id,family,JSON.stringify(params))
+    assert.equal(result.variant.id,size)
+  }
+  assert.deepEqual(search(index,{q:'ISO 4014 M6×12'}),[])
+  assert.deepEqual(search(index,{q:'ISO 4028 M6×100'}),[])
 })

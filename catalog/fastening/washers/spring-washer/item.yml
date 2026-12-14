@@ -1,6 +1,7 @@
 name: "Split spring washer"
 standard: "DIN 127 B"
 source: "Purchased"
+family: washer
 description: "A split ring with a rectangular section and two raised ends, shown in the free state."
 application: "Use to check space around a fastener in existing assemblies that specify this washer."
 principle: "The shallow helix flattens as the joint closes. The model records both free and flat heights."

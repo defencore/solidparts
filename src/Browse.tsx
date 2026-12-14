@@ -105,7 +105,10 @@ export default function Browse({data, params, saved, toggleSave, change, results
         <ChevronRight/>{group.name}
       </div>
       <p>{group.description}</p>
-      {group.id === 'fastening/screws' && <a className="text-action" href={href({group:'fastening/self-tapping'})}>Self-tapping screws for printed parts <ArrowRight/></a>}
+      {group.id === 'fastening/screws' && <div className="fastener-links">
+        <a className="text-action" href={href({group:'fastening/set-screws'})}>Socket set screws <ArrowRight/></a>
+        <a className="text-action" href={href({group:'fastening/self-tapping'})}>Self-tapping screws for printed parts <ArrowRight/></a>
+      </div>}
       {group.id === 'motion/gears' && <a className="text-action" href={href({group:'motion/gear-drives'})}>Browse assembled gear drives <ArrowRight/></a>}
       {driveGroups.includes(group.id) && <div className="subgroups">
         {data.groups.filter(g => g.id !== group.id && (driveGroups.includes(g.id) || g.id === 'motion/gears')).map(g =>

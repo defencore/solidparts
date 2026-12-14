@@ -27,17 +27,24 @@ const standard = new Map<string,string[]>([
   ['slotted-pan-head',['ISO 1580']],
   ['slotted-countersunk',['ISO 2009']],
   ['flanged-button-head',['ISO 7380-2']],
+  ['hex-bolt',['ISO 4014']],
+  ['cross-pan-head',['ISO 7045']],
+  ['cross-countersunk',['ISO 7046-1']],
+  ['cross-raised-countersunk',['ISO 7047']],
 ])
+// Read legacy hex-head code 1 as ISO 4014, but offer the larger dedicated table for new links.
+export const screwStandardName = (item:string,code:number) => standard.get(item)?.[code]
 export const screwStandards = [...standard].flatMap(([item,names]) =>
-  names.map((name,code) => ({name,item,code})))
+  names.map((name,code) => ({name,item,code}))).filter(s => s.item !== 'hex-head' || s.name !== 'ISO 4014')
 
 export function fields(item:string): Field[] {
   const standards = standard.get(item)
   if (standards) {
-    const diameters = item.startsWith('slotted-') || item === 'flanged-button-head' ? [3,4,5,6] : [3,4,5,6,8,10]
+    const diameters = item === 'hex-bolt' ? [3,4,5,6,8,10,12,14,16,20] :
+      item.startsWith('slotted-') || item.startsWith('cross-') || item === 'flanged-button-head' ? [3,4,5,6] : [3,4,5,6,8,10]
     return [
       {...count('Thread',6,3,diameters.at(-1)!), choices:diameters.map(d=>[d,'M'+d] as [number,string])},
-      dim('Length',20,6,125,'mm',.01),
+      dim('Length',item === 'hex-bolt' ? 30 : 20,item === 'hex-bolt' ? 16 : 6,125,'mm',.01),
       {...dim('Thread length',0,0,125,'mm',.01),auto:true},
       count('Standard',0,0,standards.length-1),
     ]

@@ -12,6 +12,8 @@ GitHub Pages serves a static catalog at https://solidparts.defencore.com. **Down
 
 For example, the ISO 4762 M6 × 30 row starts with 24 mm of thread. To extend it to the neck, set `FullThread` to `1`. Switch back to `0` and enter `12 mm` in `ThreadLength` for a fixed 12 mm thread. The calculated `ThreadExtent` stays within the straight shank. Full mode remembers the last partial length.
 
+Search by standard and size, for example `ISO 4014 M6x30`. The ISO 4014 bolt starts with 18 mm of thread in that size. For ISO 7379 shoulder screws, adjust `ShoulderLength` for the moving parts and `ThreadLength` for the reduced end. The shoulder always stays smooth. On ISO 4026–4029 set screws, choose the point shape first. Full thread covers the straight section between the point and the socket bevel.
+
 For a self-tapping screw, choose the diameter and under-head length. Print the matching test strip to compare three pilot holes in the intended material. On a screw with **Include pilot tool**, set `Grip` to the cover thickness and edit `PilotDiameter` after testing. Check `PilotDepth` before subtracting the hidden cutter. Export a new STL if you edit the strip.
 
 ## Run locally
@@ -157,15 +159,32 @@ Search by module, tooth count, pitch or ratio. Try `m1.5 z24`, `рейкова �
 | Flat, V-belt and timing drives | `belt_drives.py` |
 | Single and duplex roller chain drives | `chain_drives.py` |
 
-Run generators with Python from the repository root. After rebuilding the screws, run `python3 tools/cad/configure_screws.py` to embed the native size tables and thread length control in both the screws and kits. Generate the additional ISO screws with `python3 tools/cad/iso_screws.py`, the nuts with `python3 tools/cad/iso_nuts.py`, and the printed-part fasteners with `python3 tools/cad/plastic_screws.py` and `python3 tools/cad/pilot_test_strip.py`. Run `python3 tools/cad/check_threads.py` to verify full and partial threads on every head style using the native CAD kernel.
-
-After regenerating a base family with extra face widths, run `python3 tools/cad/drive_widths.py --item <family-id>`. Run the matching configuration script after rebuilding a family. The scripts under `tools/cad/` are `configure_pairs.py` for cylindrical gears and pairs, `configure_planetary.py` for planetary stages, `configure_remaining.py` for the other gear drives, `configure_belts.py` for belts and pulleys, and `configure_chains.py` for chains. Re-render the affected cards after changing a default geometry. Keep body names in sync with [drive.ts](src/drive.ts), which uses the named meshes from each native export to preview motion. Chain previews reuse the exported inner and outer links with the occurrence transforms from the native file.
+Run generators with Python from the repository root. After rebuilding a family with extra face widths, run `python3 tools/cad/drive_widths.py --item <family-id>`. Run the matching configuration script after rebuilding a family. The scripts under `tools/cad/` are `configure_pairs.py` for cylindrical gears and pairs, `configure_planetary.py` for planetary stages, `configure_remaining.py` for the other gear drives, `configure_belts.py` for belts and pulleys, and `configure_chains.py` for chains. Re-render the affected cards after changing a default geometry. Keep body names in sync with [drive.ts](src/drive.ts), which uses the named meshes from each native export to preview motion. Chain previews reuse the exported inner and outer links with the occurrence transforms from the native file.
 
 Use the slider for a specific input angle or Play for a slow sweep. The independent speed calculator accepts input rpm and gives ideal output rpm or linear rack speed in mm/s. Belt and chain speed is in m/s. Timing belts and chains advance by one pitch per input tooth. Flat and V-belt calculations assume no slip.
 
+## Fasteners
+
+| Family | Generator under `tools/cad/` |
+| --- | --- |
+| Base screw models and kits | `screws.py` followed by `configure_screws.py` |
+| Slotted and flanged screws | `iso_screws.py` |
+| Cross recessed screws ISO 7045, 7046-1 and 7047 | `cross_screws.py` |
+| Partially threaded bolts ISO 4014 | `hex_bolts.py` |
+| Shoulder screws ISO 7379 | `shoulder_screws.py` |
+| Set screws ISO 4026, 4027, 4028 and 4029 | `set_screws.py` |
+| Washers ISO 7090, 7091, 7092 and 7094 | `iso_washers.py` |
+| Pins ISO 2341 type B, 8734 and 8752 | `iso_pins.py` |
+| Additional ISO nuts | `iso_nuts.py` |
+| Printed-part fasteners and pilot strips | `plastic_screws.py` and `pilot_test_strip.py` |
+
+Run `python3 tools/cad/check_threads.py` to verify full and partial threads in metric and self-tapping screw kits using the native CAD kernel.
+
 ### Screw dimensions
 
-Custom screws cover ISO 4762, DIN 912, DIN 7984, ISO 7380-1, ISO 10642, DIN 7991, ISO 4017, ISO 4014, DIN 933 and DIN 931. Select M3, M4, M5, M6, M8 or M10. ISO 1207, ISO 1580, ISO 2009 and ISO 7380-2 cover M3 to M6. Lengths are measured under the head except on countersunk screws, which use overall length. Custom length and thread length use 0.01 mm increments. Blank thread length selects the automatic extent. M3 modeled threads are limited to 95 mm in this version of the CAD kernel. A selected head standard describes the reference geometry. An arbitrary custom length or thread extent may fall outside the standard product series.
+The local **Custom** form offers M3, M4, M5, M6, M8 and M10 for ISO 4762, DIN 912, DIN 7984, ISO 7380-1, ISO 10642, DIN 7991, ISO 4017, DIN 933 and DIN 931. ISO 4014 also offers M12, M14, M16 and M20. ISO 1207, 1580, 2009, 7380-2, 7045, 7046-1 and 7047 cover M3 to M6.
+
+Measure from the underside of the head for protruding heads and from the top face for flat countersunk heads. For ISO 7047 measure from the rim, excluding the raised crown. Custom length and thread length use 0.01 mm increments. Blank thread length selects the automatic extent. M3 modeled threads are limited to 95 mm in this version of the CAD kernel. A selected head standard describes the reference geometry. An arbitrary custom length or thread extent may fall outside the standard product series.
 
 ## Model scope
 

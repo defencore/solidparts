@@ -31,7 +31,7 @@ export default function Viewer({item, variant}: Result) {
       rewind()
       setFailed(false)
       setLoaded(null)
-      const angled = item.family === 'screw' || item.group.endsWith('/pins') || item.group.endsWith('/spacers')
+      const angled = item.family?.endsWith('screw') || item.group.endsWith('/pins') || item.group.endsWith('/spacers')
       scene.current.load({item, variant}, control.signal, angled, previous.current !== item.id)
         .then(canMove => {
           if (!control.signal.aborted) {

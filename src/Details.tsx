@@ -98,7 +98,9 @@ export default function Details({data, item, variant, kit, change, saved, toggle
   useEffect(()=>{ setDirty(false); setCopied(false); setCopyFail(false) },[formKey])
   const plastic = item.family === 'plastic-screw'
   const coupon = plastic && getItem(data.items,'pilot-test-strip')
-  const family = item.family && data.items.filter(p => p.family === item.family)
+  const family = item.family && data.items.filter(p => item.group === 'fastening/screws'
+    ? p.group === item.group : p.family === item.family)
+  const point = item.family === 'set-screw'
   const drive = isDrive(item)
   const gears = item.group === 'motion/gears' ? data.items.filter(p => p.group === item.group) : []
   const settings = driveChoices(item, variant)
@@ -181,13 +183,13 @@ export default function Details({data, item, variant, kit, change, saved, toggle
             <span className="select-box">
               <select value={item.standard} onChange={e => selectPart(family.find(p => p.standard === e.target.value)!)}>
                 {family.map(p => <option key={p.id} value={p.standard}>
-                  {item.family === 'nut' ? p.standard + ' · ' + p.name : p.standard}
+                  {p.standard} · {p.name}
                 </option>)}
               </select><ChevronDown/>
             </span>
           </label>}
-          {item.head && <div className="field">Head type
-            <div className={'heads' + (plastic ? ' plastic-heads' : '')}>{family.map(p => <button key={p.id} title={p.name} aria-pressed={p.id === item.id} onClick={() => selectPart(p)}>
+          {item.head && <div className="field">{point ? 'Point type' : 'Head type'}
+            <div className={'heads' + (plastic ? ' plastic-heads' : '')}>{family.filter(p=>p.head).map(p => <button key={p.id} title={p.name} aria-pressed={p.id === item.id} onClick={() => selectPart(p)}>
               <img src={p.image} alt=""/><span>{p.head}</span>
             </button>)}</div>
           </div>}
