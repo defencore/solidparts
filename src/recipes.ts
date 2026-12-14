@@ -23,18 +23,25 @@ const standard = new Map<string,string[]>([
   ['button-head',['ISO 7380-1']],
   ['countersunk',['ISO 10642','DIN 7991']],
   ['hex-head',['ISO 4017','ISO 4014','DIN 933','DIN 931']],
+  ['slotted-cheese-head',['ISO 1207']],
+  ['slotted-pan-head',['ISO 1580']],
+  ['slotted-countersunk',['ISO 2009']],
+  ['flanged-button-head',['ISO 7380-2']],
 ])
 export const screwStandards = [...standard].flatMap(([item,names]) =>
   names.map((name,code) => ({name,item,code})))
 
 export function fields(item:string): Field[] {
   const standards = standard.get(item)
-  if (standards) return [
-    {...count('Thread',6,3,10), choices:[3,4,5,6,8,10].map(d=>[d,'M'+d] as [number,string])},
-    dim('Length',20,6,125,'mm',.01),
-    {...dim('Thread length',0,0,125,'mm',.01),auto:true},
-    count('Standard',0,0,standards.length-1),
-  ]
+  if (standards) {
+    const diameters = item.startsWith('slotted-') || item === 'flanged-button-head' ? [3,4,5,6] : [3,4,5,6,8,10]
+    return [
+      {...count('Thread',6,3,diameters.at(-1)!), choices:diameters.map(d=>[d,'M'+d] as [number,string])},
+      dim('Length',20,6,125,'mm',.01),
+      {...dim('Thread length',0,0,125,'mm',.01),auto:true},
+      count('Standard',0,0,standards.length-1),
+    ]
+  }
   switch (item) {
     case 'spur-gear':
       return [mod,count('Teeth',20,18,96),dim('Face width',10,2,40),dim('Bore',10,4,100)]

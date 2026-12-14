@@ -1,0 +1,6 @@
+name: Self-tapping screws
+description: Thread-forming screws for printed plastic parts, blind pilot cutters and a printable test strip. Choose by outside diameter and length under the head.
+items:
+  - plastic-pan-head/item.yml
+  - plastic-washer-head/item.yml
+  - pilot-test-strip/item.yml

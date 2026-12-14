@@ -1,6 +1,10 @@
-name: "Nuts"
-description: "Regular, thin and flanged hex nuts with metric through threads."
+name: Nuts
+description: Regular, high, thin and flanged hex nuts, plus nylon insert lock nuts and captive pocket tools.
 items:
   - hex-nut/item.yml
+  - high-hex-nut/item.yml
   - thin-hex-nut/item.yml
+  - unchamfered-hex-nut/item.yml
   - flange-nut/item.yml
+  - nylon-lock-nut/item.yml
+  - thin-nylon-lock-nut/item.yml

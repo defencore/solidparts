@@ -1,6 +1,7 @@
 name: "Thin hex nut"
 standard: "ISO 4035"
 source: "Purchased"
+family: nut
 description: "A low-profile steel nut for short thread projections and narrow gaps."
 application: "Allow room for adjustment on threaded rods or for a second nut in a jam pair."
 principle: "The thinner body accepts the same wrench as a regular nut but engages fewer threads."

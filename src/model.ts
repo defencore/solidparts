@@ -3,6 +3,8 @@ export interface EditControls {
   names: string[]
   rows: number
   ratios?: number[]
+  example?: string
+  thread?: {full:boolean, length:string}
 }
 export interface Variant {
   edit?: EditControls
@@ -13,6 +15,7 @@ export interface Variant {
   seat: Values
   model: string
   preview: string
+  printModel?: string
   seatModel?: string
   kitModel?: string
   published?: boolean
@@ -128,11 +131,13 @@ export function matchingVariant(item: Part, preferred: Values, changed?: string)
   return possible[0]
 }
 
-export const filterNames = ['source', 'standard', 'thread', 'material', 'module', 'ratio', 'pitch']
+export const filterNames = ['source', 'standard', 'thread', 'diameter', 'length', 'material', 'module', 'ratio', 'pitch']
 export const filterValue = (p: Part, v: Variant, key: string) => {
   if (key === 'source') return p.source
   if (key === 'standard') return p.standard
   if (key === 'thread') return v.options.Thread || v.options['Screw size']
+  if (key === 'diameter') return v.options.Diameter
+  if (key === 'length') return v.options.Length
   if (key === 'module') return v.options.Module
   if (key === 'pitch') return v.options.Pitch
   if (key === 'ratio') return v.options.Ratio || v.specs.Ratio
@@ -141,8 +146,9 @@ export const filterValue = (p: Part, v: Variant, key: string) => {
 
 const normalize = (s: string) => s.normalize('NFC').toLowerCase().replace(/['’ʼ]/g, '')
   .replace(/\bv[\s-]+belt/g, 'vbelt')
+  .replace(/(?<!\p{L})[мm]\s*(?=\d)/gu, 'm').replace(/ø\s*(?=\d)/g, '')
   .replace(/(\d),(?=\d)/g, '$1.').replace(/(iso|din)\s+(?=\d)/g, '$1')
-  .replace(/(\d)\s*[xх×]\s*(?=\d)/g, '$1 ').replace(/(\d)\s*(mm|мм)(?!\p{L})/gu, '$1')
+  .replace(/(\d)\s*(mm|мм)(?!\p{L})/gu, '$1').replace(/(\d)\s*[xх×]\s*(?=\d)/g, '$1 ')
   .replace(/(\d)\s*:\s*(?=\d)/g, '$1:').replace(/[^\p{L}\d.:]+/gu, ' ').trim()
 
 function gearTerms(v: Variant) {
@@ -159,7 +165,10 @@ export function createIndex({items, groups}: Catalog) {
   return items.map(item => {
     const names = groups.filter(g => inGroup(item, g.id)).map(g => g.name)
     const title = normalize([item.name, item.standard, ...item.keywords, item.head, item.id].join(' '))
-    const aliases = item.group === 'motion/gears' ? 'шестерні шестерня зубчасті колеса' :
+    const aliases = item.family === 'nut' ? 'гайка гайки гайок шестигранна' :
+      item.family === 'screw' ? 'гвинт гвинти гвинтів болт болти' :
+      item.family === 'plastic-screw' ? 'самонаріз саморізи шурупи для пластику для 3д друку 3d друкованих деталей self tapping' :
+      item.group === 'motion/gears' ? 'шестерні шестерня зубчасті колеса' :
       item.group === 'motion/gear-drives' ? 'зубчасті передачі зубчаста передача' :
       item.group === 'motion/belt-drives' ? 'пасова передача пасові передачі ремінна передача пас ремінь' :
       item.group === 'motion/chain-drives' ? 'ланцюгова передача ланцюгові передачі ланцюг зірочки' : ''
@@ -187,7 +196,7 @@ export function search(index: ReturnType<typeof createIndex>, params: Params): R
     const exact = candidates.find(({dimensions}) => terms.every(term => hits(dimensions, term)))
     // Keep a nominal M6 × 20 query tied to a screw length, never a head dimension.
     const match = exact || candidates.find(({variant, dimensions, specs}) =>
-      !variant.options.Thread && terms.every(term => hits(dimensions, term) ||
+      !variant.options.Thread && item.family !== 'plastic-screw' && terms.every(term => hits(dimensions, term) ||
         (!term.includes(':') && hits(specs, term))))
     if (match) list.push({item, variant: match.variant, score: tokens.filter(t => hits(title, t)).length * 2 + Number(!!exact)})
   }

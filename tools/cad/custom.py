@@ -7,7 +7,8 @@ from pathlib import Path
 
 
 def main(item, values, output):
-    if item in ('socket-head-cap', 'button-head', 'countersunk', 'hex-head'):
+    if item in ('socket-head-cap', 'button-head', 'countersunk', 'hex-head',
+                'slotted-cheese-head', 'slotted-pan-head', 'slotted-countersunk', 'flanged-button-head'):
         from custom_screws import generate
     elif item in ('helical-gear', 'herringbone-gear', 'spur-gear'):
         from custom_wheels import generate

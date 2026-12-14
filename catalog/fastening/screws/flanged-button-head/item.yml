@@ -1,0 +1,142 @@
+name: "Button head screw with collar"
+standard: "ISO 7380-2"
+source: "Purchased"
+family: "screw"
+head: "Collar"
+description: "A low button head with a hex socket and an integral circular collar."
+application: "Use for a wider bearing surface where a separate washer would be hard to handle."
+principle: "The tool forms a small entry bevel to clear the radius under the collar. Check the reduced loadability of this head style before use."
+keywords: ["Allen", "hex socket", "button flange", "flanged", "collar", "гвинт з фланцем", "гвинт з буртиком", "шестигранник"]
+variants:
+  - id: m6-20
+    options: {Thread: M6, Length: 20 mm}
+    specs: {"Pitch": "1 mm", "Head height": "3.3 mm", "Head diameter": "10 mm", "Material": "Steel", "Hex key": "4 mm", "Socket depth": "2.08 mm", "Collar diameter": "13.6 mm", "Collar thickness": "1.2 mm"}
+    seat: {"Clearance hole": "6.6 mm", "Neck relief diameter": "7.2 mm", "Neck relief angle": "90°"}
+    seatModel: seats/m6.sc
+    kitModel: kits/m6-20.sc
+  - id: m3-6
+    options: {Thread: M3, Length: 6 mm}
+    specs: {"Pitch": "0.5 mm", "Head height": "1.65 mm", "Head diameter": "5.2 mm", "Material": "Steel", "Hex key": "2 mm", "Socket depth": "1.04 mm", "Collar diameter": "6.9 mm", "Collar thickness": "0.7 mm"}
+    seat: {"Clearance hole": "3.4 mm", "Neck relief diameter": "3.8 mm", "Neck relief angle": "90°"}
+    seatModel: seats/m3.sc
+    kitModel: kits/m3-6.sc
+  - id: m3-8
+    options: {Thread: M3, Length: 8 mm}
+    specs: {"Pitch": "0.5 mm", "Head height": "1.65 mm", "Head diameter": "5.2 mm", "Material": "Steel", "Hex key": "2 mm", "Socket depth": "1.04 mm", "Collar diameter": "6.9 mm", "Collar thickness": "0.7 mm"}
+    seat: {"Clearance hole": "3.4 mm", "Neck relief diameter": "3.8 mm", "Neck relief angle": "90°"}
+    seatModel: seats/m3.sc
+    kitModel: kits/m3-8.sc
+  - id: m3-10
+    options: {Thread: M3, Length: 10 mm}
+    specs: {"Pitch": "0.5 mm", "Head height": "1.65 mm", "Head diameter": "5.2 mm", "Material": "Steel", "Hex key": "2 mm", "Socket depth": "1.04 mm", "Collar diameter": "6.9 mm", "Collar thickness": "0.7 mm"}
+    seat: {"Clearance hole": "3.4 mm", "Neck relief diameter": "3.8 mm", "Neck relief angle": "90°"}
+    seatModel: seats/m3.sc
+    kitModel: kits/m3-10.sc
+  - id: m3-12
+    options: {Thread: M3, Length: 12 mm}
+    specs: {"Pitch": "0.5 mm", "Head height": "1.65 mm", "Head diameter": "5.2 mm", "Material": "Steel", "Hex key": "2 mm", "Socket depth": "1.04 mm", "Collar diameter": "6.9 mm", "Collar thickness": "0.7 mm"}
+    seat: {"Clearance hole": "3.4 mm", "Neck relief diameter": "3.8 mm", "Neck relief angle": "90°"}
+    seatModel: seats/m3.sc
+    kitModel: kits/m3-12.sc
+  - id: m3-16
+    options: {Thread: M3, Length: 16 mm}
+    specs: {"Pitch": "0.5 mm", "Head height": "1.65 mm", "Head diameter": "5.2 mm", "Material": "Steel", "Hex key": "2 mm", "Socket depth": "1.04 mm", "Collar diameter": "6.9 mm", "Collar thickness": "0.7 mm"}
+    seat: {"Clearance hole": "3.4 mm", "Neck relief diameter": "3.8 mm", "Neck relief angle": "90°"}
+    seatModel: seats/m3.sc
+    kitModel: kits/m3-16.sc
+  - id: m3-20
+    options: {Thread: M3, Length: 20 mm}
+    specs: {"Pitch": "0.5 mm", "Head height": "1.65 mm", "Head diameter": "5.2 mm", "Material": "Steel", "Hex key": "2 mm", "Socket depth": "1.04 mm", "Collar diameter": "6.9 mm", "Collar thickness": "0.7 mm"}
+    seat: {"Clearance hole": "3.4 mm", "Neck relief diameter": "3.8 mm", "Neck relief angle": "90°"}
+    seatModel: seats/m3.sc
+    kitModel: kits/m3-20.sc
+  - id: m4-6
+    options: {Thread: M4, Length: 6 mm}
+    specs: {"Pitch": "0.7 mm", "Head height": "2.2 mm", "Head diameter": "7.2 mm", "Material": "Steel", "Hex key": "2.5 mm", "Socket depth": "1.3 mm", "Collar diameter": "9.4 mm", "Collar thickness": "0.8 mm"}
+    seat: {"Clearance hole": "4.5 mm", "Neck relief diameter": "5 mm", "Neck relief angle": "90°"}
+    seatModel: seats/m4.sc
+    kitModel: kits/m4-6.sc
+  - id: m4-8
+    options: {Thread: M4, Length: 8 mm}
+    specs: {"Pitch": "0.7 mm", "Head height": "2.2 mm", "Head diameter": "7.2 mm", "Material": "Steel", "Hex key": "2.5 mm", "Socket depth": "1.3 mm", "Collar diameter": "9.4 mm", "Collar thickness": "0.8 mm"}
+    seat: {"Clearance hole": "4.5 mm", "Neck relief diameter": "5 mm", "Neck relief angle": "90°"}
+    seatModel: seats/m4.sc
+    kitModel: kits/m4-8.sc
+  - id: m4-10
+    options: {Thread: M4, Length: 10 mm}
+    specs: {"Pitch": "0.7 mm", "Head height": "2.2 mm", "Head diameter": "7.2 mm", "Material": "Steel", "Hex key": "2.5 mm", "Socket depth": "1.3 mm", "Collar diameter": "9.4 mm", "Collar thickness": "0.8 mm"}
+    seat: {"Clearance hole": "4.5 mm", "Neck relief diameter": "5 mm", "Neck relief angle": "90°"}
+    seatModel: seats/m4.sc
+    kitModel: kits/m4-10.sc
+  - id: m4-12
+    options: {Thread: M4, Length: 12 mm}
+    specs: {"Pitch": "0.7 mm", "Head height": "2.2 mm", "Head diameter": "7.2 mm", "Material": "Steel", "Hex key": "2.5 mm", "Socket depth": "1.3 mm", "Collar diameter": "9.4 mm", "Collar thickness": "0.8 mm"}
+    seat: {"Clearance hole": "4.5 mm", "Neck relief diameter": "5 mm", "Neck relief angle": "90°"}
+    seatModel: seats/m4.sc
+    kitModel: kits/m4-12.sc
+  - id: m4-16
+    options: {Thread: M4, Length: 16 mm}
+    specs: {"Pitch": "0.7 mm", "Head height": "2.2 mm", "Head diameter": "7.2 mm", "Material": "Steel", "Hex key": "2.5 mm", "Socket depth": "1.3 mm", "Collar diameter": "9.4 mm", "Collar thickness": "0.8 mm"}
+    seat: {"Clearance hole": "4.5 mm", "Neck relief diameter": "5 mm", "Neck relief angle": "90°"}
+    seatModel: seats/m4.sc
+    kitModel: kits/m4-16.sc
+  - id: m4-20
+    options: {Thread: M4, Length: 20 mm}
+    specs: {"Pitch": "0.7 mm", "Head height": "2.2 mm", "Head diameter": "7.2 mm", "Material": "Steel", "Hex key": "2.5 mm", "Socket depth": "1.3 mm", "Collar diameter": "9.4 mm", "Collar thickness": "0.8 mm"}
+    seat: {"Clearance hole": "4.5 mm", "Neck relief diameter": "5 mm", "Neck relief angle": "90°"}
+    seatModel: seats/m4.sc
+    kitModel: kits/m4-20.sc
+  - id: m5-8
+    options: {Thread: M5, Length: 8 mm}
+    specs: {"Pitch": "0.8 mm", "Head height": "2.75 mm", "Head diameter": "8.8 mm", "Material": "Steel", "Hex key": "3 mm", "Socket depth": "1.56 mm", "Collar diameter": "11.8 mm", "Collar thickness": "1 mm"}
+    seat: {"Clearance hole": "5.5 mm", "Neck relief diameter": "6.1 mm", "Neck relief angle": "90°"}
+    seatModel: seats/m5.sc
+    kitModel: kits/m5-8.sc
+  - id: m5-10
+    options: {Thread: M5, Length: 10 mm}
+    specs: {"Pitch": "0.8 mm", "Head height": "2.75 mm", "Head diameter": "8.8 mm", "Material": "Steel", "Hex key": "3 mm", "Socket depth": "1.56 mm", "Collar diameter": "11.8 mm", "Collar thickness": "1 mm"}
+    seat: {"Clearance hole": "5.5 mm", "Neck relief diameter": "6.1 mm", "Neck relief angle": "90°"}
+    seatModel: seats/m5.sc
+    kitModel: kits/m5-10.sc
+  - id: m5-12
+    options: {Thread: M5, Length: 12 mm}
+    specs: {"Pitch": "0.8 mm", "Head height": "2.75 mm", "Head diameter": "8.8 mm", "Material": "Steel", "Hex key": "3 mm", "Socket depth": "1.56 mm", "Collar diameter": "11.8 mm", "Collar thickness": "1 mm"}
+    seat: {"Clearance hole": "5.5 mm", "Neck relief diameter": "6.1 mm", "Neck relief angle": "90°"}
+    seatModel: seats/m5.sc
+    kitModel: kits/m5-12.sc
+  - id: m5-16
+    options: {Thread: M5, Length: 16 mm}
+    specs: {"Pitch": "0.8 mm", "Head height": "2.75 mm", "Head diameter": "8.8 mm", "Material": "Steel", "Hex key": "3 mm", "Socket depth": "1.56 mm", "Collar diameter": "11.8 mm", "Collar thickness": "1 mm"}
+    seat: {"Clearance hole": "5.5 mm", "Neck relief diameter": "6.1 mm", "Neck relief angle": "90°"}
+    seatModel: seats/m5.sc
+    kitModel: kits/m5-16.sc
+  - id: m5-20
+    options: {Thread: M5, Length: 20 mm}
+    specs: {"Pitch": "0.8 mm", "Head height": "2.75 mm", "Head diameter": "8.8 mm", "Material": "Steel", "Hex key": "3 mm", "Socket depth": "1.56 mm", "Collar diameter": "11.8 mm", "Collar thickness": "1 mm"}
+    seat: {"Clearance hole": "5.5 mm", "Neck relief diameter": "6.1 mm", "Neck relief angle": "90°"}
+    seatModel: seats/m5.sc
+    kitModel: kits/m5-20.sc
+  - id: m6-10
+    options: {Thread: M6, Length: 10 mm}
+    specs: {"Pitch": "1 mm", "Head height": "3.3 mm", "Head diameter": "10 mm", "Material": "Steel", "Hex key": "4 mm", "Socket depth": "2.08 mm", "Collar diameter": "13.6 mm", "Collar thickness": "1.2 mm"}
+    seat: {"Clearance hole": "6.6 mm", "Neck relief diameter": "7.2 mm", "Neck relief angle": "90°"}
+    seatModel: seats/m6.sc
+    kitModel: kits/m6-10.sc
+  - id: m6-12
+    options: {Thread: M6, Length: 12 mm}
+    specs: {"Pitch": "1 mm", "Head height": "3.3 mm", "Head diameter": "10 mm", "Material": "Steel", "Hex key": "4 mm", "Socket depth": "2.08 mm", "Collar diameter": "13.6 mm", "Collar thickness": "1.2 mm"}
+    seat: {"Clearance hole": "6.6 mm", "Neck relief diameter": "7.2 mm", "Neck relief angle": "90°"}
+    seatModel: seats/m6.sc
+    kitModel: kits/m6-12.sc
+  - id: m6-16
+    options: {Thread: M6, Length: 16 mm}
+    specs: {"Pitch": "1 mm", "Head height": "3.3 mm", "Head diameter": "10 mm", "Material": "Steel", "Hex key": "4 mm", "Socket depth": "2.08 mm", "Collar diameter": "13.6 mm", "Collar thickness": "1.2 mm"}
+    seat: {"Clearance hole": "6.6 mm", "Neck relief diameter": "7.2 mm", "Neck relief angle": "90°"}
+    seatModel: seats/m6.sc
+    kitModel: kits/m6-16.sc
+  - id: m6-25
+    options: {Thread: M6, Length: 25 mm}
+    specs: {"Pitch": "1 mm", "Head height": "3.3 mm", "Head diameter": "10 mm", "Material": "Steel", "Hex key": "4 mm", "Socket depth": "2.08 mm", "Collar diameter": "13.6 mm", "Collar thickness": "1.2 mm"}
+    seat: {"Clearance hole": "6.6 mm", "Neck relief diameter": "7.2 mm", "Neck relief angle": "90°"}
+    seatModel: seats/m6.sc
+    kitModel: kits/m6-25.sc

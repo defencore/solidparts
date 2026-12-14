@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useState } from 'react'
 import { ArrowUpRight, Check, ChevronDown, ChevronRight, Download, Link2, Network, SlidersHorizontal } from 'lucide-react'
 import { CustomForm, supportsCustom, type Design } from './Custom'
 import { Save, Select } from './Browse'
+import ParameterGuide from './ParameterGuide'
 import type { Shared } from './App'
 import { describe, driveChoices, driveGroups, driveSizes, driveSpeed, getItem, href, inGroup, isDrive, lineSpeed, matchingVariant, ref, route, sizes, solidcraft } from './model'
 import type { Catalog, EditControls, Part, Result, Values } from './model'
@@ -14,14 +15,13 @@ function Specs({values}: {values: Values}) {
 
 function NativeControls({edit}: {edit?: EditControls}) {
   if (!edit?.names.length) return null
-  const {names,rows,ratios} = edit
-  const screw = names.includes('ThreadLength')
+  const {names,rows,ratios,thread} = edit
   return <div className="native-controls">
     <strong><SlidersHorizontal/>Edit in SolidCraft</strong>
     {rows > 1 && <div>Choose a starting size in <b>Config Table</b> ({rows} options).</div>}
     <div>Open <b>Parameters</b> to change {names.map((name,i) =>
       <span key={name}>{i > 0 && ', '}<code>{name}</code></span>)}.</div>
-    {screw && <div>Keep the thread formula for automatic sizing or enter a length in mm.</div>}
+    {thread && <div>Set <code>FullThread</code> to <b>1</b> for the full shank or <b>0</b> to use <code>ThreadLength</code> in mm.</div>}
     {ratios && <div>Ratio presets {ratios.length > 6 ?
       ratios[0] + ':1 to ' + ratios.at(-1) + ':1 (' + ratios.length + ' choices)' :
       ratios.map(n => n + ':1').join(' · ')}</div>}
@@ -96,10 +96,13 @@ export default function Details({data, item, variant, kit, change, saved, toggle
   const ready = !custom || (!!design.variant && !dirty)
   const formKey = item.id+'/'+params.size+'/'+params.mode
   useEffect(()=>{ setDirty(false); setCopied(false); setCopyFail(false) },[formKey])
+  const plastic = item.family === 'plastic-screw'
+  const coupon = plastic && getItem(data.items,'pilot-test-strip')
   const family = item.family && data.items.filter(p => p.family === item.family)
   const drive = isDrive(item)
   const gears = item.group === 'motion/gears' ? data.items.filter(p => p.group === item.group) : []
   const settings = driveChoices(item, variant)
+  const edit = kit ? variant.kitEdit : variant.edit
   const model = kit ? variant.kitModel! : variant.model
   const [localEditor,setLocalEditor] = useState(false)
   useEffect(() => {
@@ -174,13 +177,20 @@ export default function Details({data, item, variant, kit, change, saved, toggle
         {gears.length > 1 && <Select label="Gear type" choices={gears.map(p => p.name)}
           value={item.name} onSelect={name => selectPart(gears.find(p => p.name === name)!)}/>}
         {!custom && family && family.length > 1 && <>
-          <Select label="Standard" choices={family.map(p => p.standard)} value={item.standard}
-            onSelect={value => selectPart(family.find(p => p.standard === value)!)}/>
-          <div className="field">Head type
-            <div className="heads">{family.map(p => <button key={p.id} title={p.name} aria-pressed={p.id === item.id} onClick={() => selectPart(p)}>
+          {!plastic && <label className="field">Standard
+            <span className="select-box">
+              <select value={item.standard} onChange={e => selectPart(family.find(p => p.standard === e.target.value)!)}>
+                {family.map(p => <option key={p.id} value={p.standard}>
+                  {item.family === 'nut' ? p.standard + ' · ' + p.name : p.standard}
+                </option>)}
+              </select><ChevronDown/>
+            </span>
+          </label>}
+          {item.head && <div className="field">Head type
+            <div className={'heads' + (plastic ? ' plastic-heads' : '')}>{family.map(p => <button key={p.id} title={p.name} aria-pressed={p.id === item.id} onClick={() => selectPart(p)}>
               <img src={p.image} alt=""/><span>{p.head}</span>
             </button>)}</div>
-          </div>
+          </div>}
         </>}
         {custom ? <CustomForm key={formKey} item={item} base={variant} design={design} edit={setDirty}
           build={(part,size)=>change({part,size,kit:item.family==='screw' && params.kit==='yes'?'yes':''},true)}/> :
@@ -201,17 +211,29 @@ export default function Details({data, item, variant, kit, change, saved, toggle
             <><span>Pitch diameter</span><strong>{variant.specs['Pitch diameter']}</strong></> :
             <><span>Tooth pitch</span><strong>{variant.specs['Tooth pitch']}</strong></>}
         </div>}
+        {coupon && <div className="pilot-fit">
+          <div className="row"><strong>Trial pilot holes</strong>
+            <strong>{variant.seat['Trial pilot']} – {variant.seat['Larger trial']}</strong>
+          </div>
+          <span>Check the fit in your print material before cutting the final hole.</span>
+          <a className="text-action" href={href(route(coupon, matchingVariant(coupon,variant.options)))}>
+            Test strip for Ø{variant.options.Diameter} screws <ChevronRight/>
+          </a>
+        </div>}
         {variant.kitModel && <label className="kit">
-          <input type="checkbox" checked={kit} onChange={e => change(route(item, variant, e.target.checked),true)}/> Include seat tool
+          <input type="checkbox" checked={kit} onChange={e => change(route(item, variant, e.target.checked),true)}/> {plastic ? 'Include pilot tool' : 'Include seat tool'}
         </label>}
-        {kit && <p className="hint">The cutting body is hidden in the .sc file. Reveal it in SolidCraft to cut the host part.</p>}
+        {kit && <p className="hint">{plastic ?
+          'Set Grip to the cover thickness, then edit PilotDiameter. Reveal CUT TOOL - Pilot hole and subtract it from the boss.' :
+          'The cutting body is hidden in the .sc file. Reveal it in SolidCraft to cut the host part.'}</p>}
         <div className="downloads">
           <a className="button primary" href={model} download={filename + (kit ? '-with-seat' : '') + '.sc'}><Download/>Download .sc</a>
+          {variant.printModel && <a className="button subtle" href={variant.printModel} download={filename + '.stl'}><Download/>Download .stl</a>}
           {editor ? <a className="button subtle" target="_blank" rel="noreferrer" href={editor}>Open in SolidCraft <ArrowUpRight/></a> :
             <><button className="button subtle" disabled>Open in SolidCraft <ArrowUpRight/></button>
               <div className="custom-note">Local model · To open directly, start the local editor. You can also download the file and use File → Open.</div></>}
         </div>
-        <NativeControls edit={kit ? variant.kitEdit : variant.edit}/>
+        <NativeControls edit={edit}/>
         </>}
       </section>
     </div>
@@ -226,9 +248,10 @@ export default function Details({data, item, variant, kit, change, saved, toggle
         <p>{item.description}</p>
         {item.application && <p>{item.application}</p>}
         {item.principle && <p>{item.principle}</p>}
+        {edit && <ParameterGuide item={item} edit={edit} variant={variant}/>}
         {!!Object.keys(variant.seat).length && <>
           <h3>Mounting & fit</h3><Specs values={variant.seat}/>
-          {variant.seatModel && <a className="button subtle seat" href={variant.seatModel} download={filename + '-seat.sc'}><Download/>Seat tool .sc</a>}
+          {variant.seatModel && <a className="button subtle seat" href={variant.seatModel} download={filename + '-seat.sc'}><Download/>{plastic ? 'Pilot tool .sc' : 'Seat tool .sc'}</a>}
         </>}
       </section>
       <section className="panel">

@@ -37,7 +37,12 @@
 .select-box select:hover { border-color:var(--focus) }
 .select-box svg { position:absolute; width:16px; top:50%; right:12px; transform:translateY(-50%); pointer-events:none }
 .heads { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px }
-.heads button { display:flex; flex-direction:column; gap:4px; background:var(--surface); border:1px solid var(--line); border-radius:8px; font-size:11px; padding:7px 1px; letter-spacing:-.03em }
+.heads.plastic-heads { grid-template-columns:repeat(2,minmax(0,1fr)) }
+.pilot-fit { display:grid; gap:6px; padding:14px; font-size:13px; line-height:1.45; border-radius:10px; background:var(--surface) }
+.pilot-fit span { color:var(--soft) }
+.pilot-fit .row { flex-wrap:wrap; gap:4px }
+.pilot-fit svg { width:15px; height:15px }
+.heads button { display:flex; min-width:0; overflow-wrap:anywhere; flex-direction:column; gap:4px; background:var(--surface); border:1px solid var(--line); border-radius:8px; font-size:11px; padding:7px 1px; letter-spacing:-.03em }
 .heads img { width:43px; height:43px }
 .heads button:hover { border-color:var(--focus) }
 .heads button[aria-pressed=true] { background:var(--tint); color:var(--accent); border-color:var(--accent) }
@@ -48,6 +53,13 @@
 .native-controls svg { width:16px; height:16px; color:var(--accent) }
 .native-controls b { font-weight:600; color:var(--text) }
 .native-controls code { font-size:12px; color:var(--text) }
+.parameter-guide { border-top:1px solid var(--line); margin-top:20px; overflow-wrap:anywhere }
+.parameter-guide p { margin-top:10px; line-height:1.6; font-size:14px }
+.parameter-guide code { color:var(--ink); font-size:13px }
+.parameter-guide dl { padding:2px 14px; background:var(--surface); border-radius:10px }
+.parameter-guide dl div { flex-wrap:wrap; justify-content:flex-start; gap:5px 14px }
+.parameter-guide dd { text-align:left; font-weight:400; flex:1 1 240px }
+.parameter-guide dt code { color:var(--accent); font-weight:600 }
 .kit { display:flex; align-items:center; gap:9px; width:fit-content; font-size:13.5px; color:var(--text); font-weight:550; cursor:pointer }
 .kit input { width:16px; height:16px; margin:0; accent-color:var(--accent); cursor:pointer }
 .kit+p.hint { margin-top:-10px }

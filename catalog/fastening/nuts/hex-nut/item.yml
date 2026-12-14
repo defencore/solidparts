@@ -1,6 +1,7 @@
 name: "Hex nut"
 standard: "ISO 4032"
 source: "Purchased"
+family: nut
 description: "A regular-height steel nut with six wrench flats and a metric coarse thread."
 application: "Use with a through bolt on a plate or bracket that is accessible from both sides."
 principle: "A turn advances the nut by one pitch. The bearing face transfers clamp force to the joint."

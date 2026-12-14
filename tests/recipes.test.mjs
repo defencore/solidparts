@@ -16,12 +16,30 @@ test('each custom configurator round-trips stable input dimensions', async () =>
     assert.equal(decodeRecipe(item.id,id.replace('_','_0')),undefined)
     assert.equal(decodeRecipe(item.id,encodeRecipe(values.map(()=>1e7))),undefined)
   }
-  assert.equal(new Set(screwStandards.map(s=>s.name)).size,10)
+  assert.equal(new Set(screwStandards.map(s=>s.name)).size,14)
   assert.equal(encodeRecipe([6,37.25,17.75,0]),'v1_4mo_sqq_dp2_0')
   assert.deepEqual(decodeRecipe('planetary-gear-set','v1_127_30c_76w_7ps_5eg_0'),[1.375,3.9,9.32,10,7,0])
   for (const id of ['v1_0','v1_4mo_sqq_dp2_x','v1_4mo_sqq_dp2_0/..','v1_'+'z'.repeat(90)]) {
     assert.equal(decodeRecipe('socket-head-cap',id),undefined)
   }
+})
+
+test('new ISO screw recipes preserve the length, optional thread and supported diameters', () => {
+  for (const [slug, standard] of [
+    ['slotted-cheese-head','ISO 1207'], ['slotted-pan-head','ISO 1580'],
+    ['slotted-countersunk','ISO 2009'], ['flanged-button-head','ISO 7380-2'],
+  ]) {
+    assert.deepEqual(screwStandards.find(s=>s.item===slug), {item:slug,name:standard,code:0})
+    for (const diameter of [3,4,5,6]) {
+      const values = [diameter,18.25,9.75,0]
+      assert.deepEqual(decodeRecipe(slug,encodeRecipe(values)),values)
+    }
+    for (const invalid of [[8,20,0,0],[6,20,0,1],[3,10,1.555,0]]) {
+      assert.equal(decodeRecipe(slug,encodeRecipe(invalid)),undefined)
+    }
+  }
+  const old = [10,45,20,3]
+  assert.deepEqual(decodeRecipe('hex-head',encodeRecipe(old)),old)
 })
 
 test('SolidCraft receives a complete HTTPS file URL or a same-origin local path', () => {

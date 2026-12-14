@@ -1,6 +1,7 @@
 name: Flange nut
 standard: DIN 6923
 source: Purchased
+family: nut
 description: A zinc-plated steel hex nut with a broad, smooth flange and a coarse metric thread.
 application: Use the integral flange to spread the clamping load on a plate or bracket.
 principle: The model includes a helical through thread. The flange transition and crown chamfer are approximate.

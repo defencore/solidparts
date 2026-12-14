@@ -7,6 +7,8 @@ import { join, resolve } from 'node:path'
 import { promisify } from 'node:util'
 import { decodeRecipe } from '../src/recipes.ts'
 import { exportMesh } from './meshes.mjs'
+import { editing } from './catalog.mjs'
+import { strFromU8, unzipSync } from 'fflate'
 
 const run = promisify(execFile)
 const worker = resolve('tools/cad/custom.py')
@@ -30,6 +32,10 @@ async function build(item, values) {
       try { files.set(name,await readFile(join(dir,name))) }
       catch (e) { if (e.code !== 'ENOENT') throw e }
     }
+    const controls = name => editing(JSON.parse(strFromU8(
+      unzipSync(files.get(name), {filter:f => f.name === 'document.json'})['document.json'])))
+    info.edit = controls('model.sc')
+    if (files.has('kit.sc')) info.kitEdit = controls('kit.sc')
     files.set('config.json',Buffer.from(JSON.stringify({...info, kit:files.has('kit.sc'), seatTool:files.has('seat.sc')})))
     return {files}
   } finally {

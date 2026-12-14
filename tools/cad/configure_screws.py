@@ -8,38 +8,16 @@ import io
 import json
 import zipfile
 
-from custom_screws import STANDARDS, configuration
+from custom_screws import STANDARDS, dimensions
+from thread_controls import install
 from screws import (
-    BUTTON, CAP, CROWNS, FLAT, HEX, LENGTHS, ROOT, configurations, mm,
-    model_path, seat_dimensions,
+    FLAT, LENGTHS, ROOT, configurations, model_path,
 )
-
-
-def dimensions(style, d, length, code, kit, thread=0):
-    head, extent, _ = configuration(style, [d, length, thread, code])
-    width, height, key, depth = head
-    values = dict(Nominal=mm(d), Length=mm(length),
-                  ThreadLength=mm(thread) if thread else extent,
-                  HeadHeight=mm(height))
-    if style == HEX:
-        values.update(AcrossFlats=mm(width))
-    else:
-        values.update(HeadDiameter=mm(width), KeySize=mm(key), KeyDepth=mm(depth))
-    if style == BUTTON:
-        values.update(Crown=mm(CROWNS[d]))
-    if kit:
-        clearance, diameter, depth = seat_dimensions(style, d, head)
-        values.update(Clearance=mm(clearance))
-        if style == CAP:
-            values.update(BoreDiameter=mm(diameter), BoreDepth=mm(depth))
-        elif style == FLAT:
-            values.update(SinkDiameter=mm(diameter))
-    return values
 
 
 def choices(style, nominal, size, kit):
     # Keep the starting size first, followed by a fixed partial-thread example.
-    # Other rows have an automatic thread extent, editable after activation.
+    # Other rows use the reference extent for each size and standard.
     standard = STANDARDS[style][0]
     yield f'{standard} M{nominal} × {size}', dimensions(style, nominal, size, 0, kit)
     partial = size // 2
@@ -79,12 +57,9 @@ def configure(doc, style, d, length, kit):
     datum = 'top of the head' if style == FLAT else 'bearing face under the head'
     params['Length']['comment'] = f'Distance from the {datum} to the tip. Enter a length in mm.'
     params['Nominal']['comment'] = 'Use the configuration table to change diameter, head and mounting sizes together.'
-    params['ThreadLength'] = dict(name='ThreadLength', unit='mm', model=False, expr=defaults['ThreadLength'],
-                                  comment='Thread length from the tip. Replace the formula with mm for a fixed length.')
-    assert all(params[k]['expr'] == v for k, v in defaults.items())
     doc['params'] = list(params.values())
     thread, = [feature for feature in doc['features'] if feature['type'] == 'thread']
-    thread['length'] = 'ThreadLength'
+    install(doc, 'Length - HeadHeight' if style == FLAT else 'Length - Nominal * 0.04')
     if not thread.get('param_names'):
         # A full-length thread in the original ISO 4017 has no extent parameter.
         # Allocate after the hidden cutter's parameters so its references survive.

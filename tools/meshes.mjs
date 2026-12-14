@@ -45,6 +45,15 @@ export async function exportMesh(file, key, folder = cache, chain = file.include
   await mkdir(folder, { recursive: true })
   const obj = join(folder, key + '.obj')
   const mtl = join(folder, key + '.mtl')
+  try {
+    await writeMesh(file, obj, mtl, out, chain)
+  } finally {
+    await Promise.all([obj, mtl, out + '.tmp'].map(path => rm(path, {force:true})))
+  }
+  return out
+}
+
+async function writeMesh(file, obj, mtl, out, chain) {
   const result = await solidcraft(['run', file, '--chord', '0.018', '--out', obj])
   const report = JSON.parse(result.stdout)
   if (!report.bodies.length || report.bodies.some(b => !b.closed || !(b.volume_mm3 > 0))) {
@@ -65,8 +74,17 @@ export async function exportMesh(file, key, folder = cache, chain = file.include
   const bytes = await compress(JSON.stringify(colors) + '\n' + text)
   await writeFile(out + '.tmp', bytes)
   await rename(out + '.tmp', out)
-  await Promise.all([obj, mtl].map(path => rm(path, {force:true})))
-  return out
+}
+
+// Only content-addressed preview files in our build cache are disposable.
+// Call after a complete catalog export so a failed build retains usable previews.
+export async function pruneGeometry(previews) {
+  if (!existsSync(cache)) return
+  const live = new Set(previews.map(path => basename(path, '.bin')))
+  for (const name of await readdir(cache)) {
+    const key = /^([a-f0-9]{20})\.(bin|png)$/.exec(name)?.[1]
+    if (key && !live.has(key)) await rm(join(cache, name), {force:true})
+  }
 }
 
 const pending = new Map()

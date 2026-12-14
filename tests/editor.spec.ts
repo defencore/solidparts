@@ -46,7 +46,7 @@ test('the local SolidCraft editor opens custom and catalog models through ?open=
       const result = await editor.evaluate(async screw => {
         const cad = (window as unknown as {solidcraft:{execute:(command:string, params?:object)=>Promise<any>}}).solidcraft
         const table = await cad.execute('config.table')
-        const changes = screw ? {Length:'37.25 mm',ThreadLength:'17.75 mm'} :
+        const changes = screw ? {Length:'37.25 mm',FullThread:'0',ThreadLength:'17.75 mm'} :
           {Ratio:'3.5',Module:'1.75 mm',FaceWidth:'10.5 mm',SunBore:'10 mm',PlanetBore:'8 mm'}
         const edit = await cad.execute('parameters.change',{changes})
         const measure = await cad.execute('inspect.measure')

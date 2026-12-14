@@ -11,11 +11,13 @@ featured:
   - pivot-lever
   - flange-nut
   - rotary-shaft-seal
+  - plastic-pan-head
 order:
   - socket-head-cap
   - ball-bearing
   - flange-nut
   - spur-gear
+  - plastic-pan-head
   - needle-thrust-bearing
   - spur-gear-pair
   - v-belt-drive
@@ -26,6 +28,7 @@ order:
   - worm-gear-drive
   - hex-standoff
   - rotary-shaft-seal
+  - nylon-lock-nut
   - countersunk
   - rack-and-pinion
   - spiral-bevel-gear-pair

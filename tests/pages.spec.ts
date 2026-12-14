@@ -16,12 +16,23 @@ test('Pages opens the same editable file that the user downloads', async ({page,
     await response.dispose()
   })
   for (const [slug,model,controls] of [
-    ['socket-head-cap','socket-head-cap/model.sc',['Length','ThreadLength']],
+    ['socket-head-cap','socket-head-cap/model.sc',['Length','FullThread','ThreadLength']],
     ['socket-head-cap&kit=yes','socket-head-cap/kits/m6-20.sc',['ThreadLength']],
+    ['socket-head-cap&size=m6-30','socket-head-cap/variants/m6-30.sc',['FullThread']],
+    ['slotted-countersunk','slotted-countersunk/model.sc',['FullThread','ThreadLength']],
+    ['plastic-pan-head&kit=yes','plastic-pan-head/kits/d3-10.sc',['Pitch','FullThread','Grip','PilotDiameter']],
+    ['pilot-test-strip','pilot-test-strip/model.sc',['HoleOffset']],
+    ['nylon-lock-nut','nylon-lock-nut/model.sc',['Width','Height']],
     ['planetary-gear-set','planetary-gear-set/model.sc',['Module','Ratio','PlanetBore','SunBore','FaceWidth','3.2:1']]
   ] as const) {
     await page.goto(host + '#part=' + slug)
     await expect(page.getByRole('button',{name:'Custom',exact:true})).toHaveCount(0)
+    const guide = page.locator('.parameter-guide')
+    await expect(guide).toContainText('Expression')
+    if (slug.includes('m6-30')) {
+      for (const label of ['24 mm of thread', 'FullThread = 1', 'FullThread = 0', 'ThreadLength = 15 mm'])
+        await expect(guide).toContainText(label)
+    }
     const file = 'data/' + model
     await expect(page.getByRole('link',{name:'Download .sc'})).toHaveAttribute('href',file)
     const link = page.getByRole('link',{name:'Open in SolidCraft',exact:true})

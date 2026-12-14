@@ -48,7 +48,8 @@ export function useDesign(item:Part | undefined, size:string | undefined) {
       if (!response.headers.get('content-type')?.includes('application/json')) throw new Error('The CAD generator is unavailable.')
       const data = await response.json()
       if (!response.ok) throw new Error(data.error || 'Model unavailable.')
-      const variant = {...paths(slug,code,data.kit,data.seatTool),options:data.options,specs:data.specs,seat:data.seat}
+      const variant = {...paths(slug,code,data.kit,data.seatTool),options:data.options,specs:data.specs,seat:data.seat,
+        edit:data.edit,kitEdit:data.kitEdit}
       if (!controller.signal.aborted) setState({key,variant})
     }
     load().catch(e => {
@@ -88,6 +89,10 @@ export function CustomForm({item,base,design,build,edit}:{
   const ready = slug === item.id && code === design.code && values.every(Boolean) && !!decodeRecipe(slug,code)
   const set = (index:number,value:string,next=slug) => {
     const changed = values.map((v,i)=>i===index ? value : v)
+    if (screw && next !== slug) {
+      const diameter = fields(next)[0]
+      if (!diameter.choices?.some(([d]) => d === Number(changed[0]))) changed[0] = String(diameter.initial)
+    }
     setValues(changed)
     setSlug(next)
     edit(next !== item.id || encodeRecipe(changed.map(Number)) !== design.code || !changed.every(Boolean))
@@ -106,7 +111,9 @@ export function CustomForm({item,base,design,build,edit}:{
       }}>
         {screwStandards.map(s=><option key={s.name} value={s.name}>{s.name} · {{
           'socket-head-cap':s.name==='DIN 7984'?'Low head':'Socket cap',
-          'button-head':'Button head',countersunk:'Countersunk','hex-head':'Hex head'
+          'button-head':'Button head',countersunk:'Countersunk','hex-head':'Hex head',
+          'slotted-cheese-head':'Slotted cheese head','slotted-pan-head':'Slotted pan head',
+          'slotted-countersunk':'Slotted countersunk','flanged-button-head':'Button head with collar'
         }[s.item]}</option>)}
       </select><ChevronDown/>
     </span></label>}
@@ -126,7 +133,7 @@ export function CustomForm({item,base,design,build,edit}:{
         </label>)}
     </div>
     <div className="custom-note">{screw ?
-      (slug === 'countersunk' ? 'Length includes the head. ' : 'Length is measured under the head. ') +
+      (slug === 'countersunk' || slug === 'slotted-countersunk' ? 'Length includes the head. ' : 'Length is measured under the head. ') +
       'Leave thread length blank for automatic sizing.' :
       planetary ? 'Leave sun teeth blank to find the closest ratio for three equally spaced planets.' :
       schema.some(f=>f.label==='Target ratio') && !['flat-belt-drive','v-belt-drive'].includes(slug) ?

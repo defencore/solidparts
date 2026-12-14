@@ -58,7 +58,8 @@ function parameters(bytes) {
   return {
     values: Object.fromEntries(doc.params.map(p => [p.name, p.expr])),
     hidden: doc.visibility?.hidden_bodies,
-    thread: doc.features.find(f => f.type === 'thread'),
+    thread: doc.features.find(f => f.type === 'thread' || f.type === 'coil'),
+    favorites: doc.favorites,
     configs: doc.configs
   }
 }
@@ -94,21 +95,45 @@ test('previews reference the exact downloads and screw kits match the selected s
     for (const variant of item.variants) {
       const model = await read(variant.model)
       assert.equal(variant.preview, base + hash(model) + '.bin', variant.model)
-      if (item.family !== 'screw') continue
+      if (item.family !== 'screw' && item.family !== 'plastic-screw') continue
       const kit = parameters(await read(variant.kitModel))
       const seat = parameters(await read(variant.seatModel))
-      for (const {values,thread,configs} of [parameters(model), kit]) {
-        assert.equal(thread.length, 'ThreadLength')
-        assert.ok(values.ThreadLength)
+      const plastic = item.family === 'plastic-screw'
+      for (const {values,thread,configs,favorites} of [parameters(model), kit]) {
+        assert.deepEqual(favorites.slice(0,3), ['Length','FullThread','ThreadLength'])
+        assert.match(values.ThreadExtent, /if\(FullThread, .*ThreadLength/)
+        if (plastic) assert.match(thread.turns, /ThreadExtent - 0.64 \* Pitch/)
+        else assert.equal(thread.length, 'ThreadExtent')
+        const rule = configs.rules.find(r => r.effect.parameter === 'FullThread')
+        assert.equal(rule.enforce_on_edit, true)
+        assert.deepEqual(rule.effect.expressions,['0','1'])
+        const mode = configs.columns.findIndex(c => c.param === 'FullThread')
+        const extent = configs.columns.findIndex(c => c.param === 'ThreadLength')
+        for (const row of configs.rows) {
+          assert.match(row.cells[mode], /^[01]$/)
+          assert.match(row.cells[extent], /^\d+(\.\d+)? mm$/)
+          assert.ok(parseFloat(row.cells[extent]) > 0)
+        }
+        if (item.id === 'socket-head-cap' && variant.id === 'm6-30') {
+          assert.equal(values.FullThread, '0')
+          assert.equal(values.ThreadLength, '24 mm')
+        }
+        assert.deepEqual(variant.edit.thread, {full:values.FullThread === '1',length:values.ThreadLength})
+        assert.deepEqual(variant.kitEdit.thread, variant.edit.thread)
         assert.ok(configs.rows.length >= item.variants.length)
         const current = configs.rows.find(row => row.name === configs.active)
         assert.deepEqual(current.cells, configs.columns.map(column => values[column.param]), variant.model)
-        assert.deepEqual(variant.edit.names, ['Length','ThreadLength'])
-        assert.deepEqual(variant.kitEdit, variant.edit)
-        assert.equal(values.Nominal, variant.options.Thread.slice(1) + ' mm', variant.model)
+        assert.deepEqual(variant.edit.names.slice(0,3), ['Length','FullThread','ThreadLength'])
+        assert.deepEqual(variant.kitEdit.names.slice(0,3), variant.edit.names.slice(0,3))
+        assert.equal(values.Nominal, plastic ? variant.options.Diameter : variant.options.Thread.slice(1) + ' mm', variant.model)
         assert.equal(values.Length, variant.options.Length, variant.model)
         assert.equal(values.HeadHeight, variant.specs['Head height'], variant.model)
       }
+      if (plastic) {
+        assert.ok(kit.hidden?.includes('CUT TOOL - Pilot hole'), variant.kitModel)
+        continue
+      }
+      assert.deepEqual(variant.kitEdit, variant.edit)
       for (const { values } of [seat, kit]) {
         assert.equal(values.Clearance, variant.seat['Clearance hole'], variant.seatModel)
         assert.equal(values.BoreDiameter, variant.seat['Counterbore diameter'], variant.seatModel)

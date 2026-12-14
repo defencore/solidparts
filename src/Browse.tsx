@@ -105,6 +105,7 @@ export default function Browse({data, params, saved, toggleSave, change, results
         <ChevronRight/>{group.name}
       </div>
       <p>{group.description}</p>
+      {group.id === 'fastening/screws' && <a className="text-action" href={href({group:'fastening/self-tapping'})}>Self-tapping screws for printed parts <ArrowRight/></a>}
       {group.id === 'motion/gears' && <a className="text-action" href={href({group:'motion/gear-drives'})}>Browse assembled gear drives <ArrowRight/></a>}
       {driveGroups.includes(group.id) && <div className="subgroups">
         {data.groups.filter(g => g.id !== group.id && (driveGroups.includes(g.id) || g.id === 'motion/gears')).map(g =>
@@ -154,7 +155,7 @@ export default function Browse({data, params, saved, toggleSave, change, results
               {info && (describe(variant) || kit) ? <div className="meta">
                 <span>{item.standard || item.source}</span>
                 {describe(variant) && <span>{describe(variant)}</span>}
-                {kit && <span>With seat tool</span>}
+                {kit && <span>{item.family === 'plastic-screw' ? 'With pilot tool' : 'With seat tool'}</span>}
               </div> : <PartMeta part={item}/>}
             </div>
             {layout === 'list' && <><div className="list-desc">{item.description}</div><span className="source">{item.source}</span></>}

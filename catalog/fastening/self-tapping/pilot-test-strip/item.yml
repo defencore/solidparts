@@ -1,0 +1,77 @@
+name: Pilot hole test strip
+source: Custom
+description: A printable strip with three bosses for testing self-tapping screws in plastic. Choose the outside diameter measured over the screw threads.
+application: Print the flat base down with your intended material and wall settings. Start with the largest hole. Leave space below the tip and check the boss for cracks.
+principle: The clipped corner marks the smallest hole. From that end, the bores are 80%, 82.5% and 85% of the screw diameter. Each has a 45° entry chamfer and a solid floor.
+keywords: [pilot holes, test coupon, calibration, self tapping, 3D print, PLA, PETG, FDM, plastic, boss, STL, саморіз, саморізи, шуруп, пробник, калібрування, тестова планка, отвори, 3д друк]
+variants:
+  - id: d3
+    options: {Diameter: "3 mm"}
+    printModel: print/d3.stl
+    specs:
+      Clipped end (80%): "2.4 mm"
+      Middle (82.5%): "2.475 mm"
+      Far end (85%): "2.55 mm"
+      Hole depth: "12 mm"
+      Boss diameter: "6.75 mm"
+      Floor: "1.6 mm"
+      Length: "27 mm"
+      Width: "9 mm"
+      Height: "13.6 mm"
+      Material: Printed plastic
+  - id: d2
+    options: {Diameter: "2 mm"}
+    printModel: print/d2.stl
+    specs:
+      Clipped end (80%): "1.6 mm"
+      Middle (82.5%): "1.65 mm"
+      Far end (85%): "1.7 mm"
+      Hole depth: "8 mm"
+      Boss diameter: "4.5 mm"
+      Floor: "1.6 mm"
+      Length: "18 mm"
+      Width: "6 mm"
+      Height: "9.6 mm"
+      Material: Printed plastic
+  - id: d2p5
+    options: {Diameter: "2.5 mm"}
+    printModel: print/d2p5.stl
+    specs:
+      Clipped end (80%): "2 mm"
+      Middle (82.5%): "2.0625 mm"
+      Far end (85%): "2.125 mm"
+      Hole depth: "10 mm"
+      Boss diameter: "5.625 mm"
+      Floor: "1.6 mm"
+      Length: "22.5 mm"
+      Width: "7.5 mm"
+      Height: "11.6 mm"
+      Material: Printed plastic
+  - id: d3p5
+    options: {Diameter: "3.5 mm"}
+    printModel: print/d3p5.stl
+    specs:
+      Clipped end (80%): "2.8 mm"
+      Middle (82.5%): "2.8875 mm"
+      Far end (85%): "2.975 mm"
+      Hole depth: "14 mm"
+      Boss diameter: "7.875 mm"
+      Floor: "1.6 mm"
+      Length: "31.5 mm"
+      Width: "10.5 mm"
+      Height: "15.6 mm"
+      Material: Printed plastic
+  - id: d4
+    options: {Diameter: "4 mm"}
+    printModel: print/d4.stl
+    specs:
+      Clipped end (80%): "3.2 mm"
+      Middle (82.5%): "3.3 mm"
+      Far end (85%): "3.4 mm"
+      Hole depth: "16 mm"
+      Boss diameter: "9 mm"
+      Floor: "1.6 mm"
+      Length: "36 mm"
+      Width: "12 mm"
+      Height: "17.6 mm"
+      Material: Printed plastic

@@ -7,8 +7,12 @@ Browse metric hardware, motion components and assemblies, choose a size and down
 GitHub Pages serves a static catalog at https://solidparts.defencore.com. **Download .sc** and **Open in SolidCraft** use the same file for the chosen size and optional seat tool. SolidCraft opens its URL via `?open=`. Each model carries its own dimensions and feature history.
 
 1. Pick a starting size. If the file has a **Config Table**, choose a row first. Activating a row can overwrite manual changes.
-2. Open **Parameters**. For a screw, edit `Length` and keep the `ThreadLength` expression for automatic sizing or type a fixed length. For a planetary stage, choose a supported `Ratio` and adjust `Module`, `FaceWidth`, `SunBore` and `PlanetBore`.
+2. Open **Parameters → Named** and edit the **Expression** column. For a screw, look under **Key Parameters**. Set `Length` in millimeters. Use `FullThread = 1` to thread the entire straight shank or `FullThread = 0` to specify `ThreadLength` from the tip. For a planetary stage, choose a supported `Ratio` and adjust `Module`, `FaceWidth`, `SunBore` and `PlanetBore`.
 3. Save a copy in SolidCraft. The catalog link continues to open the selected starting size.
+
+For example, the ISO 4762 M6 × 30 row starts with 24 mm of thread. To extend it to the neck, set `FullThread` to `1`. Switch back to `0` and enter `12 mm` in `ThreadLength` for a fixed 12 mm thread. The calculated `ThreadExtent` stays within the straight shank. Full mode remembers the last partial length.
+
+For a self-tapping screw, choose the diameter and under-head length. Print the matching test strip to compare three pilot holes in the intended material. On a screw with **Include pilot tool**, set `Grip` to the cover thickness and edit `PilotDiameter` after testing. Check `PilotDepth` before subtracting the hidden cutter. Export a new STL if you edit the strip.
 
 ## Run locally
 
@@ -19,7 +23,7 @@ npm ci
 npm run dev
 ```
 
-Both `npm run dev` and `npm run build` rebuild `public/data/` from [catalog/index.yml](catalog/index.yml). The first run exports meshes with SolidCraft. Set `MESH_WORKERS=1` for serial exports when temporary space is limited. Later runs reuse matching files in `.cache/geometry/`. After editing catalog files, run `npm run catalog` and reload the page.
+Both `npm run dev` and `npm run build` rebuild `public/data/` from [catalog/index.yml](catalog/index.yml). The first run exports meshes with SolidCraft. Set `MESH_WORKERS=1` for serial exports when temporary space is limited. Later runs reuse matching files in `.cache/geometry/`. Successful catalog builds remove obsolete preview hashes. Temporary OBJ and MTL exports are discarded even when conversion fails. After editing catalog files, run `npm run catalog` and reload the page.
 
 ### Local model generation
 
@@ -153,13 +157,15 @@ Search by module, tooth count, pitch or ratio. Try `m1.5 z24`, `рейкова �
 | Flat, V-belt and timing drives | `belt_drives.py` |
 | Single and duplex roller chain drives | `chain_drives.py` |
 
-Run generators with Python from the repository root. After rebuilding the screws, run `python3 tools/cad/configure_screws.py` to embed the native size tables and thread length control in both the screws and kits. After regenerating a base family with extra face widths, run `python3 tools/cad/drive_widths.py --item <family-id>`. Run the matching configuration script after rebuilding a family. The scripts under `tools/cad/` are `configure_pairs.py` for cylindrical gears and pairs, `configure_planetary.py` for planetary stages, `configure_remaining.py` for the other gear drives, `configure_belts.py` for belts and pulleys, and `configure_chains.py` for chains. Re-render the affected cards after changing a default geometry. Keep body names in sync with [drive.ts](src/drive.ts), which uses the named meshes from each native export to preview motion. Chain previews reuse the exported inner and outer links with the occurrence transforms from the native file.
+Run generators with Python from the repository root. After rebuilding the screws, run `python3 tools/cad/configure_screws.py` to embed the native size tables and thread length control in both the screws and kits. Generate the additional ISO screws with `python3 tools/cad/iso_screws.py`, the nuts with `python3 tools/cad/iso_nuts.py`, and the printed-part fasteners with `python3 tools/cad/plastic_screws.py` and `python3 tools/cad/pilot_test_strip.py`. Run `python3 tools/cad/check_threads.py` to verify full and partial threads on every head style using the native CAD kernel.
+
+After regenerating a base family with extra face widths, run `python3 tools/cad/drive_widths.py --item <family-id>`. Run the matching configuration script after rebuilding a family. The scripts under `tools/cad/` are `configure_pairs.py` for cylindrical gears and pairs, `configure_planetary.py` for planetary stages, `configure_remaining.py` for the other gear drives, `configure_belts.py` for belts and pulleys, and `configure_chains.py` for chains. Re-render the affected cards after changing a default geometry. Keep body names in sync with [drive.ts](src/drive.ts), which uses the named meshes from each native export to preview motion. Chain previews reuse the exported inner and outer links with the occurrence transforms from the native file.
 
 Use the slider for a specific input angle or Play for a slow sweep. The independent speed calculator accepts input rpm and gives ideal output rpm or linear rack speed in mm/s. Belt and chain speed is in m/s. Timing belts and chains advance by one pitch per input tooth. Flat and V-belt calculations assume no slip.
 
 ### Screw dimensions
 
-Custom screws cover ISO 4762, DIN 912, DIN 7984, ISO 7380-1, ISO 10642, DIN 7991, ISO 4017, ISO 4014, DIN 933 and DIN 931. Select M3, M4, M5, M6, M8 or M10. Lengths are measured under the head except on countersunk screws, which use overall length. Custom length and thread length use 0.01 mm increments. Blank thread length selects the automatic extent. M3 modeled threads are limited to 95 mm in this version of the CAD kernel. A selected head standard describes the reference geometry. An arbitrary custom length or thread extent may fall outside the standard product series.
+Custom screws cover ISO 4762, DIN 912, DIN 7984, ISO 7380-1, ISO 10642, DIN 7991, ISO 4017, ISO 4014, DIN 933 and DIN 931. Select M3, M4, M5, M6, M8 or M10. ISO 1207, ISO 1580, ISO 2009 and ISO 7380-2 cover M3 to M6. Lengths are measured under the head except on countersunk screws, which use overall length. Custom length and thread length use 0.01 mm increments. Blank thread length selects the automatic extent. M3 modeled threads are limited to 95 mm in this version of the CAD kernel. A selected head standard describes the reference geometry. An arbitrary custom length or thread extent may fall outside the standard product series.
 
 ## Model scope
 
