@@ -1,0 +1,29 @@
+.shaft-mount {
+  border-top:1px solid var(--line);
+  padding-top:16px;
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:11px;
+  font-size:14px;
+}
+.shaft-mount .row { flex-wrap:wrap; gap:6px }
+.shaft-mount .text-action { width:fit-content }
+.shaft-mount .text-action svg { width:14px; height:14px }
+.shaft-mount .text-action:disabled { cursor:default; color:var(--soft); text-decoration:none }
+.shaft-mount .type-tiles { grid-auto-flow:column; grid-auto-columns:1fr; grid-template-columns:none }
+.shaft-mount .type-tiles img { width:64px }
+.shaft-mount .type-tiles button { font-size:12px }
+.shaft-section {
+  display:grid;
+  grid-template-columns:min(36%,98px) 1fr;
+  align-items:center;
+  gap:12px;
+  background:var(--surface);
+  border-radius:10px;
+  padding:10px 12px;
+  font-variant-numeric:tabular-nums;
+}
+.shaft-section svg { width:100%; height:auto; stroke-width:1; font-size:13px; font-weight:600 }
+.shaft-section div { display:grid; gap:3px; color:var(--text); font-size:12.5px; line-height:1.4 }
+.shaft-section strong { font-size:14px; color:var(--ink) }
+.shaft-note { color:var(--soft); font-size:12.5px; line-height:1.5 }

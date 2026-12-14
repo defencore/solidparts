@@ -3,6 +3,7 @@ import { ArrowUpRight, Check, ChevronDown, ChevronRight, Download, Link2, Networ
 import { CustomForm, supportsCustom, type Design } from './Custom'
 import { Save, Select } from './Browse'
 import ParameterGuide from './ParameterGuide'
+import ShaftSelector from './ShaftSelector'
 import type { Shared } from './App'
 import { bearingKeys, describe, driveChoices, driveGroups, driveSizes, driveSpeed, getItem, href, inGroup, isDrive, lineSpeed, matchingVariant, ref, route, sizes, solidcraft, typeChoices } from './model'
 import type { Catalog, EditControls, Part, Result, Values } from './model'
@@ -30,11 +31,11 @@ const typeLabels: Record<string, string> = {
 
 function TypeButtons({item, parts, select}: {item: Part, parts: Part[], select: (part: Part) => void}) {
   const heads = !!item.head || item.group === 'fastening/screws'
-  const label = item.family === 'set-screw' ? 'Point type' : heads ? 'Head type' :
+  const label = item.family === 'shaft' ? 'Shaft type' : item.family === 'set-screw' ? 'Point type' : heads ? 'Head type' :
     item.family === 'bearing' ? 'Bearing type' : isDrive(item) ? 'Drive type' :
     item.group === 'motion/gears' ? 'Gear type' : 'Part type'
   const byStandard = ['nut','washer','pin'].includes(item.family || '')
-  const showLabel = heads || (label === 'Part type' && !byStandard)
+  const showLabel = heads || item.family === 'shaft' || (label === 'Part type' && !byStandard)
   return <div className={'field type-picker' + (showLabel ? '' : ' below-menu')}>
     {showLabel && label}
     <div className={heads ? 'heads' + (item.family === 'plastic-screw' ? ' plastic-heads' : '') : 'type-tiles'}
@@ -159,7 +160,7 @@ export default function Details({data, item, variant, kit, change, saved, toggle
   const editor = published ? solidcraft(model,false,origin) : solidcraft(model,localEditor)
   const standard = custom && variant.specs['Helix angle'] ?
     item.standard.replace(/\d+°/,variant.specs['Helix angle']) : variant.specs.Standard || item.standard
-  const filename = item.id + '-' + variant.id
+  const filename = item.id + '-' + variant.id + (variant.mount ? '-' + variant.mount : '')
   const choose = (result: Result) => {
     change(route(result.item, result.variant, kit), true)
     setCopied(false)
@@ -222,7 +223,7 @@ export default function Details({data, item, variant, kit, change, saved, toggle
         {family.length > 1 && (!custom || gear || drive) && <>
           {(bearing || gear) && <Select label={bearing ? 'Bearing type' : 'Gear type'} choices={family.map(p => p.name)} value={item.name}
             onSelect={name => selectPart(family.find(p => p.name === name)!)}/>}
-          {item.family && !plastic && !bearing && <label className="field">Standard
+          {item.family && item.family !== 'shaft' && !plastic && !bearing && <label className="field">Standard
             <span className="select-box">
               <select value={item.standard} onChange={e => selectPart(family.find(p => p.standard === e.target.value)!)}>
                 {family.map(p => <option key={p.id} value={p.standard}>
@@ -248,11 +249,17 @@ export default function Details({data, item, variant, kit, change, saved, toggle
             const choices = drive ? driveSizes(item, variant, key) :
               sizes(item.variants.filter(v => Object.keys(variant.options).slice(0,i)
                 .every(k => v.options[k] === variant.options[k])).map(v => v.options[key]))
-            return <Select key={key} label={key} value={value} choices={choices} onSelect={setting => choose({
+            const label = variant.mount && (key === 'Bore' || key === 'Wheel bore') ? 'Catalog ' + key.toLowerCase() : key
+            return <Select key={key} label={label} value={value} choices={choices} onSelect={setting => choose({
               item, variant:matchingVariant(item, {...settings,[key]:setting}, key)
             })}/>
           })}
         </div>}
+        {!custom && variant.shafts && <>
+          <ShaftSelector item={item} items={data.items} variant={variant} value={variant.mount || ''}
+            onChange={mount => change({...route(item,variant), mount},true)}/>
+          {params.mount && !variant.mount && <p className="hint" role="status">This shaft option is unavailable for this size. The catalog bore is selected.</p>}
+        </>}
         {ready && <>
         {drive && <DriveSpeed variant={variant} rpm={rpm} setRpm={setRpm}/>}
         {item.group === 'motion/gears' && <div className="pitch row">

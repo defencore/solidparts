@@ -155,6 +155,16 @@ Choose a row in **Config Table** before editing `Bore`, `OuterDiameter` or `Widt
 | Linear ball bushings and spherical plain bearings | `special_bearings.py` |
 | Ball and needle thrust bearings | `thrust_series.py` |
 
+## Shafts and hub profiles
+
+In **Shaft mounting** choose a position and one of the available round, D-flat or parallel-key seats. The selector offers up to three stock diameters at or below the original bore. The key option starts at 6 mm. The separate matching shaft page also lets you pick the length. Check clearances, torque capacity and axial retention for your application.
+
+The static build writes each supported choice to `data/<part>/mounts/<size>/<position>-<profile>-<diameter>.sc`. The download and editor use this same native file. The selector changes one position at a time, including both members of a shared intermediate shaft. Other positions retain their catalog sizes. Saved links keep the selection. Changing the base size restores the catalog bore.
+
+The main preview uses the original mesh so motion playback remains available. The dimensioned section shows the actual selected bore. In SolidCraft use the named bore parameter and `ShaftFlatDepth` or `ShaftKeyWidth` and `ShaftKeyDepth`. A table row change may reset the shaft diameter. Recheck the key and hub dimensions after any edit.
+
+Run `python3 tools/cad/shafts.py` to regenerate shaft stock. The build combines the stock sizes with the local wheel axes from `tools/shaft-targets.mjs` and native cuts in `tools/shaft-profile.mjs`. Only files under the build target contain the derived mechanism combinations.
+
 ## Gears, belts and chains
 
 Browse [individual gears](catalog/motion/gears/index.yml), [gear drives](catalog/motion/gear-drives/index.yml), [belt drives](catalog/motion/belt-drives/index.yml) and [chain drives](catalog/motion/chain-drives/index.yml). Use **Drive type** to compare assemblies at the same input speed. The configurator keeps compatible settings across families. The ring and planetary drives synchronize the ratio and tooth count selectors. Every selection resolves to a complete native assembly.

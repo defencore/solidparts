@@ -7,21 +7,149 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+from bearing_series import activate, template
+from hardware import mm
 from motion import CLI, ROOT, Part, compact_model, run
 
 
-def keyed_shaft(diameter, length, width, depth):
-    p = Part(Diameter=diameter, Length=length, KeyWidth=width, KeyDepth=depth,
-             EdgeBreak='Diameter / 40')
+DIAMETERS = (3, 4, 5, 6, 8, 10, 12, 14, 15, 16, 18, 20, 22, 25, 30)
+# Shaft groove width and radial depth, in mm.
+KEYWAYS = {
+    6: (2, 1.2), 8: (2, 1.2), 10: (3, 1.8), 12: (4, 2.5),
+    14: (5, 3), 15: (5, 3), 16: (5, 3), 18: (6, 3.5),
+    20: (6, 3.5), 22: (6, 3.5), 25: (8, 4), 30: (8, 4),
+}
+SHAFT_DEFAULTS = {'round-shaft': (12, 50), 'd-shaft': (8, 50), 'keyed-shaft': (22, 200)}
+SHAFT_NOTES = {
+    'Diameter': 'Nominal stock diameter. Change the profile dimensions with it or choose a table row.',
+    'Length': 'Distance along +X from the origin to the opposite end.',
+    'KeyWidth': 'Width of the parallel key and the shaft groove.',
+    'KeyDepth': 'Radial depth from the nominal outside diameter to the groove floor.',
+    'FlatDepth': 'Depth from the round surface to the flat. Presets use 15% of Diameter.',
+}
+
+
+def shaft_table(slug):
+    diameters = KEYWAYS if slug == 'keyed-shaft' else DIAMETERS
+    default = SHAFT_DEFAULTS[slug]
+    sizes = [(d, length) for d in diameters for length in (50, 100, 200)]
+    sizes.remove(default)
+    sizes.insert(0, default)
+    # Keep the original 300 mm shaft URLs as well as the shorter sizes.
+    if slug == 'keyed-shaft':
+        sizes.extend([(10, 300), (12, 300)])
+    table = {}
+    for diameter, length in sizes:
+        dims = dict(Diameter=diameter, Length=length)
+        if slug == 'd-shaft':
+            dims['FlatDepth'] = diameter * .15
+        elif slug == 'keyed-shaft':
+            dims['KeyWidth'], dims['KeyDepth'] = KEYWAYS[diameter]
+        table[f'd{diameter}-{length}'] = dims
+    return table
+
+
+def shaft(dims):
+    p = Part(**dims, EdgeBreak='Diameter / 40')
     p.add('solid.cylinder', name='Shaft stock', body_name='Shaft', axis='X',
           base=[0, 0, 0], diameter='Diameter', height='Length')
     p.add('solid.chamfer', name='Lead-ins', distance='EdgeBreak',
-          edges=[[x, 0, -diameter/2] for x in (0, length)])
-    p.add('solid.box', name='Full-length keyway', operation='cut', length='Length + 2 mm',
-          width='KeyWidth', height='KeyDepth + 1 mm', corner=[-1, '-KeyWidth/2', 'Diameter/2 - KeyDepth'])
+          edges=[[x, 0, -dims['Diameter']/2] for x in (0, dims['Length'])])
+    if 'KeyWidth' in dims:
+        p.add('solid.box', name='Full-length keyway', operation='cut', length='Length + 2 mm',
+              width='KeyWidth', height='KeyDepth + 1 mm', corner=[-1, '-KeyWidth/2', 'Diameter/2 - KeyDepth'])
+    if 'FlatDepth' in dims:
+        p.add('solid.box', name='Drive flat', operation='cut', length='Length + 2 mm',
+              width='Diameter + 2 mm', height='FlatDepth + 1 mm',
+              corner=[-1, '-Diameter/2 - 1 mm', 'Diameter/2 - FlatDepth'])
     p.finish('Shaft', '#9ca9b6')
-    return p, f'd{diameter}-{length}', {'Diameter': diameter, 'Length': length}, {
-        'Keyway width': width, 'Keyway depth': depth}, {'Keyway length': length, 'Keyway direction': '+Z'}
+    return p
+
+
+def shaft_variant(key, dims):
+    diameter, length = dims['Diameter'], dims['Length']
+    specs = {'Material': 'Carbon steel'}
+    seat = {'Nominal bore': mm(diameter)}
+    if 'KeyWidth' in dims:
+        specs.update({'Keyway width': mm(dims['KeyWidth']), 'Keyway depth': mm(dims['KeyDepth'])})
+        seat.update({'Keyway length': mm(length), 'Keyway direction': '+Z'})
+    if 'FlatDepth' in dims:
+        specs.update({'Flat depth': mm(dims['FlatDepth']), 'Across flat': mm(diameter - dims['FlatDepth'])})
+        seat.update({'Flat length': mm(length), 'Flat direction': '+Z'})
+    return dict(id=key, options={'Diameter': mm(diameter), 'Length': mm(length)}, specs=specs, seat=seat)
+
+
+def verify_shaft(path, key, table, switch):
+    dims = table[key]
+    p = Part()
+    p.add('config.table')
+    p.add('inspect.measure')
+    p.add('model.faces', body='Shaft')
+    p.add('parameters.change', changes={'Length': mm(dims['Length'] + 1)})
+    p.add('inspect.measure')
+    p.add('model.faces', body='Shaft')
+    if switch:
+        p.add('config.activate', row=switch, refuse_failures=True)
+        p.add('inspect.measure')
+        p.add('model.faces', body='Shaft')
+    active, initial, faces, edit, resized, edited_faces, *changed = run(p.steps, '--in', path)
+    assert active['active'] == key and active['matches'] and len(active['rows']) == len(table)
+    assert not edit['errors']
+
+    def check(values, report, surfaces):
+        body, = report['bodies']
+        assert body['closed'] and body['material'] == 'Steel' and body['volume_mm3'] > 0
+        radius, length = values['Diameter']/2, values['Length']
+        top = radius
+        planes = [f for f in surfaces['faces'] if f['surface_type'] == 'plane']
+        if 'KeyWidth' in values:
+            width, depth = values['KeyWidth'], values['KeyDepth']
+            top = math.sqrt(radius**2 - (width/2)**2)
+            assert any(abs(f['centroid'][2] - (radius-depth)) < .001 and
+                       abs(f['area'] - length*width) < .001 for f in planes)
+            for side in (-width/2, width/2):
+                assert any(abs(f['centroid'][1] - side) < .001 for f in planes)
+        if 'FlatDepth' in values:
+            top = radius - values['FlatDepth']
+            assert any(abs(f['centroid'][2] - top) < .001 for f in planes)
+        expected = [0, -radius, -radius, length, radius, top]
+        actual = body['bbox']['min'] + body['bbox']['max']
+        assert all(abs(a-b) < .001 for a, b in zip(actual, expected, strict=True)), (key, actual, expected)
+
+    check(dims, initial, faces)
+    check(dict(dims, Length=dims['Length']+1), resized, edited_faces)
+    if switch:
+        activated, measure, planes = changed
+        assert activated['matches']
+        check(table[switch], measure, planes)
+
+
+def generate_shafts(slug):
+    folder = ROOT / 'shaft-hardware' / slug
+    item = folder / 'item.yml'
+    header = item.read_text().split('\nvariants:')[0].rstrip()
+    lines = [header, 'variants:']
+    table = shaft_table(slug)
+    first, last = next(iter(table)), next(reversed(table))
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        doc = template(shaft(table[first]), header.splitlines()[0].removeprefix('name: '), table, root)
+        for parameter in doc['params']:
+            if parameter['name'] in SHAFT_NOTES:
+                parameter['comment'] = SHAFT_NOTES[parameter['name']]
+        paths = []
+        for key, dims in table.items():
+            path = root / ('model.sc' if key == first else f'variants/{key}.sc')
+            path.parent.mkdir(exist_ok=True)
+            activate(doc, key, dims, path)
+            verify_shaft(path, key, table, last if key == first else first if key == last else None)
+            paths.append(path)
+            lines.append('  - ' + json.dumps(shaft_variant(key, dims)))
+        (folder / 'variants').mkdir(exist_ok=True)
+        for path in paths:
+            shutil.copyfile(path, folder / path.relative_to(root))
+        item.write_text('\n'.join(lines) + '\n')
+    print(f'Checked {len(table)} sizes of {slug}', flush=True)
 
 
 def rounded_key(width, length):
@@ -55,9 +183,6 @@ def woodruff_key(width, diameter, height):
 
 # Dimensions in millimeters. The first size in each family is the default.
 FAMILIES = {
-    'keyed-shaft': (keyed_shaft, [
-        (22, 200, 6, 3.5), (10, 300, 3, 1.8), (12, 300, 4, 2.5),
-        (14, 200, 5, 3), (18, 200, 6, 3.5)]),
     'rounded-key': (rounded_key, [(6, 22), (3, 20), (4, 18), (5, 22), (6, 32)]),
     'woodruff-key': (woodruff_key, [
         (5, 19, 7.5), (3, 10, 3.7), (3, 13, 5), (4, 16, 6.5), (6, 25, 10)]),
@@ -72,19 +197,7 @@ def verify(model, build, values, delta):
     assert body['closed'] and body['material'] == 'Steel' and body['volume_mm3'] > 0
     assert all(not step['error'] and not step['warning'] for step in report['timeline'])
     assert all(s['dof'] == 0 and s['profiles'] == 1 for s in report['sketches'])
-    if build is keyed_shaft:
-        diameter, length, width, depth = values
-        length += delta
-        radius = diameter / 2
-        expected = [0, -radius, -radius, length, radius, math.sqrt(radius**2 - (width/2)**2)]
-        # The slot floor spans the stock and its vertical side faces straddle Y=0.
-        faces, = run([{'command': 'model.faces', 'params': {'body': 'Shaft'}}], '--in', model, *args)
-        planes = [f for f in faces['faces'] if f['surface_type'] == 'plane']
-        assert any(abs(f['centroid'][2] - (radius-depth)) < .001 and
-                   abs(f['area'] - length*width) < .001 for f in planes)
-        for side in (-width/2, width/2):
-            assert any(abs(f['centroid'][1] - side) < .001 for f in planes)
-    elif build is rounded_key:
+    if build is rounded_key:
         width, length = values
         half = (length + delta) / 2
         expected = [-half, -width/2, 0, half, width/2, width]
@@ -129,7 +242,11 @@ def generate(slug):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--item', choices=FAMILIES)
+    choices = [*SHAFT_DEFAULTS, *FAMILIES]
+    parser.add_argument('--item', choices=choices)
     args = parser.parse_args()
-    for slug in [args.item] if args.item else FAMILIES:
-        generate(slug)
+    for slug in [args.item] if args.item else choices:
+        if slug in SHAFT_DEFAULTS:
+            generate_shafts(slug)
+        else:
+            generate(slug)

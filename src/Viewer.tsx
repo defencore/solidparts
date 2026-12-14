@@ -71,7 +71,7 @@ export default function Viewer({item, variant}: Result) {
   return <section className={'viewer' + (expanded ? ' expanded' : '')} aria-label="Model preview" aria-busy={status === 'loading'}>
     <canvas ref={canvas} aria-label={item.name + ' ' + variant.id} style={{visibility:status === 'ready' ? 'visible' : 'hidden'}}/>
     {status !== 'ready' && <img src={item.image} alt={item.name + ' reference render'}/>}
-    <span className="model-label"><Box/> {status === 'ready' ? '3D view' : status === 'error' ? 'Reference render' : 'Loading 3D…'}</span>
+    <span className="model-label"><Box/> {status === 'ready' ? '3D view' : status === 'error' ? 'Reference render' : 'Loading 3D…'}{variant.mount && ' · Catalog bore'}</span>
     <button className="icon expand" aria-label={expanded ? 'Exit full screen' : 'Full screen'} onClick={() => setExpanded(!expanded)}>{expanded ? <Shrink/> : <Expand/>}</button>
     {status === 'ready' && <div className="zoom">
       <button className="icon" aria-label="Zoom out" onClick={() => scene.current?.zoom(.8)}><Minus/></button>

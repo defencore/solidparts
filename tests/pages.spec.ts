@@ -38,6 +38,9 @@ test('Pages opens the same editable file that the user downloads', async ({page,
     ['flanged-ball-bearing','flanged-ball-bearing/model.sc',['FlangeDiameter','FlangeThickness']],
     ['flanged-linear-bearing','flanged-linear-bearing/model.sc',['BoltCircle','CounterboreDepth']],
     ['two-bolt-flange-bearing','two-bolt-flange-bearing/model.sc',['FlangeLength','BoltSpacing']],
+    ['d-shaft','d-shaft/model.sc',['Diameter','Length','FlatDepth']],
+    ['spur-gear-pair&mount=output-keyed-10','spur-gear-pair/mounts/m1-5-z20-z40/output-keyed-10.sc',['OutputBore','ShaftKeyWidth','ShaftKeyDepth']],
+    ['planetary-gear-set&mount=sun-d-6','planetary-gear-set/mounts/m1-s18-p18-r54/sun-d-6.sc',['SunBore','ShaftFlatDepth']],
     ['planetary-gear-set','planetary-gear-set/model.sc',['Module','Ratio','PlanetBore','SunBore','FaceWidth','3.2:1']]
   ] as const) {
     await page.goto(host + '#part=' + slug)

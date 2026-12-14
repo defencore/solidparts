@@ -1,8 +1,10 @@
 name: Shaft hardware
-description: Keyed shafts, machine keys, collars and couplings for transmitting torque and locating hubs.
+description: Round, D-flat and keyed shafts, machine keys, collars and couplings. Choose a shaft profile, diameter and length to match your hub.
 items:
+  - round-shaft/item.yml
+  - d-shaft/item.yml
+  - keyed-shaft/item.yml
   - shaft-collar/item.yml
   - rigid-coupling/item.yml
-  - keyed-shaft/item.yml
   - rounded-key/item.yml
   - woodruff-key/item.yml

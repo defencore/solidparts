@@ -1,6 +1,8 @@
 import { catalogOrigin } from '../tools/site.mjs'
 import { test, expect, type Page } from '@playwright/test'
 
+const repository = 'https://github.com/defencore/solidparts'
+
 async function editorUrl(page: Page, path: string) {
   const link = page.getByRole('link',{name:'Open in SolidCraft',exact:true})
   const location = new URL(page.url())
@@ -130,6 +132,18 @@ test('mobile navigation and detail view', async ({page}, testInfo) => {
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
 })
 
+test('the GitHub icon links to this project and fits alongside saved parts on small screens', async ({page}) => {
+  await page.setViewportSize({width:320,height:650})
+  await page.goto('./#part=socket-head-cap')
+  await page.getByRole('button',{name:'Save Socket head cap screw'}).click()
+  const link = page.getByRole('banner').getByRole('link',{name:'SolidParts on GitHub'})
+  await expect(link.locator('svg')).toBeVisible()
+  await expect(link).toHaveAttribute('href',repository)
+  await expect(link).toHaveAttribute('target','_blank')
+  await expect(link).toHaveAttribute('rel',/noopener/)
+  await expect(page.getByRole('button',{name:'Use dark theme'})).toBeInViewport({ratio:1})
+})
+
 test('bearing thumbnails preserve the shaft size and select the matching model and tool', async ({page}) => {
   await page.setViewportSize({width:375,height:812})
   await page.goto('./#group=motion%2Fbearings')
@@ -180,7 +194,7 @@ test('navigate seal subgroups, search within a subgroup and change the selected 
   const nav = page.getByRole('navigation',{name:'Library navigation'})
   await nav.getByRole('link',{name:'Sealing', exact:true}).click()
   await expect(page.locator('.part')).toHaveCount(3)
-  await expect(page.locator('a[href^="http"]')).toHaveCount(0)
+  await expect(page.locator('a[href^="http"]')).toHaveAttribute('href',repository)
   await page.waitForLoadState('networkidle')
   if (!process.env.CI) await page.screenshot({path:testInfo.outputPath('sealing.png')})
   await page.locator('main').getByRole('link',{name:'Static seals'}).click()
@@ -201,7 +215,7 @@ test('navigate seal subgroups, search within a subgroup and change the selected 
   await expect(download).toHaveAttribute('href','data/rotary-shaft-seal/model.sc')
   await expect(page.locator('.model-label')).toHaveText('3D view',{timeout:15000})
   await editorUrl(page,'data/rotary-shaft-seal/model.sc')
-  await expect(page.locator('a[href^="http"]:not(.downloads a)')).toHaveCount(0)
+  await expect(page.locator('a[href^="http"]:not(.downloads a)')).toHaveAttribute('href',repository)
   if (!process.env.CI) await page.screenshot({path:testInfo.outputPath('seal.png')})
   await page.setViewportSize({width:360,height:800})
   if (!process.env.CI) await page.screenshot({path:testInfo.outputPath('seal-mobile.png'),fullPage:true})
@@ -210,7 +224,7 @@ test('navigate seal subgroups, search within a subgroup and change the selected 
   await page.getByRole('button',{name:'Open menu'}).click()
   await page.getByRole('link',{name:'Library guide'}).click()
   await expect(page.locator('h1')).toHaveText('Library guide')
-  await expect(page.locator('a[href^="http"]')).toHaveCount(0)
+  await expect(page.locator('a[href^="http"]')).toHaveAttribute('href',repository)
 })
 
 test('gear configurations change the native download and preserve earlier bookmarks', async ({page}, info) => {

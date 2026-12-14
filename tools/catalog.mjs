@@ -6,6 +6,7 @@ import { pathToFileURL } from 'node:url'
 import { parse } from 'yaml'
 import { unzipSync } from 'fflate'
 import { hash, inParallel, mesh, pruneGeometry, thumbnail } from './meshes.mjs'
+import { addMountJobs } from './shaft-mounts.mjs'
 
 const id = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 // Production writes directly into the site instead of staging a second copy for Vite.
@@ -174,6 +175,7 @@ export async function collect(root = 'catalog') {
   const featured = index.featured || []
   for (const key of [...rank.keys(), ...featured]) ensure(items.some(item => item.id === key), key, 'Missing curated item')
   items.sort((a, b) => (rank.get(a.id) ?? Infinity) - (rank.get(b.id) ?? Infinity))
+  addMountJobs(items, output, jobs, root)
   return { catalog: { groups, items, featured }, jobs }
 }
 
@@ -187,6 +189,7 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) 
     for (const item of catalog.items) for (const v of item.variants) {
       const live = byPath.get(v.model)
       v.published = live?.preview === v.preview && live?.kitModel === v.kitModel
+      if (v.shafts) v.mountsPublished = v.published && JSON.stringify(v.shafts) === JSON.stringify(live.shafts)
     }
   } catch (error) { if (error.code !== 'ENOENT') throw error }
   await rm(output, { recursive: true, force: true })

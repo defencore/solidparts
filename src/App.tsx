@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { BookOpen, Bookmark, ChevronDown, ChevronRight, Clock3, LayoutGrid, Menu, Moon, Search, Sun, X } from 'lucide-react'
-import { createIndex, getItem, href, inGroup, ref, resolve, route, search } from './model'
+import { BookOpen, Bookmark, ChevronDown, ChevronRight, Clock3, Github, LayoutGrid, Menu, Moon, Search, Sun, X } from 'lucide-react'
+import { createIndex, getItem, href, inGroup, mountedVariant, ref, resolve, route, search } from './model'
 import type { Catalog, Params, Result } from './model'
 import Browse from './Browse'
 import Details from './Details'
@@ -73,6 +73,9 @@ function Guide() {
     <h2>Configure gears and drives</h2>
     <p>Start with <a href="#group=motion%2Fgears">an individual gear</a> or <a href="#group=motion%2Fgear-drives">a gear drive</a>. Choose a module and tooth count or ratio. On internal and planetary drives, changing the ratio selects the matching tooth count. For a <a href="#part=planetary-gear-set">planetary stage</a>, use the Config Table in SolidCraft to switch ratios. You can then adjust the module, face width and bores in Parameters.</p>
     <p>For <a href="#group=motion%2Fbelt-drives">belt drives</a>, select the pulley diameter or belt pitch, ratio and width. For <a href="#group=motion%2Fchain-drives">chain drives</a>, choose a pitch and link count. Shaft spacing follows the pitch and loop length. Changing the drive type keeps the selected ratio when a matching configuration exists.</p>
+    <h2>Match a shaft to a hub</h2>
+    <p>Set the gear or drive size first. Under <b>Shaft mounting</b>, choose the shaft position, diameter and profile. A round bore accepts plain stock. A D-flat bears against the flat on the shaft. A keyed hub needs a parallel key. Use <b>Matching shaft</b> to select the length of the separate <a href="#group=motion%2Fshaft-hardware">shaft</a>.</p>
+    <p>The cross section and the .sc file show the selected fit. The animated preview shows the catalog geometry. Each selection changes one shaft position. Changing the base model or choosing <b>Catalog bore</b> restores its original holes.</p>
     <p>On a drive, drag the angle slider or press Play to inspect the motion at a slow preview speed. Enter the input speed to calculate the ideal output speed. For a rack the result is linear speed. These controls leave the downloaded file in its starting position.</p>
     <h2>Fit screws in a printed part</h2>
     <p>Choose a <a href="#group=fastening%2Fself-tapping">self-tapping screw for plastic</a> by its outside diameter and length under the head. Print the matching <a href="#part=pilot-test-strip">test strip</a> in the same material and orientation as your part. The clipped corner marks the smallest hole. Start at the opposite end. Check for cracking and sufficient grip, and keep the tip clear of the floor.</p>
@@ -107,7 +110,9 @@ export default function App({data}: {data: Catalog}) {
   const index = useMemo(() => createIndex(data), [data])
   const item = getItem(data.items, params.part)
   const design = useDesign(item,params.size)
-  const variant = item && (design.variant || item.variants.find(v => v.id === params.size) || item.variants[0])
+  const variant = useMemo(() => item && (design.variant || mountedVariant(
+    item.variants.find(v => v.id === params.size) || item.variants[0], params.mode === 'custom' ? '' : params.mount
+  )), [item,design.variant,params.size,params.mode,params.mount])
   const kit = !!variant?.kitModel && params.kit === 'yes'
   const selected = item?.group || params.view || params.group || ''
   const collection = params.view === 'saved' ? saved : params.view === 'recent' ? recent : null
@@ -181,6 +186,10 @@ export default function App({data}: {data: Catalog}) {
           <Bookmark/><span>Saved</span>{saved.length > 0 && <small>{saved.length}</small>}
         </a>
         <span className="divider"/>
+        <a className="icon" href="https://github.com/defencore/solidparts" target="_blank" rel="noopener noreferrer"
+          aria-label="SolidParts on GitHub" title="SolidParts on GitHub">
+          <Github aria-hidden="true"/>
+        </a>
         <button className="icon" aria-label={dark ? 'Use light theme' : 'Use dark theme'} title="Switch theme" onClick={() => setDark(!dark)}>
           {dark ? <Sun/> : <Moon/>}
         </button>

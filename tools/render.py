@@ -97,6 +97,8 @@ ANGLES = {
     "timing-pulley": (24, 32, -29),
     "rigid-coupling": (39, 30, 36),
     "shaft-collar": (46, 37, 0),
+    "round-shaft": (20, 20, -18),
+    "d-shaft": (20, 20, -18),
     "flanged-bushing": (30, 35, 22),
     "pivot-pin": (27, 30, -48),
     "pivot-rotor": (-44, 45, 0),

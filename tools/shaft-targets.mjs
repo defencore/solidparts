@@ -1,0 +1,64 @@
+// In the native files, shaft features are built on local Z. The occurrence
+// transform places the finished component, including its bore, in the assembly.
+const parallel = {InputBore: ['Input pinion'], OutputBore: ['Output wheel']}
+const belt = {InputBore: ['Driver'], OutputBore: ['Driven']}
+const chain = {InputBore: ['Input sprocket'], OutputBore: ['Output sprocket']}
+const bevel = {DriverBore: ['Driver'], DrivenBore: ['Driven']}
+const ports = {
+  'spur-gear': {Bore: ['Pinion']},
+  'helical-gear': {Bore: ['Wheel']},
+  'herringbone-gear': {Bore: ['Wheel']},
+  'bevel-gear': {Bore: ['Bevel gear']},
+  'sector-gear': {Bore: ['Sector']},
+  'timing-pulley': {Bore: ['Pulley']},
+  'spur-gear-pair': parallel,
+  'helical-gear-pair': parallel,
+  'herringbone-gear-pair': parallel,
+  'compound-gear-train': {...parallel, MiddleBore: ['Intermediate wheel', 'Intermediate pinion']},
+  'internal-gear-pair': {Bore: ['Pinion']},
+  'rack-and-pinion': {Bore: ['Pinion']},
+  'worm-gear-drive': {Bore: ['Wheel']},
+  'bevel-gear-pair': bevel,
+  'spiral-bevel-gear-pair': bevel,
+  'hypoid-gear-pair': bevel,
+  'miter-gear-pair': {Bore: ['Driver']},
+  'flat-belt-drive': belt,
+  'timing-belt-drive': belt,
+  'v-belt-drive': belt,
+  'roller-chain-drive': chain,
+  'duplex-chain-drive': chain,
+}
+
+export function shaftTargets(id, doc, port) {
+  if (!doc.params.some(p => p.name === port)) return []
+  const {features} = doc
+  if (id === 'planetary-gear-set' && port === 'SunBore') {
+    // Each ratio activates a different sun. Follow that bore's suppression
+    // rules and insert from the end to keep earlier indices valid.
+    return features.flatMap((f, i) => f.type === 'cylinder' && f.participants?.[0]?.startsWith('Sun gear') ?
+      [{component:f.component, body:f.participants[0], index:i + 1, ruleFeature:f}] : []).reverse()
+  }
+  const bodies = ports[id]?.[port] || []
+  return bodies.map(body => {
+    const source = features.find(f => f.body_names?.includes(body))
+    if (!source) throw new Error(`No shaft body ${body} in ${id}`)
+    const target = {body, component:source.component}
+    if (id === 'timing-pulley') {
+      // The radial locking screw must end at the finished shaft profile.
+      target.index = features.findIndex(f => f.type === 'hole')
+      if (target.index < 0) throw new Error('Missing radial locking screw in ' + id)
+    } else if (ports[id] === bevel || id === 'miter-gear-pair') {
+      // Cut before the first offset/rotation. In a miter pair the move
+      // copies the driver, so a single cut configures both gears.
+      target.index = features.findIndex(f => f.type === 'move' && f.bodies.includes(body))
+      if (target.index < 0) throw new Error(`No axis move for ${body} in ${id}`)
+    }
+    if (port === 'MiddleBore') {
+      // The intermediate wheel is indexed by half a tooth relative to its
+      // pinion. Align both seats to the same flat/key on the shared shaft.
+      const joint = doc.assembly.joints.find(j => j.name === body)
+      if (joint.angle) target.angle = -joint.angle * 180 / Math.PI
+    }
+    return target
+  })
+}

@@ -32,6 +32,15 @@ export default function ParameterGuide({item, variant, edit}: {item:Part, varian
         <>Select <b>Include pilot tool</b> to adjust the hole diameter and depth in the same file.</>}</p>}
     </> : <>
       <p>Adjust <Dimensions names={names}/>. {edit.example && <>This size starts with <code>{edit.example}</code>. Keep the units shown in the field.</>}</p>
+      {variant.mount && <p><b>{variant.mountLabel}</b> is already applied to the selected hub. Change <code>{variant.shafts?.find(s => s.port === variant.mount?.split('-')[0])?.bore}</code> for the shaft diameter.
+        {names.includes('ShaftFlatDepth') && <> <code>ShaftFlatDepth</code> sets the flat depth from the round surface. Match it to the shaft flat.</>}
+        {names.includes('ShaftKeyDepth') && <> Use <code>ShaftKeyWidth</code> and <code>ShaftKeyDepth</code> for the hub slot. The separate shaft has its own groove depth.</>}
+        {rows > 1 && <> Check the bore again after switching table rows.</>}
+      </p>}
+      {item.family === 'shaft' && <p>Set <code>Diameter</code> and <code>Length</code> for the shaft stock.
+        {names.includes('FlatDepth') && <> Match <code>FlatDepth</code> to the hub. This dimension is measured from the original round surface.</>}
+        {names.includes('KeyWidth') && <> <code>KeyWidth</code> is the slot width. <code>KeyDepth</code> measures the cut into the shaft.</>}
+      </p>}
       {item.family === 'bearing' && <p>Start with <code>{variant.options['Bearing number']}</code> in the table. <code>Bore</code> sets the shaft diameter, <code>OuterDiameter</code> the {names.includes('BoltSpacing') ? 'insert' : 'outside'} diameter and <code>Width</code> the full axial size.
         {names.includes('CupWidth') && <> Set <code>CupWidth</code> and <code>ConeWidth</code> for the outer and inner rings separately.</>}
         {names.includes('RingWidth') && <> <code>RingWidth</code> controls the narrower outer ring.</>}

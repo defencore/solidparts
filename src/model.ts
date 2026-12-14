@@ -19,6 +19,11 @@ export interface Variant {
   seatModel?: string
   kitModel?: string
   published?: boolean
+  mountsPublished?: boolean
+  shafts?: {port:string, label:string, field:string, bore:string, nominal:number, diameters:number[],
+    profiles:('round'|'d'|'keyed')[]}[]
+  mount?: string
+  mountLabel?: string
 }
 export interface Group {
   id: string
@@ -59,7 +64,9 @@ export const sizes = (values: string[]) => Array.from(new Set(values))
 export const bearingKeys = ['Bore', 'Outside diameter', 'Width']
 export const bearingEnvelope = (v: Variant) => bearingKeys.map(k => parseFloat(v.specs[k])).join(' × ') + ' mm'
 export const describe = (v: Variant) => v.options['Bearing number'] ?
-  v.options['Bearing number'] + ' · ' + bearingEnvelope(v) : Object.values(v.options).join(' × ')
+  v.options['Bearing number'] + ' · ' + bearingEnvelope(v) :
+  Object.entries(v.options).filter(([k]) => !v.mount || !['Bore','Wheel bore'].includes(k))
+    .map(([,value]) => value).join(' × ') + (v.mountLabel ? ' · ' + v.mountLabel : '')
 export const driveGroups = ['motion/gear-drives', 'motion/belt-drives', 'motion/chain-drives']
 export const isDrive = (item: Part) => item.source === 'Assembly' && driveGroups.includes(item.group)
 
@@ -69,6 +76,32 @@ export function typeChoices(items: Part[], item: Part) {
   if (isDrive(item)) return driveGroups.flatMap(group => items.filter(p => p.group === group && isDrive(p)))
   if (item.group === 'fastening/screws') return items.filter(p => p.group === item.group)
   return items.filter(p => p.group === item.group && p.family === item.family && !isDrive(p))
+}
+
+// Resolve only choices emitted by the static catalog. Never use raw URL
+// fragments as file paths, including when opening a saved configuration.
+export function mountedVariant(variant: Variant, value?: string): Variant {
+  if (!value || !variant.shafts) return variant
+  const [port,type,size] = value.split('-')
+  const seat = variant.shafts.find(s => s.port === port)
+  const profile = seat?.profiles.find(p => p === type)
+  const diameter = seat?.diameters.find(d => String(d) === size)
+  if (!seat || !profile || !diameter || (profile === 'keyed' && diameter < 6) ||
+      [port,type,size].join('-') !== value) return variant
+  const title = {round:'Round',d:'D-flat',keyed:'Keyed'}[profile]
+  const mountLabel = seat.label + ' · ' + title + ' Ø' + size + ' mm'
+  const model = variant.model.split('/').slice(0,2).join('/') + '/mounts/' + variant.id + '/' + value + '.sc'
+  const fit: Values = {...variant.seat, [seat.field]:size + ' mm', 'Bore type':title}
+  for (const key of ['Keyseat width','Keyseat depth','Keyseat direction']) delete fit[key]
+  const specs = {...variant.specs}
+  for (const k of ['Bore','Wheel bore']) if (variant.options[k]) specs[k] = size + ' mm'
+  // Hub wall thickness is fixed on wheels listing an outside hub diameter.
+  for (const group of [fit,specs]) if (group['Hub diameter']) {
+    group['Hub diameter'] = Number((parseFloat(group['Hub diameter']) + diameter - seat.nominal).toFixed(3)) + ' mm'
+  }
+  const extra = profile === 'keyed' ? ['ShaftKeyWidth','ShaftKeyDepth'] : profile === 'd' ? ['ShaftFlatDepth'] : []
+  const edit = variant.edit && {...variant.edit, names:[...variant.edit.names,...extra], example:seat.bore + ' = ' + size + ' mm'}
+  return {...variant, model, mount:value, mountLabel, seat:fit, specs, edit, published:variant.mountsPublished}
 }
 
 // Some assemblies use a tooth count to select their ratio. Both controls
@@ -89,19 +122,20 @@ export function driveSizes(item: Part, variant: Variant, key: string) {
 }
 export const inGroup = (p: Part, group: string) => !group || p.group === group || p.group.startsWith(group + '/')
 // The two-segment form also covers bookmarks saved before kits were tracked.
-export const ref = (p: Part, v: Variant, kit = false) => p.id + '/' + v.id + (kit && v.kitModel ? '/kit' : '')
+export const ref = (p: Part, v: Variant, kit = false) => p.id + '/' + v.id +
+  (v.mount ? '/' + v.mount : kit && v.kitModel ? '/kit' : '')
 export const getItem = (items: Part[], key: string) => items.find(p => p.id === key)
 export function resolve(items: Part[], key: string): Result | undefined {
   const [part, size, extra] = key.split('/')
   const item = getItem(items, part)
   const variant = item?.variants.find(v => v.id === size)
-  if (item && variant) return {item, variant, kit: extra === 'kit' && !!variant.kitModel}
+  if (item && variant) return {item, variant:mountedVariant(variant,extra), kit: extra === 'kit' && !!variant.kitModel}
 }
 export const href = (params: Params) => '#' + new URLSearchParams(
   Object.entries(params).filter(([, value]) => value)
 ).toString()
 export const route = (p: Part, v: Variant = p.variants[0], kit = false) =>
-  ({part: p.id, size: v.id, kit: kit && v.kitModel ? 'yes' : ''})
+  ({part: p.id, size: v.id, kit: kit && v.kitModel ? 'yes' : '', mount:v.mount || ''})
 export function solidcraft(path:string, localEditor=false, base=window.location.href) {
   const url = new URL(path, base)
   if (localEditor && url.origin === new URL(base).origin) {
@@ -199,6 +233,7 @@ export function createIndex({items, groups}: Catalog) {
     const names = groups.filter(g => inGroup(item, g.id)).map(g => g.name)
     const title = normalize([item.name, item.standard, ...item.keywords, item.head, item.id].join(' '))
     const aliases = item.family === 'bearing' ? 'підшипник підшипники підшипників вальниця вальниці' :
+      item.family === 'shaft' ? 'вал вали валів shaft shafts' :
       item.family === 'nut' ? 'гайка гайки гайок шестигранна' :
       item.family === 'washer' ? 'шайба шайби шайб' :
       item.family === 'pin' ? 'штифт штифти штифтів' :

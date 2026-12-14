@@ -256,6 +256,13 @@ body:has(.expanded) { overflow:hidden }
   .tree a small { max-width:62px; line-height:1.4 }
   .tree a svg { display:none }
 }
+@media(max-width:380px) {
+  header { padding-inline:10px; column-gap:4px }
+  .brand { margin-right:0; font-size:20px }
+  .header-actions { gap:1px; padding-left:0 }
+  .saved-link { position:relative; width:36px; justify-content:center }
+  .saved-link small { position:absolute; top:-6px; left:16px; padding:2px 4px; font-size:10px }
+}
 @media(max-width:360px) {
   :root { --gutter:12px }
   .part-copy { padding:12px 9px }
