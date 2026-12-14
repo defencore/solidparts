@@ -8,7 +8,8 @@ import { unzipSync } from 'fflate'
 import { hash, inParallel, mesh, pruneGeometry, thumbnail } from './meshes.mjs'
 
 const id = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
-const output = resolve('public/data')
+// Production writes directly into the site instead of staging a second copy for Vite.
+const output = resolve(process.argv.includes('--dist') ? 'dist/data' : 'public/data')
 const ensure = (condition, file, message) => assert(condition, file + ': ' + message)
 
 async function inside(dir, child) {

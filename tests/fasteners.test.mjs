@@ -58,6 +58,7 @@ test('ISO designations and Ukrainian names select the requested fastener and siz
 test('ISO nuts and pocket tools open with matching nominal sizes and clearances', async () => {
   for (const [standard, id, sizes] of [
     ['ISO 4033', 'high-hex-nut', [5, 6, 8, 10, 12]],
+    ['ISO 4034', 'grade-c-hex-nut', [5, 6, 8, 10, 12, 14, 16, 18, 20]],
     ['ISO 4036', 'unchamfered-hex-nut', [3, 4, 5, 6, 8, 10]],
     ['ISO 7040', 'nylon-lock-nut', [3, 4, 5, 6, 8, 10, 12]],
     ['ISO 10511', 'thin-nylon-lock-nut', [3, 4, 5, 6, 8, 10, 12]]
@@ -152,6 +153,7 @@ const isoSeries = {
   'flat-point-set-screw':'4026', 'cone-point-set-screw':'4027', 'dog-point-set-screw':'4028', 'cup-point-set-screw':'4029',
   'chamfered-washer':'7090', 'grade-c-washer':'7091', 'small-washer':'7092', 'extra-large-washer':'7094',
   'hardened-dowel-pin':'8734', 'heavy-spring-pin':'8752', 'clevis-pin':'2341',
+  'grade-c-hex-nut':'4034', 'large-grade-c-washer':'7093-2', 'headless-clevis-pin':'2340',
 }
 
 test('ISO standard and size select the exact file and editable configuration for every new preset', async () => {
@@ -202,6 +204,11 @@ test('ISO standard and size select the exact file and editable configuration for
           assert.equal(p.HoleDiameter,v.seat['Split pin hole'])
           checkSize(parseFloat(p.Length)-parseFloat(p.EndDistance),v.seat['Hole center from head'],v.model)
         }
+        if (id === 'headless-clevis-pin') {
+          assert.equal(p.HoleDiameter,v.seat['Split pin hole'])
+          assert.equal(p.EndDistance,v.seat['Hole center from end'])
+          checkSize(parseFloat(p.Length)-2*parseFloat(p.EndDistance),v.seat['Hole center spacing'],v.model)
+        }
       }
     }
   }
@@ -212,6 +219,9 @@ test('ISO filters and Ukrainian queries select matching fastener dimensions', ()
     [{q:'болт ISO4014 М16х80'},'hex-bolt','m16-80'],
     [{q:'ISO 7047 PH3 М6×20'},'cross-raised-countersunk','m6-20'],
     [{q:'шайба ISO 7092 М12'},'small-washer','m12'],
+    [{q:'шайба ISO 7093-2 М3,5'},'large-grade-c-washer','m3p5'],
+    [{q:'гайка ISO4034 М18'},'grade-c-hex-nut','m18'],
+    [{q:'палець без головки ISO 2340 Ø6 × 20 мм'},'headless-clevis-pin','d6-20'],
     [{q:'штифт ISO 8752 6×20'},'heavy-spring-pin','d6-20'],
     [{q:'установчий гвинт ISO 4028 М6х12'},'dog-point-set-screw','m6-12'],
     [{standard:'ISO 7379',diameter:'8 mm',length:'20 mm'},'shoulder-screw','m6-20'],
@@ -222,4 +232,22 @@ test('ISO filters and Ukrainian queries select matching fastener dimensions', ()
   }
   assert.deepEqual(search(index,{q:'ISO 4014 M6×12'}),[])
   assert.deepEqual(search(index,{q:'ISO 4028 M6×100'}),[])
+})
+
+test('explicit fastener dimensions exclude false matches from specifications or standard suffixes', () => {
+  for (const q of ['ISO 7379 M6×8', 'ISO 2341 6x10', 'ISO 2341 Ø6 мм х 22 мм',
+    'ISO 7046-1 М6х1', 'ISO 7093-2 M6×2', 'ISO 4034 M6x6']) {
+    assert.deepEqual(search(index, {q}), [], q)
+  }
+  for (const q of ['ISO 7379 M6x20', 'ISO 7379 Ø8 × 20', 'ISO 7379 М6х20 мм']) {
+    assert.equal(search(index, {q})[0]?.variant.id, 'm6-20', q)
+  }
+})
+
+test('ISO 7093 subseries remain distinct from washer dimensions', () => {
+  const ids = q => search(index, {q}).map(hit => hit.item.id).sort()
+  assert.deepEqual(ids('ISO 7093'), ['large-grade-c-washer', 'large-washer'])
+  assert.deepEqual(ids('ISO 7093-1'), ['large-washer'])
+  assert.deepEqual(ids('ISO7093‑2 M8'), ['large-grade-c-washer'])
+  assert.deepEqual(ids('ISO 7093-3'), [])
 })

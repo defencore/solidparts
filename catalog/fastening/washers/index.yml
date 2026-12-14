@@ -6,6 +6,7 @@ items:
   - grade-c-washer/item.yml
   - small-washer/item.yml
   - large-washer/item.yml
+  - large-grade-c-washer/item.yml
   - extra-large-washer/item.yml
   - spring-washer/item.yml
   - shoulder-washer/item.yml

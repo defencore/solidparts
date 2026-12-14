@@ -25,7 +25,7 @@ npm ci
 npm run dev
 ```
 
-Both `npm run dev` and `npm run build` rebuild `public/data/` from [catalog/index.yml](catalog/index.yml). The first run exports meshes with SolidCraft. Set `MESH_WORKERS=1` for serial exports when temporary space is limited. Later runs reuse matching files in `.cache/geometry/`. Successful catalog builds remove obsolete preview hashes. Temporary OBJ and MTL exports are discarded even when conversion fails. After editing catalog files, run `npm run catalog` and reload the page.
+`npm run dev` prepares `public/data/` from [catalog/index.yml](catalog/index.yml). After editing catalog files, run `npm run catalog` and reload the development page. For deployment, `npm run build` writes the catalog directly to `dist/data/` so a clean build needs only one copy of the site. The first run exports meshes with SolidCraft. Set `MESH_WORKERS=1` for serial exports when temporary space is limited. Later runs reuse matching files in `.cache/geometry/`. Successful catalog builds remove obsolete preview hashes. Temporary OBJ and MTL exports are discarded even when conversion fails.
 
 ### Local model generation
 
@@ -173,9 +173,9 @@ Use the slider for a specific input angle or Play for a slow sweep. The independ
 | Partially threaded bolts ISO 4014 | `hex_bolts.py` |
 | Shoulder screws ISO 7379 | `shoulder_screws.py` |
 | Set screws ISO 4026, 4027, 4028 and 4029 | `set_screws.py` |
-| Washers ISO 7090, 7091, 7092 and 7094 | `iso_washers.py` |
-| Pins ISO 2341 type B, 8734 and 8752 | `iso_pins.py` |
-| Additional ISO nuts | `iso_nuts.py` |
+| Washers ISO 7090, 7091, 7092, 7093-2 and 7094 | `iso_washers.py` |
+| Type B clevis pins ISO 2340 and 2341, dowel pins ISO 8734 and spring pins ISO 8752 | `iso_pins.py` |
+| Nuts ISO 4033, 4034, 4036, 7040 and 10511 | `iso_nuts.py` |
 | Printed-part fasteners and pilot strips | `plastic_screws.py` and `pilot_test_strip.py` |
 
 Run `python3 tools/cad/check_threads.py` to verify full and partial threads in metric and self-tapping screw kits using the native CAD kernel.

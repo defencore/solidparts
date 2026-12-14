@@ -12,12 +12,14 @@ from motion import run
 
 ROOT = CATALOG / 'pins'
 DOWEL, SPRING, CLEVIS = 'hardened-dowel-pin', 'heavy-spring-pin', 'clevis-pin'
+HEADLESS = 'headless-clevis-pin'
 FAMILIES = {
     DOWEL: ('Hardened dowel pin', 'ISO 8734', 'Hardened steel', '#9caac0'),
     SPRING: ('Heavy-duty slotted spring pin', 'ISO 8752', 'Spring steel', '#606e80'),
     CLEVIS: ('Headed clevis pin', 'ISO 2341', 'Steel', '#b7c2d0'),
+    HEADLESS: ('Headless clevis pin', 'ISO 2340', 'Steel', '#b7c2d0'),
 }
-# Millimetres. All families open at 6 × 20. The clevis pin length excludes the head.
+# Millimetres. All families open at 6 × 20. The headed clevis pin length excludes the head.
 LENGTHS = {6: (20, 16, 24, 30, 40), 2: (8, 12, 16), 3: (10, 16, 20), 4: (12, 16, 20),
            5: (16, 20, 30), 8: (20, 30, 40), 10: (24, 30, 40), 12: (30, 40, 50), 16: (40, 50, 60)}
 # ISO 8734 type A, plain ends. Axial length c of each 15-degree lead.
@@ -26,6 +28,7 @@ LEADS = {2: .35, 3: .5, 4: .63, 5: .8, 6: 1.2, 8: 1.6, 10: 2, 12: 2.5}
 SLEEVES = {2: (.4, .45), 3: (.6, .6), 4: (.8, .75), 5: (1, 1),
            6: (1.2, 1.3), 8: (1.5, 1.8), 10: (2, 2.2), 12: (2.5, 2.2)}
 # ISO 2341 type B. dk, k, d1, le (min), c (max), e.
+# ISO 2340 type B shares d1, le and c for the diameters below.
 HEADS = {3: (5, 1, .8, 1.6, 1, .5), 4: (6, 1, 1, 2.2, 1, .5),
          5: (8, 1.6, 1.2, 2.9, 2, 1), 6: (10, 2, 1.6, 3.2, 2, 1),
          8: (14, 3, 2, 3.5, 2, 1), 10: (18, 4, 3.2, 4.5, 2, 1),
@@ -47,7 +50,7 @@ COMMENTS = {
 
 
 def configurations(kind, tool):
-    supported = {DOWEL: LEADS, SPRING: SLEEVES, CLEVIS: HEADS}[kind]
+    supported = {DOWEL: LEADS, SPRING: SLEEVES, CLEVIS: HEADS, HEADLESS: HEADS}[kind]
     for d, lengths in LENGTHS.items():
         if d not in supported:
             continue
@@ -63,19 +66,33 @@ def configurations(kind, tool):
                 values.update(Wall=wall, Slot=wall/4, Lead=lead)
             else:
                 head, height, hole, end, lead, chamfer = HEADS[d]
-                values.update(HeadDiameter=head, HeadHeight=height, HoleDiameter=hole,
-                              EndDistance=end, Lead=lead, HeadChamfer=chamfer)
+                if kind == CLEVIS:
+                    values.update(HeadDiameter=head, HeadHeight=height)
+                values.update(HoleDiameter=hole, EndDistance=end, Lead=lead)
+                if kind == CLEVIS:
+                    values['HeadChamfer'] = chamfer
             yield f'Ø{d} × {length}', values
+
+
+def split_pin_hole(name, position):
+    return command('solid.cylinder', name=name, diameter='HoleDiameter', axis='X',
+                   base=['-Diameter', 0, position], height='2 * Diameter', operation='cut')
 
 
 def geometry(kind, name):
     radius = 'Diameter/2'
-    if kind == DOWEL:
-        end = 'Diameter/2 - Lead*tan(15 deg)'
-        return [
-            *profile('Dowel section', [[0, 0], [end, 0], [radius, '-Lead'],
-                                       [radius, 'Lead-Length'], [end, '-Length'], [0, '-Length']]),
+    if kind in (DOWEL, HEADLESS):
+        angle = 15 if kind == DOWEL else 30
+        end = f'Diameter/2 - Lead*tan({angle} deg)'
+        section = 'Dowel section' if kind == DOWEL else 'Clevis pin section'
+        steps = [
+            *profile(section, [[0, 0], [end, 0], [radius, '-Lead'],
+                               [radius, 'Lead-Length'], [end, '-Length'], [0, '-Length']]),
             command('solid.revolve', name='Cylindrical land and two leads', axis='Z', body_name=name)]
+        if kind == HEADLESS:
+            steps += [split_pin_hole('First split pin hole', 'EndDistance'),
+                      split_pin_hole('Second split pin hole', 'Length - EndDistance')]
+        return steps
     if kind == SPRING:
         bore, end = 'Diameter/2 - Wall', 'Diameter/2 - Wall/2'
         return [
@@ -91,8 +108,7 @@ def geometry(kind, name):
             [radius, 0], [radius, 'Lead-Length'],
             ['Diameter/2 - Lead*tan(30 deg)', '-Length'], [0, '-Length']]),
         command('solid.revolve', name='Integral head and shank', axis='Z', body_name=name),
-        command('solid.cylinder', name='Split pin hole', diameter='HoleDiameter', axis='X',
-                base=['-Diameter', 0, 'Length - EndDistance'], height='2 * Diameter', operation='cut')]
+        split_pin_hole('Split pin hole', 'Length - EndDistance')]
 
 
 def template(temp, kind, tool, rows):
@@ -101,6 +117,9 @@ def template(temp, kind, tool, rows):
     comments = COMMENTS.copy()
     if kind == CLEVIS:
         comments['Length'] = 'Length under the head. The cross hole stays EndDistance from the tip.'
+    if kind == HEADLESS:
+        comments['EndDistance'] = 'Each end face to the nearest hole center. Spacing is Length - 2 * EndDistance.'
+        comments['HoleDiameter'] = 'Common diameter of both transverse split pin holes.'
     if tool:
         values = dict(**values, Allowance=0, ThroughDepth=THROUGH)
         comments['Diameter'] = 'Nominal pin diameter. The cutter adds Allowance once.'
@@ -186,10 +205,15 @@ def verify(path, rows, index, tool):
 
 def check_holes(report, dims):
     if 'EndDistance' in dims:
-        hole, = report['holes']
-        assert hole['through'] and abs(hole['axis'][0]) == 1
-        assert abs(hole['diameter'] - dims['HoleDiameter']) < .001
-        assert abs(hole['center'][2] - (dims['Length'] - dims['EndDistance'])) < .001
+        positions = [dims['Length'] - dims['EndDistance']]
+        if 'HeadDiameter' not in dims:
+            positions.insert(0, dims['EndDistance'])
+            assert positions[1] - positions[0] > dims['HoleDiameter']
+        holes = sorted(report['holes'], key=lambda hole: hole['center'][2])
+        for hole, z in zip(holes, positions, strict=True):
+            assert hole['through'] and abs(hole['axis'][0]) == 1
+            assert abs(hole['diameter'] - dims['HoleDiameter']) < .001
+            assert abs(hole['center'][2] - z) < .001
     elif 'Wall' in dims:
         bore, = report['holes']
         assert abs(bore['diameter'] - (dims['Diameter'] - 2 * dims['Wall'])) < .001
@@ -207,6 +231,11 @@ def record(kind, dims):
     elif kind == SPRING:
         specs.update({'Wall thickness': mm(dims['Wall']), 'Modeled slot': mm(dims['Slot'])})
         seat.update({'Hole tolerance': 'H12', 'Installed bore': mm(d - 2*dims['Wall'])})
+    elif kind == HEADLESS:
+        specs.update({'Type': 'B', 'Pin tolerance': 'h11', 'End angle': '30°', 'Cross holes': '2'})
+        seat.update({'Split pin hole': mm(dims['HoleDiameter']), 'Hole tolerance': 'H13',
+                     'Hole center from end': mm(dims['EndDistance']),
+                     'Hole center spacing': mm(length - 2*dims['EndDistance'])})
     else:
         specs.update({'Type': 'B', 'Pin tolerance': 'h11', 'Head diameter': mm(dims['HeadDiameter']),
                       'Head height': mm(dims['HeadHeight']), 'Overall length': mm(length + dims['HeadHeight'])})

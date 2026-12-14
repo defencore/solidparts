@@ -1,4 +1,4 @@
-"""Generate editable normal, small and extra-large ISO washer models and catalog sizes."""
+"""Generate editable ISO washer models and catalog sizes."""
 import json
 from math import dist, isclose, pi
 from pathlib import Path
@@ -11,6 +11,7 @@ from motion import run
 
 ROOT = CATALOG / 'washers'
 CHAMFER, NORMAL, SMALL, EXTRA = 'chamfered-washer', 'grade-c-washer', 'small-washer', 'extra-large-washer'
+LARGE = 'large-grade-c-washer'
 # Nominal screw size -> bore, outside diameter and thickness (millimeters).
 FAMILIES = {
     CHAMFER: ('Chamfered washer', 'ISO 7090', 'Normal', 'A', {
@@ -26,6 +27,12 @@ FAMILIES = {
         6: (6.4, 11, 1.6), 3: (3.2, 6, .5), 4: (4.3, 8, .5), 5: (5.3, 9, 1),
         8: (8.4, 15, 1.6), 10: (10.5, 18, 1.6), 12: (13, 20, 2), 14: (15, 24, 2.5),
         16: (17, 28, 2.5), 18: (19, 30, 2.5), 20: (21, 34, 3),
+    }),
+    LARGE: ('Large grade C washer', 'ISO 7093-2', 'Large', 'C', {
+        6: (6.6, 18, 1.6), 3: (3.4, 9, .8), 3.5: (3.9, 11, .8), 4: (4.5, 12, 1), 5: (5.5, 15, 1),
+        8: (9, 24, 2), 10: (11, 30, 2.5), 12: (13.5, 37, 3), 14: (15.5, 44, 3), 16: (17.5, 50, 3),
+        18: (20, 56, 4), 20: (22, 60, 4), 22: (24, 66, 5), 24: (26, 72, 5), 27: (30, 85, 6),
+        30: (33, 92, 6), 33: (36, 105, 6), 36: (39, 110, 8),
     }),
     EXTRA: ('Extra-large washer', 'ISO 7094', 'Extra large', 'C', {
         6: (6.6, 22, 2), 5: (5.5, 18, 2), 8: (9, 28, 3), 10: (11, 34, 3),
@@ -119,7 +126,8 @@ def generate(kind):
     with TemporaryDirectory() as tmp:
         base = template(Path(tmp), kind)
         for d, (bore, outer, height) in sizes.items():
-            path = folder / ('model.sc' if d == 6 else f'variants/m{d}.sc')
+            size_id = f'm{d}'.replace('.', 'p')
+            path = folder / ('model.sc' if d == 6 else f'variants/{size_id}.sc')
             write_size(base, path, d)
             verify(path, kind, d)
             specs = {'Bore': mm(bore), 'Outside diameter': mm(outer), 'Thickness': mm(height),
@@ -127,7 +135,7 @@ def generate(kind):
             if kind == CHAMFER:
                 specs['Outer chamfer'] = mm(dimensions(kind, d)['Chamfer']) + ' × 45°'
             seat = {'Screw size': f'M{d}', 'Radial clearance': mm((bore-d)/2), 'Stack height': mm(height)}
-            lines.extend([f'  - id: m{d}', f'    options: {{Screw size: M{d}}}',
+            lines.extend([f'  - id: {size_id}', f'    options: {{Screw size: M{d}}}',
                           '    specs: ' + json.dumps(specs, ensure_ascii=False),
                           '    seat: ' + json.dumps(seat)])
     item.write_text('\n'.join(lines) + '\n')

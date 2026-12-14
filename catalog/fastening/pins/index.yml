@@ -1,8 +1,9 @@
 name: Pins
-description: Plain and hardened dowels, slotted spring pins and headed clevis pins for alignment and pivot joints.
+description: Plain and hardened dowels, slotted spring pins and clevis pins with or without heads for alignment and pivot joints.
 items:
   - dowel-pin/item.yml
   - hardened-dowel-pin/item.yml
   - slotted-spring-pin/item.yml
   - heavy-spring-pin/item.yml
   - clevis-pin/item.yml
+  - headless-clevis-pin/item.yml

@@ -34,7 +34,12 @@ export default function ParameterGuide({item, variant, edit}: {item:Part, varian
       <p>Adjust <Dimensions names={names}/>. {edit.example && <>This size starts with <code>{edit.example}</code>. Keep the units shown in the field.</>}</p>
       {item.family === 'shoulder-screw' && <p>Use <code>ShoulderLength</code> for the distance from the head to the stop, and <code>ShoulderDiameter</code> for the pivot diameter. <code>ThreadLength</code> sets the reduced end including its relief. The shoulder stays smooth.</p>}
       {item.family === 'washer' && names.includes('Outer') && <p>Set <code>Bore</code> to the clearance diameter and <code>Outer</code> to the contact envelope. <code>Height</code> is the washer thickness.{names.includes('Chamfer') && <> <code>Chamfer</code> changes the bevel on the outer rim.</>}</p>}
-      {item.family === 'pin' && <p>Set <code>Diameter</code> to the locating diameter. <code>{names.includes('Length') ? 'Length' : 'Height'}</code> sets the {item.id === 'clevis-pin' ? 'length below the head' : 'end-to-end length'}.{names.includes('EndDistance') && <> <code>EndDistance</code> measures from the tip to the center of the cross hole.</>}{names.includes('Slot') && <> <code>Slot</code> sets the installed split width. Check the actual fit separately.</>}</p>}
+      {item.family === 'pin' && <p>
+        Set <code>Diameter</code> to the locating diameter. <code>{names.includes('Length') ? 'Length' : 'Height'}</code> sets the {item.id === 'clevis-pin' ? 'length below the head' : 'end-to-end length'}.
+        {item.id === 'headless-clevis-pin' && <> <code>HoleDiameter</code> changes both holes. <code>EndDistance</code> measures from each end to the nearest hole center. The center spacing is <code>Length - 2 * EndDistance</code>.</>}
+        {item.id === 'clevis-pin' && <> <code>HoleDiameter</code> sets the split pin hole size. <code>EndDistance</code> measures from the tip to the center of the cross hole.</>}
+        {names.includes('Slot') && <> <code>Slot</code> sets the installed split width. Check the actual fit separately.</>}
+      </p>}
       {item.family === 'nut' && <p>Choose the matching thread size first. <code>Width</code> sets the distance across the flats and <code>Height</code> sets the overall height.{names.includes('HexHeight') && <> <code>HexHeight</code> sets the height of the wrench flats.</>}</p>}
       {item.id === 'pilot-test-strip' && <p>Set <code>Nominal</code> to the screw diameter. <code>HoleOffset</code> adds the same amount to all three diameters. Adjust <code>Depth</code> and <code>Floor</code>, then export a new STL for your print.</p>}
       {drive && <p>

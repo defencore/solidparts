@@ -17,12 +17,15 @@ from motion import run
 ROOT = CATALOG / 'nuts'
 # Coarse pitch, nominal wrench flats and ISO 273 medium clearance in mm.
 SIZES = {3: (.5, 5.5, 3.4), 4: (.7, 7, 4.5), 5: (.8, 8, 5.5), 6: (1, 10, 6.6),
-         8: (1.25, 13, 9), 10: (1.5, 16, 11), 12: (1.75, 18, 13.5)}
+         8: (1.25, 13, 9), 10: (1.5, 16, 11), 12: (1.75, 18, 13.5), 14: (2, 21, 15.5),
+         16: (2, 24, 17.5), 18: (2.5, 27, 20), 20: (2.5, 30, 22)}
 # Plain nuts use maximum height. Insert nuts use h(max) and m(min) for the steel thread.
-HIGH, FLAT = 'high-hex-nut', 'unchamfered-hex-nut'
+HIGH, GRADE_C, FLAT = 'high-hex-nut', 'grade-c-hex-nut', 'unchamfered-hex-nut'
 REGULAR, THIN = 'nylon-lock-nut', 'thin-nylon-lock-nut'
 FAMILIES = {
     HIGH: ('High hex nut', 'ISO 4033', {6: 5.7, 5: 5.1, 8: 7.5, 10: 9.3, 12: 12}),
+    GRADE_C: ('Grade C hex nut', 'ISO 4034', {
+        6: 6.4, 5: 5.6, 8: 7.9, 10: 9.5, 12: 12.2, 14: 13.9, 16: 15.9, 18: 16.9, 20: 19}),
     FLAT: ('Unchamfered thin hex nut', 'ISO 4036', {6: 3.2, 3: 1.8, 4: 2.2, 5: 2.7, 8: 4, 10: 5}),
     REGULAR: ('Nylon insert lock nut', 'ISO 7040', {
         6: (8, 4.9), 3: (4.8, 2.45), 4: (6.5, 3.3), 5: (6.95, 4.4),

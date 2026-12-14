@@ -1,7 +1,8 @@
 name: Nuts
-description: Regular, high, thin and flanged hex nuts, plus nylon insert lock nuts and captive pocket tools.
+description: Regular hex nuts including product grade C, high, thin and flanged nuts, nylon insert lock nuts and captive pocket tools.
 items:
   - hex-nut/item.yml
+  - grade-c-hex-nut/item.yml
   - high-hex-nut/item.yml
   - thin-hex-nut/item.yml
   - unchamfered-hex-nut/item.yml

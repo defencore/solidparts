@@ -144,12 +144,29 @@ export const filterValue = (p: Part, v: Variant, key: string) => {
   return v.specs.Material
 }
 
-const normalize = (s: string) => s.normalize('NFC').toLowerCase().replace(/['’ʼ]/g, '')
+const foldUnits = (s: string) => s.normalize('NFC').toLowerCase().replace(/['’ʼ]/g, '')
   .replace(/\bv[\s-]+belt/g, 'vbelt')
   .replace(/(?<!\p{L})[мm]\s*(?=\d)/gu, 'm').replace(/ø\s*(?=\d)/g, '')
   .replace(/(\d),(?=\d)/g, '$1.').replace(/(iso|din)\s+(?=\d)/g, '$1')
-  .replace(/(\d)\s*(mm|мм)(?!\p{L})/gu, '$1').replace(/(\d)\s*[xх×]\s*(?=\d)/g, '$1 ')
+  // Keep a standard's part number in the same token so it cannot match a thickness.
+  .replace(/\b((?:iso|din)\d+)\s*[-‐‑–]\s*(\d+)/g, '$1.$2')
+  .replace(/(\d)\s*(mm|мм)(?!\p{L})/gu, '$1')
+const normalize = (s: string) => foldUnits(s).replace(/(\d)\s*[xх×]\s*(?=\d)/g, '$1 ')
   .replace(/(\d)\s*:\s*(?=\d)/g, '$1:').replace(/[^\p{L}\d.:]+/gu, ' ').trim()
+
+// The two numbers in a fastener size are ordered. Neither a standard suffix
+// nor a head or shoulder diameter can satisfy the requested length.
+function fastenerSize(query: string) {
+  const pair = foldUnits(query).match(/(?<![\p{L}\d.])(m?)(\d+(?:\.\d+)?)\s*[xх×]\s*(\d+(?:\.\d+)?)(?![\p{L}\d.])/u)
+  if (!pair) return
+  const metric = pair[1], diameter = Number(pair[2]), length = Number(pair[3])
+  return ({options, specs}: Variant) => {
+    const nominal = metric ? (options.Thread || options['Screw size'])?.slice(1)
+      : options.Diameter || specs['Shoulder diameter']
+    return parseFloat(nominal) === diameter &&
+      parseFloat(options.Length || options['Shoulder length']) === length
+  }
+}
 
 function gearTerms(v: Variant) {
   const module = parseFloat(v.options.Module)
@@ -188,6 +205,7 @@ export function createIndex({items, groups}: Catalog) {
 
 export function search(index: ReturnType<typeof createIndex>, params: Params): Result[] {
   const tokens = normalize(params.q || '').split(/\s+/).filter(Boolean)
+  const size = fastenerSize(params.q || '')
   const filters = filterNames.filter(key => params[key])
   const hits = (where: string, token: string) => /^([mмzp]?\d+(\.\d+)?(:\d+(\.\d+)?)?)$/.test(token) ?
     where.split(' ').includes(token) : where.includes(token)
@@ -195,8 +213,9 @@ export function search(index: ReturnType<typeof createIndex>, params: Params): R
   for (const {item, title, common, variants} of index) {
     if (!inGroup(item, params.group)) continue
     const terms = tokens.filter(term => !hits(common, term))
-    const candidates = filters.length ? variants.filter(({variant}) =>
-      filters.every(key => filterValue(item, variant, key) === params[key])) : variants
+    const checkSize = inGroup(item, 'fastening') ? size : undefined
+    const candidates = filters.length || checkSize ? variants.filter(({variant}) =>
+      (!checkSize || checkSize(variant)) && filters.every(key => filterValue(item, variant, key) === params[key])) : variants
     const exact = candidates.find(({dimensions}) => terms.every(term => hits(dimensions, term)))
     // Keep a nominal M6 × 20 query tied to a screw length, never a head dimension.
     const match = exact || candidates.find(({variant, dimensions, specs}) =>
