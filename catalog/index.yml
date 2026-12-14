@@ -17,11 +17,16 @@ order:
   - flange-nut
   - spur-gear
   - needle-thrust-bearing
+  - spur-gear-pair
+  - helical-gear
+  - planetary-gear-set
   - hex-standoff
   - rotary-shaft-seal
   - countersunk
+  - rack-and-pinion
   - flat-washer
   - timing-pulley
+  - miter-gear-pair
   - slotted-spring-pin
   - hex-nut
   - hex-head

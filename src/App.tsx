@@ -63,6 +63,9 @@ function Guide() {
     <p>Choose a category to see its subgroups. For example, open <a href="#group=sealing">Sealing</a> to browse <a href="#group=sealing%2Fstatic">static seals</a> or <a href="#group=sealing%2Frotary">rotary seals</a>. Use Filters to narrow the results by material or standard.</p>
     <h2>Reuse a model</h2>
     <p>Choose a configuration and drag the model to rotate it. Scroll to zoom. Download the native .sc file or open it directly in SolidCraft. Insert the design into your project to keep its feature history. Each link includes the selected size. Bookmarks and recent items stay in this browser.</p>
+    <h2>Configure gears and drives</h2>
+    <p>Start with <a href="#group=motion%2Fgears">an individual gear</a> or <a href="#group=motion%2Fgear-drives">an assembled drive</a>. Choose a module and tooth count or ratio. Try <a href="#q=spur+gear+m1.5+z24">spur gear m1.5 z24</a>. Each configuration has its own native model. For other dimensions, open the model in SolidCraft and edit its parameters. For helical wheels, use Edit Gear.</p>
+    <p>On a drive, drag the angle slider or press Play to inspect the motion at a slow preview speed. Enter the input speed to calculate the ideal output speed. For a rack the result is linear speed. These controls leave the downloaded file in its starting position.</p>
     <h2>Transfer a mounting seat</h2>
     <p>On a screw, select “Include seat tool” before downloading. Insert both bodies, then reveal <strong>CUT TOOL - Mounting seat</strong>. Set <strong>ThroughDepth</strong> to suit your host. Use <strong>Combine → Cut</strong> with only the tool as the cutter. Remove the tool from the finished assembly. The seat creates clearance geometry. Add a tapped hole separately if required.</p>
     <h2>Explore assemblies</h2>

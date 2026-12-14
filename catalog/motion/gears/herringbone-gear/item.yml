@@ -1,0 +1,146 @@
+name: Herringbone gear
+standard: Double helix 30°
+source: Custom
+description: Steel wheel with two opposing helical tooth rows that meet at the middle of the face without a gap.
+application: Align the midplanes of the two wheels. Use matching transverse modules, pressure angles and helix magnitudes. Select the opposite starting hand for the mate.
+principle: Each half carries axial thrust in the opposite direction. Equal loading of the two halves balances the thrust.
+keywords:
+  - double helical
+  - double helix
+  - chevron
+  - involute
+  - v teeth
+  - шевронна шестерня
+  - шевронні шестерні
+  - шевронне зубчасте колесо
+  - евольвентна
+  - циліндрична
+variants:
+  - id: m2-z20-right
+    options:
+      Module: 2 mm
+      Teeth: "20"
+      Starting hand: Right
+    specs:
+      Pitch diameter: 40 mm
+      Tip diameter: 44 mm
+      Face width: 20 mm
+      Helix angle: 30°
+      Pressure angle: 20°
+      Material: Steel
+    seat:
+      Shaft diameter: 12 mm
+      Bore type: Plain
+      Midplane from base: 10 mm
+  - id: m2-z20-left
+    options:
+      Module: 2 mm
+      Teeth: "20"
+      Starting hand: Left
+    specs:
+      Pitch diameter: 40 mm
+      Tip diameter: 44 mm
+      Face width: 20 mm
+      Helix angle: 30°
+      Pressure angle: 20°
+      Material: Steel
+    seat:
+      Shaft diameter: 12 mm
+      Bore type: Plain
+      Midplane from base: 10 mm
+  - id: m2-z28-right
+    options:
+      Module: 2 mm
+      Teeth: "28"
+      Starting hand: Right
+    specs:
+      Pitch diameter: 56 mm
+      Tip diameter: 60 mm
+      Face width: 20 mm
+      Helix angle: 30°
+      Pressure angle: 20°
+      Material: Steel
+    seat:
+      Shaft diameter: 12 mm
+      Bore type: Plain
+      Midplane from base: 10 mm
+  - id: m2-z28-left
+    options:
+      Module: 2 mm
+      Teeth: "28"
+      Starting hand: Left
+    specs:
+      Pitch diameter: 56 mm
+      Tip diameter: 60 mm
+      Face width: 20 mm
+      Helix angle: 30°
+      Pressure angle: 20°
+      Material: Steel
+    seat:
+      Shaft diameter: 12 mm
+      Bore type: Plain
+      Midplane from base: 10 mm
+  - id: m1p5-z20-right
+    options:
+      Module: 1.5 mm
+      Teeth: "20"
+      Starting hand: Right
+    specs:
+      Pitch diameter: 30 mm
+      Tip diameter: 33 mm
+      Face width: 15 mm
+      Helix angle: 30°
+      Pressure angle: 20°
+      Material: Steel
+    seat:
+      Shaft diameter: 10 mm
+      Bore type: Plain
+      Midplane from base: 7.5 mm
+  - id: m1p5-z20-left
+    options:
+      Module: 1.5 mm
+      Teeth: "20"
+      Starting hand: Left
+    specs:
+      Pitch diameter: 30 mm
+      Tip diameter: 33 mm
+      Face width: 15 mm
+      Helix angle: 30°
+      Pressure angle: 20°
+      Material: Steel
+    seat:
+      Shaft diameter: 10 mm
+      Bore type: Plain
+      Midplane from base: 7.5 mm
+  - id: m1p5-z28-right
+    options:
+      Module: 1.5 mm
+      Teeth: "28"
+      Starting hand: Right
+    specs:
+      Pitch diameter: 42 mm
+      Tip diameter: 45 mm
+      Face width: 15 mm
+      Helix angle: 30°
+      Pressure angle: 20°
+      Material: Steel
+    seat:
+      Shaft diameter: 10 mm
+      Bore type: Plain
+      Midplane from base: 7.5 mm
+  - id: m1p5-z28-left
+    options:
+      Module: 1.5 mm
+      Teeth: "28"
+      Starting hand: Left
+    specs:
+      Pitch diameter: 42 mm
+      Tip diameter: 45 mm
+      Face width: 15 mm
+      Helix angle: 30°
+      Pressure angle: 20°
+      Material: Steel
+    seat:
+      Shaft diameter: 10 mm
+      Bore type: Plain
+      Midplane from base: 7.5 mm

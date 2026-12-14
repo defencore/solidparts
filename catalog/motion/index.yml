@@ -1,7 +1,8 @@
 name: Power transmission
-description: Gears, belt drives, bearings and shaft hardware for motion assemblies.
+description: Individual gears, complete gear drives, belt drives, bearings and shaft hardware.
 groups:
   - bearings/index.yml
   - gears/index.yml
+  - gear-drives/index.yml
   - belt-drives/index.yml
   - shaft-hardware/index.yml

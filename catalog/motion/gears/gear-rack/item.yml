@@ -1,0 +1,106 @@
+name: Straight gear rack
+standard: 20° straight flanks
+source: Custom
+description: A steel rack with a straight tooth profile and four through holes in the backing bar.
+application: Match the module and pressure angle to a spur pinion. Locate its axis one pitch radius above the pitch line.
+principle: Each tooth advances the rack by π times the module. Change ToothPairs in SolidCraft to extend the rack by equal amounts at both ends.
+keywords:
+  - linear gear
+  - toothed rack
+  - straight cut
+  - gear rail
+  - зубчаста рейка
+  - зубчата рейка
+  - прямозуба рейка
+  - кремальєра
+variants:
+  - id: m2-z28
+    options:
+      Module: 2 mm
+      Rack teeth: 28
+    specs:
+      Rack length: 175.929 mm
+      Tooth pitch: 6.283 mm
+      Pressure angle: 20°
+      Face width: 10 mm
+      Rack height: 14.5 mm
+      Material: Steel
+    seat:
+      Mounting holes: 4 × Ø4.4 mm
+      Hole spacing: 50.265 mm
+      End offset: 12.566 mm
+  - id: m2-z40
+    options:
+      Module: 2 mm
+      Rack teeth: 40
+    specs:
+      Rack length: 251.327 mm
+      Tooth pitch: 6.283 mm
+      Pressure angle: 20°
+      Face width: 10 mm
+      Rack height: 14.5 mm
+      Material: Steel
+    seat:
+      Mounting holes: 4 × Ø4.4 mm
+      Hole spacing: 75.398 mm
+      End offset: 12.566 mm
+  - id: m1-z28
+    options:
+      Module: 1 mm
+      Rack teeth: 28
+    specs:
+      Rack length: 87.965 mm
+      Tooth pitch: 3.142 mm
+      Pressure angle: 20°
+      Face width: 5 mm
+      Rack height: 7.25 mm
+      Material: Steel
+    seat:
+      Mounting holes: 4 × Ø2.2 mm
+      Hole spacing: 25.133 mm
+      End offset: 6.283 mm
+  - id: m1-z40
+    options:
+      Module: 1 mm
+      Rack teeth: 40
+    specs:
+      Rack length: 125.664 mm
+      Tooth pitch: 3.142 mm
+      Pressure angle: 20°
+      Face width: 5 mm
+      Rack height: 7.25 mm
+      Material: Steel
+    seat:
+      Mounting holes: 4 × Ø2.2 mm
+      Hole spacing: 37.699 mm
+      End offset: 6.283 mm
+  - id: m1p5-z28
+    options:
+      Module: 1.5 mm
+      Rack teeth: 28
+    specs:
+      Rack length: 131.947 mm
+      Tooth pitch: 4.712 mm
+      Pressure angle: 20°
+      Face width: 7.5 mm
+      Rack height: 10.875 mm
+      Material: Steel
+    seat:
+      Mounting holes: 4 × Ø3.3 mm
+      Hole spacing: 37.699 mm
+      End offset: 9.425 mm
+  - id: m1p5-z40
+    options:
+      Module: 1.5 mm
+      Rack teeth: 40
+    specs:
+      Rack length: 188.496 mm
+      Tooth pitch: 4.712 mm
+      Pressure angle: 20°
+      Face width: 7.5 mm
+      Rack height: 10.875 mm
+      Material: Steel
+    seat:
+      Mounting holes: 4 × Ø3.3 mm
+      Hole spacing: 56.549 mm
+      End offset: 9.425 mm

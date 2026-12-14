@@ -92,21 +92,27 @@ def bearing(bore, od, width, balls):
     return p
 
 
-def gear(teeth, module, bore, width):
-    # Gear.insert owns the involute. Its generated spline points are locked together
-    # after creation, while the hub, keyseat, windows and axial sizes stay editable.
-    p = Part(Bore=bore, HubDiameter='Bore + 8 mm', HubHeight=4, FaceWidth=width, KeyWidth=3,
-             KeyDepth=1.4, ReliefCircle=module*teeth/2+bore/2+1, ReliefDiameter=module*teeth/4-bore/2,
-             EdgeBreak=.35)
-    p.add('gear.insert', name='Spur gear', module=module, teeth=teeth, pressure_angle=20,
-          face_width=width, flank_points=10, backlash=.04)
-    p.add('component.activate', component='Spur gear')
+def spur_blank(p, name, body, teeth, module, width, backlash=.04):
+    # Scale the native involute with Module before cutting the independent shaft seat.
+    p.add('gear.insert', name=name, module=module, teeth=teeth, pressure_angle=20,
+          face_width=width, flank_points=10, backlash=backlash)
+    p.add('component.activate', component=name)
     p.add('sketch.constraint.fix', sketch='Sketch1', fixed=True,
           entities=[f'p{i+1}' for i in range(teeth*22)])
-    p.add('parameters.change', name='d1', expression='FaceWidth')
+    factor = f'Module / {module:g} mm'
+    p.add('parameters.change', name='d1', expression=f'FaceWidth / ({factor})')
     p.add('timeline.rename', feature='Sketch1', name='Involute outline')
     p.add('timeline.rename', feature='Extrude1', name='Tooth face')
-    p.add('body.rename', body='Body1', name='Pinion')
+    p.add('body.rename', body='Body1', name=body)
+    p.add('solid.scale', name='Scale tooth pitch', bodies=[body], factor=factor, origin=[0, 0, 0])
+
+
+def gear(teeth, module, bore, width):
+    p = Part(Module=module, PitchDiameter=f'Module * {teeth}', Bore=bore, HubDiameter='Bore + 8 mm',
+             HubHeight=4, FaceWidth=width, KeyWidth=3, KeyDepth=1.4,
+             ReliefCircle='PitchDiameter/2 + Bore/2 + 1 mm', ReliefDiameter='PitchDiameter/4 - Bore/2',
+             EdgeBreak=.35)
+    spur_blank(p, 'Spur gear', 'Pinion', teeth, module, width)
     p.cylinder('Raised boss', 'HubDiameter', 'HubHeight', 'FaceWidth', 'join')
     p.bore('FaceWidth + HubHeight')
     p.chamfer('Bore and hub lead-ins', [(bore, 0), (bore, width+4), (bore+8, width+4)])
@@ -188,6 +194,40 @@ def collar(bore, od, width):
     return p
 
 
+def spur_sizes():
+    for module in (2, 1.5):
+        for bore in (10, 8):
+            for width in (10, 8):
+                for teeth in (20, 24, 28, 32):
+                    # Preserve existing links to the four original sizes.
+                    key = f'z{teeth}'
+                    if (module, bore, width) != (2, 10, 10):
+                        key = f'm{module:g}-{key}-d{bore}-w{width}'.replace('.', 'p')
+                    yield key, (teeth, module, bore, width)
+
+
+def write_spur_sizes(path):
+    lines = [path.read_text().split('\nvariants:\n')[0], 'variants:']
+    for key, (teeth, module, bore, width) in spur_sizes():
+        lines.extend([
+            f'  - id: {key}',
+            f'    options: {{Module: {module:g} mm, Teeth: "{teeth}", Bore: {bore} mm, Face width: {width} mm}}',
+            '    specs:',
+            f'      Pitch diameter: {module*teeth:g} mm',
+            f'      Tip diameter: {module*(teeth+2):g} mm',
+            '      Pressure angle: 20°',
+            f'      Hub diameter: {bore+8} mm',
+            f'      Overall height: {width+4} mm',
+            '      Material: Steel',
+            '    seat:',
+            f'      Shaft diameter: {bore} mm',
+            '      Keyseat width: 3 mm',
+            '      Keyseat depth: 1.4 mm',
+            '      Keyseat direction: +X',
+        ])
+    path.write_text('\n'.join(lines) + '\n')
+
+
 # Variant IDs correspond to the item.yml entries. The first is model.sc.
 PARTS = {
     'bearings/ball-bearing': (bearing, 'Width', {
@@ -195,8 +235,7 @@ PARTS = {
     'bearings/flanged-bushing': (bushing, 'Length', {
         'd12': (12, 16, 20, 22, 2), 'd8': (8, 12, 12, 18, 2),
         'd10': (10, 14, 16, 20, 2), 'd15': (15, 20, 25, 26, 3)}),
-    'gears/spur-gear': (gear, 'FaceWidth', {
-        'z20': (20, 2, 10, 10), 'z24': (24, 2, 10, 10), 'z28': (28, 2, 10, 10), 'z32': (32, 2, 10, 10)}),
+    'gears/spur-gear': (gear, 'FaceWidth', dict(spur_sizes())),
     'belt-drives/timing-pulley': (pulley, 'BeltWidth', {
         'z20-d5': (20, 5, 9), 'z20-d8': (20, 8, 9), 'z24-d5': (24, 5, 9), 'z24-d8': (24, 8, 9)}),
     'shaft-hardware/shaft-collar': (collar, 'Width', {
@@ -313,6 +352,11 @@ def generate(build, param, values, path, title):
         assert not any(f['error'] or f['warning'] for f in report['timeline']), report['timeline']
         assert all(s['dof'] == 0 for s in report['sketches'])
         validate_size(report, diameter, height+1, count)
+        if build is gear:
+            teeth, module = values[:2]
+            edited = json.loads(subprocess.check_output(
+                [CLI, 'eval', compact, '--param', f'Module={module+.1:g} mm']))
+            validate_size(edited, (module+.1)*(teeth+2), height, count)
         if count > 1:
             run([{'command': 'inspect.interference'}], '--in', compact, '--param', f'{param}={editable+1} mm')
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -332,3 +376,5 @@ if __name__ == '__main__':
                 generate(build, param, dimensions, ROOT / key / filename, title)
                 if build in (bearing, bushing):
                     seat_tool(build, dimensions, ROOT / key / 'seats' / f'{variant}.sc', title)
+            if build is gear:
+                write_spur_sizes(ROOT / key / 'item.yml')

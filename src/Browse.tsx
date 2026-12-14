@@ -30,7 +30,7 @@ function Feature({data}: {data: Catalog}) {
   const part = parts[slide]
   if (!part) return null
   const {options, specs, seat} = part.variants[0]
-  const label = options.Teeth && seat['Shaft diameter'] ? [part.standard, options.Teeth + ' teeth', seat['Shaft diameter'] + ' bore'] :
+  const label = options.Teeth && seat['Shaft diameter'] ? ['Module ' + parseFloat(options.Module), options.Teeth + ' teeth', seat['Shaft diameter'] + ' bore'] :
     options['Bearing number'] && specs.Bore && specs.Width ? [options['Bearing number'], specs.Bore + ' bore', specs.Width + ' width'] :
     [part.standard, ...Object.entries(options).map(([k, v]) => v + ' ' + k.toLowerCase())]
   return <section className="hero" aria-label="Featured models">
@@ -105,6 +105,8 @@ export default function Browse({data, params, saved, toggleSave, change, results
         <ChevronRight/>{group.name}
       </div>
       <p>{group.description}</p>
+      {group.id === 'motion/gears' && <a className="text-action" href={href({group:'motion/gear-drives'})}>Browse assembled gear drives <ArrowRight/></a>}
+      {group.id === 'motion/gear-drives' && <a className="text-action" href={href({group:'motion/gears'})}>Browse individual gears <ArrowRight/></a>}
       {children.length > 0 && <div className="subgroups">{children.map(g => <a key={g.id} href={href({group: g.id})}>
         <img src={data.items.find(p => inGroup(p, g.id))?.image} alt=""/>{g.name}</a>)}</div>}
     </div>}

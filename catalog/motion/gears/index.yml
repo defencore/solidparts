@@ -1,4 +1,10 @@
 name: Gears
-description: Toothed wheels that transfer rotation between parallel shafts.
+description: Choose a tooth profile, module and size for an individual wheel, sector or rack.
 items:
   - spur-gear/item.yml
+  - helical-gear/item.yml
+  - herringbone-gear/item.yml
+  - internal-gear/item.yml
+  - bevel-gear/item.yml
+  - sector-gear/item.yml
+  - gear-rack/item.yml

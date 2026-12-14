@@ -1,0 +1,76 @@
+name: Straight bevel gear
+standard: MITER.01.00.001
+source: Custom
+description: A steel wheel with a 45° pitch cone, tapered straight teeth and a bored hub.
+application: Match two identical gears to turn a drive through 90° without changing speed.
+principle: The tooth sections shrink toward the common pitch apex. The planar flanks approximate a back-cone involute for layout studies.
+keywords:
+  - mitre wheel
+  - miter pinion
+  - angular gear
+  - bevel pinion
+  - конічна шестерня
+  - конічне зубчасте колесо
+  - прямозуба шестерня
+  - конусна шестерня
+variants:
+  - id: m2-z20
+    options:
+      Module: 2 mm
+      Teeth: "20"
+    specs:
+      Pitch diameter: 40 mm
+      Face width: 8 mm
+      Pitch angle: 45°
+      Pressure angle: 20°
+      Material: Steel
+    seat:
+      Shaft diameter: 10 mm
+      Hub diameter: 18 mm
+      Hub extension: 4 mm
+      Apex to hub end: 26.12 mm
+  - id: m2-z24
+    options:
+      Module: 2 mm
+      Teeth: "24"
+    specs:
+      Pitch diameter: 48 mm
+      Face width: 9 mm
+      Pitch angle: 45°
+      Pressure angle: 20°
+      Material: Steel
+    seat:
+      Shaft diameter: 12 mm
+      Hub diameter: 20 mm
+      Hub extension: 4 mm
+      Apex to hub end: 30.12 mm
+  - id: m1-5-z20
+    options:
+      Module: 1.5 mm
+      Teeth: "20"
+    specs:
+      Pitch diameter: 30 mm
+      Face width: 6 mm
+      Pitch angle: 45°
+      Pressure angle: 20°
+      Material: Steel
+    seat:
+      Shaft diameter: 8 mm
+      Hub diameter: 14 mm
+      Hub extension: 3 mm
+      Apex to hub end: 19.59 mm
+  - id: m1-5-z24
+    options:
+      Module: 1.5 mm
+      Teeth: "24"
+    specs:
+      Pitch diameter: 36 mm
+      Face width: 7 mm
+      Pitch angle: 45°
+      Pressure angle: 20°
+      Material: Steel
+    seat:
+      Shaft diameter: 10 mm
+      Hub diameter: 16 mm
+      Hub extension: 3 mm
+      Apex to hub end: 22.59 mm

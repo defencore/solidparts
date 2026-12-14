@@ -1,0 +1,75 @@
+name: Internal ring gear
+standard: 20° involute
+source: Custom
+description: Steel annulus with straight internal teeth and six through holes in the flange.
+application: Fit the flange to a rotating output or use it as the fixed ring of a planetary stage.
+principle: The tooth tips point inward. Select a pinion with the same module and pressure angle.
+keywords:
+  - internal spur gear
+  - annulus
+  - ring wheel
+  - внутрішня шестерня
+  - коронне колесо
+  - внутрішнє зачеплення
+  - епіцикл
+variants:
+  - id: m1-z40
+    options:
+      Module: 1 mm
+      Teeth: 40
+    specs:
+      Pitch diameter: 40 mm
+      Tip diameter: 38 mm
+      Root diameter: 42.5 mm
+      Pressure angle: 20°
+      Face width: 8 mm
+      Outside diameter: 54.5 mm
+      Material: Steel
+    seat:
+      Mounting holes: 6 × Ø3.4 mm
+      Bolt circle: 48.5 mm
+  - id: m1-z60
+    options:
+      Module: 1 mm
+      Teeth: 60
+    specs:
+      Pitch diameter: 60 mm
+      Tip diameter: 58 mm
+      Root diameter: 62.5 mm
+      Pressure angle: 20°
+      Face width: 8 mm
+      Outside diameter: 74.5 mm
+      Material: Steel
+    seat:
+      Mounting holes: 6 × Ø3.4 mm
+      Bolt circle: 68.5 mm
+  - id: m2-z40
+    options:
+      Module: 2 mm
+      Teeth: 40
+    specs:
+      Pitch diameter: 80 mm
+      Tip diameter: 76 mm
+      Root diameter: 85 mm
+      Pressure angle: 20°
+      Face width: 14 mm
+      Outside diameter: 109 mm
+      Material: Steel
+    seat:
+      Mounting holes: 6 × Ø6.6 mm
+      Bolt circle: 97 mm
+  - id: m2-z60
+    options:
+      Module: 2 mm
+      Teeth: 60
+    specs:
+      Pitch diameter: 120 mm
+      Tip diameter: 116 mm
+      Root diameter: 125 mm
+      Pressure angle: 20°
+      Face width: 14 mm
+      Outside diameter: 149 mm
+      Material: Steel
+    seat:
+      Mounting holes: 6 × Ø6.6 mm
+      Bolt circle: 137 mm

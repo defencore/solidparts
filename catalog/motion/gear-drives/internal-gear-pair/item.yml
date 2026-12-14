@@ -1,0 +1,94 @@
+name: Internal gear pair
+standard: 20° involute
+source: Assembly
+description: A bronze pinion drives a steel ring on parallel axes. The two gears turn in the same direction.
+application: Use this pair to reduce speed with the input shaft inside the ring.
+principle: Drive the Input joint in SolidCraft to turn the ring. The output speed equals the pinion speed multiplied by the ratio of pinion teeth to ring teeth.
+keywords:
+  - internal gearing
+  - annulus
+  - pinion
+  - ring gear
+  - speed reducer
+  - motion study
+  - зубчаста передача
+  - внутрішнє зачеплення
+  - зубчаста пара
+  - редуктор
+variants:
+  - id: m1-z40
+    options:
+      Module: 1 mm
+      Ring teeth: 40
+    specs:
+      Pinion teeth: 20
+      Ratio: "2:1"
+      Center distance: 10 mm
+      Pinion pitch diameter: 20 mm
+      Ring pitch diameter: 40 mm
+      Rotation: Same direction
+      Pressure angle: 20°
+      Face width: 8 mm
+      Outside diameter: 54.5 mm
+      Material: Steel ring and bronze pinion
+    seat:
+      Pinion bore: 6 mm
+      Mounting holes: 6 × Ø3.4 mm
+      Bolt circle: 48.5 mm
+  - id: m1-z60
+    options:
+      Module: 1 mm
+      Ring teeth: 60
+    specs:
+      Pinion teeth: 20
+      Ratio: "3:1"
+      Center distance: 20 mm
+      Pinion pitch diameter: 20 mm
+      Ring pitch diameter: 60 mm
+      Rotation: Same direction
+      Pressure angle: 20°
+      Face width: 8 mm
+      Outside diameter: 74.5 mm
+      Material: Steel ring and bronze pinion
+    seat:
+      Pinion bore: 6 mm
+      Mounting holes: 6 × Ø3.4 mm
+      Bolt circle: 68.5 mm
+  - id: m2-z40
+    options:
+      Module: 2 mm
+      Ring teeth: 40
+    specs:
+      Pinion teeth: 20
+      Ratio: "2:1"
+      Center distance: 20 mm
+      Pinion pitch diameter: 40 mm
+      Ring pitch diameter: 80 mm
+      Rotation: Same direction
+      Pressure angle: 20°
+      Face width: 14 mm
+      Outside diameter: 109 mm
+      Material: Steel ring and bronze pinion
+    seat:
+      Pinion bore: 12 mm
+      Mounting holes: 6 × Ø6.6 mm
+      Bolt circle: 97 mm
+  - id: m2-z60
+    options:
+      Module: 2 mm
+      Ring teeth: 60
+    specs:
+      Pinion teeth: 20
+      Ratio: "3:1"
+      Center distance: 40 mm
+      Pinion pitch diameter: 40 mm
+      Ring pitch diameter: 120 mm
+      Rotation: Same direction
+      Pressure angle: 20°
+      Face width: 14 mm
+      Outside diameter: 149 mm
+      Material: Steel ring and bronze pinion
+    seat:
+      Pinion bore: 12 mm
+      Mounting holes: 6 × Ø6.6 mm
+      Bolt circle: 137 mm

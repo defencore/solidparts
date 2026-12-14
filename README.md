@@ -92,6 +92,25 @@ Hash links preserve the chosen variant, including the optional `&kit=yes` flag. 
 - Source images are renders of the original geometry. To update a high-resolution card after editing a model, run `python3 tools/render.py socket-head-cap` with the SolidCraft CLI, a C++20 compiler and ImageMagick 7. Omit the ID to rebuild all images. If the folder has no image, the regular site build uses a transparent SolidCraft snapshot.
 - The site loads the catalog once and filters locally. It fetches a compressed mesh only for the selected configuration. The mesh contains exported normals and appearance colors. Manufacturing data and feature history stay in the native file.
 
+## Gears and gear drives
+
+The [gears](catalog/motion/gears/index.yml) and [gear drives](catalog/motion/gear-drives/index.yml) subgroups contain native parts and assemblies. Choose a module and the available tooth count, hand, width, shaft bore or ratio. For example, search for `m1.5 z24` or `рейкова передача м2 z24`. Individual part READMEs describe the editable parameters and checks.
+
+| Geometry | Generator under `tools/cad/` |
+| --- | --- |
+| Spur gears with keyed hubs | `motion.py --item spur-gear` |
+| Helical and herringbone gears | `helical.py` |
+| Sectors | `sectors.py` |
+| Internal gears and pairs | `ring_gears.py` |
+| Bevel gears and right-angle pairs | `bevel.py` |
+| Single and compound spur drives | `gear_trains.py` |
+| Racks and rack drives | `racks.py` |
+| Planetary sets with fixed ring | `planetary.py` |
+
+Run generators with Python from the repository root. Re-render the affected cards after changing a default geometry. Keep body names in sync with [drive.ts](src/drive.ts), which uses the named meshes from each native export to preview motion. Use the slider for a specific input angle or Play for a slow sweep. The independent speed calculator accepts input rpm and gives output rpm or linear rack speed in mm/s.
+
 ## Model scope
 
 Catalog images and parametric models are generated locally. Standard names describe nominal families. Bearing internals are illustrative and the custom timing pulley needs a matching belt profile.
+
+Gear models are for layout and kinematic checks. The straight bevel flanks approximate back-cone involutes. The planetary set uses a virtual carrier, leaving its plates and pins to the host design. Verify tooth contact, tolerances, clearances and loads separately. Editing a helical or herringbone component with Edit Gear in SolidCraft 0.63.0 can reset its body material. Reassign steel after editing when material properties matter.

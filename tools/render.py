@@ -18,6 +18,11 @@ CLI = os.getenv("SOLIDCRAFT_CLI") or shutil.which("solidcraft-cli") or (
 # Camera angles are azimuth, elevation and clockwise roll, in degrees.
 ANGLES = {
     "spur-gear": (33, 41, -29),
+    "internal-gear": (38, 42, -25),
+    "internal-gear-pair": (114, 52, 18),
+    "compound-gear-train": (127, 46, -4),
+    "bevel-gear": (42, -32, -32),
+    "miter-gear-pair": (115, -30, 24),
     "ball-bearing": (38, 55, 21),
     "pivot-lever": (-56, 41, 0),
     "socket-head-cap": (12, 35, -54),

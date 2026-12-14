@@ -2,13 +2,34 @@ import { lazy, Suspense, useState } from 'react'
 import { ArrowUpRight, Check, ChevronRight, Download, Link2, Network } from 'lucide-react'
 import { Save, Select } from './Browse'
 import type { Shared } from './App'
-import { describe, getItem, href, inGroup, matchingVariant, ref, route, sizes, solidcraft } from './model'
+import { describe, driveSpeed, getItem, href, inGroup, matchingVariant, ref, route, sizes, solidcraft } from './model'
 import type { Catalog, Part, Result, Values } from './model'
 
 const Viewer = lazy(() => import('./Viewer'))
 
 function Specs({values}: {values: Values}) {
   return <dl>{Object.entries(values).map(([key,value]) => <div key={key}><dt>{key}</dt><dd>{value}</dd></div>)}</dl>
+}
+
+function DriveSpeed({variant, rpm, setRpm}: Pick<Result,'variant'> & {rpm: string, setRpm: (rpm: string) => void}) {
+  const {options, specs} = variant
+  const ratio = options.Ratio || specs.Ratio
+  const output = rpm ? driveSpeed(variant, Number(rpm)) : null
+  return <div className="speed">
+    <div className="row"><strong>{ratio ? 'Speed ratio' : 'Travel per turn'}</strong>
+      <strong>{ratio || specs['Travel per turn']}</strong>
+    </div>
+    <div className="speed-fields">
+      <label className="field">Input (rpm)
+        <input type="number" min="0" step="any" inputMode="decimal" value={rpm} placeholder="rpm"
+          aria-invalid={!!rpm && output === null} onChange={e => setRpm(e.target.value)}/>
+      </label>
+      <div className="field">{ratio ? 'Output speed' : 'Rack speed'}
+        <output aria-label="Calculated speed">{output === null ? '—' :
+          output.toLocaleString('en-US', {maximumFractionDigits: 3}) + (ratio ? ' rpm' : ' mm/s')}</output>
+      </div>
+    </div>
+  </div>
 }
 
 function Tree({item,items,dimensions}: {item: Part,items: Part[],dimensions: Values}) {
@@ -43,7 +64,10 @@ function Related({data, item, variant}: Result & {data: Catalog}) {
 export default function Details({data, item, variant, kit, change, saved, toggleSave}: Shared & Result) {
   const [copied, setCopied] = useState(false)
   const [copyFail, setCopyFail] = useState(false)
+  const [rpm, setRpm] = useState('60')
   const family = item.family && data.items.filter(p => p.family === item.family)
+  const drive = item.group === 'motion/gear-drives'
+  const gears = drive || item.group === 'motion/gears' ? data.items.filter(p => p.group === item.group) : []
   const model = kit ? variant.kitModel! : variant.model
   const filename = item.id + '-' + variant.id
   const choose = (result: Result) => {
@@ -79,7 +103,9 @@ export default function Details({data, item, variant, kit, change, saved, toggle
         <Viewer item={item} variant={variant}/>
       </Suspense>
       <section className="configure panel">
-        <div className="row"><h2>Configuration</h2><button className="text-action" onClick={() => change(route(item),true)}>Reset</button></div>
+        <div className="row"><h2>Configuration</h2><button className="text-action" onClick={() => { setRpm('60'); change(route(item),true) }}>Reset</button></div>
+        {gears.length > 1 && <Select label={drive ? 'Drive type' : 'Gear type'} choices={gears.map(p => p.name)}
+          value={item.name} onSelect={name => selectPart(gears.find(p => p.name === name)!)}/>}
         {family && family.length > 1 && <>
           <Select label="Standard" choices={family.map(p => p.standard)} value={item.standard}
             onSelect={value => selectPart(family.find(p => p.standard === value)!)}/>
@@ -98,6 +124,12 @@ export default function Details({data, item, variant, kit, change, saved, toggle
             })}/>
           })}
         </div>
+        {drive && <DriveSpeed variant={variant} rpm={rpm} setRpm={setRpm}/>}
+        {item.group === 'motion/gears' && <div className="pitch row">
+          {variant.specs['Pitch diameter'] ?
+            <><span>Pitch diameter</span><strong>{variant.specs['Pitch diameter']}</strong></> :
+            <><span>Tooth pitch</span><strong>{variant.specs['Tooth pitch']}</strong></>}
+        </div>}
         {variant.kitModel && <label className="kit">
           <input type="checkbox" checked={kit} onChange={e => change(route(item, variant, e.target.checked),true)}/> Include seat tool
         </label>}
@@ -115,7 +147,7 @@ export default function Details({data, item, variant, kit, change, saved, toggle
     </section>}
     <div className="detail-grid lower">
       <section className="panel">
-        <h2>About this {item.bom ? 'assembly' : 'part'}</h2>
+        <h2>About this {item.source === 'Assembly' ? 'assembly' : 'part'}</h2>
         <p>{item.description}</p>
         {item.application && <p>{item.application}</p>}
         {item.principle && <p>{item.principle}</p>}

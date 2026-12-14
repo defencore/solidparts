@@ -1,0 +1,137 @@
+name: Helical gear
+standard: 25° helix
+source: Custom
+description: Steel wheel with a straight bore and a continuous helical sweep of a 20° involute profile.
+application: For parallel shafts, select the opposite hand for the mating wheel and match the transverse module, pressure angle and absolute helix angle.
+principle: Teeth engage progressively across the face. The helix generates axial thrust. The ratio of driven teeth to driving teeth gives the speed reduction.
+keywords:
+  - helical pinion
+  - involute
+  - slanted teeth
+  - helical wheel
+  - косозуба шестерня
+  - косозубі шестерні
+  - косозубе зубчасте колесо
+  - евольвентна
+  - циліндрична
+variants:
+  - id: m2-z20-right
+    options:
+      Module: 2 mm
+      Teeth: "20"
+      Hand: Right
+    specs:
+      Pitch diameter: 40 mm
+      Tip diameter: 44 mm
+      Face width: 16 mm
+      Helix angle: 25°
+      Pressure angle: 20°
+      Material: Steel
+    seat:
+      Shaft diameter: 12 mm
+      Bore type: Plain
+  - id: m2-z20-left
+    options:
+      Module: 2 mm
+      Teeth: "20"
+      Hand: Left
+    specs:
+      Pitch diameter: 40 mm
+      Tip diameter: 44 mm
+      Face width: 16 mm
+      Helix angle: 25°
+      Pressure angle: 20°
+      Material: Steel
+    seat:
+      Shaft diameter: 12 mm
+      Bore type: Plain
+  - id: m2-z28-right
+    options:
+      Module: 2 mm
+      Teeth: "28"
+      Hand: Right
+    specs:
+      Pitch diameter: 56 mm
+      Tip diameter: 60 mm
+      Face width: 16 mm
+      Helix angle: 25°
+      Pressure angle: 20°
+      Material: Steel
+    seat:
+      Shaft diameter: 12 mm
+      Bore type: Plain
+  - id: m2-z28-left
+    options:
+      Module: 2 mm
+      Teeth: "28"
+      Hand: Left
+    specs:
+      Pitch diameter: 56 mm
+      Tip diameter: 60 mm
+      Face width: 16 mm
+      Helix angle: 25°
+      Pressure angle: 20°
+      Material: Steel
+    seat:
+      Shaft diameter: 12 mm
+      Bore type: Plain
+  - id: m1p5-z20-right
+    options:
+      Module: 1.5 mm
+      Teeth: "20"
+      Hand: Right
+    specs:
+      Pitch diameter: 30 mm
+      Tip diameter: 33 mm
+      Face width: 12 mm
+      Helix angle: 25°
+      Pressure angle: 20°
+      Material: Steel
+    seat:
+      Shaft diameter: 10 mm
+      Bore type: Plain
+  - id: m1p5-z20-left
+    options:
+      Module: 1.5 mm
+      Teeth: "20"
+      Hand: Left
+    specs:
+      Pitch diameter: 30 mm
+      Tip diameter: 33 mm
+      Face width: 12 mm
+      Helix angle: 25°
+      Pressure angle: 20°
+      Material: Steel
+    seat:
+      Shaft diameter: 10 mm
+      Bore type: Plain
+  - id: m1p5-z28-right
+    options:
+      Module: 1.5 mm
+      Teeth: "28"
+      Hand: Right
+    specs:
+      Pitch diameter: 42 mm
+      Tip diameter: 45 mm
+      Face width: 12 mm
+      Helix angle: 25°
+      Pressure angle: 20°
+      Material: Steel
+    seat:
+      Shaft diameter: 10 mm
+      Bore type: Plain
+  - id: m1p5-z28-left
+    options:
+      Module: 1.5 mm
+      Teeth: "28"
+      Hand: Left
+    specs:
+      Pitch diameter: 42 mm
+      Tip diameter: 45 mm
+      Face width: 12 mm
+      Helix angle: 25°
+      Pressure angle: 20°
+      Material: Steel
+    seat:
+      Shaft diameter: 10 mm
+      Bore type: Plain

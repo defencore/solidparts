@@ -1,11 +1,16 @@
 name: Spur gear
-standard: Module 2
+standard: 20° involute
 source: Custom
 description: Steel involute gear with a raised hub, a parallel keyseat and six lightening holes.
 application: Pair two gears of the same module and pressure angle on parallel shafts.
 principle: The teeth transfer torque through their flanks. The speed ratio follows the inverse ratio of
   the tooth counts.
 keywords:
+  - прямозуба шестерня
+  - прямозубі шестерні
+  - прямозубе зубчасте колесо
+  - циліндрична шестерня
+  - шестерня зі шпонковим пазом
   - pinion
   - involute
   - toothed wheel
@@ -15,12 +20,10 @@ keywords:
   - keyed
 variants:
   - id: z20
-    options:
-      Teeth: "20"
+    options: {Module: 2 mm, Teeth: "20", Bore: 10 mm, Face width: 10 mm}
     specs:
       Pitch diameter: 40 mm
       Tip diameter: 44 mm
-      Face width: 10 mm
       Pressure angle: 20°
       Hub diameter: 18 mm
       Overall height: 14 mm
@@ -31,12 +34,10 @@ variants:
       Keyseat depth: 1.4 mm
       Keyseat direction: +X
   - id: z24
-    options:
-      Teeth: "24"
+    options: {Module: 2 mm, Teeth: "24", Bore: 10 mm, Face width: 10 mm}
     specs:
       Pitch diameter: 48 mm
       Tip diameter: 52 mm
-      Face width: 10 mm
       Pressure angle: 20°
       Hub diameter: 18 mm
       Overall height: 14 mm
@@ -47,12 +48,10 @@ variants:
       Keyseat depth: 1.4 mm
       Keyseat direction: +X
   - id: z28
-    options:
-      Teeth: "28"
+    options: {Module: 2 mm, Teeth: "28", Bore: 10 mm, Face width: 10 mm}
     specs:
       Pitch diameter: 56 mm
       Tip diameter: 60 mm
-      Face width: 10 mm
       Pressure angle: 20°
       Hub diameter: 18 mm
       Overall height: 14 mm
@@ -63,18 +62,408 @@ variants:
       Keyseat depth: 1.4 mm
       Keyseat direction: +X
   - id: z32
-    options:
-      Teeth: "32"
+    options: {Module: 2 mm, Teeth: "32", Bore: 10 mm, Face width: 10 mm}
     specs:
       Pitch diameter: 64 mm
       Tip diameter: 68 mm
-      Face width: 10 mm
       Pressure angle: 20°
       Hub diameter: 18 mm
       Overall height: 14 mm
       Material: Steel
     seat:
       Shaft diameter: 10 mm
+      Keyseat width: 3 mm
+      Keyseat depth: 1.4 mm
+      Keyseat direction: +X
+  - id: m2-z20-d10-w8
+    options: {Module: 2 mm, Teeth: "20", Bore: 10 mm, Face width: 8 mm}
+    specs:
+      Pitch diameter: 40 mm
+      Tip diameter: 44 mm
+      Pressure angle: 20°
+      Hub diameter: 18 mm
+      Overall height: 12 mm
+      Material: Steel
+    seat:
+      Shaft diameter: 10 mm
+      Keyseat width: 3 mm
+      Keyseat depth: 1.4 mm
+      Keyseat direction: +X
+  - id: m2-z24-d10-w8
+    options: {Module: 2 mm, Teeth: "24", Bore: 10 mm, Face width: 8 mm}
+    specs:
+      Pitch diameter: 48 mm
+      Tip diameter: 52 mm
+      Pressure angle: 20°
+      Hub diameter: 18 mm
+      Overall height: 12 mm
+      Material: Steel
+    seat:
+      Shaft diameter: 10 mm
+      Keyseat width: 3 mm
+      Keyseat depth: 1.4 mm
+      Keyseat direction: +X
+  - id: m2-z28-d10-w8
+    options: {Module: 2 mm, Teeth: "28", Bore: 10 mm, Face width: 8 mm}
+    specs:
+      Pitch diameter: 56 mm
+      Tip diameter: 60 mm
+      Pressure angle: 20°
+      Hub diameter: 18 mm
+      Overall height: 12 mm
+      Material: Steel
+    seat:
+      Shaft diameter: 10 mm
+      Keyseat width: 3 mm
+      Keyseat depth: 1.4 mm
+      Keyseat direction: +X
+  - id: m2-z32-d10-w8
+    options: {Module: 2 mm, Teeth: "32", Bore: 10 mm, Face width: 8 mm}
+    specs:
+      Pitch diameter: 64 mm
+      Tip diameter: 68 mm
+      Pressure angle: 20°
+      Hub diameter: 18 mm
+      Overall height: 12 mm
+      Material: Steel
+    seat:
+      Shaft diameter: 10 mm
+      Keyseat width: 3 mm
+      Keyseat depth: 1.4 mm
+      Keyseat direction: +X
+  - id: m2-z20-d8-w10
+    options: {Module: 2 mm, Teeth: "20", Bore: 8 mm, Face width: 10 mm}
+    specs:
+      Pitch diameter: 40 mm
+      Tip diameter: 44 mm
+      Pressure angle: 20°
+      Hub diameter: 16 mm
+      Overall height: 14 mm
+      Material: Steel
+    seat:
+      Shaft diameter: 8 mm
+      Keyseat width: 3 mm
+      Keyseat depth: 1.4 mm
+      Keyseat direction: +X
+  - id: m2-z24-d8-w10
+    options: {Module: 2 mm, Teeth: "24", Bore: 8 mm, Face width: 10 mm}
+    specs:
+      Pitch diameter: 48 mm
+      Tip diameter: 52 mm
+      Pressure angle: 20°
+      Hub diameter: 16 mm
+      Overall height: 14 mm
+      Material: Steel
+    seat:
+      Shaft diameter: 8 mm
+      Keyseat width: 3 mm
+      Keyseat depth: 1.4 mm
+      Keyseat direction: +X
+  - id: m2-z28-d8-w10
+    options: {Module: 2 mm, Teeth: "28", Bore: 8 mm, Face width: 10 mm}
+    specs:
+      Pitch diameter: 56 mm
+      Tip diameter: 60 mm
+      Pressure angle: 20°
+      Hub diameter: 16 mm
+      Overall height: 14 mm
+      Material: Steel
+    seat:
+      Shaft diameter: 8 mm
+      Keyseat width: 3 mm
+      Keyseat depth: 1.4 mm
+      Keyseat direction: +X
+  - id: m2-z32-d8-w10
+    options: {Module: 2 mm, Teeth: "32", Bore: 8 mm, Face width: 10 mm}
+    specs:
+      Pitch diameter: 64 mm
+      Tip diameter: 68 mm
+      Pressure angle: 20°
+      Hub diameter: 16 mm
+      Overall height: 14 mm
+      Material: Steel
+    seat:
+      Shaft diameter: 8 mm
+      Keyseat width: 3 mm
+      Keyseat depth: 1.4 mm
+      Keyseat direction: +X
+  - id: m2-z20-d8-w8
+    options: {Module: 2 mm, Teeth: "20", Bore: 8 mm, Face width: 8 mm}
+    specs:
+      Pitch diameter: 40 mm
+      Tip diameter: 44 mm
+      Pressure angle: 20°
+      Hub diameter: 16 mm
+      Overall height: 12 mm
+      Material: Steel
+    seat:
+      Shaft diameter: 8 mm
+      Keyseat width: 3 mm
+      Keyseat depth: 1.4 mm
+      Keyseat direction: +X
+  - id: m2-z24-d8-w8
+    options: {Module: 2 mm, Teeth: "24", Bore: 8 mm, Face width: 8 mm}
+    specs:
+      Pitch diameter: 48 mm
+      Tip diameter: 52 mm
+      Pressure angle: 20°
+      Hub diameter: 16 mm
+      Overall height: 12 mm
+      Material: Steel
+    seat:
+      Shaft diameter: 8 mm
+      Keyseat width: 3 mm
+      Keyseat depth: 1.4 mm
+      Keyseat direction: +X
+  - id: m2-z28-d8-w8
+    options: {Module: 2 mm, Teeth: "28", Bore: 8 mm, Face width: 8 mm}
+    specs:
+      Pitch diameter: 56 mm
+      Tip diameter: 60 mm
+      Pressure angle: 20°
+      Hub diameter: 16 mm
+      Overall height: 12 mm
+      Material: Steel
+    seat:
+      Shaft diameter: 8 mm
+      Keyseat width: 3 mm
+      Keyseat depth: 1.4 mm
+      Keyseat direction: +X
+  - id: m2-z32-d8-w8
+    options: {Module: 2 mm, Teeth: "32", Bore: 8 mm, Face width: 8 mm}
+    specs:
+      Pitch diameter: 64 mm
+      Tip diameter: 68 mm
+      Pressure angle: 20°
+      Hub diameter: 16 mm
+      Overall height: 12 mm
+      Material: Steel
+    seat:
+      Shaft diameter: 8 mm
+      Keyseat width: 3 mm
+      Keyseat depth: 1.4 mm
+      Keyseat direction: +X
+  - id: m1p5-z20-d10-w10
+    options: {Module: 1.5 mm, Teeth: "20", Bore: 10 mm, Face width: 10 mm}
+    specs:
+      Pitch diameter: 30 mm
+      Tip diameter: 33 mm
+      Pressure angle: 20°
+      Hub diameter: 18 mm
+      Overall height: 14 mm
+      Material: Steel
+    seat:
+      Shaft diameter: 10 mm
+      Keyseat width: 3 mm
+      Keyseat depth: 1.4 mm
+      Keyseat direction: +X
+  - id: m1p5-z24-d10-w10
+    options: {Module: 1.5 mm, Teeth: "24", Bore: 10 mm, Face width: 10 mm}
+    specs:
+      Pitch diameter: 36 mm
+      Tip diameter: 39 mm
+      Pressure angle: 20°
+      Hub diameter: 18 mm
+      Overall height: 14 mm
+      Material: Steel
+    seat:
+      Shaft diameter: 10 mm
+      Keyseat width: 3 mm
+      Keyseat depth: 1.4 mm
+      Keyseat direction: +X
+  - id: m1p5-z28-d10-w10
+    options: {Module: 1.5 mm, Teeth: "28", Bore: 10 mm, Face width: 10 mm}
+    specs:
+      Pitch diameter: 42 mm
+      Tip diameter: 45 mm
+      Pressure angle: 20°
+      Hub diameter: 18 mm
+      Overall height: 14 mm
+      Material: Steel
+    seat:
+      Shaft diameter: 10 mm
+      Keyseat width: 3 mm
+      Keyseat depth: 1.4 mm
+      Keyseat direction: +X
+  - id: m1p5-z32-d10-w10
+    options: {Module: 1.5 mm, Teeth: "32", Bore: 10 mm, Face width: 10 mm}
+    specs:
+      Pitch diameter: 48 mm
+      Tip diameter: 51 mm
+      Pressure angle: 20°
+      Hub diameter: 18 mm
+      Overall height: 14 mm
+      Material: Steel
+    seat:
+      Shaft diameter: 10 mm
+      Keyseat width: 3 mm
+      Keyseat depth: 1.4 mm
+      Keyseat direction: +X
+  - id: m1p5-z20-d10-w8
+    options: {Module: 1.5 mm, Teeth: "20", Bore: 10 mm, Face width: 8 mm}
+    specs:
+      Pitch diameter: 30 mm
+      Tip diameter: 33 mm
+      Pressure angle: 20°
+      Hub diameter: 18 mm
+      Overall height: 12 mm
+      Material: Steel
+    seat:
+      Shaft diameter: 10 mm
+      Keyseat width: 3 mm
+      Keyseat depth: 1.4 mm
+      Keyseat direction: +X
+  - id: m1p5-z24-d10-w8
+    options: {Module: 1.5 mm, Teeth: "24", Bore: 10 mm, Face width: 8 mm}
+    specs:
+      Pitch diameter: 36 mm
+      Tip diameter: 39 mm
+      Pressure angle: 20°
+      Hub diameter: 18 mm
+      Overall height: 12 mm
+      Material: Steel
+    seat:
+      Shaft diameter: 10 mm
+      Keyseat width: 3 mm
+      Keyseat depth: 1.4 mm
+      Keyseat direction: +X
+  - id: m1p5-z28-d10-w8
+    options: {Module: 1.5 mm, Teeth: "28", Bore: 10 mm, Face width: 8 mm}
+    specs:
+      Pitch diameter: 42 mm
+      Tip diameter: 45 mm
+      Pressure angle: 20°
+      Hub diameter: 18 mm
+      Overall height: 12 mm
+      Material: Steel
+    seat:
+      Shaft diameter: 10 mm
+      Keyseat width: 3 mm
+      Keyseat depth: 1.4 mm
+      Keyseat direction: +X
+  - id: m1p5-z32-d10-w8
+    options: {Module: 1.5 mm, Teeth: "32", Bore: 10 mm, Face width: 8 mm}
+    specs:
+      Pitch diameter: 48 mm
+      Tip diameter: 51 mm
+      Pressure angle: 20°
+      Hub diameter: 18 mm
+      Overall height: 12 mm
+      Material: Steel
+    seat:
+      Shaft diameter: 10 mm
+      Keyseat width: 3 mm
+      Keyseat depth: 1.4 mm
+      Keyseat direction: +X
+  - id: m1p5-z20-d8-w10
+    options: {Module: 1.5 mm, Teeth: "20", Bore: 8 mm, Face width: 10 mm}
+    specs:
+      Pitch diameter: 30 mm
+      Tip diameter: 33 mm
+      Pressure angle: 20°
+      Hub diameter: 16 mm
+      Overall height: 14 mm
+      Material: Steel
+    seat:
+      Shaft diameter: 8 mm
+      Keyseat width: 3 mm
+      Keyseat depth: 1.4 mm
+      Keyseat direction: +X
+  - id: m1p5-z24-d8-w10
+    options: {Module: 1.5 mm, Teeth: "24", Bore: 8 mm, Face width: 10 mm}
+    specs:
+      Pitch diameter: 36 mm
+      Tip diameter: 39 mm
+      Pressure angle: 20°
+      Hub diameter: 16 mm
+      Overall height: 14 mm
+      Material: Steel
+    seat:
+      Shaft diameter: 8 mm
+      Keyseat width: 3 mm
+      Keyseat depth: 1.4 mm
+      Keyseat direction: +X
+  - id: m1p5-z28-d8-w10
+    options: {Module: 1.5 mm, Teeth: "28", Bore: 8 mm, Face width: 10 mm}
+    specs:
+      Pitch diameter: 42 mm
+      Tip diameter: 45 mm
+      Pressure angle: 20°
+      Hub diameter: 16 mm
+      Overall height: 14 mm
+      Material: Steel
+    seat:
+      Shaft diameter: 8 mm
+      Keyseat width: 3 mm
+      Keyseat depth: 1.4 mm
+      Keyseat direction: +X
+  - id: m1p5-z32-d8-w10
+    options: {Module: 1.5 mm, Teeth: "32", Bore: 8 mm, Face width: 10 mm}
+    specs:
+      Pitch diameter: 48 mm
+      Tip diameter: 51 mm
+      Pressure angle: 20°
+      Hub diameter: 16 mm
+      Overall height: 14 mm
+      Material: Steel
+    seat:
+      Shaft diameter: 8 mm
+      Keyseat width: 3 mm
+      Keyseat depth: 1.4 mm
+      Keyseat direction: +X
+  - id: m1p5-z20-d8-w8
+    options: {Module: 1.5 mm, Teeth: "20", Bore: 8 mm, Face width: 8 mm}
+    specs:
+      Pitch diameter: 30 mm
+      Tip diameter: 33 mm
+      Pressure angle: 20°
+      Hub diameter: 16 mm
+      Overall height: 12 mm
+      Material: Steel
+    seat:
+      Shaft diameter: 8 mm
+      Keyseat width: 3 mm
+      Keyseat depth: 1.4 mm
+      Keyseat direction: +X
+  - id: m1p5-z24-d8-w8
+    options: {Module: 1.5 mm, Teeth: "24", Bore: 8 mm, Face width: 8 mm}
+    specs:
+      Pitch diameter: 36 mm
+      Tip diameter: 39 mm
+      Pressure angle: 20°
+      Hub diameter: 16 mm
+      Overall height: 12 mm
+      Material: Steel
+    seat:
+      Shaft diameter: 8 mm
+      Keyseat width: 3 mm
+      Keyseat depth: 1.4 mm
+      Keyseat direction: +X
+  - id: m1p5-z28-d8-w8
+    options: {Module: 1.5 mm, Teeth: "28", Bore: 8 mm, Face width: 8 mm}
+    specs:
+      Pitch diameter: 42 mm
+      Tip diameter: 45 mm
+      Pressure angle: 20°
+      Hub diameter: 16 mm
+      Overall height: 12 mm
+      Material: Steel
+    seat:
+      Shaft diameter: 8 mm
+      Keyseat width: 3 mm
+      Keyseat depth: 1.4 mm
+      Keyseat direction: +X
+  - id: m1p5-z32-d8-w8
+    options: {Module: 1.5 mm, Teeth: "32", Bore: 8 mm, Face width: 8 mm}
+    specs:
+      Pitch diameter: 48 mm
+      Tip diameter: 51 mm
+      Pressure angle: 20°
+      Hub diameter: 16 mm
+      Overall height: 12 mm
+      Material: Steel
+    seat:
+      Shaft diameter: 8 mm
       Keyseat width: 3 mm
       Keyseat depth: 1.4 mm
       Keyseat direction: +X

@@ -1,0 +1,88 @@
+name: Sector gear
+standard: 20° involute
+source: Custom
+description: A straight-tooth gear segment with a cylindrical pivot hub and lightening holes in the web.
+application: Use for limited angular motion in a lever or positioning mechanism. Leave travel at both ends to keep the pinion engaged.
+principle: Select the tooth count of the equivalent full gear to set the pitch diameter. The sector angle determines how many of those teeth remain.
+keywords: [quadrant, segment, toothed sector, секторна шестерня, секторні шестерні, зубчастий сектор, секторне колесо]
+variants:
+  - id: m2-z32-a90
+    options: {Module: 2 mm, Full wheel teeth: "32", Sector angle: 90°}
+    specs:
+      Sector teeth: 8
+      Pitch diameter: 64 mm
+      Tip radius: 34 mm
+      Pressure angle: 20°
+      Face width: 8 mm
+      Material: Steel
+    seat: {Shaft diameter: 8 mm, Hub diameter: 16 mm, Overall height: 12 mm}
+  - id: m2-z32-a180
+    options: {Module: 2 mm, Full wheel teeth: "32", Sector angle: 180°}
+    specs:
+      Sector teeth: 16
+      Pitch diameter: 64 mm
+      Tip radius: 34 mm
+      Pressure angle: 20°
+      Face width: 8 mm
+      Material: Steel
+    seat: {Shaft diameter: 8 mm, Hub diameter: 16 mm, Overall height: 12 mm}
+  - id: m2-z40-a90
+    options: {Module: 2 mm, Full wheel teeth: "40", Sector angle: 90°}
+    specs:
+      Sector teeth: 10
+      Pitch diameter: 80 mm
+      Tip radius: 42 mm
+      Pressure angle: 20°
+      Face width: 8 mm
+      Material: Steel
+    seat: {Shaft diameter: 8 mm, Hub diameter: 16 mm, Overall height: 12 mm}
+  - id: m2-z40-a180
+    options: {Module: 2 mm, Full wheel teeth: "40", Sector angle: 180°}
+    specs:
+      Sector teeth: 20
+      Pitch diameter: 80 mm
+      Tip radius: 42 mm
+      Pressure angle: 20°
+      Face width: 8 mm
+      Material: Steel
+    seat: {Shaft diameter: 8 mm, Hub diameter: 16 mm, Overall height: 12 mm}
+  - id: m1-5-z32-a90
+    options: {Module: 1.5 mm, Full wheel teeth: "32", Sector angle: 90°}
+    specs:
+      Sector teeth: 8
+      Pitch diameter: 48 mm
+      Tip radius: 25.5 mm
+      Pressure angle: 20°
+      Face width: 8 mm
+      Material: Steel
+    seat: {Shaft diameter: 8 mm, Hub diameter: 16 mm, Overall height: 12 mm}
+  - id: m1-5-z32-a180
+    options: {Module: 1.5 mm, Full wheel teeth: "32", Sector angle: 180°}
+    specs:
+      Sector teeth: 16
+      Pitch diameter: 48 mm
+      Tip radius: 25.5 mm
+      Pressure angle: 20°
+      Face width: 8 mm
+      Material: Steel
+    seat: {Shaft diameter: 8 mm, Hub diameter: 16 mm, Overall height: 12 mm}
+  - id: m1-5-z40-a90
+    options: {Module: 1.5 mm, Full wheel teeth: "40", Sector angle: 90°}
+    specs:
+      Sector teeth: 10
+      Pitch diameter: 60 mm
+      Tip radius: 31.5 mm
+      Pressure angle: 20°
+      Face width: 8 mm
+      Material: Steel
+    seat: {Shaft diameter: 8 mm, Hub diameter: 16 mm, Overall height: 12 mm}
+  - id: m1-5-z40-a180
+    options: {Module: 1.5 mm, Full wheel teeth: "40", Sector angle: 180°}
+    specs:
+      Sector teeth: 20
+      Pitch diameter: 60 mm
+      Tip radius: 31.5 mm
+      Pressure angle: 20°
+      Face width: 8 mm
+      Material: Steel
+    seat: {Shaft diameter: 8 mm, Hub diameter: 16 mm, Overall height: 12 mm}

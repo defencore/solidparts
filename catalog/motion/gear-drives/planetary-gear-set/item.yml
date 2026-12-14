@@ -1,0 +1,104 @@
+name: Planetary gear set
+standard: Fixed ring
+source: Assembly
+description: Three identical planet gears mesh with a central sun and a stationary internal ring. A virtual carrier defines the output axis and pin positions.
+application: Use this stage to lay out a coaxial reducer. The model includes five gears and their motion links. Add your own carrier plates, pins and supports.
+principle: Drive the Input joint in SolidCraft to turn the sun. The carrier turns in the same direction. The reduction ratio equals one plus the ring tooth count divided by the sun tooth count.
+keywords:
+  - planetary gears
+  - epicyclic
+  - planetary gearbox
+  - speed reducer
+  - sun and planet
+  - internal ring
+  - планетарна передача
+  - планетарний редуктор
+  - сателіт
+  - сонячна шестерня
+  - коронне колесо
+  - водило
+variants:
+  - id: m1-s18-p18-r54
+    options:
+      Module: 1 mm
+      Sun teeth: "18"
+    specs:
+      Ratio: "4:1"
+      Input: Sun
+      Output: Carrier
+      Fixed member: Ring
+      Planets: 3
+      Planet teeth: "18"
+      Ring teeth: "54"
+      Pressure angle: 20°
+      Face width: 6 mm
+      Outside diameter: 62.5 mm
+      Material: Steel
+    seat:
+      Sun bore: 8 mm
+      Planet bore: 6 mm
+      Planet pin circle: 36 mm
+      Pin spacing: 120°
+  - id: m1-s24-p18-r60
+    options:
+      Module: 1 mm
+      Sun teeth: "24"
+    specs:
+      Ratio: "3.5:1"
+      Input: Sun
+      Output: Carrier
+      Fixed member: Ring
+      Planets: 3
+      Planet teeth: "18"
+      Ring teeth: "60"
+      Pressure angle: 20°
+      Face width: 6 mm
+      Outside diameter: 68.5 mm
+      Material: Steel
+    seat:
+      Sun bore: 8 mm
+      Planet bore: 6 mm
+      Planet pin circle: 42 mm
+      Pin spacing: 120°
+  - id: m2-s18-p18-r54
+    options:
+      Module: 2 mm
+      Sun teeth: "18"
+    specs:
+      Ratio: "4:1"
+      Input: Sun
+      Output: Carrier
+      Fixed member: Ring
+      Planets: 3
+      Planet teeth: "18"
+      Ring teeth: "54"
+      Pressure angle: 20°
+      Face width: 12 mm
+      Outside diameter: 125 mm
+      Material: Steel
+    seat:
+      Sun bore: 16 mm
+      Planet bore: 12 mm
+      Planet pin circle: 72 mm
+      Pin spacing: 120°
+  - id: m2-s24-p18-r60
+    options:
+      Module: 2 mm
+      Sun teeth: "24"
+    specs:
+      Ratio: "3.5:1"
+      Input: Sun
+      Output: Carrier
+      Fixed member: Ring
+      Planets: 3
+      Planet teeth: "18"
+      Ring teeth: "60"
+      Pressure angle: 20°
+      Face width: 12 mm
+      Outside diameter: 137 mm
+      Material: Steel
+    seat:
+      Sun bore: 16 mm
+      Planet bore: 12 mm
+      Planet pin circle: 84 mm
+      Pin spacing: 120°
