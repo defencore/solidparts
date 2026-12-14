@@ -1,0 +1,45 @@
+name: Headed pivot pin
+standard: PIVOT.01.00.002
+source: Custom
+description: A stainless steel pivot pin with a broad retaining head, a cylindrical journal and a chamfered lead.
+application: Capture the bushed lever on its pedestal while leaving axial room for rotation.
+principle: The lower journal seats in the fixed base. The head limits lift and the plain bearing rotates on the upper journal.
+keywords:
+  - spindle
+  - journal
+  - axle
+  - shoulder pin
+variants:
+  - id: 10mm
+    options:
+      Pin diameter: 10 mm
+    specs:
+      Material: Stainless steel
+      Head: Ø18 × 3 mm
+      Under head: 25.9 mm
+      Overall length: 28.9 mm
+    seat:
+      Base bore: 10 mm
+      Running bore: 10.1 mm
+  - id: 8mm
+    options:
+      Pin diameter: 8 mm
+    specs:
+      Material: Stainless steel
+      Head: Ø18 × 3 mm
+      Under head: 25.9 mm
+      Overall length: 28.9 mm
+    seat:
+      Base bore: 8 mm
+      Running bore: 8.1 mm
+  - id: 12mm
+    options:
+      Pin diameter: 12 mm
+    specs:
+      Material: Stainless steel
+      Head: Ø18 × 3 mm
+      Under head: 25.9 mm
+      Overall length: 28.9 mm
+    seat:
+      Base bore: 12 mm
+      Running bore: 12.1 mm

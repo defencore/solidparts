@@ -1,0 +1,7 @@
+name: Lever components
+description: Mounting bases, headed pins, lever arms and plain bearings for modular linkages.
+items:
+  - pivot-base/item.yml
+  - pivot-pin/item.yml
+  - pivot-arm/item.yml
+  - pivot-bushing/item.yml

@@ -1,0 +1,58 @@
+name: Bronze thrust washer
+standard: SAE 841
+source: Purchased
+description: An oil-impregnated bronze ring that supports axial load between two flat faces.
+application: Place the washer between a shaft shoulder and a stationary support.
+principle: The shaft shoulder slides against the oil-bearing face. The layout uses nominal dimensions and omits the microscopic pores.
+keywords: [axial, plain bearing, sliding, thrust bearing, sintered, self lubricating]
+variants:
+  - id: d8
+    options:
+      Shaft diameter: 8 mm
+    specs:
+      Outside diameter: 16 mm
+      Material: 841 bearing bronze
+      Thickness: 1.5 mm
+      Lubrication: Embedded synthetic oil
+    seat:
+      Axial space: 1.5 mm
+  - id: d6
+    options:
+      Shaft diameter: 6 mm
+    specs:
+      Outside diameter: 12 mm
+      Material: 841 bearing bronze
+      Thickness: 1.5 mm
+      Lubrication: Embedded synthetic oil
+    seat:
+      Axial space: 1.5 mm
+  - id: d10
+    options:
+      Shaft diameter: 10 mm
+    specs:
+      Outside diameter: 18 mm
+      Material: 841 bearing bronze
+      Thickness: 1.5 mm
+      Lubrication: Embedded synthetic oil
+    seat:
+      Axial space: 1.5 mm
+  - id: d12
+    options:
+      Shaft diameter: 12 mm
+    specs:
+      Outside diameter: 24 mm
+      Material: 841 bearing bronze
+      Thickness: 2 mm
+      Lubrication: Embedded synthetic oil
+    seat:
+      Axial space: 2 mm
+  - id: d15
+    options:
+      Shaft diameter: 15 mm
+    specs:
+      Outside diameter: 30 mm
+      Material: 841 bearing bronze
+      Thickness: 2 mm
+      Lubrication: Embedded synthetic oil
+    seat:
+      Axial space: 2 mm

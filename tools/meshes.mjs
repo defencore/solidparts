@@ -1,0 +1,90 @@
+// Tessellate the exact native downloads. The site never reconstructs parts from labels.
+import { execFile } from 'node:child_process'
+import { createHash } from 'node:crypto'
+import { existsSync } from 'node:fs'
+import { mkdir, readFile, readdir, rename, writeFile } from 'node:fs/promises'
+import { availableParallelism } from 'node:os'
+import { basename, join, resolve } from 'node:path'
+import { promisify } from 'node:util'
+import { pathToFileURL } from 'node:url'
+import { gzip } from 'node:zlib'
+
+const run = promisify(execFile)
+const compress = promisify(gzip)
+const mac = '/Applications/SolidCraft.app/Contents/MacOS/solidcraft-cli'
+const cli = process.env.SOLIDCRAFT_CLI || (existsSync(mac) ? mac : 'solidcraft-cli')
+const cache = resolve('.cache/geometry')
+const revision = 'obj-v2'
+export const hash = bytes => createHash('sha256').update(revision).update(bytes).digest('hex').slice(0, 20)
+
+async function solidcraft(args) {
+  try {
+    // The Python launcher also reads SOLIDCRAFT_CLI. Do not point it back at itself.
+    const env = { ...process.env, SOLIDCRAFT_GPU: 'cpu' }
+    delete env.SOLIDCRAFT_CLI
+    return await run(cli, args, { timeout: 180000, maxBuffer: 10_000_000, env })
+  } catch (error) {
+    if (error.code === 'ENOENT') throw new Error('Install the SolidCraft CLI or set SOLIDCRAFT_CLI to its executable. See README.md.')
+    throw error
+  }
+}
+
+export async function thumbnail(file, key) {
+  const out = join(cache, key + '.png')
+  if (!existsSync(out)) {
+    await mkdir(cache, { recursive: true })
+    await solidcraft(['snapshot', file, '--out', out, '--no-grid', '--no-axes', '--transparent', '--width', '800', '--height', '700'])
+  }
+  return out
+}
+
+async function exportMesh(file, key) {
+  const out = join(cache, key + '.bin')
+  if (existsSync(out)) return out
+  await mkdir(cache, { recursive: true })
+  const obj = join(cache, key + '.obj')
+  const mtl = join(cache, key + '.mtl')
+  const result = await solidcraft(['run', file, '--chord', '0.018', '--out', obj])
+  const report = JSON.parse(result.stdout)
+  if (!report.bodies.length || report.bodies.some(b => !b.closed || !(b.volume_mm3 > 0))) {
+    throw new Error('Expected closed solid bodies in ' + file)
+  }
+  const colors = {}
+  if (existsSync(mtl)) {
+    for (const match of (await readFile(mtl, 'utf8')).matchAll(/^newmtl (.+)\nKd (.+)$/gm)) {
+      colors[match[1]] = match[2].split(' ').map(Number)
+    }
+  }
+  // Keep CAD vertex normals at hard edges and analytic curves. Compact the text
+  // to 1 µm positions and 5-decimal normals before transport compression.
+  const text = (await readFile(obj, 'utf8')).replace(/^(v|vn) (.+)$/gm, (_, type, values) =>
+    type + ' ' + values.split(' ').map(x => +Number(x).toFixed(type === 'v' ? 3 : 5)).join(' '))
+  const bytes = await compress(JSON.stringify(colors) + '\n' + text)
+  await writeFile(out + '.tmp', bytes)
+  await rename(out + '.tmp', out)
+  return out
+}
+
+const pending = new Map()
+export function mesh(file, key) {
+  if (!pending.has(key)) pending.set(key, exportMesh(file, key))
+  return pending.get(key)
+}
+
+export async function inParallel(tasks) {
+  const workers = Math.min(4, availableParallelism(), tasks.length)
+  const queue = tasks.values()
+  await Promise.all(Array.from({length: workers}, async () => {
+    for (const task of queue) await task()
+  }))
+}
+
+if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
+  const paths = (await readdir('catalog', { recursive: true })).filter(p =>
+    basename(p) === 'model.sc' || /\/variants\/[^/]+\.sc$/.test(p))
+  await inParallel(paths.map(path => async () => {
+    const file = join('catalog', path)
+    await mesh(file, hash(await readFile(file)))
+  }))
+  console.log('Prepared ' + paths.length + ' model previews.')
+}

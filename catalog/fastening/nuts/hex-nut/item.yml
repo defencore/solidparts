@@ -1,0 +1,122 @@
+name: "Hex nut"
+standard: "ISO 4032"
+source: "Purchased"
+description: "A regular-height steel nut with six wrench flats and a metric coarse thread."
+application: "Use with a through bolt on a plate or bracket that is accessible from both sides."
+principle: "A turn advances the nut by one pitch. The bearing face transfers clamp force to the joint."
+keywords: ["bolt", "female thread", "metric", "hexagon", "regular", "flats"]
+variants:
+  - id: m6
+    options:
+      Thread: "M6"
+    specs:
+      Pitch: "1 mm"
+      Across flats: "10 mm"
+      Thread class: "6H"
+      Thread depth: "Through"
+      Height: "5.2 mm"
+      Material: "Steel"
+    seat:
+      Mating thread: "M6 × 1"
+      Bearing face: "9.5 mm"
+      Wrench size: "10 mm"
+      Pocket across flats: "10.3 mm"
+      Pocket depth: "5.4 mm"
+      Clearance hole: "6.6 mm"
+      Through depth: "40 mm"
+    seatModel: seats/m6.sc
+  - id: m3
+    options:
+      Thread: "M3"
+    specs:
+      Pitch: "0.5 mm"
+      Across flats: "5.5 mm"
+      Thread class: "6H"
+      Thread depth: "Through"
+      Height: "2.4 mm"
+      Material: "Steel"
+    seat:
+      Mating thread: "M3 × 0.5"
+      Bearing face: "5.225 mm"
+      Wrench size: "5.5 mm"
+      Pocket across flats: "5.8 mm"
+      Pocket depth: "2.6 mm"
+      Clearance hole: "3.4 mm"
+      Through depth: "40 mm"
+    seatModel: seats/m3.sc
+  - id: m4
+    options:
+      Thread: "M4"
+    specs:
+      Pitch: "0.7 mm"
+      Across flats: "7 mm"
+      Thread class: "6H"
+      Thread depth: "Through"
+      Height: "3.2 mm"
+      Material: "Steel"
+    seat:
+      Mating thread: "M4 × 0.7"
+      Bearing face: "6.65 mm"
+      Wrench size: "7 mm"
+      Pocket across flats: "7.3 mm"
+      Pocket depth: "3.4 mm"
+      Clearance hole: "4.5 mm"
+      Through depth: "40 mm"
+    seatModel: seats/m4.sc
+  - id: m5
+    options:
+      Thread: "M5"
+    specs:
+      Pitch: "0.8 mm"
+      Across flats: "8 mm"
+      Thread class: "6H"
+      Thread depth: "Through"
+      Height: "4.7 mm"
+      Material: "Steel"
+    seat:
+      Mating thread: "M5 × 0.8"
+      Bearing face: "7.6 mm"
+      Wrench size: "8 mm"
+      Pocket across flats: "8.3 mm"
+      Pocket depth: "4.9 mm"
+      Clearance hole: "5.5 mm"
+      Through depth: "40 mm"
+    seatModel: seats/m5.sc
+  - id: m8
+    options:
+      Thread: "M8"
+    specs:
+      Pitch: "1.25 mm"
+      Across flats: "13 mm"
+      Thread class: "6H"
+      Thread depth: "Through"
+      Height: "6.8 mm"
+      Material: "Steel"
+    seat:
+      Mating thread: "M8 × 1.25"
+      Bearing face: "12.35 mm"
+      Wrench size: "13 mm"
+      Pocket across flats: "13.3 mm"
+      Pocket depth: "7 mm"
+      Clearance hole: "9 mm"
+      Through depth: "40 mm"
+    seatModel: seats/m8.sc
+  - id: m10
+    options:
+      Thread: "M10"
+    specs:
+      Pitch: "1.5 mm"
+      Across flats: "16 mm"
+      Thread class: "6H"
+      Thread depth: "Through"
+      Height: "8.4 mm"
+      Material: "Steel"
+    seat:
+      Mating thread: "M10 × 1.5"
+      Bearing face: "15.2 mm"
+      Wrench size: "16 mm"
+      Pocket across flats: "16.3 mm"
+      Pocket depth: "8.6 mm"
+      Clearance hole: "11 mm"
+      Through depth: "40 mm"
+    seatModel: seats/m10.sc

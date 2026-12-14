@@ -1,0 +1,80 @@
+name: Spur gear
+standard: Module 2
+source: Custom
+description: Steel involute gear with a raised hub, a parallel keyseat and six lightening holes.
+application: Pair two gears of the same module and pressure angle on parallel shafts.
+principle: The teeth transfer torque through their flanks. The speed ratio follows the inverse ratio of
+  the tooth counts.
+keywords:
+  - pinion
+  - involute
+  - toothed wheel
+  - straight cut
+  - 20 degree
+  - keyway
+  - keyed
+variants:
+  - id: z20
+    options:
+      Teeth: "20"
+    specs:
+      Pitch diameter: 40 mm
+      Tip diameter: 44 mm
+      Face width: 10 mm
+      Pressure angle: 20°
+      Hub diameter: 18 mm
+      Overall height: 14 mm
+      Material: Steel
+    seat:
+      Shaft diameter: 10 mm
+      Keyseat width: 3 mm
+      Keyseat depth: 1.4 mm
+      Keyseat direction: +X
+  - id: z24
+    options:
+      Teeth: "24"
+    specs:
+      Pitch diameter: 48 mm
+      Tip diameter: 52 mm
+      Face width: 10 mm
+      Pressure angle: 20°
+      Hub diameter: 18 mm
+      Overall height: 14 mm
+      Material: Steel
+    seat:
+      Shaft diameter: 10 mm
+      Keyseat width: 3 mm
+      Keyseat depth: 1.4 mm
+      Keyseat direction: +X
+  - id: z28
+    options:
+      Teeth: "28"
+    specs:
+      Pitch diameter: 56 mm
+      Tip diameter: 60 mm
+      Face width: 10 mm
+      Pressure angle: 20°
+      Hub diameter: 18 mm
+      Overall height: 14 mm
+      Material: Steel
+    seat:
+      Shaft diameter: 10 mm
+      Keyseat width: 3 mm
+      Keyseat depth: 1.4 mm
+      Keyseat direction: +X
+  - id: z32
+    options:
+      Teeth: "32"
+    specs:
+      Pitch diameter: 64 mm
+      Tip diameter: 68 mm
+      Face width: 10 mm
+      Pressure angle: 20°
+      Hub diameter: 18 mm
+      Overall height: 14 mm
+      Material: Steel
+    seat:
+      Shaft diameter: 10 mm
+      Keyseat width: 3 mm
+      Keyseat depth: 1.4 mm
+      Keyseat direction: +X

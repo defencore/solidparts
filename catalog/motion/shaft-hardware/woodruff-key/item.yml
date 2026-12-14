@@ -1,0 +1,63 @@
+name: Woodruff key
+standard: DIN 6888
+source: Purchased
+description: A circular segment of carbon steel with a flat top for a hub keyway.
+application: Place the curved edge in a matching pocket on a shaft, with the flat facing the hub.
+principle: The curved seat allows the key to rock into alignment while the side faces engage the hub.
+keywords: [half moon, half-moon key, shaft key, woodruff, keyway, segment]
+variants:
+  - id: w5-d19
+    options:
+      Width: 5 mm
+      Keyway diameter: 19 mm
+    specs:
+      Height: 7.5 mm
+      Modeled chord: 18.574 mm
+      Material: Carbon steel
+    seat:
+      Seat radius: 9.5 mm
+      Pocket width: 5 mm
+  - id: w3-d10
+    options:
+      Width: 3 mm
+      Keyway diameter: 10 mm
+    specs:
+      Height: 3.7 mm
+      Modeled chord: 9.656 mm
+      Material: Carbon steel
+    seat:
+      Seat radius: 5 mm
+      Pocket width: 3 mm
+  - id: w3-d13
+    options:
+      Width: 3 mm
+      Keyway diameter: 13 mm
+    specs:
+      Height: 5 mm
+      Modeled chord: 12.649 mm
+      Material: Carbon steel
+    seat:
+      Seat radius: 6.5 mm
+      Pocket width: 3 mm
+  - id: w4-d16
+    options:
+      Width: 4 mm
+      Keyway diameter: 16 mm
+    specs:
+      Height: 6.5 mm
+      Modeled chord: 15.716 mm
+      Material: Carbon steel
+    seat:
+      Seat radius: 8 mm
+      Pocket width: 4 mm
+  - id: w6-d25
+    options:
+      Width: 6 mm
+      Keyway diameter: 25 mm
+    specs:
+      Height: 10 mm
+      Modeled chord: 24.495 mm
+      Material: Carbon steel
+    seat:
+      Seat radius: 12.5 mm
+      Pocket width: 6 mm

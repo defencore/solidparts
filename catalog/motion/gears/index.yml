@@ -1,0 +1,4 @@
+name: Gears
+description: Toothed wheels that transfer rotation between parallel shafts.
+items:
+  - spur-gear/item.yml

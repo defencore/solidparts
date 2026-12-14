@@ -1,0 +1,79 @@
+name: Pivot lever
+standard: PIVOT.01.00.000
+source: Assembly
+description: A rotary lever on a four-hole pedestal with a retained steel pin and a replaceable brass bearing.
+application: Connect a pushrod at the outer eye or use the assembly as a single-axis crank in a linkage.
+principle: The base holds the pin still. The arm and bearing turn together around the pin while the bearing flange bears on the pedestal.
+keywords:
+  - linkage
+  - crank
+  - revolute joint
+  - motion study
+  - pedestal
+bom:
+  - item: pivot-base
+    code: PIVOT.01.00.001
+    quantity: 1
+  - item: pivot-pin
+    code: PIVOT.01.00.002
+    quantity: 1
+  - item: pivot-rotor
+    code: PIVOT.01.00.010
+    quantity: 1
+variants:
+  - id: 60mm
+    options:
+      Eye pitch: 60 mm
+    specs:
+      Base: 56 × 44 mm
+      Height: 29.2 mm
+      Travel: 360°
+      Pin diameter: 10 mm
+      End play: 0.2 mm
+      Eye bore: 8.1 mm
+    seat:
+      Hole pattern: 40 × 28 mm
+      Mounting holes: 4 × Ø5.5 mm
+      Counterbores: Ø10 × 5.4 mm
+  - id: 50mm
+    options:
+      Eye pitch: 50 mm
+    specs:
+      Base: 56 × 44 mm
+      Height: 29.2 mm
+      Travel: 360°
+      Pin diameter: 10 mm
+      End play: 0.2 mm
+      Eye bore: 8.1 mm
+    seat:
+      Hole pattern: 40 × 28 mm
+      Mounting holes: 4 × Ø5.5 mm
+      Counterbores: Ø10 × 5.4 mm
+  - id: 80mm
+    options:
+      Eye pitch: 80 mm
+    specs:
+      Base: 56 × 44 mm
+      Height: 29.2 mm
+      Travel: 360°
+      Pin diameter: 10 mm
+      End play: 0.2 mm
+      Eye bore: 8.1 mm
+    seat:
+      Hole pattern: 40 × 28 mm
+      Mounting holes: 4 × Ø5.5 mm
+      Counterbores: Ø10 × 5.4 mm
+  - id: 100mm
+    options:
+      Eye pitch: 100 mm
+    specs:
+      Base: 56 × 44 mm
+      Height: 29.2 mm
+      Travel: 360°
+      Pin diameter: 10 mm
+      End play: 0.2 mm
+      Eye bore: 8.1 mm
+    seat:
+      Hole pattern: 40 × 28 mm
+      Mounting holes: 4 × Ø5.5 mm
+      Counterbores: Ø10 × 5.4 mm

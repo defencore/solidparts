@@ -1,0 +1,368 @@
+name: "Dowel pin"
+standard: "ISO 2338"
+source: "Purchased"
+description: "A cylindrical steel locating pin with matching 15° lead-ins at both ends."
+application: "Register mating plates, fixture blocks or removable covers."
+principle: "The straight land locates the bore axes. The tapered ends guide the pin into the holes."
+keywords: ["dowel", "parallel", "register", "locator", "alignment", "cylindrical", "DIN 7"]
+variants:
+  - id: d6-20
+    options:
+      Diameter: "6 mm"
+      Length: "20 mm"
+    specs:
+      End angle: "15°"
+      Lead length: "1.2 mm"
+      Pin tolerance: "h8"
+      Material: "Steel"
+    seat:
+      Nominal bore: "6 mm"
+      Straight land: "17.6 mm"
+      Datum: "Z axis"
+      Through depth: "40 mm"
+    seatModel: seats/d6.sc
+  - id: d6-18
+    options:
+      Diameter: "6 mm"
+      Length: "18 mm"
+    specs:
+      End angle: "15°"
+      Lead length: "1.2 mm"
+      Pin tolerance: "h8"
+      Material: "Steel"
+    seat:
+      Nominal bore: "6 mm"
+      Straight land: "15.6 mm"
+      Datum: "Z axis"
+      Through depth: "40 mm"
+    seatModel: seats/d6.sc
+  - id: d6-24
+    options:
+      Diameter: "6 mm"
+      Length: "24 mm"
+    specs:
+      End angle: "15°"
+      Lead length: "1.2 mm"
+      Pin tolerance: "h8"
+      Material: "Steel"
+    seat:
+      Nominal bore: "6 mm"
+      Straight land: "21.6 mm"
+      Datum: "Z axis"
+      Through depth: "40 mm"
+    seatModel: seats/d6.sc
+  - id: d6-30
+    options:
+      Diameter: "6 mm"
+      Length: "30 mm"
+    specs:
+      End angle: "15°"
+      Lead length: "1.2 mm"
+      Pin tolerance: "h8"
+      Material: "Steel"
+    seat:
+      Nominal bore: "6 mm"
+      Straight land: "27.6 mm"
+      Datum: "Z axis"
+      Through depth: "40 mm"
+    seatModel: seats/d6.sc
+  - id: d3-20
+    options:
+      Diameter: "3 mm"
+      Length: "20 mm"
+    specs:
+      End angle: "15°"
+      Lead length: "0.5 mm"
+      Pin tolerance: "h8"
+      Material: "Steel"
+    seat:
+      Nominal bore: "3 mm"
+      Straight land: "19 mm"
+      Datum: "Z axis"
+      Through depth: "40 mm"
+    seatModel: seats/d3.sc
+  - id: d3-18
+    options:
+      Diameter: "3 mm"
+      Length: "18 mm"
+    specs:
+      End angle: "15°"
+      Lead length: "0.5 mm"
+      Pin tolerance: "h8"
+      Material: "Steel"
+    seat:
+      Nominal bore: "3 mm"
+      Straight land: "17 mm"
+      Datum: "Z axis"
+      Through depth: "40 mm"
+    seatModel: seats/d3.sc
+  - id: d3-24
+    options:
+      Diameter: "3 mm"
+      Length: "24 mm"
+    specs:
+      End angle: "15°"
+      Lead length: "0.5 mm"
+      Pin tolerance: "h8"
+      Material: "Steel"
+    seat:
+      Nominal bore: "3 mm"
+      Straight land: "23 mm"
+      Datum: "Z axis"
+      Through depth: "40 mm"
+    seatModel: seats/d3.sc
+  - id: d3-30
+    options:
+      Diameter: "3 mm"
+      Length: "30 mm"
+    specs:
+      End angle: "15°"
+      Lead length: "0.5 mm"
+      Pin tolerance: "h8"
+      Material: "Steel"
+    seat:
+      Nominal bore: "3 mm"
+      Straight land: "29 mm"
+      Datum: "Z axis"
+      Through depth: "40 mm"
+    seatModel: seats/d3.sc
+  - id: d4-20
+    options:
+      Diameter: "4 mm"
+      Length: "20 mm"
+    specs:
+      End angle: "15°"
+      Lead length: "0.63 mm"
+      Pin tolerance: "h8"
+      Material: "Steel"
+    seat:
+      Nominal bore: "4 mm"
+      Straight land: "18.74 mm"
+      Datum: "Z axis"
+      Through depth: "40 mm"
+    seatModel: seats/d4.sc
+  - id: d4-18
+    options:
+      Diameter: "4 mm"
+      Length: "18 mm"
+    specs:
+      End angle: "15°"
+      Lead length: "0.63 mm"
+      Pin tolerance: "h8"
+      Material: "Steel"
+    seat:
+      Nominal bore: "4 mm"
+      Straight land: "16.74 mm"
+      Datum: "Z axis"
+      Through depth: "40 mm"
+    seatModel: seats/d4.sc
+  - id: d4-24
+    options:
+      Diameter: "4 mm"
+      Length: "24 mm"
+    specs:
+      End angle: "15°"
+      Lead length: "0.63 mm"
+      Pin tolerance: "h8"
+      Material: "Steel"
+    seat:
+      Nominal bore: "4 mm"
+      Straight land: "22.74 mm"
+      Datum: "Z axis"
+      Through depth: "40 mm"
+    seatModel: seats/d4.sc
+  - id: d4-30
+    options:
+      Diameter: "4 mm"
+      Length: "30 mm"
+    specs:
+      End angle: "15°"
+      Lead length: "0.63 mm"
+      Pin tolerance: "h8"
+      Material: "Steel"
+    seat:
+      Nominal bore: "4 mm"
+      Straight land: "28.74 mm"
+      Datum: "Z axis"
+      Through depth: "40 mm"
+    seatModel: seats/d4.sc
+  - id: d5-20
+    options:
+      Diameter: "5 mm"
+      Length: "20 mm"
+    specs:
+      End angle: "15°"
+      Lead length: "0.8 mm"
+      Pin tolerance: "h8"
+      Material: "Steel"
+    seat:
+      Nominal bore: "5 mm"
+      Straight land: "18.4 mm"
+      Datum: "Z axis"
+      Through depth: "40 mm"
+    seatModel: seats/d5.sc
+  - id: d5-18
+    options:
+      Diameter: "5 mm"
+      Length: "18 mm"
+    specs:
+      End angle: "15°"
+      Lead length: "0.8 mm"
+      Pin tolerance: "h8"
+      Material: "Steel"
+    seat:
+      Nominal bore: "5 mm"
+      Straight land: "16.4 mm"
+      Datum: "Z axis"
+      Through depth: "40 mm"
+    seatModel: seats/d5.sc
+  - id: d5-24
+    options:
+      Diameter: "5 mm"
+      Length: "24 mm"
+    specs:
+      End angle: "15°"
+      Lead length: "0.8 mm"
+      Pin tolerance: "h8"
+      Material: "Steel"
+    seat:
+      Nominal bore: "5 mm"
+      Straight land: "22.4 mm"
+      Datum: "Z axis"
+      Through depth: "40 mm"
+    seatModel: seats/d5.sc
+  - id: d5-30
+    options:
+      Diameter: "5 mm"
+      Length: "30 mm"
+    specs:
+      End angle: "15°"
+      Lead length: "0.8 mm"
+      Pin tolerance: "h8"
+      Material: "Steel"
+    seat:
+      Nominal bore: "5 mm"
+      Straight land: "28.4 mm"
+      Datum: "Z axis"
+      Through depth: "40 mm"
+    seatModel: seats/d5.sc
+  - id: d8-20
+    options:
+      Diameter: "8 mm"
+      Length: "20 mm"
+    specs:
+      End angle: "15°"
+      Lead length: "1.6 mm"
+      Pin tolerance: "h8"
+      Material: "Steel"
+    seat:
+      Nominal bore: "8 mm"
+      Straight land: "16.8 mm"
+      Datum: "Z axis"
+      Through depth: "40 mm"
+    seatModel: seats/d8.sc
+  - id: d8-18
+    options:
+      Diameter: "8 mm"
+      Length: "18 mm"
+    specs:
+      End angle: "15°"
+      Lead length: "1.6 mm"
+      Pin tolerance: "h8"
+      Material: "Steel"
+    seat:
+      Nominal bore: "8 mm"
+      Straight land: "14.8 mm"
+      Datum: "Z axis"
+      Through depth: "40 mm"
+    seatModel: seats/d8.sc
+  - id: d8-24
+    options:
+      Diameter: "8 mm"
+      Length: "24 mm"
+    specs:
+      End angle: "15°"
+      Lead length: "1.6 mm"
+      Pin tolerance: "h8"
+      Material: "Steel"
+    seat:
+      Nominal bore: "8 mm"
+      Straight land: "20.8 mm"
+      Datum: "Z axis"
+      Through depth: "40 mm"
+    seatModel: seats/d8.sc
+  - id: d8-30
+    options:
+      Diameter: "8 mm"
+      Length: "30 mm"
+    specs:
+      End angle: "15°"
+      Lead length: "1.6 mm"
+      Pin tolerance: "h8"
+      Material: "Steel"
+    seat:
+      Nominal bore: "8 mm"
+      Straight land: "26.8 mm"
+      Datum: "Z axis"
+      Through depth: "40 mm"
+    seatModel: seats/d8.sc
+  - id: d10-20
+    options:
+      Diameter: "10 mm"
+      Length: "20 mm"
+    specs:
+      End angle: "15°"
+      Lead length: "2 mm"
+      Pin tolerance: "h8"
+      Material: "Steel"
+    seat:
+      Nominal bore: "10 mm"
+      Straight land: "16 mm"
+      Datum: "Z axis"
+      Through depth: "40 mm"
+    seatModel: seats/d10.sc
+  - id: d10-18
+    options:
+      Diameter: "10 mm"
+      Length: "18 mm"
+    specs:
+      End angle: "15°"
+      Lead length: "2 mm"
+      Pin tolerance: "h8"
+      Material: "Steel"
+    seat:
+      Nominal bore: "10 mm"
+      Straight land: "14 mm"
+      Datum: "Z axis"
+      Through depth: "40 mm"
+    seatModel: seats/d10.sc
+  - id: d10-24
+    options:
+      Diameter: "10 mm"
+      Length: "24 mm"
+    specs:
+      End angle: "15°"
+      Lead length: "2 mm"
+      Pin tolerance: "h8"
+      Material: "Steel"
+    seat:
+      Nominal bore: "10 mm"
+      Straight land: "20 mm"
+      Datum: "Z axis"
+      Through depth: "40 mm"
+    seatModel: seats/d10.sc
+  - id: d10-30
+    options:
+      Diameter: "10 mm"
+      Length: "30 mm"
+    specs:
+      End angle: "15°"
+      Lead length: "2 mm"
+      Pin tolerance: "h8"
+      Material: "Steel"
+    seat:
+      Nominal bore: "10 mm"
+      Straight land: "26 mm"
+      Datum: "Z axis"
+      Through depth: "40 mm"
+    seatModel: seats/d10.sc

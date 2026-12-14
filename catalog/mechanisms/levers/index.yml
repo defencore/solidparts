@@ -1,0 +1,5 @@
+name: Levers and cranks
+description: Rotary linkages and their moving subassemblies.
+items:
+  - pivot-lever/item.yml
+  - pivot-rotor/item.yml

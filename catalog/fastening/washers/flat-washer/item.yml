@@ -1,0 +1,80 @@
+name: "Flat washer"
+standard: "ISO 7089"
+source: "Purchased"
+description: "A normal-series steel washer with a plain clearance bore."
+application: "Place under a screw head or nut to protect the bearing surface."
+principle: "The annular face spreads the load. Its thickness adds to the clamped stack."
+keywords: ["plain", "ring", "flat", "normal series", "DIN 125", "washer"]
+variants:
+  - id: m6
+    options:
+      Screw size: "M6"
+    specs:
+      Bore: "6.4 mm"
+      Outside diameter: "12 mm"
+      Thickness: "1.6 mm"
+      Material: "Steel"
+    seat:
+      Screw size: "M6"
+      Radial clearance: "0.2 mm"
+      Stack height: "1.6 mm"
+  - id: m3
+    options:
+      Screw size: "M3"
+    specs:
+      Bore: "3.2 mm"
+      Outside diameter: "7 mm"
+      Thickness: "0.5 mm"
+      Material: "Steel"
+    seat:
+      Screw size: "M3"
+      Radial clearance: "0.1 mm"
+      Stack height: "0.5 mm"
+  - id: m4
+    options:
+      Screw size: "M4"
+    specs:
+      Bore: "4.3 mm"
+      Outside diameter: "9 mm"
+      Thickness: "0.8 mm"
+      Material: "Steel"
+    seat:
+      Screw size: "M4"
+      Radial clearance: "0.15 mm"
+      Stack height: "0.8 mm"
+  - id: m5
+    options:
+      Screw size: "M5"
+    specs:
+      Bore: "5.3 mm"
+      Outside diameter: "10 mm"
+      Thickness: "1 mm"
+      Material: "Steel"
+    seat:
+      Screw size: "M5"
+      Radial clearance: "0.15 mm"
+      Stack height: "1 mm"
+  - id: m8
+    options:
+      Screw size: "M8"
+    specs:
+      Bore: "8.4 mm"
+      Outside diameter: "16 mm"
+      Thickness: "1.6 mm"
+      Material: "Steel"
+    seat:
+      Screw size: "M8"
+      Radial clearance: "0.2 mm"
+      Stack height: "1.6 mm"
+  - id: m10
+    options:
+      Screw size: "M10"
+    specs:
+      Bore: "10.5 mm"
+      Outside diameter: "20 mm"
+      Thickness: "2 mm"
+      Material: "Steel"
+    seat:
+      Screw size: "M10"
+      Radial clearance: "0.25 mm"
+      Stack height: "2 mm"

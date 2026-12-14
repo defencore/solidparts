@@ -1,0 +1,28 @@
+name: Slotted spring pin
+standard: DIN 7346
+source: Purchased
+description: A hollow spring steel pin with a longitudinal slot and tapered ends.
+application: Align the pin with a pair of coaxial holes in a hinge or linkage.
+principle: The model shows the installed diameter. The slot width and lead-ins are approximate, and the model omits elastic deformation.
+keywords: [roll pin, split pin, tension pin, ISO 13337, light duty, metric]
+variants:
+  - id: d6-20
+    options: {"Diameter": "6 mm", "Length": "20 mm"}
+    specs: {"Wall thickness": "0.75 mm", "Material": "Spring steel"}
+    seat: {"Nominal hole": "6 mm", "Installed bore": "4.5 mm"}
+  - id: d4-20
+    options: {"Diameter": "4 mm", "Length": "20 mm"}
+    specs: {"Wall thickness": "0.5 mm", "Material": "Spring steel"}
+    seat: {"Nominal hole": "4 mm", "Installed bore": "3 mm"}
+  - id: d5-20
+    options: {"Diameter": "5 mm", "Length": "20 mm"}
+    specs: {"Wall thickness": "0.5 mm", "Material": "Spring steel"}
+    seat: {"Nominal hole": "5 mm", "Installed bore": "4 mm"}
+  - id: d8-20
+    options: {"Diameter": "8 mm", "Length": "20 mm"}
+    specs: {"Wall thickness": "0.75 mm", "Material": "Spring steel"}
+    seat: {"Nominal hole": "8 mm", "Installed bore": "6.5 mm"}
+  - id: d10-20
+    options: {"Diameter": "10 mm", "Length": "20 mm"}
+    specs: {"Wall thickness": "1 mm", "Material": "Spring steel"}
+    seat: {"Nominal hole": "10 mm", "Installed bore": "8 mm"}

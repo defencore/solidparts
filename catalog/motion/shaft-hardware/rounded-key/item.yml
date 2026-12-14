@@ -1,0 +1,63 @@
+name: Rounded machine key
+standard: DIN 6885
+source: Purchased
+description: Parallel steel key with a square section and two semicircular ends.
+application: Align the key with a matching slot on a shaft and slide the hub over it.
+principle: The flat sides transmit torque between the shaft and hub. The round ends fit a closed slot.
+keywords: [shaft key, parallel key, round end, square key, keyway, undersized]
+variants:
+  - id: w6-22
+    options:
+      Width: 6 mm
+      Length: 22 mm
+    specs:
+      Height: 6 mm
+      End radius: 3 mm
+      Material: Carbon steel
+    seat:
+      Nominal slot width: 6 mm
+      End center spacing: 16 mm
+  - id: w3-20
+    options:
+      Width: 3 mm
+      Length: 20 mm
+    specs:
+      Height: 3 mm
+      End radius: 1.5 mm
+      Material: Carbon steel
+    seat:
+      Nominal slot width: 3 mm
+      End center spacing: 17 mm
+  - id: w4-18
+    options:
+      Width: 4 mm
+      Length: 18 mm
+    specs:
+      Height: 4 mm
+      End radius: 2 mm
+      Material: Carbon steel
+    seat:
+      Nominal slot width: 4 mm
+      End center spacing: 14 mm
+  - id: w5-22
+    options:
+      Width: 5 mm
+      Length: 22 mm
+    specs:
+      Height: 5 mm
+      End radius: 2.5 mm
+      Material: Carbon steel
+    seat:
+      Nominal slot width: 5 mm
+      End center spacing: 17 mm
+  - id: w6-32
+    options:
+      Width: 6 mm
+      Length: 32 mm
+    specs:
+      Height: 6 mm
+      End radius: 3 mm
+      Material: Carbon steel
+    seat:
+      Nominal slot width: 6 mm
+      End center spacing: 26 mm

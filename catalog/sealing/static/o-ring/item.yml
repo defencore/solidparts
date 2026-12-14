@@ -1,0 +1,72 @@
+name: Buna-N O-ring
+standard: ASTM D2000
+source: Purchased
+description: A soft black nitrile ring with a circular cross section, shown at its free dimensions.
+application: Use the inside diameter and cord thickness to place a seal between mating parts.
+principle: The model shows the ring before compression. Check the groove and the installed squeeze against the seal design.
+keywords: [o-ring, oring, nitrile, NBR, rubber, oil, gasket, seal, cord]
+variants:
+  - id: d10-cs20
+    options: {"Inside diameter": "10 mm", "Cross section": "2 mm"}
+    specs: {"Outside diameter": "14 mm", "Hardness": "50A", "Material": "Buna-N"}
+    seat: {"State": "Uncompressed", "Section": "Round"}
+  - id: d10-cs15
+    options: {"Inside diameter": "10 mm", "Cross section": "1.5 mm"}
+    specs: {"Outside diameter": "13 mm", "Hardness": "50A", "Material": "Buna-N"}
+    seat: {"State": "Uncompressed", "Section": "Round"}
+  - id: d6-cs20
+    options: {"Inside diameter": "6 mm", "Cross section": "2 mm"}
+    specs: {"Outside diameter": "10 mm", "Hardness": "50A", "Material": "Buna-N"}
+    seat: {"State": "Uncompressed", "Section": "Round"}
+  - id: d6-cs15
+    options: {"Inside diameter": "6 mm", "Cross section": "1.5 mm"}
+    specs: {"Outside diameter": "9 mm", "Hardness": "50A", "Material": "Buna-N"}
+    seat: {"State": "Uncompressed", "Section": "Round"}
+  - id: d8-cs20
+    options: {"Inside diameter": "8 mm", "Cross section": "2 mm"}
+    specs: {"Outside diameter": "12 mm", "Hardness": "50A", "Material": "Buna-N"}
+    seat: {"State": "Uncompressed", "Section": "Round"}
+  - id: d8-cs15
+    options: {"Inside diameter": "8 mm", "Cross section": "1.5 mm"}
+    specs: {"Outside diameter": "11 mm", "Hardness": "50A", "Material": "Buna-N"}
+    seat: {"State": "Uncompressed", "Section": "Round"}
+  - id: d12-cs20
+    options: {"Inside diameter": "12 mm", "Cross section": "2 mm"}
+    specs: {"Outside diameter": "16 mm", "Hardness": "50A", "Material": "Buna-N"}
+    seat: {"State": "Uncompressed", "Section": "Round"}
+  - id: d12-cs15
+    options: {"Inside diameter": "12 mm", "Cross section": "1.5 mm"}
+    specs: {"Outside diameter": "15 mm", "Hardness": "50A", "Material": "Buna-N"}
+    seat: {"State": "Uncompressed", "Section": "Round"}
+  - id: d14-cs20
+    options: {"Inside diameter": "14 mm", "Cross section": "2 mm"}
+    specs: {"Outside diameter": "18 mm", "Hardness": "50A", "Material": "Buna-N"}
+    seat: {"State": "Uncompressed", "Section": "Round"}
+  - id: d14-cs15
+    options: {"Inside diameter": "14 mm", "Cross section": "1.5 mm"}
+    specs: {"Outside diameter": "17 mm", "Hardness": "50A", "Material": "Buna-N"}
+    seat: {"State": "Uncompressed", "Section": "Round"}
+  - id: d16-cs20
+    options: {"Inside diameter": "16 mm", "Cross section": "2 mm"}
+    specs: {"Outside diameter": "20 mm", "Hardness": "50A", "Material": "Buna-N"}
+    seat: {"State": "Uncompressed", "Section": "Round"}
+  - id: d16-cs15
+    options: {"Inside diameter": "16 mm", "Cross section": "1.5 mm"}
+    specs: {"Outside diameter": "19 mm", "Hardness": "50A", "Material": "Buna-N"}
+    seat: {"State": "Uncompressed", "Section": "Round"}
+  - id: d18-cs20
+    options: {"Inside diameter": "18 mm", "Cross section": "2 mm"}
+    specs: {"Outside diameter": "22 mm", "Hardness": "50A", "Material": "Buna-N"}
+    seat: {"State": "Uncompressed", "Section": "Round"}
+  - id: d18-cs15
+    options: {"Inside diameter": "18 mm", "Cross section": "1.5 mm"}
+    specs: {"Outside diameter": "21 mm", "Hardness": "50A", "Material": "Buna-N"}
+    seat: {"State": "Uncompressed", "Section": "Round"}
+  - id: d20-cs20
+    options: {"Inside diameter": "20 mm", "Cross section": "2 mm"}
+    specs: {"Outside diameter": "24 mm", "Hardness": "50A", "Material": "Buna-N"}
+    seat: {"State": "Uncompressed", "Section": "Round"}
+  - id: d20-cs15
+    options: {"Inside diameter": "20 mm", "Cross section": "1.5 mm"}
+    specs: {"Outside diameter": "23 mm", "Hardness": "50A", "Material": "Buna-N"}
+    seat: {"State": "Uncompressed", "Section": "Round"}

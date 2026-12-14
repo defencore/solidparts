@@ -1,0 +1,63 @@
+name: Keyed rotary shaft
+standard: Metric
+source: Purchased
+description: Carbon steel shaft with a full-length keyway for a parallel key.
+application: Place a keyed pulley, gear or coupling anywhere along the shaft.
+principle: The key bridges the grooves in the shaft and hub. A separate axial stop locates the hub.
+keywords: [keyway, drive shaft, axle, keyed stock, parallel key]
+variants:
+  - id: d22-200
+    options:
+      Diameter: 22 mm
+      Length: 200 mm
+    specs:
+      Keyway width: 6 mm
+      Keyway depth: 3.5 mm
+      Material: Carbon steel
+    seat:
+      Keyway length: 200 mm
+      Keyway direction: +Z
+  - id: d10-300
+    options:
+      Diameter: 10 mm
+      Length: 300 mm
+    specs:
+      Keyway width: 3 mm
+      Keyway depth: 1.8 mm
+      Material: Carbon steel
+    seat:
+      Keyway length: 300 mm
+      Keyway direction: +Z
+  - id: d12-300
+    options:
+      Diameter: 12 mm
+      Length: 300 mm
+    specs:
+      Keyway width: 4 mm
+      Keyway depth: 2.5 mm
+      Material: Carbon steel
+    seat:
+      Keyway length: 300 mm
+      Keyway direction: +Z
+  - id: d14-200
+    options:
+      Diameter: 14 mm
+      Length: 200 mm
+    specs:
+      Keyway width: 5 mm
+      Keyway depth: 3 mm
+      Material: Carbon steel
+    seat:
+      Keyway length: 200 mm
+      Keyway direction: +Z
+  - id: d18-200
+    options:
+      Diameter: 18 mm
+      Length: 200 mm
+    specs:
+      Keyway width: 6 mm
+      Keyway depth: 3.5 mm
+      Material: Carbon steel
+    seat:
+      Keyway length: 200 mm
+      Keyway direction: +Z

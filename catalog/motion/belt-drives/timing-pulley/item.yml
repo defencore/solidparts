@@ -1,0 +1,78 @@
+name: Timing pulley
+standard: 3 mm pitch
+source: Custom
+description: Aluminum timing pulley with two guide flanges, round tooth pockets and a threaded hub.
+application: Route a 9 mm belt around a shaft in a custom synchronous drive.
+principle: Round pockets engage a matching custom belt. Side flanges guide the belt and a radial M3 set
+  screw locks the hub to a shaft.
+keywords:
+  - synchronous
+  - belt drive
+  - round tooth
+  - flanged
+  - set screw
+variants:
+  - id: z20-d5
+    options:
+      Teeth: "20"
+      Bore: 5 mm
+    specs:
+      Pitch diameter: 19.099 mm
+      Flange diameter: 21.379 mm
+      Belt width: 9 mm
+      Track width: 10 mm
+      Overall height: 19 mm
+      Material: Aluminum
+    seat:
+      Shaft diameter: 5 mm
+      Set screw: M3 × 0.5
+      Tap from hub end: 3.5 mm
+      Belt center from base: 6 mm
+  - id: z20-d8
+    options:
+      Teeth: "20"
+      Bore: 8 mm
+    specs:
+      Pitch diameter: 19.099 mm
+      Flange diameter: 21.379 mm
+      Belt width: 9 mm
+      Track width: 10 mm
+      Overall height: 19 mm
+      Material: Aluminum
+    seat:
+      Shaft diameter: 8 mm
+      Set screw: M3 × 0.5
+      Tap from hub end: 3.5 mm
+      Belt center from base: 6 mm
+  - id: z24-d5
+    options:
+      Teeth: "24"
+      Bore: 5 mm
+    specs:
+      Pitch diameter: 22.918 mm
+      Flange diameter: 25.198 mm
+      Belt width: 9 mm
+      Track width: 10 mm
+      Overall height: 19 mm
+      Material: Aluminum
+    seat:
+      Shaft diameter: 5 mm
+      Set screw: M3 × 0.5
+      Tap from hub end: 3.5 mm
+      Belt center from base: 6 mm
+  - id: z24-d8
+    options:
+      Teeth: "24"
+      Bore: 8 mm
+    specs:
+      Pitch diameter: 22.918 mm
+      Flange diameter: 25.198 mm
+      Belt width: 9 mm
+      Track width: 10 mm
+      Overall height: 19 mm
+      Material: Aluminum
+    seat:
+      Shaft diameter: 8 mm
+      Set screw: M3 × 0.5
+      Tap from hub end: 3.5 mm
+      Belt center from base: 6 mm

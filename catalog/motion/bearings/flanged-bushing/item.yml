@@ -1,0 +1,81 @@
+name: Flanged bushing
+standard: Metric
+source: Custom
+description: Machined bronze sleeve with a thrust flange, a radial oil port and an internal distribution groove.
+application: Guide a shaft through a plate where the sleeve also needs an axial stop.
+principle: The bore supports sliding contact. The flange bears against the housing face while the
+  internal groove distributes lubricant.
+keywords:
+  - plain bearing
+  - flange
+  - bush
+  - sleeve
+  - journal
+  - thrust
+  - bronze
+  - oil groove
+variants:
+  - id: d12
+    seatModel: seats/d12.sc
+    options:
+      Bore: 12 mm
+    specs:
+      Sleeve diameter: 16 mm
+      Overall length: 20 mm
+      Flange diameter: 22 mm
+      Flange thickness: 2 mm
+      Oil port: 2 mm
+      Material: Bearing bronze
+    seat:
+      Shaft diameter: 12 mm
+      Housing bore: 16 mm
+      Sleeve seat depth: 18 mm
+      Oil port from base: 10 mm
+  - id: d8
+    seatModel: seats/d8.sc
+    options:
+      Bore: 8 mm
+    specs:
+      Sleeve diameter: 12 mm
+      Overall length: 12 mm
+      Flange diameter: 18 mm
+      Flange thickness: 2 mm
+      Oil port: 2 mm
+      Material: Bearing bronze
+    seat:
+      Shaft diameter: 8 mm
+      Housing bore: 12 mm
+      Sleeve seat depth: 10 mm
+      Oil port from base: 6 mm
+  - id: d10
+    seatModel: seats/d10.sc
+    options:
+      Bore: 10 mm
+    specs:
+      Sleeve diameter: 14 mm
+      Overall length: 16 mm
+      Flange diameter: 20 mm
+      Flange thickness: 2 mm
+      Oil port: 2 mm
+      Material: Bearing bronze
+    seat:
+      Shaft diameter: 10 mm
+      Housing bore: 14 mm
+      Sleeve seat depth: 14 mm
+      Oil port from base: 8 mm
+  - id: d15
+    seatModel: seats/d15.sc
+    options:
+      Bore: 15 mm
+    specs:
+      Sleeve diameter: 20 mm
+      Overall length: 25 mm
+      Flange diameter: 26 mm
+      Flange thickness: 3 mm
+      Oil port: 2 mm
+      Material: Bearing bronze
+    seat:
+      Shaft diameter: 15 mm
+      Housing bore: 20 mm
+      Sleeve seat depth: 22 mm
+      Oil port from base: 12.5 mm

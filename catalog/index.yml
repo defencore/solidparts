@@ -1,0 +1,43 @@
+name: Parts library
+description: Editable metric components and assemblies for SolidCraft.
+groups:
+  - fastening/index.yml
+  - motion/index.yml
+  - sealing/index.yml
+  - mechanisms/index.yml
+featured:
+  - spur-gear
+  - ball-bearing
+  - pivot-lever
+  - flange-nut
+  - rotary-shaft-seal
+order:
+  - socket-head-cap
+  - ball-bearing
+  - flange-nut
+  - spur-gear
+  - needle-thrust-bearing
+  - hex-standoff
+  - rotary-shaft-seal
+  - countersunk
+  - flat-washer
+  - timing-pulley
+  - slotted-spring-pin
+  - hex-nut
+  - hex-head
+  - shaft-collar
+  - copper-sealing-washer
+  - pivot-lever
+  - rounded-key
+  - thrust-ball-bearing
+  - shoulder-washer
+  - keyed-shaft
+  - button-head
+  - flanged-bushing
+  - rigid-coupling
+  - o-ring
+  - bronze-sleeve-bearing
+  - dowel-pin
+  - woodruff-key
+  - spring-washer
+  - bronze-thrust-washer

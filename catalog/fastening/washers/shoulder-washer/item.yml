@@ -1,0 +1,28 @@
+name: Shoulder washer
+standard: Metric
+source: Purchased
+description: An off-white nylon washer with a flat flange and an integral sleeve.
+application: The flange separates the screw head from the panel while the sleeve lines the mounting hole.
+principle: Place the flange against the mounting face with the sleeve pointing into the hole.
+keywords: [insulating, sleeve washer, nylon, plastic, flat edge, bushing, metric]
+variants:
+  - id: m6
+    options: {"Screw size": "M6"}
+    specs: {"Bore": "6.1 mm", "Sleeve diameter": "8 mm", "Sleeve height": "4 mm", "Flange diameter": "12.2 mm", "Flange thickness": "2 mm", "Overall height": "6 mm", "Material": "Nylon"}
+    seat: {"Sleeve projection": "4 mm", "Stack height": "2 mm"}
+  - id: m3
+    options: {"Screw size": "M3"}
+    specs: {"Bore": "3.1 mm", "Sleeve diameter": "4 mm", "Sleeve height": "4 mm", "Flange diameter": "6.2 mm", "Flange thickness": "1 mm", "Overall height": "5 mm", "Material": "Nylon"}
+    seat: {"Sleeve projection": "4 mm", "Stack height": "1 mm"}
+  - id: m4
+    options: {"Screw size": "M4"}
+    specs: {"Bore": "4.1 mm", "Sleeve diameter": "6 mm", "Sleeve height": "3 mm", "Flange diameter": "8.4 mm", "Flange thickness": "1.5 mm", "Overall height": "4.5 mm", "Material": "Nylon"}
+    seat: {"Sleeve projection": "3 mm", "Stack height": "1.5 mm"}
+  - id: m5
+    options: {"Screw size": "M5"}
+    specs: {"Bore": "5.1 mm", "Sleeve diameter": "7 mm", "Sleeve height": "3 mm", "Flange diameter": "10.2 mm", "Flange thickness": "2 mm", "Overall height": "5 mm", "Material": "Nylon"}
+    seat: {"Sleeve projection": "3 mm", "Stack height": "2 mm"}
+  - id: m8
+    options: {"Screw size": "M8"}
+    specs: {"Bore": "8.1 mm", "Sleeve diameter": "10 mm", "Sleeve height": "4 mm", "Flange diameter": "14.2 mm", "Flange thickness": "2.5 mm", "Overall height": "6.5 mm", "Material": "Nylon"}
+    seat: {"Sleeve projection": "4 mm", "Stack height": "2.5 mm"}

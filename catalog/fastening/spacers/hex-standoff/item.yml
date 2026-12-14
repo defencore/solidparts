@@ -1,0 +1,232 @@
+name: "Hex standoff"
+standard: "Metric"
+source: "Purchased"
+description: "A brass hexagonal support with a continuous female thread."
+application: "Separate stacked circuit boards or mount a panel above a chassis."
+principle: "Screws enter from either end. The length between the two seating faces sets the gap."
+keywords: ["brass", "female female", "through thread", "PCB", "spacer", "pillar", "board"]
+variants:
+  - id: m3-12
+    options:
+      Thread: "M3"
+      Length: "12 mm"
+    specs:
+      Pitch: "0.5 mm"
+      Across flats: "5.5 mm"
+      Thread class: "6H"
+      Thread depth: "Through"
+      Material: "Brass"
+    seat:
+      Mating thread: "M3 × 0.5"
+      Bearing face: "5.225 mm"
+      Wrench size: "5.5 mm"
+  - id: m3-8
+    options:
+      Thread: "M3"
+      Length: "8 mm"
+    specs:
+      Pitch: "0.5 mm"
+      Across flats: "5.5 mm"
+      Thread class: "6H"
+      Thread depth: "Through"
+      Material: "Brass"
+    seat:
+      Mating thread: "M3 × 0.5"
+      Bearing face: "5.225 mm"
+      Wrench size: "5.5 mm"
+  - id: m3-16
+    options:
+      Thread: "M3"
+      Length: "16 mm"
+    specs:
+      Pitch: "0.5 mm"
+      Across flats: "5.5 mm"
+      Thread class: "6H"
+      Thread depth: "Through"
+      Material: "Brass"
+    seat:
+      Mating thread: "M3 × 0.5"
+      Bearing face: "5.225 mm"
+      Wrench size: "5.5 mm"
+  - id: m3-20
+    options:
+      Thread: "M3"
+      Length: "20 mm"
+    specs:
+      Pitch: "0.5 mm"
+      Across flats: "5.5 mm"
+      Thread class: "6H"
+      Thread depth: "Through"
+      Material: "Brass"
+    seat:
+      Mating thread: "M3 × 0.5"
+      Bearing face: "5.225 mm"
+      Wrench size: "5.5 mm"
+  - id: m4-12
+    options:
+      Thread: "M4"
+      Length: "12 mm"
+    specs:
+      Pitch: "0.7 mm"
+      Across flats: "7 mm"
+      Thread class: "6H"
+      Thread depth: "Through"
+      Material: "Brass"
+    seat:
+      Mating thread: "M4 × 0.7"
+      Bearing face: "6.65 mm"
+      Wrench size: "7 mm"
+  - id: m4-8
+    options:
+      Thread: "M4"
+      Length: "8 mm"
+    specs:
+      Pitch: "0.7 mm"
+      Across flats: "7 mm"
+      Thread class: "6H"
+      Thread depth: "Through"
+      Material: "Brass"
+    seat:
+      Mating thread: "M4 × 0.7"
+      Bearing face: "6.65 mm"
+      Wrench size: "7 mm"
+  - id: m4-16
+    options:
+      Thread: "M4"
+      Length: "16 mm"
+    specs:
+      Pitch: "0.7 mm"
+      Across flats: "7 mm"
+      Thread class: "6H"
+      Thread depth: "Through"
+      Material: "Brass"
+    seat:
+      Mating thread: "M4 × 0.7"
+      Bearing face: "6.65 mm"
+      Wrench size: "7 mm"
+  - id: m4-20
+    options:
+      Thread: "M4"
+      Length: "20 mm"
+    specs:
+      Pitch: "0.7 mm"
+      Across flats: "7 mm"
+      Thread class: "6H"
+      Thread depth: "Through"
+      Material: "Brass"
+    seat:
+      Mating thread: "M4 × 0.7"
+      Bearing face: "6.65 mm"
+      Wrench size: "7 mm"
+  - id: m5-12
+    options:
+      Thread: "M5"
+      Length: "12 mm"
+    specs:
+      Pitch: "0.8 mm"
+      Across flats: "8 mm"
+      Thread class: "6H"
+      Thread depth: "Through"
+      Material: "Brass"
+    seat:
+      Mating thread: "M5 × 0.8"
+      Bearing face: "7.6 mm"
+      Wrench size: "8 mm"
+  - id: m5-8
+    options:
+      Thread: "M5"
+      Length: "8 mm"
+    specs:
+      Pitch: "0.8 mm"
+      Across flats: "8 mm"
+      Thread class: "6H"
+      Thread depth: "Through"
+      Material: "Brass"
+    seat:
+      Mating thread: "M5 × 0.8"
+      Bearing face: "7.6 mm"
+      Wrench size: "8 mm"
+  - id: m5-16
+    options:
+      Thread: "M5"
+      Length: "16 mm"
+    specs:
+      Pitch: "0.8 mm"
+      Across flats: "8 mm"
+      Thread class: "6H"
+      Thread depth: "Through"
+      Material: "Brass"
+    seat:
+      Mating thread: "M5 × 0.8"
+      Bearing face: "7.6 mm"
+      Wrench size: "8 mm"
+  - id: m5-20
+    options:
+      Thread: "M5"
+      Length: "20 mm"
+    specs:
+      Pitch: "0.8 mm"
+      Across flats: "8 mm"
+      Thread class: "6H"
+      Thread depth: "Through"
+      Material: "Brass"
+    seat:
+      Mating thread: "M5 × 0.8"
+      Bearing face: "7.6 mm"
+      Wrench size: "8 mm"
+  - id: m6-12
+    options:
+      Thread: "M6"
+      Length: "12 mm"
+    specs:
+      Pitch: "1 mm"
+      Across flats: "10 mm"
+      Thread class: "6H"
+      Thread depth: "Through"
+      Material: "Brass"
+    seat:
+      Mating thread: "M6 × 1"
+      Bearing face: "9.5 mm"
+      Wrench size: "10 mm"
+  - id: m6-8
+    options:
+      Thread: "M6"
+      Length: "8 mm"
+    specs:
+      Pitch: "1 mm"
+      Across flats: "10 mm"
+      Thread class: "6H"
+      Thread depth: "Through"
+      Material: "Brass"
+    seat:
+      Mating thread: "M6 × 1"
+      Bearing face: "9.5 mm"
+      Wrench size: "10 mm"
+  - id: m6-16
+    options:
+      Thread: "M6"
+      Length: "16 mm"
+    specs:
+      Pitch: "1 mm"
+      Across flats: "10 mm"
+      Thread class: "6H"
+      Thread depth: "Through"
+      Material: "Brass"
+    seat:
+      Mating thread: "M6 × 1"
+      Bearing face: "9.5 mm"
+      Wrench size: "10 mm"
+  - id: m6-20
+    options:
+      Thread: "M6"
+      Length: "20 mm"
+    specs:
+      Pitch: "1 mm"
+      Across flats: "10 mm"
+      Thread class: "6H"
+      Thread depth: "Through"
+      Material: "Brass"
+    seat:
+      Mating thread: "M6 × 1"
+      Bearing face: "9.5 mm"
+      Wrench size: "10 mm"

@@ -1,0 +1,5 @@
+name: Sealing
+description: Metric seals for static joints and rotating shafts.
+groups:
+  - static/index.yml
+  - rotary/index.yml

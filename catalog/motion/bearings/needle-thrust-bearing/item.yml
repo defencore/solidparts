@@ -1,0 +1,63 @@
+name: Needle thrust bearing
+standard: DIN 5405-2
+source: Purchased
+description: A low-profile steel cage with radial needle rollers for axial loads.
+application: Reserve space for separate race washers if needed. The listed thickness covers the cage and rollers alone.
+principle: Each roller spins about its own radial axis. Roller count and pocket geometry are illustrative.
+keywords: [axial, roller bearing, needle roller, cage, thrust bearing]
+variants:
+  - id: d15
+    options:
+      Shaft diameter: 15 mm
+    specs:
+      Outside diameter: 28 mm
+      Material: Steel
+      Thickness: 2 mm
+      Cage: Steel
+      Thrust washers: Not included
+    seat:
+      Axial space: 2 mm
+  - id: d10
+    options:
+      Shaft diameter: 10 mm
+    specs:
+      Outside diameter: 24 mm
+      Material: Steel
+      Thickness: 2 mm
+      Cage: Steel
+      Thrust washers: Not included
+    seat:
+      Axial space: 2 mm
+  - id: d12
+    options:
+      Shaft diameter: 12 mm
+    specs:
+      Outside diameter: 26 mm
+      Material: Steel
+      Thickness: 2 mm
+      Cage: Steel
+      Thrust washers: Not included
+    seat:
+      Axial space: 2 mm
+  - id: d17
+    options:
+      Shaft diameter: 17 mm
+    specs:
+      Outside diameter: 30 mm
+      Material: Steel
+      Thickness: 2 mm
+      Cage: Steel
+      Thrust washers: Not included
+    seat:
+      Axial space: 2 mm
+  - id: d20
+    options:
+      Shaft diameter: 20 mm
+    specs:
+      Outside diameter: 35 mm
+      Material: Steel
+      Thickness: 2 mm
+      Cage: Steel
+      Thrust washers: Not included
+    seat:
+      Axial space: 2 mm

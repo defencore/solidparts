@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 100" role="img" aria-labelledby="name">
+  <title id="name">SolidParts</title>
+  <defs>
+    <linearGradient id="top" x1=".12" y1=".2" x2=".86" y2=".9">
+      <stop stop-color="#5bc4ff"/><stop offset="1" stop-color="#3196fa"/>
+    </linearGradient>
+    <linearGradient id="side" x1="0" y1="0" x2=".7" y2="1">
+      <stop stop-color="#239bff"/><stop offset="1" stop-color="#065be0"/>
+    </linearGradient>
+    <linearGradient id="front" x1="0" y1="0" x2=".75" y2=".9">
+      <stop stop-color="#1a66cd"/><stop offset="1" stop-color="#063590"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#top)" d="M44 0 84 23 44 46 4 23Z"/>
+  <path fill="url(#side)" d="M1 27 41.5 50.4V99L16 84.3V69l8-4.6v-4L1 47.1Z"/>
+  <path fill="#024bc5" opacity=".36" d="m16 69 25.5 14.7V99L16 84.3Z"/>
+  <path fill="url(#front)" fill-rule="evenodd" d="M46.5 50.4 87 27v33L60 75.6v15.6L46.5 99ZM60 55v10l16-9.2v-10Z"/>
+</svg>

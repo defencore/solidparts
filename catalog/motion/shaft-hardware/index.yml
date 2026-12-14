@@ -1,0 +1,8 @@
+name: Shaft hardware
+description: Keyed shafts, machine keys, collars and couplings for transmitting torque and locating hubs.
+items:
+  - shaft-collar/item.yml
+  - rigid-coupling/item.yml
+  - keyed-shaft/item.yml
+  - rounded-key/item.yml
+  - woodruff-key/item.yml

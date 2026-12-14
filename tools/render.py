@@ -1,0 +1,98 @@
+"""Render transparent catalog images from the default native SolidCraft files.
+
+Run python3 tools/render.py [item-name ...] from the checkout.
+Requires SolidCraft CLI, a C++20 compiler and ImageMagick 7.
+"""
+
+import argparse
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[1]
+CLI = os.getenv("SOLIDCRAFT_CLI") or shutil.which("solidcraft-cli") or (
+    "/Applications/SolidCraft.app/Contents/MacOS/solidcraft-cli"
+)
+# Camera angles are azimuth, elevation and clockwise roll, in degrees.
+ANGLES = {
+    "spur-gear": (33, 41, -29),
+    "ball-bearing": (38, 55, 21),
+    "pivot-lever": (-56, 41, 0),
+    "socket-head-cap": (12, 35, -54),
+    "button-head": (20, 34, -51),
+    "countersunk": (17, 32, -52),
+    "hex-head": (27, 31, -55),
+    "hex-nut": (40, 40, 0),
+    "thin-hex-nut": (42, 42, 0),
+    "flat-washer": (30, 40, -20),
+    "large-washer": (38, 44, 25),
+    "spring-washer": (41, 44, -12),
+    "hex-standoff": (43, 33, 32),
+    "dowel-pin": (12, 27, 55),
+    "slotted-spring-pin": (16, 30, -50),
+    "o-ring": (35, 44, -24),
+    "copper-sealing-washer": (40, 39, 26),
+    "rotary-shaft-seal": (36, 49, -23),
+    "shoulder-washer": (38, 34, 23),
+    "round-spacer": (28, 33, -36),
+    "timing-pulley": (24, 32, -29),
+    "rigid-coupling": (39, 30, 36),
+    "shaft-collar": (46, 37, 0),
+    "flanged-bushing": (30, 35, 22),
+    "pivot-pin": (27, 30, -48),
+    "pivot-rotor": (-44, 45, 0),
+    "pivot-base": (-49, 35, 0),
+    "pivot-arm": (-44, 45, 0),
+    "pivot-bushing": (24, 31, -11),
+}
+RESOLUTION = {"spur-gear": 1360, "ball-bearing": 1080, "pivot-lever": 1080}
+
+
+def render(source, folder, renderer):
+    slug = source.parent.name
+    print(f"Rendering {slug}", flush=True)
+    mesh = folder / slug
+    subprocess.run([CLI, "run", source, "--quiet", "--out", mesh.with_suffix(".obj")], check=True)
+    width = RESOLUTION.get(slug, 720)
+    size = width * 2
+    angles = ANGLES.get(slug, (40, 35, 0))
+    raw = mesh.with_suffix(".rgba")
+    subprocess.run([renderer, mesh, *map(str, angles), str(size), raw], check=True)
+    result = mesh.with_suffix(".webp")
+    subprocess.run(
+        [
+            "magick", "-size", f"{size}x{size}", "-depth", "8", raw,
+            "-resize", f"{width}x", "-quality", "94", "-define", "webp:method=5", result,
+        ],
+        check=True,
+    )
+    shutil.copyfile(result, source.with_name("render.webp"))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("items", nargs="*", help="Item directory name(s). Default: all parts")
+    args = parser.parse_args()
+    models = {}
+    for item in (ROOT / "catalog").rglob("item.yml"):
+        options = sorted(item.parent.glob("*.sc"))
+        if options:
+            default = item.with_name("model.sc")
+            models[item.parent.name] = default if default.exists() else options[0]
+    bad = set(args.items) - models.keys()
+    if bad:
+        parser.error(f"Unknown items: {', '.join(sorted(bad))}")
+    with tempfile.TemporaryDirectory() as tmp:
+        folder = Path(tmp)
+        renderer = folder / "studio"
+        subprocess.run([os.getenv("CXX", "c++"), "-std=c++20", "-O3",
+                        Path(__file__).with_name("studio.cpp"), "-o", renderer], check=True)
+        for slug in args.items or sorted(models):
+            with tempfile.TemporaryDirectory() as work:
+                render(models[slug], Path(work), renderer)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+public/data/
+.cache/
+__pycache__/
+*.pyc
+.DS_Store
+test-results/
+playwright-report/
+generated_images/

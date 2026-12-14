@@ -1,0 +1,63 @@
+name: Thrust ball bearing
+standard: Metric
+source: Purchased
+description: A bronze cage guides a ring of steel balls between two grooved steel washers.
+application: Allow space for the full stack between a rotating shoulder and its support.
+principle: The balls roll between the washers to transmit axial load. The internal geometry and ball count are illustrative.
+keywords: [axial, ball race, rolling, bronze retainer, open bearing]
+variants:
+  - id: d8
+    options:
+      Shaft diameter: 8 mm
+    specs:
+      Outside diameter: 16 mm
+      Material: Steel
+      Thickness: 5 mm
+      Cage: Bronze
+      Thrust washers: Two included
+    seat:
+      Axial space: 5 mm
+  - id: d5
+    options:
+      Shaft diameter: 5 mm
+    specs:
+      Outside diameter: 12 mm
+      Material: Steel
+      Thickness: 4 mm
+      Cage: Bronze
+      Thrust washers: Two included
+    seat:
+      Axial space: 4 mm
+  - id: d6
+    options:
+      Shaft diameter: 6 mm
+    specs:
+      Outside diameter: 14 mm
+      Material: Steel
+      Thickness: 5 mm
+      Cage: Bronze
+      Thrust washers: Two included
+    seat:
+      Axial space: 5 mm
+  - id: d7
+    options:
+      Shaft diameter: 7 mm
+    specs:
+      Outside diameter: 17 mm
+      Material: Steel
+      Thickness: 6 mm
+      Cage: Bronze
+      Thrust washers: Two included
+    seat:
+      Axial space: 6 mm
+  - id: d9
+    options:
+      Shaft diameter: 9 mm
+    specs:
+      Outside diameter: 20 mm
+      Material: Steel
+      Thickness: 7 mm
+      Cage: Bronze
+      Thrust washers: Two included
+    seat:
+      Axial space: 7 mm

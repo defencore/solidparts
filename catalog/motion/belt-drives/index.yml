@@ -1,0 +1,4 @@
+name: Belt drives
+description: Pulleys for synchronous motion between spaced shafts.
+items:
+  - timing-pulley/item.yml

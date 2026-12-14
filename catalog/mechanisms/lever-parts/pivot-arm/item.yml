@@ -1,0 +1,61 @@
+name: Slotted lever arm
+standard: PIVOT.01.00.011
+source: Custom
+description: A machined aluminum link with a deep pivot hub, a relieved web and a raised output eye.
+application: Transfer motion between a bushed pivot and an 8 mm link pin while keeping the center span light.
+principle: The offset between the two bores sets the lever radius. The central slot follows that distance as the eye moves.
+keywords:
+  - aluminum
+  - crank arm
+  - link rod
+  - coupler
+  - lightening slot
+variants:
+  - id: 60mm
+    options:
+      Eye pitch: 60 mm
+    specs:
+      Material: Aluminum
+      Overall length: 83 mm
+      Hub: Ø26 × 12 mm
+      Slot width: 8 mm
+    seat:
+      Bushing seat: Ø14.12 mm
+      Link bore: Ø8.1 mm
+      Bearing OD: 14 mm
+  - id: 50mm
+    options:
+      Eye pitch: 50 mm
+    specs:
+      Material: Aluminum
+      Overall length: 73 mm
+      Hub: Ø26 × 12 mm
+      Slot width: 8 mm
+    seat:
+      Bushing seat: Ø14.12 mm
+      Link bore: Ø8.1 mm
+      Bearing OD: 14 mm
+  - id: 80mm
+    options:
+      Eye pitch: 80 mm
+    specs:
+      Material: Aluminum
+      Overall length: 103 mm
+      Hub: Ø26 × 12 mm
+      Slot width: 8 mm
+    seat:
+      Bushing seat: Ø14.12 mm
+      Link bore: Ø8.1 mm
+      Bearing OD: 14 mm
+  - id: 100mm
+    options:
+      Eye pitch: 100 mm
+    specs:
+      Material: Aluminum
+      Overall length: 123 mm
+      Hub: Ø26 × 12 mm
+      Slot width: 8 mm
+    seat:
+      Bushing seat: Ø14.12 mm
+      Link bore: Ø8.1 mm
+      Bearing OD: 14 mm

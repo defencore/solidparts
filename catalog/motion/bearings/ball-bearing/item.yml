@@ -1,0 +1,75 @@
+name: Ball bearing
+standard: 60 series
+source: Purchased
+description: Open, single-row deep groove bearing with two steel races, steel balls and a bronze crown cage.
+application: Support a rotating shaft in a bored housing. Leave room for both rings to seat against their shoulders.
+principle: The balls roll between two curved tracks. A cage keeps them evenly spaced around the pitch circle.
+keywords:
+  - radial
+  - deep groove
+  - open bearing
+variants:
+  - id: "608"
+    seatModel: seats/608.sc
+    options:
+      Bearing number: "608"
+    specs:
+      Bore: 8 mm
+      Outside diameter: 22 mm
+      Width: 7 mm
+      Balls: "7"
+      Ball diameter: 3.92 mm
+      Cage: Bronze
+      Material: Steel
+    seat:
+      Shaft diameter: 8 mm
+      Housing bore: 22 mm
+      Seat width: 7 mm
+  - id: "6000"
+    seatModel: seats/6000.sc
+    options:
+      Bearing number: "6000"
+    specs:
+      Bore: 10 mm
+      Outside diameter: 26 mm
+      Width: 8 mm
+      Balls: "8"
+      Ball diameter: 4.48 mm
+      Cage: Bronze
+      Material: Steel
+    seat:
+      Shaft diameter: 10 mm
+      Housing bore: 26 mm
+      Seat width: 8 mm
+  - id: "6001"
+    seatModel: seats/6001.sc
+    options:
+      Bearing number: "6001"
+    specs:
+      Bore: 12 mm
+      Outside diameter: 28 mm
+      Width: 8 mm
+      Balls: "8"
+      Ball diameter: 4.48 mm
+      Cage: Bronze
+      Material: Steel
+    seat:
+      Shaft diameter: 12 mm
+      Housing bore: 28 mm
+      Seat width: 8 mm
+  - id: "6002"
+    seatModel: seats/6002.sc
+    options:
+      Bearing number: "6002"
+    specs:
+      Bore: 15 mm
+      Outside diameter: 32 mm
+      Width: 9 mm
+      Balls: "9"
+      Ball diameter: 4.76 mm
+      Cage: Bronze
+      Material: Steel
+    seat:
+      Shaft diameter: 15 mm
+      Housing bore: 32 mm
+      Seat width: 9 mm

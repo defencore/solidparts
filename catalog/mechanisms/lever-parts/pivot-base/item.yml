@@ -1,0 +1,49 @@
+name: Pivot base
+standard: PIVOT.01.00.001
+source: Custom
+description: A steel pedestal with a raised thrust face, central pin seat and four recessed mounting holes.
+application: Mount a vertical pivot on a fixture plate. The raised boss keeps the moving link above the screw heads.
+principle: A through bore locates the pivot pin. A circular land carries the flanged bearing, with the base secured by M5 socket screws.
+keywords:
+  - mounting plate
+  - counterbore
+  - pedestal
+  - M5
+  - bracket
+variants:
+  - id: 10mm
+    options:
+      Pin diameter: 10 mm
+    specs:
+      Material: Steel
+      Footprint: 56 × 44 mm
+      Height: 12 mm
+      Thrust land: Ø24 mm
+    seat:
+      Hole pattern: 40 × 28 mm
+      Mounting holes: 4 × Ø5.5 mm
+      Counterbores: Ø10 × 5.4 mm
+  - id: 8mm
+    options:
+      Pin diameter: 8 mm
+    specs:
+      Material: Steel
+      Footprint: 56 × 44 mm
+      Height: 12 mm
+      Thrust land: Ø24 mm
+    seat:
+      Hole pattern: 40 × 28 mm
+      Mounting holes: 4 × Ø5.5 mm
+      Counterbores: Ø10 × 5.4 mm
+  - id: 12mm
+    options:
+      Pin diameter: 12 mm
+    specs:
+      Material: Steel
+      Footprint: 56 × 44 mm
+      Height: 12 mm
+      Thrust land: Ø24 mm
+    seat:
+      Hole pattern: 40 × 28 mm
+      Mounting holes: 4 × Ø5.5 mm
+      Counterbores: Ø10 × 5.4 mm

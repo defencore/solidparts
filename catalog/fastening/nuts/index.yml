@@ -1,0 +1,6 @@
+name: "Nuts"
+description: "Regular, thin and flanged hex nuts with metric through threads."
+items:
+  - hex-nut/item.yml
+  - thin-hex-nut/item.yml
+  - flange-nut/item.yml

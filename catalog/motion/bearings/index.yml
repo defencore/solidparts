@@ -1,0 +1,9 @@
+name: Bearings & bushings
+description: Radial and axial supports for rotating or oscillating shafts, including sleeve bearings and thrust washers.
+items:
+  - ball-bearing/item.yml
+  - flanged-bushing/item.yml
+  - bronze-sleeve-bearing/item.yml
+  - bronze-thrust-washer/item.yml
+  - thrust-ball-bearing/item.yml
+  - needle-thrust-bearing/item.yml

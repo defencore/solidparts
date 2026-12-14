@@ -1,0 +1,64 @@
+name: Rotary shaft seal
+standard: DIN 3760
+source: Purchased
+description: A nitrile lip, spring and green coated steel case for a rotating shaft.
+application: Match the shaft diameter and housing bore to the seal. Check the minimum housing width under Mounting & fit.
+principle: The spring draws the lip against the shaft. The model uses the catalog envelope with a simplified lip, steel shell and smooth spring ring.
+keywords: [ISO 6194, oil, lip, radial, rotary, nitrile, rubber, shaft, NBR, seal]
+variants:
+  - id: d20-35
+    options: {"Shaft diameter": "20 mm", "Housing bore": "35 mm"}
+    specs: {"Width": "7 mm", "Material": "Buna-N", "Hardness": "75A", "Case": "Acrylic-coated steel", "Spring": "Steel"}
+    seat: {"Minimum bore width": "7.3 mm", "Mount": "Press fit"}
+  - id: d12-22
+    options: {"Shaft diameter": "12 mm", "Housing bore": "22 mm"}
+    specs: {"Width": "7 mm", "Material": "Buna-N", "Hardness": "75A", "Case": "Acrylic-coated steel", "Spring": "Steel"}
+    seat: {"Minimum bore width": "7.3 mm", "Mount": "Press fit"}
+  - id: d12-25
+    options: {"Shaft diameter": "12 mm", "Housing bore": "25 mm"}
+    specs: {"Width": "7 mm", "Material": "Buna-N", "Hardness": "75A", "Case": "Acrylic-coated steel", "Spring": "Steel"}
+    seat: {"Minimum bore width": "7.3 mm", "Mount": "Press fit"}
+  - id: d15-28
+    options: {"Shaft diameter": "15 mm", "Housing bore": "28 mm"}
+    specs: {"Width": "7 mm", "Material": "Buna-N", "Hardness": "75A", "Case": "Acrylic-coated steel", "Spring": "Steel"}
+    seat: {"Minimum bore width": "7.3 mm", "Mount": "Press fit"}
+  - id: d15-32
+    options: {"Shaft diameter": "15 mm", "Housing bore": "32 mm"}
+    specs: {"Width": "7 mm", "Material": "Buna-N", "Hardness": "75A", "Case": "Acrylic-coated steel", "Spring": "Steel"}
+    seat: {"Minimum bore width": "7.3 mm", "Mount": "Press fit"}
+  - id: d20-30
+    options: {"Shaft diameter": "20 mm", "Housing bore": "30 mm"}
+    specs: {"Width": "7 mm", "Material": "Buna-N", "Hardness": "75A", "Case": "Acrylic-coated steel", "Spring": "Steel"}
+    seat: {"Minimum bore width": "7.3 mm", "Mount": "Press fit"}
+  - id: d20-40
+    options: {"Shaft diameter": "20 mm", "Housing bore": "40 mm"}
+    specs: {"Width": "7 mm", "Material": "Buna-N", "Hardness": "75A", "Case": "Acrylic-coated steel", "Spring": "Steel"}
+    seat: {"Minimum bore width": "7.3 mm", "Mount": "Press fit"}
+  - id: d25-35
+    options: {"Shaft diameter": "25 mm", "Housing bore": "35 mm"}
+    specs: {"Width": "7 mm", "Material": "Buna-N", "Hardness": "75A", "Case": "Acrylic-coated steel", "Spring": "Steel"}
+    seat: {"Minimum bore width": "7.3 mm", "Mount": "Press fit"}
+  - id: d25-38
+    options: {"Shaft diameter": "25 mm", "Housing bore": "38 mm"}
+    specs: {"Width": "7 mm", "Material": "Buna-N", "Hardness": "75A", "Case": "Acrylic-coated steel", "Spring": "Steel"}
+    seat: {"Minimum bore width": "7.3 mm", "Mount": "Press fit"}
+  - id: d25-40
+    options: {"Shaft diameter": "25 mm", "Housing bore": "40 mm"}
+    specs: {"Width": "7 mm", "Material": "Buna-N", "Hardness": "75A", "Case": "Acrylic-coated steel", "Spring": "Steel"}
+    seat: {"Minimum bore width": "7.3 mm", "Mount": "Press fit"}
+  - id: d25-52
+    options: {"Shaft diameter": "25 mm", "Housing bore": "52 mm"}
+    specs: {"Width": "8 mm", "Material": "Buna-N", "Hardness": "75A", "Case": "Acrylic-coated steel", "Spring": "Steel"}
+    seat: {"Minimum bore width": "8.3 mm", "Mount": "Press fit"}
+  - id: d30-40
+    options: {"Shaft diameter": "30 mm", "Housing bore": "40 mm"}
+    specs: {"Width": "7 mm", "Material": "Buna-N", "Hardness": "75A", "Case": "Acrylic-coated steel", "Spring": "Steel"}
+    seat: {"Minimum bore width": "7.3 mm", "Mount": "Press fit"}
+  - id: d30-45
+    options: {"Shaft diameter": "30 mm", "Housing bore": "45 mm"}
+    specs: {"Width": "8 mm", "Material": "Buna-N", "Hardness": "75A", "Case": "Acrylic-coated steel", "Spring": "Steel"}
+    seat: {"Minimum bore width": "8.3 mm", "Mount": "Press fit"}
+  - id: d30-47
+    options: {"Shaft diameter": "30 mm", "Housing bore": "47 mm"}
+    specs: {"Width": "7 mm", "Material": "Buna-N", "Hardness": "75A", "Case": "Acrylic-coated steel", "Spring": "Steel"}
+    seat: {"Minimum bore width": "7.3 mm", "Mount": "Press fit"}

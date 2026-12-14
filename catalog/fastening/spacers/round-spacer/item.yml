@@ -1,0 +1,320 @@
+name: "Round spacer"
+standard: "Metric"
+source: "Purchased"
+description: "A turned aluminum sleeve with a straight clearance bore and deburred ends."
+application: "Maintain a fixed distance between two plates on a shared screw."
+principle: "A through screw passes freely through the sleeve. The annular end faces set the spacing."
+keywords: ["sleeve", "bushing", "unthreaded", "aluminum", "tube", "pillar"]
+variants:
+  - id: m6-12
+    options:
+      Screw size: "M6"
+      Length: "12 mm"
+    specs:
+      Bore: "6.6 mm"
+      Outside diameter: "10 mm"
+      Wall: "1.7 mm"
+      Material: "Aluminum"
+    seat:
+      Screw size: "M6"
+      Radial clearance: "0.3 mm"
+      Stack height: "12 mm"
+  - id: m6-8
+    options:
+      Screw size: "M6"
+      Length: "8 mm"
+    specs:
+      Bore: "6.6 mm"
+      Outside diameter: "10 mm"
+      Wall: "1.7 mm"
+      Material: "Aluminum"
+    seat:
+      Screw size: "M6"
+      Radial clearance: "0.3 mm"
+      Stack height: "8 mm"
+  - id: m6-16
+    options:
+      Screw size: "M6"
+      Length: "16 mm"
+    specs:
+      Bore: "6.6 mm"
+      Outside diameter: "10 mm"
+      Wall: "1.7 mm"
+      Material: "Aluminum"
+    seat:
+      Screw size: "M6"
+      Radial clearance: "0.3 mm"
+      Stack height: "16 mm"
+  - id: m6-20
+    options:
+      Screw size: "M6"
+      Length: "20 mm"
+    specs:
+      Bore: "6.6 mm"
+      Outside diameter: "10 mm"
+      Wall: "1.7 mm"
+      Material: "Aluminum"
+    seat:
+      Screw size: "M6"
+      Radial clearance: "0.3 mm"
+      Stack height: "20 mm"
+  - id: m3-12
+    options:
+      Screw size: "M3"
+      Length: "12 mm"
+    specs:
+      Bore: "3.4 mm"
+      Outside diameter: "6 mm"
+      Wall: "1.3 mm"
+      Material: "Aluminum"
+    seat:
+      Screw size: "M3"
+      Radial clearance: "0.2 mm"
+      Stack height: "12 mm"
+  - id: m3-8
+    options:
+      Screw size: "M3"
+      Length: "8 mm"
+    specs:
+      Bore: "3.4 mm"
+      Outside diameter: "6 mm"
+      Wall: "1.3 mm"
+      Material: "Aluminum"
+    seat:
+      Screw size: "M3"
+      Radial clearance: "0.2 mm"
+      Stack height: "8 mm"
+  - id: m3-16
+    options:
+      Screw size: "M3"
+      Length: "16 mm"
+    specs:
+      Bore: "3.4 mm"
+      Outside diameter: "6 mm"
+      Wall: "1.3 mm"
+      Material: "Aluminum"
+    seat:
+      Screw size: "M3"
+      Radial clearance: "0.2 mm"
+      Stack height: "16 mm"
+  - id: m3-20
+    options:
+      Screw size: "M3"
+      Length: "20 mm"
+    specs:
+      Bore: "3.4 mm"
+      Outside diameter: "6 mm"
+      Wall: "1.3 mm"
+      Material: "Aluminum"
+    seat:
+      Screw size: "M3"
+      Radial clearance: "0.2 mm"
+      Stack height: "20 mm"
+  - id: m4-12
+    options:
+      Screw size: "M4"
+      Length: "12 mm"
+    specs:
+      Bore: "4.5 mm"
+      Outside diameter: "8 mm"
+      Wall: "1.75 mm"
+      Material: "Aluminum"
+    seat:
+      Screw size: "M4"
+      Radial clearance: "0.25 mm"
+      Stack height: "12 mm"
+  - id: m4-8
+    options:
+      Screw size: "M4"
+      Length: "8 mm"
+    specs:
+      Bore: "4.5 mm"
+      Outside diameter: "8 mm"
+      Wall: "1.75 mm"
+      Material: "Aluminum"
+    seat:
+      Screw size: "M4"
+      Radial clearance: "0.25 mm"
+      Stack height: "8 mm"
+  - id: m4-16
+    options:
+      Screw size: "M4"
+      Length: "16 mm"
+    specs:
+      Bore: "4.5 mm"
+      Outside diameter: "8 mm"
+      Wall: "1.75 mm"
+      Material: "Aluminum"
+    seat:
+      Screw size: "M4"
+      Radial clearance: "0.25 mm"
+      Stack height: "16 mm"
+  - id: m4-20
+    options:
+      Screw size: "M4"
+      Length: "20 mm"
+    specs:
+      Bore: "4.5 mm"
+      Outside diameter: "8 mm"
+      Wall: "1.75 mm"
+      Material: "Aluminum"
+    seat:
+      Screw size: "M4"
+      Radial clearance: "0.25 mm"
+      Stack height: "20 mm"
+  - id: m5-12
+    options:
+      Screw size: "M5"
+      Length: "12 mm"
+    specs:
+      Bore: "5.5 mm"
+      Outside diameter: "9 mm"
+      Wall: "1.75 mm"
+      Material: "Aluminum"
+    seat:
+      Screw size: "M5"
+      Radial clearance: "0.25 mm"
+      Stack height: "12 mm"
+  - id: m5-8
+    options:
+      Screw size: "M5"
+      Length: "8 mm"
+    specs:
+      Bore: "5.5 mm"
+      Outside diameter: "9 mm"
+      Wall: "1.75 mm"
+      Material: "Aluminum"
+    seat:
+      Screw size: "M5"
+      Radial clearance: "0.25 mm"
+      Stack height: "8 mm"
+  - id: m5-16
+    options:
+      Screw size: "M5"
+      Length: "16 mm"
+    specs:
+      Bore: "5.5 mm"
+      Outside diameter: "9 mm"
+      Wall: "1.75 mm"
+      Material: "Aluminum"
+    seat:
+      Screw size: "M5"
+      Radial clearance: "0.25 mm"
+      Stack height: "16 mm"
+  - id: m5-20
+    options:
+      Screw size: "M5"
+      Length: "20 mm"
+    specs:
+      Bore: "5.5 mm"
+      Outside diameter: "9 mm"
+      Wall: "1.75 mm"
+      Material: "Aluminum"
+    seat:
+      Screw size: "M5"
+      Radial clearance: "0.25 mm"
+      Stack height: "20 mm"
+  - id: m8-12
+    options:
+      Screw size: "M8"
+      Length: "12 mm"
+    specs:
+      Bore: "9 mm"
+      Outside diameter: "14 mm"
+      Wall: "2.5 mm"
+      Material: "Aluminum"
+    seat:
+      Screw size: "M8"
+      Radial clearance: "0.5 mm"
+      Stack height: "12 mm"
+  - id: m8-8
+    options:
+      Screw size: "M8"
+      Length: "8 mm"
+    specs:
+      Bore: "9 mm"
+      Outside diameter: "14 mm"
+      Wall: "2.5 mm"
+      Material: "Aluminum"
+    seat:
+      Screw size: "M8"
+      Radial clearance: "0.5 mm"
+      Stack height: "8 mm"
+  - id: m8-16
+    options:
+      Screw size: "M8"
+      Length: "16 mm"
+    specs:
+      Bore: "9 mm"
+      Outside diameter: "14 mm"
+      Wall: "2.5 mm"
+      Material: "Aluminum"
+    seat:
+      Screw size: "M8"
+      Radial clearance: "0.5 mm"
+      Stack height: "16 mm"
+  - id: m8-20
+    options:
+      Screw size: "M8"
+      Length: "20 mm"
+    specs:
+      Bore: "9 mm"
+      Outside diameter: "14 mm"
+      Wall: "2.5 mm"
+      Material: "Aluminum"
+    seat:
+      Screw size: "M8"
+      Radial clearance: "0.5 mm"
+      Stack height: "20 mm"
+  - id: m10-12
+    options:
+      Screw size: "M10"
+      Length: "12 mm"
+    specs:
+      Bore: "11 mm"
+      Outside diameter: "16 mm"
+      Wall: "2.5 mm"
+      Material: "Aluminum"
+    seat:
+      Screw size: "M10"
+      Radial clearance: "0.5 mm"
+      Stack height: "12 mm"
+  - id: m10-8
+    options:
+      Screw size: "M10"
+      Length: "8 mm"
+    specs:
+      Bore: "11 mm"
+      Outside diameter: "16 mm"
+      Wall: "2.5 mm"
+      Material: "Aluminum"
+    seat:
+      Screw size: "M10"
+      Radial clearance: "0.5 mm"
+      Stack height: "8 mm"
+  - id: m10-16
+    options:
+      Screw size: "M10"
+      Length: "16 mm"
+    specs:
+      Bore: "11 mm"
+      Outside diameter: "16 mm"
+      Wall: "2.5 mm"
+      Material: "Aluminum"
+    seat:
+      Screw size: "M10"
+      Radial clearance: "0.5 mm"
+      Stack height: "16 mm"
+  - id: m10-20
+    options:
+      Screw size: "M10"
+      Length: "20 mm"
+    specs:
+      Bore: "11 mm"
+      Outside diameter: "16 mm"
+      Wall: "2.5 mm"
+      Material: "Aluminum"
+    seat:
+      Screw size: "M10"
+      Radial clearance: "0.5 mm"
+      Stack height: "20 mm"

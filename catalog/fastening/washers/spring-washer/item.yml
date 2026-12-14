@@ -1,0 +1,86 @@
+name: "Split spring washer"
+standard: "DIN 127 B"
+source: "Purchased"
+description: "A split ring with a rectangular section and two raised ends, shown in the free state."
+application: "Use to check space around a fastener in existing assemblies that specify this washer."
+principle: "The shallow helix flattens as the joint closes. The model records both free and flat heights."
+keywords: ["split", "helical", "lock washer", "spring", "legacy"]
+variants:
+  - id: m6
+    options:
+      Screw size: "M6"
+    specs:
+      Bore: "6.1 mm"
+      Outside diameter: "11.1 mm"
+      Section width: "2.5 mm"
+      Thickness: "1.6 mm"
+      Material: "Steel"
+    seat:
+      Screw size: "M6"
+      Free height: "3.2 mm"
+      Flat height: "1.6 mm"
+  - id: m3
+    options:
+      Screw size: "M3"
+    specs:
+      Bore: "3.1 mm"
+      Outside diameter: "5.7 mm"
+      Section width: "1.3 mm"
+      Thickness: "0.8 mm"
+      Material: "Steel"
+    seat:
+      Screw size: "M3"
+      Free height: "1.6 mm"
+      Flat height: "0.8 mm"
+  - id: m4
+    options:
+      Screw size: "M4"
+    specs:
+      Bore: "4.1 mm"
+      Outside diameter: "7.1 mm"
+      Section width: "1.5 mm"
+      Thickness: "0.9 mm"
+      Material: "Steel"
+    seat:
+      Screw size: "M4"
+      Free height: "1.8 mm"
+      Flat height: "0.9 mm"
+  - id: m5
+    options:
+      Screw size: "M5"
+    specs:
+      Bore: "5.1 mm"
+      Outside diameter: "8.7 mm"
+      Section width: "1.8 mm"
+      Thickness: "1.2 mm"
+      Material: "Steel"
+    seat:
+      Screw size: "M5"
+      Free height: "2.4 mm"
+      Flat height: "1.2 mm"
+  - id: m8
+    options:
+      Screw size: "M8"
+    specs:
+      Bore: "8.1 mm"
+      Outside diameter: "14.1 mm"
+      Section width: "3 mm"
+      Thickness: "2 mm"
+      Material: "Steel"
+    seat:
+      Screw size: "M8"
+      Free height: "4 mm"
+      Flat height: "2 mm"
+  - id: m10
+    options:
+      Screw size: "M10"
+    specs:
+      Bore: "10.2 mm"
+      Outside diameter: "17.2 mm"
+      Section width: "3.5 mm"
+      Thickness: "2.2 mm"
+      Material: "Steel"
+    seat:
+      Screw size: "M10"
+      Free height: "4.4 mm"
+      Flat height: "2.2 mm"

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="description" content="Browse editable mechanical parts for SolidCraft. Configure metric hardware, power transmission components and assemblies, then download a native .sc file." />
+    <link rel="icon" href="./solidparts.svg" />
+    <title>SolidParts — SolidCraft parts library</title>
+    <script>
+      try { document.documentElement.dataset.theme = localStorage.getItem('solidparts-theme') || 'light' } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="root"><div class="initial" role="status">Loading the parts library…</div></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,52 @@
+name: Flanged pivot bushing
+standard: PIVOT.01.00.012
+source: Purchased
+description: A brass sleeve with a thrust flange and chamfered bore for low-speed rotary pivots.
+application: Use as the replaceable wear surface between the lever hub and a steel pin.
+principle: The cylindrical sleeve carries radial contact and the flange carries axial contact against the pedestal.
+keywords:
+  - plain bearing
+  - sleeve
+  - bush
+  - thrust flange
+  - brass
+variants:
+  - id: 10mm
+    options:
+      Pin diameter: 10 mm
+    specs:
+      Material: Brass
+      Bore: 10.1 mm
+      Outside diameter: 14 mm
+      Flange: Ø20 × 2 mm
+      Overall length: 14 mm
+    seat:
+      Housing bore: Ø14.12 mm
+      Shaft: Ø10 mm
+      Radial play: 0.05 mm
+  - id: 8mm
+    options:
+      Pin diameter: 8 mm
+    specs:
+      Material: Brass
+      Bore: 8.1 mm
+      Outside diameter: 14 mm
+      Flange: Ø20 × 2 mm
+      Overall length: 14 mm
+    seat:
+      Housing bore: Ø14.12 mm
+      Shaft: Ø8 mm
+      Radial play: 0.05 mm
+  - id: 12mm
+    options:
+      Pin diameter: 12 mm
+    specs:
+      Material: Brass
+      Bore: 12.1 mm
+      Outside diameter: 14 mm
+      Flange: Ø20 × 2 mm
+      Overall length: 14 mm
+    seat:
+      Housing bore: Ø14.12 mm
+      Shaft: Ø12 mm
+      Radial play: 0.05 mm

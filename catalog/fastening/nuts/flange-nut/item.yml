@@ -1,0 +1,28 @@
+name: Flange nut
+standard: DIN 6923
+source: Purchased
+description: A zinc-plated steel hex nut with a broad, smooth flange and a coarse metric thread.
+application: Use the integral flange to spread the clamping load on a plate or bracket.
+principle: The model includes a helical through thread. The flange transition and crown chamfer are approximate.
+keywords: [collar nut, hex, plain flange, zinc, class 10, metric, threaded]
+variants:
+  - id: m6
+    options: {"Thread": "M6"}
+    specs: {"Pitch": "1 mm", "Across flats": "10 mm", "Height": "6 mm", "Flange diameter": "14.2 mm", "Flange thickness": "1.1 mm", "Class": "10", "Finish": "Zinc plated", "Material": "Steel"}
+    seat: {"Wrench size": "10 mm", "Mating thread": "M6 × 1"}
+  - id: m5
+    options: {"Thread": "M5"}
+    specs: {"Pitch": "0.8 mm", "Across flats": "8 mm", "Height": "5 mm", "Flange diameter": "11.8 mm", "Flange thickness": "1 mm", "Class": "10", "Finish": "Zinc plated", "Material": "Steel"}
+    seat: {"Wrench size": "8 mm", "Mating thread": "M5 × 0.8"}
+  - id: m8
+    options: {"Thread": "M8"}
+    specs: {"Pitch": "1.25 mm", "Across flats": "13 mm", "Height": "8 mm", "Flange diameter": "17.9 mm", "Flange thickness": "1.2 mm", "Class": "10", "Finish": "Zinc plated", "Material": "Steel"}
+    seat: {"Wrench size": "13 mm", "Mating thread": "M8 × 1.25"}
+  - id: m10
+    options: {"Thread": "M10"}
+    specs: {"Pitch": "1.5 mm", "Across flats": "15 mm", "Height": "10 mm", "Flange diameter": "21.8 mm", "Flange thickness": "1.5 mm", "Class": "10", "Finish": "Zinc plated", "Material": "Steel"}
+    seat: {"Wrench size": "15 mm", "Mating thread": "M10 × 1.5"}
+  - id: m12
+    options: {"Thread": "M12"}
+    specs: {"Pitch": "1.75 mm", "Across flats": "18 mm", "Height": "12 mm", "Flange diameter": "26 mm", "Flange thickness": "1.8 mm", "Class": "10", "Finish": "Zinc plated", "Material": "Steel"}
+    seat: {"Wrench size": "18 mm", "Mating thread": "M12 × 1.75"}

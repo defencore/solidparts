@@ -1,0 +1,5 @@
+name: Mechanisms
+description: Working assemblies, subassemblies and their replaceable components.
+groups:
+  - levers/index.yml
+  - lever-parts/index.yml

@@ -1,0 +1,184 @@
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { BookOpen, Bookmark, ChevronDown, ChevronRight, Clock3, LayoutGrid, Menu, Moon, Search, Sun, X } from 'lucide-react'
+import { createIndex, getItem, href, inGroup, ref, resolve, route, search } from './model'
+import type { Catalog, Params, Result } from './model'
+import Browse from './Browse'
+import Details from './Details'
+
+function useStored<T,>(name: string, initial: T) {
+  const key = 'solidparts-' + name
+  const [state, update] = useState<T>(() => {
+    try { return JSON.parse(localStorage.getItem(key) || 'null') ?? initial } catch { return initial }
+  })
+  useEffect(() => { try { localStorage.setItem(key, JSON.stringify(state)) } catch { /* Storage may be disabled. */ } }, [key, state])
+  return [state, update] as const
+}
+
+const parseHash = () => Object.fromEntries(new URLSearchParams(location.hash.slice(1)))
+
+function Sidebar({data, selected, close}: {data: Catalog, selected: string, close: () => void}) {
+  const [hidden, setHidden] = useState<string[]>([])
+  function tree(parent: string, depth = 0): React.ReactNode {
+    return data.groups.filter(g => g.parent === parent).map(group => {
+      const parts = data.items.filter(p => inGroup(p, group.id))
+      const nested = data.groups.some(g => g.parent === group.id)
+      const open = !hidden.includes(group.id)
+      return <div className={depth ? 'branch' : 'category'} key={group.id}>
+        <div className={'category-row' + (selected === group.id ? ' selected' : '')}>
+          <a href={href({group: group.id})} title={group.description} onClick={close}>
+            {depth === 0 && <img alt="" src={parts[0].image} />}
+            <span>{group.name}</span>
+            {!nested && <small>{parts.length}</small>}
+          </a>
+          {nested && <button className="icon" aria-label={(open ? 'Collapse ' : 'Expand ') + group.name}
+            aria-expanded={open} onClick={() => setHidden(open ? [...hidden, group.id] : hidden.filter(k => k !== group.id))}>
+            {open ? <ChevronDown/> : <ChevronRight/>}
+          </button>}
+        </div>
+        {open && nested && <div className="branches">{tree(group.id, depth + 1)}</div>}
+      </div>
+    })
+  }
+  return <aside>
+    <nav aria-label="Library navigation">
+      <div className="side-title">Library<button className="icon mobile" aria-label="Close menu" onClick={close}><X/></button></div>
+      <a className={'nav-item' + (!selected ? ' selected' : '')} href="#" onClick={close}><LayoutGrid/> All parts <small>{data.items.length}</small></a>
+      <a className={'nav-item' + (selected === 'recent' ? ' selected' : '')} href="#view=recent" onClick={close}><Clock3/> Recently viewed</a>
+      <div className="side-rule" />
+      <div className="side-title">Categories</div>
+      {tree('')}
+    </nav>
+    <div className="side-foot">
+      <a href="#view=guide" onClick={close}><BookOpen/> Library guide</a>
+    </div>
+  </aside>
+}
+
+function Guide() {
+  return <article className="guide">
+    <a href="#">All parts</a>
+    <h1>Library guide</h1>
+    <h2>Find a dimension</h2>
+    <p>Press <kbd>/</kbd> to search by name, designation or size. Try <a href="#q=M6x20">M6×20</a>, <a href="#q=ISO4762">ISO 4762</a> or <a href="#q=608">608</a>. The matching size opens automatically. All dimensions are metric.</p>
+    <p>Choose a category to see its subgroups. For example, open <a href="#group=sealing">Sealing</a> to browse <a href="#group=sealing%2Fstatic">static seals</a> or <a href="#group=sealing%2Frotary">rotary seals</a>. Use Filters to narrow the results by material or standard.</p>
+    <h2>Reuse a model</h2>
+    <p>Choose a configuration and drag the model to rotate it. Scroll to zoom. Download the native .sc file or open it directly in SolidCraft. Insert the design into your project to keep its feature history. Each link includes the selected size. Bookmarks and recent items stay in this browser.</p>
+    <h2>Transfer a mounting seat</h2>
+    <p>On a screw, select “Include seat tool” before downloading. Insert both bodies, then reveal <strong>CUT TOOL - Mounting seat</strong>. Set <strong>ThroughDepth</strong> to suit your host. Use <strong>Combine → Cut</strong> with only the tool as the cutter. Remove the tool from the finished assembly. The seat creates clearance geometry. Add a tapped hole separately if required.</p>
+    <h2>Explore assemblies</h2>
+    <p>The <a href="#part=pivot-lever">pivot lever</a> includes a movable subassembly. Follow the project tree to open individual components. Choose an eye pitch to see the matching arm in the project tree.</p>
+    <h2>Contribute a part</h2>
+    <p>Add a folder with a native design, a README and an item.yml file. Reference that file in the parent index.yml. List each part once in its subgroup. The parent category includes it automatically.</p>
+    <p className="muted">These are nominal models for design and layout. Confirm tolerances, fit and load requirements against engineering drawings and supplier data before manufacturing.</p>
+  </article>
+}
+
+export interface Shared {
+  data: Catalog
+  params: Params
+  saved: string[]
+  toggleSave: (result: Result) => void
+  change: (next: Params, replace?: boolean) => void
+}
+
+export default function App({data}: {data: Catalog}) {
+  const [params, setParams] = useState(parseHash)
+  const [dark, setDark] = useState(document.documentElement.dataset.theme === 'dark')
+  const [menu, setMenu] = useState(false)
+  const [saved, setSaved] = useStored<string[]>('saved', [])
+  const [recent, setRecent] = useStored<string[]>('recent', [])
+  const [layout, setLayout] = useStored('layout', 'grid')
+  const searchBox = useRef<HTMLInputElement>(null)
+  const index = useMemo(() => createIndex(data), [data])
+  const item = getItem(data.items, params.part)
+  const variant = item && (item.variants.find(v => v.id === params.size) || item.variants[0])
+  const kit = !!variant?.kitModel && params.kit === 'yes'
+  const selected = item?.group || params.view || params.group || ''
+  const collection = params.view === 'saved' ? saved : params.view === 'recent' ? recent : null
+  const results = useMemo(() => collection ?
+    collection.map(key => resolve(data.items, key)).filter(r => !!r) : search(index, params), [params, index, data, collection])
+  const change = (next: Params, replace = false) => {
+    if (replace) {
+      history.replaceState(null, '', href(next))
+      setParams(parseHash())
+    } else location.hash = href(next)
+  }
+  const toggleSave = ({item,variant,kit}: Result) => {
+    const key = ref(item, variant, kit)
+    setSaved(prev => prev.includes(key) ? prev.filter(k => k !== key) : [key, ...prev])
+  }
+  useEffect(() => {
+    const sync = () => { setParams(parseHash()); setMenu(false); window.scrollTo(0,0) }
+    const keyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') { setMenu(false); searchBox.current?.blur() }
+      if ((e.key === '/' && document.activeElement?.tagName !== 'INPUT') || ((e.metaKey || e.ctrlKey) && e.key === 'k')) {
+        e.preventDefault()
+        searchBox.current?.focus()
+        searchBox.current?.select()
+      }
+    }
+    window.addEventListener('keydown', keyDown)
+    window.addEventListener('hashchange', sync)
+    return () => { window.removeEventListener('keydown', keyDown); window.removeEventListener('hashchange', sync) }
+  }, [])
+  useEffect(() => {
+    if (item && variant) {
+      const key = ref(item, variant, kit)
+      setRecent(prev => [key, ...prev.filter(k => !k.startsWith(item.id + '/'))].slice(0, 16))
+    }
+    document.title = (item ? item.name + ' — ' : '') + 'SolidParts · SolidCraft library'
+  }, [item, variant, kit, setRecent])
+  useEffect(() => {
+    const theme = dark ? 'dark' : 'light'
+    document.documentElement.dataset.theme = theme
+    try { localStorage.setItem('solidparts-theme', theme) } catch { /* Private browsing. */ }
+  }, [dark])
+
+  const shared = {data, params, saved, toggleSave, change}
+  const query = (q: string) => {
+    const url = href(params.group ? {...params, q} : {q})
+    if (params.q && !params.part) history.replaceState(null, '', url)
+    else history.pushState(null, '', url)
+    setParams(parseHash())
+    window.scrollTo(0, 0)
+  }
+  return <>
+    <header>
+      <button className="icon mobile" aria-label="Open menu" onClick={() => setMenu(true)}><Menu/></button>
+      <a className="brand" href="#"><img src="./solidparts.svg" alt="" />SolidParts</a>
+      <div className="search">
+        <Search/>
+        <input ref={searchBox} type="search" aria-label="Search parts"
+          placeholder={params.group ? 'Search in this category…' : 'Search by name, size, or standard…'}
+          value={params.part ? '' : params.q || ''} onChange={e => query(e.target.value)}
+          onKeyDown={e => {
+            if (e.key === 'Escape') { if (params.q && !params.part) query(''); e.currentTarget.blur() }
+            if (e.key === 'Enter' && params.q && results.length) {
+              change(route(results[0].item, results[0].variant))
+              e.currentTarget.blur()
+            }
+          }}/>
+        {params.q && !params.part ? <button className="icon" aria-label="Clear search" onClick={() => query('')}><X/></button> : <kbd>/</kbd>}
+      </div>
+      <div className="header-actions">
+        <a className={'saved-link' + (selected === 'saved' ? ' active' : '')} href="#view=saved" aria-label="Saved parts">
+          <Bookmark/><span>Saved</span>{saved.length > 0 && <small>{saved.length}</small>}
+        </a>
+        <span className="divider"/>
+        <button className="icon" aria-label={dark ? 'Use light theme' : 'Use dark theme'} title="Switch theme" onClick={() => setDark(!dark)}>
+          {dark ? <Sun/> : <Moon/>}
+        </button>
+      </div>
+    </header>
+    <div className={'shell' + (menu ? ' menu-open' : '')}>
+      {menu && <button aria-label="Dismiss navigation" className="scrim" onClick={() => setMenu(false)}/>}
+      <Sidebar data={data} selected={selected} close={() => setMenu(false)}/>
+      <main>
+        {item && variant ? <Details {...shared} item={item} variant={variant} kit={kit} /> :
+        params.part ? <div className="empty"><h2>Part unavailable</h2><a href="#">Browse all parts</a></div> :
+        params.view === 'guide' ? <Guide/> :
+        <Browse {...shared} results={results} layout={layout} setLayout={setLayout} />}
+      </main>
+    </div>
+  </>
+}

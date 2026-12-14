@@ -1,0 +1,57 @@
+name: Rigid shaft coupling
+standard: Metric
+source: Custom
+description: Aluminum sleeve with matching shaft seats, a central stop and four tapped locking holes.
+application: Join two coaxial shafts of equal diameter where angular and radial alignment are fixed.
+principle: Each shaft seats against an internal shoulder. Two radial M4 set screws per side resist
+  relative rotation.
+keywords:
+  - coupler
+  - sleeve
+  - shaft connector
+  - straight bore
+  - set screw
+  - M4
+variants:
+  - id: d8
+    options:
+      Bore: 8 mm
+    specs:
+      Outside diameter: 20 mm
+      Length: 30 mm
+      Stop width: 2 mm
+      Stop bore: 6 mm
+      Material: Aluminum
+    seat:
+      Shaft diameter: 8 mm
+      Seat depth per side: 14 mm
+      Set screws: 4 × M4 × 0.7
+      Tap from each end: 7.5 mm
+  - id: d6
+    options:
+      Bore: 6 mm
+    specs:
+      Outside diameter: 18 mm
+      Length: 25 mm
+      Stop width: 2 mm
+      Stop bore: 4 mm
+      Material: Aluminum
+    seat:
+      Shaft diameter: 6 mm
+      Seat depth per side: 11.5 mm
+      Set screws: 4 × M4 × 0.7
+      Tap from each end: 6.25 mm
+  - id: d10
+    options:
+      Bore: 10 mm
+    specs:
+      Outside diameter: 22 mm
+      Length: 32 mm
+      Stop width: 2 mm
+      Stop bore: 8 mm
+      Material: Aluminum
+    seat:
+      Shaft diameter: 10 mm
+      Seat depth per side: 15 mm
+      Set screws: 4 × M4 × 0.7
+      Tap from each end: 8 mm

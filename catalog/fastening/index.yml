@@ -1,0 +1,8 @@
+name: Fastening & joining
+description: Metric screws, nuts, washers, pins and spacers for removable joints and alignment.
+groups:
+  - screws/index.yml
+  - nuts/index.yml
+  - washers/index.yml
+  - pins/index.yml
+  - spacers/index.yml

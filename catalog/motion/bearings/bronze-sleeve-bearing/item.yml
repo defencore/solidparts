@@ -1,0 +1,58 @@
+name: Bronze sleeve bearing
+standard: SAE 841
+source: Purchased
+description: A straight, oil-impregnated bronze bushing for a rotating shaft.
+application: Use the cylindrical outside face to locate the sleeve in a housing. The bore supports the shaft radially.
+principle: Oil stored in the porous bronze lubricates the sliding surface.
+keywords: [bushing, plain bearing, sleeve, radial, self lubricating, sintered]
+variants:
+  - id: d8-12
+    options:
+      Shaft diameter: 8 mm
+      Length: 12 mm
+    specs:
+      Outside diameter: 12 mm
+      Material: 841 bearing bronze
+      Lubrication: Embedded synthetic oil
+    seat:
+      Housing bore: 12 mm
+  - id: d8-20
+    options:
+      Shaft diameter: 8 mm
+      Length: 20 mm
+    specs:
+      Outside diameter: 12 mm
+      Material: 841 bearing bronze
+      Lubrication: Embedded synthetic oil
+    seat:
+      Housing bore: 12 mm
+  - id: d10-10
+    options:
+      Shaft diameter: 10 mm
+      Length: 10 mm
+    specs:
+      Outside diameter: 14 mm
+      Material: 841 bearing bronze
+      Lubrication: Embedded synthetic oil
+    seat:
+      Housing bore: 14 mm
+  - id: d10-16
+    options:
+      Shaft diameter: 10 mm
+      Length: 16 mm
+    specs:
+      Outside diameter: 14 mm
+      Material: 841 bearing bronze
+      Lubrication: Embedded synthetic oil
+    seat:
+      Housing bore: 14 mm
+  - id: d12-20
+    options:
+      Shaft diameter: 12 mm
+      Length: 20 mm
+    specs:
+      Outside diameter: 16 mm
+      Material: 841 bearing bronze
+      Lubrication: Embedded synthetic oil
+    seat:
+      Housing bore: 16 mm

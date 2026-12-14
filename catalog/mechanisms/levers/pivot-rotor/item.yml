@@ -1,0 +1,69 @@
+name: Bushed lever
+standard: PIVOT.01.00.010
+source: Assembly
+description: A lightened link and a flanged plain bearing combined into one rigid, reusable rotor.
+application: Insert the rotating half of the lever in a custom machine that already has a 10 mm pivot.
+principle: The bearing is held in the hub. Its flange provides a thrust face below the arm and its bore guides rotation on the shaft.
+keywords:
+  - rotor
+  - link
+  - lever
+  - bushing
+  - subassembly
+  - crank
+bom:
+  - item: pivot-arm
+    code: PIVOT.01.00.011
+    quantity: 1
+  - item: pivot-bushing
+    code: PIVOT.01.00.012
+    quantity: 1
+variants:
+  - id: 60mm
+    options:
+      Eye pitch: 60 mm
+    specs:
+      Overall length: 83 mm
+      Height: 14 mm
+      Eye bore: 8.1 mm
+      Bushing: Brass
+    seat:
+      Shaft: Ø10 mm
+      Running bore: 10.1 mm
+      Thrust face: Ø20 mm
+  - id: 50mm
+    options:
+      Eye pitch: 50 mm
+    specs:
+      Overall length: 73 mm
+      Height: 14 mm
+      Eye bore: 8.1 mm
+      Bushing: Brass
+    seat:
+      Shaft: Ø10 mm
+      Running bore: 10.1 mm
+      Thrust face: Ø20 mm
+  - id: 80mm
+    options:
+      Eye pitch: 80 mm
+    specs:
+      Overall length: 103 mm
+      Height: 14 mm
+      Eye bore: 8.1 mm
+      Bushing: Brass
+    seat:
+      Shaft: Ø10 mm
+      Running bore: 10.1 mm
+      Thrust face: Ø20 mm
+  - id: 100mm
+    options:
+      Eye pitch: 100 mm
+    specs:
+      Overall length: 123 mm
+      Height: 14 mm
+      Eye bore: 8.1 mm
+      Bushing: Brass
+    seat:
+      Shaft: Ø10 mm
+      Running bore: 10.1 mm
+      Thrust face: Ø20 mm
