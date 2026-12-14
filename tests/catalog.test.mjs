@@ -57,7 +57,9 @@ function parameters(bytes) {
   const doc = JSON.parse(strFromU8(files['document.json']))
   return {
     values: Object.fromEntries(doc.params.map(p => [p.name, p.expr])),
-    hidden: doc.visibility?.hidden_bodies
+    hidden: doc.visibility?.hidden_bodies,
+    thread: doc.features.find(f => f.type === 'thread'),
+    configs: doc.configs
   }
 }
 
@@ -95,7 +97,14 @@ test('previews reference the exact downloads and screw kits match the selected s
       if (item.family !== 'screw') continue
       const kit = parameters(await read(variant.kitModel))
       const seat = parameters(await read(variant.seatModel))
-      for (const { values } of [parameters(model), kit]) {
+      for (const {values,thread,configs} of [parameters(model), kit]) {
+        assert.equal(thread.length, 'ThreadLength')
+        assert.ok(values.ThreadLength)
+        assert.ok(configs.rows.length >= item.variants.length)
+        const current = configs.rows.find(row => row.name === configs.active)
+        assert.deepEqual(current.cells, configs.columns.map(column => values[column.param]), variant.model)
+        assert.deepEqual(variant.edit.names, ['Length','ThreadLength'])
+        assert.deepEqual(variant.kitEdit, variant.edit)
         assert.equal(values.Nominal, variant.options.Thread.slice(1) + ' mm', variant.model)
         assert.equal(values.Length, variant.options.Length, variant.model)
         assert.equal(values.HeadHeight, variant.specs['Head height'], variant.model)
@@ -161,6 +170,24 @@ test('the published catalog contains only local assets and no external reference
       for (const url of [variant.model, variant.preview, variant.seatModel, variant.kitModel].filter(Boolean)) {
         assert.ok(url.startsWith('data/' + item.id + '/'), url)
       }
+    }
+  }
+})
+
+test('catalog dimensions and native presets come from the selected SolidCraft document', () => {
+  for (const {id,group,variants} of catalog.items) {
+    for (const {model, edit} of variants) {
+      assert.ok(edit.names.length, model)
+      if (group.endsWith('-drives')) assert.ok(edit.rows >= 2, model)
+      if (id === 'planetary-gear-set') {
+        assert.deepEqual(edit.ratios, [3,3.2,3.5,4], model)
+        for (const key of ['Ratio','Module','FaceWidth','SunBore','PlanetBore']) {
+          assert.ok(edit.names.includes(key), model + ' ' + key)
+        }
+      }
+      if (id === 'spur-gear-pair') assert.deepEqual(edit.ratios, [1.5,2,2.5], model)
+      if (id.endsWith('-chain-drive')) assert.deepEqual(edit.ratios, [1.5,2], model)
+      if (id === 'timing-belt-drive') assert.equal(edit.ratios.length, 17, model)
     }
   }
 })

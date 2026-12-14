@@ -1,5 +1,12 @@
 export type Values = Record<string, string>
+export interface EditControls {
+  names: string[]
+  rows: number
+  ratios?: number[]
+}
 export interface Variant {
+  edit?: EditControls
+  kitEdit?: EditControls
   id: string
   options: Values
   specs: Values

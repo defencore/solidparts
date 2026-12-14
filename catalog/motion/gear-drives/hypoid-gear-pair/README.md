@@ -15,3 +15,9 @@ The pitch cones are tangent at the middle of the face. Their local spiral angles
 Use these layouts to study shaft arrangement, reach and motion. They do not define manufacturing tooth contact, load ratings or cutter settings. Validate tooth bearing, clearances and mounting distances for a production set.
 
 Run `python3 tools/cad/hypoid.py` from the project root to generate the eight configurations. The generator checks closed bodies, bores, axis offset, parameter edits and sampled mesh positions over one tooth pitch.
+
+## Native configurations
+
+The SolidCraft configuration table includes seven modules from 1 to 3 mm. Choose a face width of three or four modules and adjust either shaft bore in Favorites. Each row keeps the matched tooth counts and the same reduction. Select **Catalog size** to restore the original dimensions.
+
+Use `python3 tools/cad/configure_remaining.py --item hypoid-gear-pair` to restore the native controls and table. Run this step after regenerating the models.

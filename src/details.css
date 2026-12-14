@@ -43,6 +43,11 @@
 .heads button[aria-pressed=true] { background:var(--tint); color:var(--accent); border-color:var(--accent) }
 .downloads { margin-top:auto; display:grid; gap:9px }
 .downloads .button { width:100%; height:43px }
+.native-controls { display:grid; gap:4px; border-top:1px solid var(--line); padding-top:14px; color:var(--soft); font-size:13px; line-height:1.5; overflow-wrap:anywhere }
+.native-controls strong { display:flex; align-items:center; gap:7px; font-size:14px; color:var(--ink); margin-bottom:2px }
+.native-controls svg { width:16px; height:16px; color:var(--accent) }
+.native-controls b { font-weight:600; color:var(--text) }
+.native-controls code { font-size:12px; color:var(--text) }
 .kit { display:flex; align-items:center; gap:9px; width:fit-content; font-size:13.5px; color:var(--text); font-weight:550; cursor:pointer }
 .kit input { width:16px; height:16px; margin:0; accent-color:var(--accent); cursor:pointer }
 .kit+p.hint { margin-top:-10px }

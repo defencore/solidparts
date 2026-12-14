@@ -13,3 +13,9 @@ These are nominal layout and motion models. The cylindrical wheel approximates t
 ## Validation
 
 Run `python3 tools/cad/worm_drives.py` from the repository root. It verifies closed bodies, shaft positions, journal seats, wheel bore, linkage ratio and interference at 13 positions over a turn. It repeats the checks with a different module, shaft and hub dimensions. Sampled interference checks do not establish continuous loaded contact.
+
+## Native configurations
+
+The SolidCraft configuration table includes seven modules from 1 to 3 mm. Choose a wheel face width of four or five modules. The `FaceWidth` favorite lets you change the width independently. Sweep twist follows width to maintain the helix angle. The output joint adjusts rotation and axial position to keep the middle tooth gap aligned with the worm. Select **Catalog size** to restore the original dimensions.
+
+Use `python3 tools/cad/configure_remaining.py --item worm-gear-drive` to restore the native controls and table. Run this step after regenerating the models.

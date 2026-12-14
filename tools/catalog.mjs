@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { constants } from 'node:fs'
 import { copyFile, mkdir, readFile, realpath, readdir, writeFile, rm } from 'node:fs/promises'
 import { basename, dirname, join, relative, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -23,6 +24,21 @@ function record(values, file) {
     ensure(key.trim() && ['number','string'].includes(typeof value) && String(value).trim(), file, 'Invalid value for ' + key)
     return [key, String(value)]
   }))
+}
+
+// Describe the controls in the actual download, including files with an optional
+// seat cutter. Skip internal dimensions and calculated outputs.
+function editing(doc) {
+  const params = doc.params.filter(p => !p.model)
+  const favorites = new Set(doc.favorites || [])
+  const inputs = new Set(doc.configs?.columns.map(c => c.param))
+  const names = params.filter(p => (!favorites.size || favorites.has(p.name)) &&
+    (/^-?[\d.]+\s*(mm|deg|°)?$/.test(p.expr) || inputs.has(p.name) || p.name === 'FaceWidth'))
+    .map(p => p.name)
+  const rows = doc.configs?.rows || []
+  const index = doc.configs?.columns.findIndex(c => c.param === 'Ratio') ?? -1
+  const ratios = index < 0 ? [] : [...new Set(rows.map(row => Number(row.cells[index])).filter(x => x > 0))].sort((a,b) => a-b)
+  return {names, rows:rows.length, ...(ratios.length > 1 && names.includes('Ratio') && {ratios})}
 }
 
 export function validateBom(items) {
@@ -80,7 +96,7 @@ export async function collect(root = 'catalog') {
         await mkdir(dirname(join(out, local)), { recursive: true })
         await copyFile(path, join(out, local))
       })
-      const asset = { path, url: base + local, hash: hash(bytes) }
+      const asset = { path, url: base + local, hash: hash(bytes), edit: editing(doc) }
       saved.set(path, asset)
       return asset
     }
@@ -107,11 +123,12 @@ export async function collect(root = 'catalog') {
       jobs.push(async () => {
         const source = await mesh(asset.path, asset.hash)
         await mkdir(out, { recursive: true })
-        await copyFile(source, join(out, preview))
+        await copyFile(source, join(out, preview), constants.COPYFILE_FICLONE)
       })
+      const kit = config.kitModel && await save(config.kitModel)
       variants.push({ id: config.id, options, specs: record(config.specs || {}, file), seat: record(config.seat || {}, file),
         seatModel: config.seatModel ? (await save(config.seatModel)).url : undefined,
-        kitModel: config.kitModel ? (await save(config.kitModel)).url : undefined,
+        kitModel: kit?.url, kitEdit: kit?.edit, edit: asset.edit,
         model: asset.url, preview: base + preview })
     }
     ensure(variants.length, file, 'No variants')

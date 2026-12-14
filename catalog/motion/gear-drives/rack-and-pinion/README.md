@@ -13,3 +13,9 @@ Both profiles use a 20° pressure angle. The nominal tip clearance is 0.25 modul
 Select the pinion tooth count before downloading. Change `Module` to resize the wheel, teeth, rack offset and motion link together. The pinion's original sketch stays fixed and the scaling feature preserves the involute. Change `ToothPairs` by whole numbers to resize the rack symmetrically. The supplied rack has 14 pairs. Keep enough teeth engaged throughout the selected stroke. `FaceWidth` controls both bodies, `Bore` the pinion shaft, and `BackHeight` and `MountBore` the rack mounting bar.
 
 Run `python3 tools/cad/racks.py --item rack-and-pinion` from the project root to regenerate and verify the parts and linkage. The checks sample tooth engagement over one pitch and at both ends of the study, including a rebuild with changed dimensions.
+
+## Native configurations
+
+The SolidCraft configuration table includes seven modules from 1 to 3 mm. Choose a rack of 24, 28, 40 or 60 teeth. The four mounting holes follow the rack length. Use Favorites for custom dimensions. Select **Catalog size** to restore the original dimensions.
+
+Use `python3 tools/cad/configure_remaining.py --item rack-and-pinion` to restore the native controls and table. Run this step after regenerating both the base models and the wider variants.

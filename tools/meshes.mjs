@@ -2,7 +2,7 @@
 import { execFile } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { existsSync } from 'node:fs'
-import { mkdir, readFile, readdir, rename, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, readdir, rename, rm, writeFile } from 'node:fs/promises'
 import { availableParallelism } from 'node:os'
 import { basename, join, resolve } from 'node:path'
 import { promisify } from 'node:util'
@@ -65,6 +65,7 @@ export async function exportMesh(file, key, folder = cache, chain = file.include
   const bytes = await compress(JSON.stringify(colors) + '\n' + text)
   await writeFile(out + '.tmp', bytes)
   await rename(out + '.tmp', out)
+  await Promise.all([obj, mtl].map(path => rm(path, {force:true})))
   return out
 }
 
@@ -75,7 +76,8 @@ export function mesh(file, key) {
 }
 
 export async function inParallel(tasks) {
-  const workers = Math.min(4, availableParallelism(), tasks.length)
+  const limit = Number(process.env.MESH_WORKERS) || 4
+  const workers = Math.min(Math.max(1, Math.floor(limit)), availableParallelism(), tasks.length)
   const queue = tasks.values()
   await Promise.all(Array.from({length: workers}, async () => {
     for (const task of queue) await task()

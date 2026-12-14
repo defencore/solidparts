@@ -8,7 +8,13 @@ All dimensions are in millimeters. The screw axis is Z and the tip points along 
 
 The native model uses steel and a right-hand, single-start ISO metric coarse thread, with a modeled helix, runout and tip chamfer. The nominal thread length is capped at twice the nominal diameter plus 12 mm and trimmed to the available shank.
 
-Change `Length` in SolidCraft to move the tip relative to the bearing face. To change thread size, load a matching variant so the head, drive and seating dimensions stay consistent. The nominal geometry serves assembly design. Confirm tolerances, thread fit and bearing conditions against supplier drawings before manufacture.
+## Native configuration
+
+Open **Display Configuration Table** in SolidCraft to select a size from M3 to M10. Each file starts on the downloaded size. The second row demonstrates a shorter, fixed thread. Rows cover ISO 7380-1. Each diameter selects the matching drive, crown and clearance hole.
+
+In **Change Parameters**, the favorites `Length` and `ThreadLength` accept millimeters. `Length` measures the screw from the underside of the head. The thread starts at the tip. Replace the `ThreadLength` expression with a value such as `10 mm` to keep that length fixed when editing `Length`. The modeled thread ends at the available cylindrical shank. Activate a standard row to restore automatic sizing.
+
+Use a table row to change diameter so the head, drive and seat resize together. Confirm tolerances, thread fit and bearing conditions against supplier drawings before manufacture.
 
 ## Reuse in a project
 
@@ -21,4 +27,4 @@ Change `Length` in SolidCraft to move the tip relative to the bearing face. To c
 3. Use **Combine → Cut** with the host as the target and the seat tool as the only cutter. Retain the screw. The tool creates clearance geometry only. Create threads in the receiving part separately.
 4. Consume the tool or exclude it from mass, interference and manufacturing exports. Its overlap with the screw is intentional.
 
-See the [native generator](../../../../tools/cad/screws.py) for the dimension tables and model checks.
+After rebuilding the [native models](../../../../tools/cad/screws.py), run `python3 tools/cad/configure_screws.py` from the repository root to restore the [configuration tables](../../../../tools/cad/configure_screws.py).

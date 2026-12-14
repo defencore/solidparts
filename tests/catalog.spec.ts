@@ -51,6 +51,8 @@ test('browse, search and configure a matching screw and cutter', async ({page}, 
   await page.getByRole('button',{name:'Socket cap',exact:true}).click()
   await expect(standard).toHaveValue('ISO 4762')
   await page.getByLabel('Include seat tool').check()
+  await expect(page.locator('.native-controls')).toContainText('ThreadLength')
+  await expect(page.locator('.native-controls')).toContainText('Config Table')
   const model = await editorUrl(page,'data/socket-head-cap/kits/m6-20.sc')
   const pending = page.waitForEvent('download')
   await page.getByRole('link',{name:'Download .sc'}).click()

@@ -3,8 +3,8 @@ import { ChevronDown, LoaderCircle, RefreshCw } from 'lucide-react'
 import { decodeRecipe, encodeRecipe, fields, screwStandards } from './recipes'
 import { getItem, type Part, type Result, type Variant } from './model'
 
-const api = import.meta.env.VITE_DESIGN_API?.replace(/\/$/,'') ||
-  (['localhost','127.0.0.1','[::1]'].includes(location.hostname) ? '/api/designs' : '')
+// Only a local Vite preview has a CAD CLI. Published links always open static files.
+const api = ['localhost','127.0.0.1','[::1]'].includes(location.hostname) ? '/api/designs' : ''
 
 export const supportsCustom = (item:Part) => !!api && fields(item.id).length > 0
 const paths = (item:string,id:string,kit:boolean,seat:boolean) => {
@@ -14,7 +14,7 @@ const paths = (item:string,id:string,kit:boolean,seat:boolean) => {
 }
 
 // Saved and recent cards can be reconstructed from the link alone, without
-// contacting the CAD service or generating every saved model on page load.
+// generating every saved model on page load.
 export function customCard(items:Part[], key:string): Result | undefined {
   const [slug,id,extra] = key.split('/')
   const item = getItem(items,slug)
@@ -33,7 +33,7 @@ export function customCard(items:Part[], key:string): Result | undefined {
 }
 
 export function useDesign(item:Part | undefined, size:string | undefined) {
-  const code = size?.startsWith('v1_') ? size : ''
+  const code = api && size?.startsWith('v1_') ? size : ''
   const slug = item?.id || ''
   const key = slug + '/' + code
   const [attempt,retry] = useState(0)
@@ -44,7 +44,6 @@ export function useDesign(item:Part | undefined, size:string | undefined) {
     setState(undefined)
     async function load() {
       if (!decodeRecipe(slug,code)) throw new Error('Invalid configuration link. Check the dimensions and build again.')
-      if (!api) throw new Error('This host has no CAD generator. Open this configuration on a SolidParts server with generation enabled.')
       const response = await fetch(api+'/'+key+'/config.json',{signal:controller.signal})
       if (!response.headers.get('content-type')?.includes('application/json')) throw new Error('The CAD generator is unavailable.')
       const data = await response.json()

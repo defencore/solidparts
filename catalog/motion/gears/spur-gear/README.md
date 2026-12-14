@@ -8,7 +8,7 @@ The teeth transfer torque through their flanks. The speed ratio follows the inve
 
 The axis is +Z. The bottom face lies on Z = 0 mm.
 
-Select a module, tooth count, bore and face width before insertion. The involute spline comes from the native SolidCraft gear command. Its points are fixed to preserve the profile. Edit Module, FaceWidth, Bore, HubHeight and keyseat parameters in SolidCraft. The generated tooth is 0.04 mm thinner at the pitch circle. This allowance scales with later edits to Module. Regenerate in tools/cad/motion.py for other tooth counts.
+Open **Parameters** in SolidCraft to change `Module`, `FaceWidth` and `Bore`. Enter 20, 24, 28 or 32 for `Teeth`. The **Configuration Table** restores complete sizes from this family. Each tooth profile is a fixed involute spline with a 0.04 mm tooth-thinning allowance at its original module. This allowance scales when you edit the module. Hub and keyseat dimensions are separate parameters.
 
 For a pair of external gears at nominal center distance, add both pitch diameters and divide by two. A 20 and 32 tooth pair at module 2 has a nominal center distance of 52 mm. Seat the key along +X.
 
@@ -21,3 +21,5 @@ To regenerate and check these models with SolidCraft CLI, run
 `python3 tools/cad/motion.py --item spur-gear` from the repository root.
 The script checks solid bodies, the nominal envelope and bore, interference,
 and a 1 mm increase in `FaceWidth` after reopening each native document.
+
+After generating the original wheels, run `python3 tools/cad/configure_pairs.py --item spur-gear --check` to add the native configuration tables and verify tooth count and size changes.

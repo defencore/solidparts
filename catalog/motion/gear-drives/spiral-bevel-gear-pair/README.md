@@ -11,3 +11,9 @@ Four rotated section planes guide each tapered tooth space. Their rotations foll
 The tooth flanks approximate segmented 20° back-cone involutes. Use the model for layout and positioning. Verify contact, backlash, fillets and loads separately before manufacture.
 
 Run `python3 tools/cad/cone_drives.py --item spiral-bevel-gear-pair` to regenerate the checked files. Checks cover bore centers, axial extents, tip counts and interference at eight input phases over one pitch before and after dimensional edits.
+
+## Native configurations
+
+The SolidCraft configuration table includes seven modules from 1 to 3 mm. Each row scales face width, bores and hub length with the module to preserve the spiral geometry. Use Favorites to adjust individual shaft fits. Select **Catalog size** to restore the original dimensions.
+
+Use `python3 tools/cad/configure_remaining.py --item spiral-bevel-gear-pair` to restore the native controls and table. Run this step after regenerating the models.

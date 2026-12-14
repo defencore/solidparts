@@ -13,3 +13,9 @@ The tooth flanks approximate a 20° back-cone involute with planar segments. Use
 ## Checks
 
 Run `python3 tools/cad/bevel.py --item miter-gear-pair` to regenerate all sizes. The generator checks both bores, hub dimensions, axes, tip counts, closed bodies and sketch constraints. It tests for interference at five angles over half a tooth pitch and repeats the checks with a new module, an extra tooth, a wider face and a larger bore. These samples do not establish continuous loaded tooth contact.
+
+## Native configurations
+
+The SolidCraft configuration table includes seven modules from 1 to 3 mm. Choose 20 to 25 teeth. The `Teeth` favorite updates both tooth patterns and the mesh phase together. The ratio remains 1:1. Select **Catalog size** to restore the original dimensions.
+
+Use `python3 tools/cad/configure_remaining.py --item miter-gear-pair` to restore the native controls and table. Run this step after regenerating the models.

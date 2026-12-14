@@ -36,7 +36,8 @@ jobs:
           python -m pip install solidcraft==0.63.0
           solidcraft --version
       - name: Restore tessellated models
-        uses: actions/cache@v4
+        id: previews
+        uses: actions/cache/restore@v4
         with:
           path: .cache/geometry/*.bin
           key: geometry-0.63-${{ hashFiles('tools/meshes.mjs') }}-${{ hashFiles('catalog/**/*.sc') }}
@@ -47,8 +48,14 @@ jobs:
         run: npm run build
         env:
           SOLIDCRAFT_CLI: solidcraft
+      - name: Cache completed geometry exports
+        if: steps.previews.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: .cache/geometry/*.bin
+          key: ${{ steps.previews.outputs.cache-primary-key }}
       - run: npx playwright install --with-deps --only-shell chromium
-      - run: npm run test:ui
+      - run: npm run test:ui -- --workers=1 --reporter=list,github
         env:
           SOLIDCRAFT_CLI: solidcraft
       - uses: actions/upload-pages-artifact@v4

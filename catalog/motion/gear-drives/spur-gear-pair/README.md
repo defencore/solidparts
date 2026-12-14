@@ -8,4 +8,6 @@ The default module is 1.5 mm. The pitch diameters are 30 and 60 mm and the cente
 
 Use `FaceWidth` to adjust both gears and their through cuts. `InputBore`, `OutputBore` and `OutputWindow` set the respective bore diameters and the diameter of the six openings in the driven wheel. Leave material between openings, bore and tooth roots.
 
-Select another preset for a matched set of teeth and centers. For a custom ratio, change the tooth counts and module in `tools/cad/gear_trains.py` and regenerate the pair. Keep even tooth counts for the current phasing. Editing a single wheel directly with Edit Gear replaces its tooth and bore sketches and requires checking the motion link, phase, fit and center distance again.
+Open **Parameters** in SolidCraft. Enter 1.5, 2 or 2.5 for the unitless `Ratio` or select a complete size in the **Configuration Table**. The 20-tooth pinion stays in place. The selected output profile, shaft spacing, half-pitch phase and joint ratio update together. Change `Module` to scale both tooth profiles and their spacing. The bore and face width remain independent. Check shaft and web clearances after edits.
+
+After regenerating the base assemblies, run `python3 tools/cad/drive_widths.py --item spur-gear-pair`. Run `python3 tools/cad/configure_pairs.py --item spur-gear-pair --check` to rebuild the configuration tables and check a ratio change, joint motion and another complete size.

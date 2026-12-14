@@ -4,7 +4,15 @@ The input shaft runs through the origin and the output shaft sits on +X. Both ax
 
 ## Editing
 
-Choose the tooth ratio and link count before insertion. Edit `Pitch` in SolidCraft to resize the wheels, roller chain and placement of each link together. Edit `InputBore` and `OutputBore` for the two shafts. `InsideWidth`, `PlateThickness`, `ToothWidth`, `PinDiameter` and `HubWidth` control the chain and sprocket cross sections. Keep tooth width below the chain inside width and leave enough material between each hub, window and roller pocket.
+Choose 36 or 40 links before opening the file. In SolidCraft, **Config Table** offers both pitches (9.525 and 12.7 mm) at both reductions (1.5:1 and 2:1). Each row also sets the two shaft diameters.
+
+For a custom fit, select a row first, then edit the favorites in **Parameters**.
+
+- Set `Ratio` to `1.5` or `2` to switch between 18 and 24 driven teeth. The input keeps 12 teeth. The shafts and links move together to preserve the closed loop.
+- Set `Pitch` in mm to resize the sprockets, links and spacing together.
+- Set `InputBore` and `OutputBore` independently for the two shafts.
+
+`InsideWidth`, `PlateThickness`, `ToothWidth`, `PinDiameter` and `HubWidth` control the chain and sprocket cross sections. Keep tooth width below the chain inside width and leave enough material between each hub, window and roller pocket.
 
 ## Scope
 
@@ -14,4 +22,4 @@ The sprockets use simplified circular seats. These are layout dimensions for a m
 
 ## Regeneration
 
-Run `python3 tools/cad/chain_drives.py` to regenerate all eight configurations. The checks cover pin spacing, bore diameters, roller pocket counts, closed solids and interference both before and after changing pitch and bore parameters.
+Run `python3 tools/cad/chain_drives.py` followed by `python3 tools/cad/configure_chains.py`. The second command adds the native configuration tables and checks pin spacing, bore diameters, pocket counts, closed solids and interference before and after switching ratios and editing dimensions.

@@ -4,12 +4,28 @@ import { CustomForm, supportsCustom, type Design } from './Custom'
 import { Save, Select } from './Browse'
 import type { Shared } from './App'
 import { describe, driveChoices, driveGroups, driveSizes, driveSpeed, getItem, href, inGroup, isDrive, lineSpeed, matchingVariant, ref, route, sizes, solidcraft } from './model'
-import type { Catalog, Part, Result, Values } from './model'
+import type { Catalog, EditControls, Part, Result, Values } from './model'
 
 const Viewer = lazy(() => import('./Viewer'))
 
 function Specs({values}: {values: Values}) {
   return <dl>{Object.entries(values).map(([key,value]) => <div key={key}><dt>{key}</dt><dd>{value}</dd></div>)}</dl>
+}
+
+function NativeControls({edit}: {edit?: EditControls}) {
+  if (!edit?.names.length) return null
+  const {names,rows,ratios} = edit
+  const screw = names.includes('ThreadLength')
+  return <div className="native-controls">
+    <strong><SlidersHorizontal/>Edit in SolidCraft</strong>
+    {rows > 1 && <div>Choose a starting size in <b>Config Table</b> ({rows} options).</div>}
+    <div>Open <b>Parameters</b> to change {names.map((name,i) =>
+      <span key={name}>{i > 0 && ', '}<code>{name}</code></span>)}.</div>
+    {screw && <div>Keep the thread formula for automatic sizing or enter a length in mm.</div>}
+    {ratios && <div>Ratio presets {ratios.length > 6 ?
+      ratios[0] + ':1 to ' + ratios.at(-1) + ':1 (' + ratios.length + ' choices)' :
+      ratios.map(n => n + ':1').join(' · ')}</div>}
+  </div>
 }
 
 function DriveSpeed({variant, rpm, setRpm}: Pick<Result,'variant'> & {rpm: string, setRpm: (rpm: string) => void}) {
@@ -138,6 +154,8 @@ export default function Details({data, item, variant, kit, change, saved, toggle
       </div>}
       <section className="configure panel">
         <div className="row"><h2>Configuration</h2><button className="text-action" onClick={() => { setRpm('60'); change(route(item),true) }}>Reset</button></div>
+        {params.size?.startsWith('v1_') && !supportsCustom(item) &&
+          <div role="status" className="custom-note">This link contains local dimensions. Showing the catalog starting size. Set your dimensions in SolidCraft after opening the file.</div>}
         {supportsCustom(item) && <div className="config-switch" aria-label="Configuration mode" role="group">
           <button aria-pressed={!custom} onClick={()=>change(route(item,matchingVariant(item,settings),kit),true)}>Catalog</button>
           <button aria-pressed={custom} onClick={()=>{ if (!custom) change({...route(item,variant,kit),mode:'custom'},true) }}><SlidersHorizontal/>Custom</button>
@@ -193,6 +211,7 @@ export default function Details({data, item, variant, kit, change, saved, toggle
             <><button className="button subtle" disabled>Open in SolidCraft <ArrowUpRight/></button>
               <div className="custom-note">Local model · To open directly, start the local editor. You can also download the file and use File → Open.</div></>}
         </div>
+        <NativeControls edit={kit ? variant.kitEdit : variant.edit}/>
         </>}
       </section>
     </div>

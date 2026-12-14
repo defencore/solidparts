@@ -13,9 +13,12 @@ The nominal pitch diameter is tooth count times pitch divided by π. The custom 
 ## Variants and verification
 
 The default [model.sc](model.sc) uses teeth 20, bore 5 mm. Other [listed sizes](item.yml)
-are stored as `variants/<id>.sc`. The `BeltWidth` parameter controls the axial size.
+are stored as `variants/<id>.sc`. SolidCraft's **Config Table** provides all four sizes in every file.
+Use **Parameters** to set `Teeth`, `Bore`, `Pitch`, `BeltWidth`, `HubDiameter` and `HubHeight`.
+The pocket count and pitch diameter follow `Teeth`. Allow room for the hub, bore and locking screw.
 
 To regenerate and check these models with SolidCraft CLI, run
 `python3 tools/cad/motion.py --item timing-pulley` from the repository root.
 The script checks solid bodies, the nominal envelope and bore, interference,
 and a 1 mm increase in `BeltWidth` after reopening each native document.
+Then run `python3 tools/cad/configure_belts.py --item timing-pulley` to embed the size table and tooth count control.

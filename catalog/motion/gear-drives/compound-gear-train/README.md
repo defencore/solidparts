@@ -10,4 +10,6 @@ All four gears use the same module and a 20° pressure angle. Each has a tooth-t
 - `InputBore` and `OutputBore` set the outer shaft fits. `MiddleBore` affects both gears on the intermediate shaft.
 - `MiddleWindow` and `OutputWindow` set the diameters of the six openings in each driven wheel. Keep clear of the bore and tooth roots.
 
-Select a different preset for a matched ratio and shaft layout. For other counts, regenerate the train with `tools/cad/gear_trains.py`. The current half-pitch phasing assumes even tooth counts. Edit Gear on an individual component replaces its tooth and bore sketches. Recheck the motion links, phase, clearances and shaft centers after such changes.
+Open **Parameters** in SolidCraft. Enter 3, 4 or 5 for the unitless `Ratio` or select a complete size in the **Configuration Table**. The first mesh stays at 2:1. The second mesh sets the total reduction. The selected output profile, shaft spacing, half-pitch phase and joint ratio update together. Change `Module` to scale both tooth profiles and their spacing. The bore and face width remain independent. Check shaft and web clearances after edits.
+
+After regenerating the base assemblies, run `python3 tools/cad/drive_widths.py --item compound-gear-train`. Run `python3 tools/cad/configure_pairs.py --item compound-gear-train --check` to rebuild the configuration tables and check a ratio change, joint motion and another complete size.

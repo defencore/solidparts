@@ -12,8 +12,10 @@ Drive the **Input pinion** joint in SolidCraft or play **One pinion turn**. The 
 
 The `Module` parameter sets transverse module and controls both tooth profiles and the center distance. `FaceWidth` spans both rows. `HelixAngle` adjusts the pitch-circle helix magnitude on both rows. The path twist uses half the face width for each row. Set `InputBore` and `OutputBore` to change the plain bores independently. Tooth thickness at the pitch circle is reduced by 0.03 times the module on each gear. The motion link is ideal and omits backlash.
 
-Use another ratio preset for a different output tooth count. Changing one component with Edit Gear replaces its generated features. If editing the generator, retain the complementary hands and phasing, adapt the motion link and verify fit again.
+Open **Parameters** in SolidCraft. Enter 1 or 1.5 for the unitless `Ratio` or select a complete size in the **Configuration Table**. The 20-tooth pinion stays in place. The selected output profile, shaft spacing, half-pitch phase and joint ratio update together. Change `Module` to scale both tooth profiles and their spacing. The bore and face width remain independent. Check shaft and web clearances after edits.
 
 ## Verification
 
 Run `python3 tools/cad/helical_drives.py --item herringbone-gear-pair` from the repository root. The generator checks both closed gears, bores, shaft spacing and linked rotation with clearance samples across a tooth interval. It repeats the checks after changing the dimensions and helix angle. Verify root fillets, clearances, fit and strength for manufacturing.
+
+Run `python3 tools/cad/configure_pairs.py --item herringbone-gear-pair --check` to rebuild the configuration tables and check a ratio change, joint motion and another complete size.

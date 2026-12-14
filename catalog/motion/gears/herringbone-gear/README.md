@@ -2,7 +2,7 @@
 
 The two helical rows meet in a continuous chevron at half the face width. The axis is +Z. **Starting hand** identifies the tooth row from Z = 0 to the midplane. The second row always has the opposite hand. The nominal helix magnitude is 30° on each side.
 
-Select the transverse module, tooth count and starting hand in the library. For another size, select **Herringbone gear** in SolidCraft and use **Edit Gear**. Keep **Double Helical** enabled. A positive angle starts with a right-hand row and a negative angle starts with a left-hand row. Reassign steel to the regenerated body if you need material properties after an edit.
+Open **Parameters** in SolidCraft to change `Module`, `FaceWidth` and `Bore`. Enter 20 or 28 for `Teeth`. The **Configuration Table** restores complete sizes from this family. A positive `HelixAngle` specifies a right-hand start at Z = 0. Enter a negative angle for a left-hand start. The twist follows the tooth count, module and face width.
 
 ## Pairing
 
@@ -13,3 +13,5 @@ The model has a plain through bore and no center relief groove. Check shaft rete
 ## Verification
 
 From the repository root, run `python3 tools/cad/helical.py --item herringbone-gear` to regenerate the native files and size records. Checks cover both rows, the shaft bore, the axial envelope and changes to tooth count, module, face width, bore and hand through **Edit Gear**.
+
+After generating the original wheels, run `python3 tools/cad/configure_pairs.py --item herringbone-gear --check` to add the native configuration tables and verify tooth count and size changes.
