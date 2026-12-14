@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test'
 // Exercise the production origin against the local build. No editor or CAD
 // middleware is available when a browser requests files from GitHub Pages.
 test('Pages opens the same editable file that the user downloads', async ({page,request}) => {
-  const host = 'https://solidparts.defencore.com/'
+  const host = 'https://solidparts.io/'
   const requests: string[] = []
   await page.route('**/*', async route => {
     const url = route.request().url()

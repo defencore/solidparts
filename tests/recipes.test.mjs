@@ -1,5 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { catalogOrigin } from '../tools/site.mjs'
 import { fields, encodeRecipe, decodeRecipe, screwStandardName, screwStandards } from '../src/recipes.ts'
 import { isDrive, solidcraft } from '../src/model.ts'
 import { collect } from '../tools/catalog.mjs'
@@ -48,7 +49,8 @@ test('new ISO screw recipes preserve the length, optional thread and supported d
 
 test('SolidCraft receives a complete HTTPS file URL or a same-origin local path', () => {
   const path = '/api/designs/socket-head-cap/v1_4mo_sqq_dp2_0/model.sc'
-  const origin = 'https://solidparts.defencore.com'
+  const origin = catalogOrigin
+  assert.equal(origin,'https://solidparts.io')
   const loopback = 'http://127.0.0.1:4173'
   assert.equal(solidcraft(path,false,origin+'/'),'https://app.solidcraft.io/?open='+encodeURIComponent(origin+path))
   assert.equal(solidcraft(path,true,loopback+'/'),loopback+'/solidcraft/?open='+encodeURIComponent(path))

@@ -4,7 +4,7 @@ Browse metric hardware, motion components and assemblies, choose a size and down
 
 ## Edit a catalog model in SolidCraft
 
-GitHub Pages serves a static catalog at https://solidparts.defencore.com. **Download .sc** and **Open in SolidCraft** use the same file for the chosen size and optional seat tool. SolidCraft opens its URL via `?open=`. Each model carries its own dimensions and feature history.
+GitHub Pages serves a static catalog at https://solidparts.io. **Download .sc** and **Open in SolidCraft** use the same file for the chosen size and optional seat tool. SolidCraft opens its URL via `?open=`. Each model carries its own dimensions and feature history.
 
 1. Pick a starting size. If the file has a **Config Table**, choose a row first. Activating a row can overwrite manual changes.
 2. Open **Parameters → Named** and edit the **Expression** column. For a screw, look under **Key Parameters**. Set `Length` in millimeters. Use `FullThread = 1` to thread the entire straight shank or `FullThread = 0` to specify `ThreadLength` from the tip. For a planetary stage, choose a supported `Ratio` and adjust `Module`, `FaceWidth`, `SunBore` and `PlanetBore`.
@@ -121,9 +121,9 @@ The [rotor](catalog/mechanisms/levers/pivot-rotor/item.yml) lists its own arm an
 
 ## Publishing and direct links
 
-[GitHub Actions](.github/workflows/pages.yml) validates the source catalog, exports previews with SolidCraft 0.63.0, builds the frontend and runs Chromium tests. Pull requests stop after testing. A push to `main` or a manual run on `main` also deploys the static `dist/` artifact to GitHub Pages. The repository's Pages source must be **GitHub Actions**. The custom domain is `solidparts.defencore.com`. Keep the repository Pages domain setting and [CNAME](public/CNAME) in sync.
+[GitHub Actions](.github/workflows/pages.yml) validates the source catalog, exports previews with SolidCraft 0.63.0, builds the frontend and runs Chromium tests. Pull requests stop after testing. A push to `main` or a manual run on `main` also deploys the static `dist/` artifact to GitHub Pages. The repository's Pages source must be **GitHub Actions**. The custom domain is `solidparts.io`. Keep the repository Pages domain setting and [CNAME](public/CNAME) in sync.
 
-The browser passes the encoded absolute file URL to SolidCraft. The last deployment step checks the response from the custom domain for cross-origin access and a valid native archive. The hosted editor requires HTTPS files. The optional local editor can open files on its own HTTP origin.
+The browser passes the encoded absolute HTTPS file URL to SolidCraft. The local preview and `npm run published` read the production hostname from [CNAME](public/CNAME). After deployment the workflow checks the homepage, the catalog and a native archive with cross-origin access for SolidCraft. The optional local editor can open files on its own HTTP origin.
 
 Hash links preserve the chosen variant, including the optional `&kit=yes` flag. A copy in SolidCraft retains its native parameters. The catalog offers checked sizes. Use the file's native parameters to customize a published model.
 

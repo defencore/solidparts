@@ -8,13 +8,14 @@ import { promisify } from 'node:util'
 import { decodeRecipe } from '../src/recipes.ts'
 import { exportMesh } from './meshes.mjs'
 import { editing } from './catalog.mjs'
+import { catalogOrigin } from './site.mjs'
 import { strFromU8, unzipSync } from 'fflate'
 
 const run = promisify(execFile)
 const worker = resolve('tools/cad/custom.py')
 const recent = new Map()
 const pending = new Map()
-const origins = ['https://app.solidcraft.io','https://solidparts.defencore.com']
+const origins = ['https://app.solidcraft.io',catalogOrigin]
 const route = /^\/api\/designs\/([a-z0-9-]{1,40})\/(v1_[a-z0-9_]{1,61})\/(config\.json|preview\.bin|model\.sc|kit\.sc|seat\.sc)$/
 const error = message => Buffer.from(JSON.stringify({error:message}))
 

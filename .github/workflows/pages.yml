@@ -18,6 +18,8 @@ jobs:
   build:
     runs-on: ubuntu-24.04
     timeout-minutes: 35
+    outputs:
+      origin: ${{ steps.site.outputs.origin }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -48,6 +50,9 @@ jobs:
         run: npm run build
         env:
           SOLIDCRAFT_CLI: solidcraft
+      - name: Read the published origin
+        id: site
+        run: echo "origin=https://$(cat dist/CNAME)" >> "$GITHUB_OUTPUT"
       - name: Cache completed geometry exports
         if: steps.previews.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
@@ -77,10 +82,19 @@ jobs:
       - name: Publish static files
         uses: actions/deploy-pages@v4
         id: pages
-      - name: Verify the SolidCraft download on the configured domain
+      - name: Verify the homepage, catalog and SolidCraft download
+        env:
+          SITE: ${{ needs.build.outputs.origin }}
         run: |
-          curl --fail --silent --show-error --retry 5 --retry-all-errors --retry-delay 8 \
+          fetch() {
+            curl --fail --silent --show-error --max-time 30 --retry 6 --retry-all-errors --retry-delay 10 "$@"
+          }
+          fetch "$SITE/" --output home.html
+          grep -Fq '<title>SolidParts' home.html
+          fetch "$SITE/data/catalog.json" --output catalog.json
+          jq -e '.items | length > 0' catalog.json
+          fetch "$SITE/data/socket-head-cap/model.sc" --output part.sc \
             --header 'Origin: https://app.solidcraft.io' --dump-header headers.txt \
-            https://solidparts.defencore.com/data/socket-head-cap/model.sc --output part.sc
+            --proto '=https'
           grep -Eiq '^access-control-allow-origin: (\*|https://app\.solidcraft\.io)[[:space:]]*$' headers.txt
           unzip -t part.sc document.json

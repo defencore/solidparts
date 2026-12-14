@@ -115,8 +115,10 @@ export default function Details({data, item, variant, kit, change, saved, toggle
       if (data?.version && Array.isArray(data.files)) setLocalEditor(true)
     }).catch(()=>{})
   },[variant.id])
-  const published = !custom && variant.published && location.protocol === 'http:'
-  const editor = published ? solidcraft(model,false,'https://solidparts.defencore.com/') : solidcraft(model,localEditor)
+  const origin = import.meta.env.SOLIDPARTS_ORIGIN
+  const onPages = location.hostname === new URL(origin).hostname
+  const published = !custom && (onPages || (variant.published && location.protocol === 'http:'))
+  const editor = published ? solidcraft(model,false,origin) : solidcraft(model,localEditor)
   const standard = custom && variant.specs['Helix angle'] ?
     item.standard.replace(/\d+°/,variant.specs['Helix angle']) : variant.specs.Standard || item.standard
   const filename = item.id + '-' + variant.id

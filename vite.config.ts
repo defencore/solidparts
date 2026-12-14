@@ -2,9 +2,11 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { editor } from './tools/editor.mjs'
 import { designs } from './tools/generator.mjs'
+import { catalogOrigin } from './tools/site.mjs'
 
 export default defineConfig({
   base: './',
+  define: { 'import.meta.env.SOLIDPARTS_ORIGIN': JSON.stringify(catalogOrigin) },
   plugins: [react(), {
     name:'solidparts-local-designs',
     configureServer(server) { server.middlewares.use(designs).use(editor) },

@@ -1,3 +1,4 @@
+import { catalogOrigin } from '../tools/site.mjs'
 import { test, expect } from '@playwright/test'
 import { existsSync } from 'node:fs'
 import { encodeRecipe } from '../src/recipes'
@@ -27,7 +28,7 @@ test('the local SolidCraft editor opens custom and catalog models through ?open=
     if (address.origin === 'https://app.solidcraft.io') {
       // A published file points to the hosted editor. Exercise the same bytes
       // in the local Web build without contacting production.
-      expect(address.searchParams.get('open')).toBe('https://solidparts.defencore.com' + path)
+      expect(address.searchParams.get('open')).toBe(catalogOrigin + path)
       const local = await context.newPage()
       await local.goto('/solidcraft/?open='+encodeURIComponent(path))
     } else {

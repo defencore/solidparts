@@ -1,3 +1,4 @@
+import { catalogOrigin } from '../tools/site.mjs'
 import { test, expect, type Page } from '@playwright/test'
 
 async function editorUrl(page: Page, path: string) {
@@ -8,7 +9,7 @@ async function editorUrl(page: Page, path: string) {
   const published = data.items.some((item:{variants:{model:string,kitModel?:string,published?:boolean}[]}) =>
     item.variants.some(v=>v.published && (path === v.model || path === v.kitModel)))
   if (location.protocol === 'http:' && published) {
-    await expect(link).toHaveAttribute('href','https://app.solidcraft.io/?open='+encodeURIComponent('https://solidparts.defencore.com/'+path))
+    await expect(link).toHaveAttribute('href','https://app.solidcraft.io/?open='+encodeURIComponent(catalogOrigin+'/'+path))
   } else if (location.protocol === 'https:') {
     await expect(link).toHaveAttribute('href','https://app.solidcraft.io/?open='+encodeURIComponent(model))
   } else if ((await (await page.request.get('/solidcraft/build.json')).json()).version) {
