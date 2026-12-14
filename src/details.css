@@ -39,16 +39,20 @@
 .select-box select { width:100%; padding:0 32px 0 12px; color:var(--ink); background:var(--panel); height:40px; border:1px solid var(--line); border-radius:8px; appearance:none; font-weight:500; font-size:14px }
 .select-box select:hover { border-color:var(--focus) }
 .select-box svg { position:absolute; width:16px; top:50%; right:12px; transform:translateY(-50%); pointer-events:none }
-.heads { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px }
+.heads,.type-tiles { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px }
+.type-tiles { grid-template-columns:repeat(auto-fit,minmax(70px,1fr)) }
+.type-picker.below-menu { margin-top:-8px }
 .heads.plastic-heads { grid-template-columns:repeat(2,minmax(0,1fr)) }
 .pilot-fit { display:grid; gap:6px; padding:14px; font-size:13px; line-height:1.45; border-radius:10px; background:var(--surface) }
 .pilot-fit span { color:var(--soft) }
 .pilot-fit .row { flex-wrap:wrap; gap:4px }
 .pilot-fit svg { width:15px; height:15px }
-.heads button { display:flex; min-width:0; overflow-wrap:anywhere; flex-direction:column; gap:4px; background:var(--surface); border:1px solid var(--line); border-radius:8px; font-size:11px; padding:7px 1px; letter-spacing:-.03em }
+.type-picker button { display:flex; min-width:0; overflow-wrap:anywhere; flex-direction:column; gap:4px; background:var(--surface); border:1px solid var(--line); border-radius:8px; font-size:11px; padding:7px 2px; letter-spacing:-.02em }
 .heads img { width:43px; height:43px }
-.heads button:hover { border-color:var(--focus) }
-.heads button[aria-pressed=true] { background:var(--tint); color:var(--accent); border-color:var(--accent) }
+.type-tiles img { width:52px; height:46px; max-width:100% }
+.type-tiles button { justify-content:flex-start; line-height:1.2; text-wrap:balance }
+.type-picker button:hover { border-color:var(--focus) }
+.type-picker button[aria-pressed=true] { background:var(--tint); color:var(--accent); border-color:var(--accent) }
 .downloads { margin-top:auto; display:grid; gap:9px }
 .downloads .button { width:100%; height:43px }
 .native-controls { display:grid; gap:4px; border-top:1px solid var(--line); padding-top:14px; color:var(--soft); font-size:13px; line-height:1.5; overflow-wrap:anywhere }
@@ -287,6 +291,6 @@ body:has(.expanded) { overflow:hidden }
   .spinning { animation:spin 1.2s linear infinite }
   @keyframes spin { to { transform:rotate(360deg) } }
 }
-@media (min-width:1050px) {
-  .custom-grid .viewer:not(.expanded) { position:sticky; top:calc(var(--head) + 18px); max-height:calc(100vh - var(--head) - 40px) }
+@media (min-width:761px) {
+  .detail-grid .viewer:not(.expanded) { position:sticky; top:calc(var(--head) + 18px); max-height:calc(100vh - var(--head) - 40px) }
 }

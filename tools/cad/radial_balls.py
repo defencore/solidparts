@@ -27,7 +27,7 @@ def covers(p, closure):
               pbr=dict(metallic=.04 if sealed else .90, roughness=.54 if sealed else .28, dielectric_ior=1.5))
 
 
-def bearing(bore, od, width, closure='open'):
+def bearing(bore, od, width, closure='open', flange=None):
     p = Part(Bore=bore, OuterDiameter=od, Width=width, BallDiameter='min((OuterDiameter - Bore) * 0.28, Width * 0.6)',
              Pitch='(OuterDiameter + Bore) / 2', InnerRace='Pitch - BallDiameter * 0.64',
              OuterRace='Pitch + BallDiameter * 0.64', EdgeBreak='Width * 0.04')
@@ -38,9 +38,19 @@ def bearing(bore, od, width, closure='open'):
     p.cylinder('Inner race blank', 'InnerRace', 'Width', body_name='Inner race')
     p.bore('Width')
     p.chamfer('Shaft lead-ins', [(d, z) for d in (bore, pitch-ball*.64) for z in (0, width)])
-    p.cylinder('Outer race blank', 'OuterDiameter', 'Width', body_name='Outer race')
+    if flange:
+        diameter, thickness = flange
+        p.add('parameters.add', name='FlangeDiameter', expression=f'{diameter:g} mm')
+        p.add('parameters.add', name='FlangeThickness', expression=f'{thickness:g} mm')
+        p.cylinder('Outer race blank', 'OuterDiameter', 'Width - FlangeThickness', body_name='Outer race')
+        p.cylinder('Locating flange', 'FlangeDiameter', 'FlangeThickness', 'Width - FlangeThickness',
+                   'join', targets=['Outer race'])
+        rims = [(od, 0), (diameter, width - thickness), (diameter, width)]
+    else:
+        p.cylinder('Outer race blank', 'OuterDiameter', 'Width', body_name='Outer race')
+        rims = [(od, 0), (od, width)]
     p.bore('Width', 'OuterRace', targets=['Outer race'])
-    p.chamfer('Housing lead-ins', [(d, z) for d in (od, pitch+ball*.64) for z in (0, width)])
+    p.chamfer('Housing lead-ins', rims + [(pitch+ball*.64, z) for z in (0, width)])
     p.add('solid.torus', name='Groove both races', operation='cut', major='Pitch / 2',
           minor='BallDiameter * 0.51', center=[0, 0, 'Width / 2'])
     p.finish(['Inner race', 'Outer race'], STEEL)

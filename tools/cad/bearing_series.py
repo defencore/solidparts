@@ -13,6 +13,8 @@ NOTES = {
     'Bore': 'Nominal shaft diameter. Choose a bearing number in Config Table first.',
     'OuterDiameter': 'Nominal outside diameter. Check the housing fit independently.',
     'Width': 'Overall axial envelope. Change the other ring widths together when available.',
+    'FlangeDiameter': 'Largest diameter across the flange. OuterDiameter sets the housing bore.',
+    'FlangeThickness': 'Axial flange height included in Width. The housing seat ends below the flange.',
     'SeatDiameter': 'Outside diameter of the selected bearing before fit adjustment.',
     'SeatDepth': 'Nominal pocket depth. Set the shoulder position for the actual housing.',
     'DiameterAllowance': 'Added once to SeatDiameter. A positive value enlarges the pocket.',
@@ -79,7 +81,8 @@ def verify(path, code, table, switch=None, tool=False):
     def check(report, key, delta=0):
         count = report['body_count']
         assert count > 0
-        validate_size(report, table[key][od], table[key][width]+delta, 1 if tool else count)
+        diameter = table[key].get('FlangeDiameter', table[key][od])
+        validate_size(report, diameter, table[key][width]+delta, 1 if tool else count)
     check(initial, code)
     if switch:
         activated, changed, edit, resized = edits[-4:]
@@ -107,7 +110,12 @@ def build_series(slug, rows, geometry, *, seat_depth='Width', ids=None, extra_sp
         part = geometry(*first[1:4], **(first[4] if len(first) > 4 else {}))
         doc = template(part, name, table, root)
         if seat_depth:
-            pockets = {k: dict(SeatDiameter=v['OuterDiameter'], SeatDepth=v[seat_depth]) for k,v in table.items()}
+            pockets = {}
+            for code, dims in table.items():
+                depth = (dims['Width'] - dims['FlangeThickness']
+                         if seat_depth == 'Width - FlangeThickness' else dims[seat_depth])
+                assert 0 < depth <= dims['Width']
+                pockets[code] = dict(SeatDiameter=dims['OuterDiameter'], SeatDepth=depth)
             cutter = template(seat(), name + ' seat', pockets, root)
         for i, (code, dims) in enumerate(table.items()):
             key = (ids or {}).get(code, re.sub('[^a-z0-9]', '', code.lower()))
@@ -127,7 +135,7 @@ def build_series(slug, rows, geometry, *, seat_depth='Width', ids=None, extra_sp
             variant = dict(id=key, options={'Bearing number': code}, specs=specs)
             if seat_depth:
                 variant['seatModel'] = f'seats/{key}.sc'
-                variant['seat'] = {'Shaft diameter': bore, 'Housing bore': od, 'Seat width': mm(dims[seat_depth])}
+                variant['seat'] = {'Shaft diameter': bore, 'Housing bore': od, 'Seat width': mm(pockets[code]['SeatDepth'])}
                 tool = root / variant['seatModel']
                 tool.parent.mkdir(exist_ok=True)
                 activate(cutter, code, pockets[code], tool)

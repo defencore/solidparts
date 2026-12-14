@@ -35,6 +35,9 @@ test('Pages opens the same editable file that the user downloads', async ({page,
     ['miniature-ball-bearing','miniature-ball-bearing/model.sc',['Bore','OuterDiameter','Width']],
     ['ball-bearing&size=6040','ball-bearing/variants/6040.sc',['Bore','OuterDiameter','Width']],
     ['tapered-roller-bearing','tapered-roller-bearing/model.sc',['CupWidth','ConeWidth']],
+    ['flanged-ball-bearing','flanged-ball-bearing/model.sc',['FlangeDiameter','FlangeThickness']],
+    ['flanged-linear-bearing','flanged-linear-bearing/model.sc',['BoltCircle','CounterboreDepth']],
+    ['two-bolt-flange-bearing','two-bolt-flange-bearing/model.sc',['FlangeLength','BoltSpacing']],
     ['planetary-gear-set','planetary-gear-set/model.sc',['Module','Ratio','PlanetBore','SunBore','FaceWidth','3.2:1']]
   ] as const) {
     await page.goto(host + '#part=' + slug)

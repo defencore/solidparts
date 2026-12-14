@@ -63,6 +63,14 @@ export const describe = (v: Variant) => v.options['Bearing number'] ?
 export const driveGroups = ['motion/gear-drives', 'motion/belt-drives', 'motion/chain-drives']
 export const isDrive = (item: Part) => item.source === 'Assembly' && driveGroups.includes(item.group)
 
+// Thumbnail buttons and the type menu must offer the same parts. Keep tools
+// and standalone components out of the assembly and fastener selectors.
+export function typeChoices(items: Part[], item: Part) {
+  if (isDrive(item)) return driveGroups.flatMap(group => items.filter(p => p.group === group && isDrive(p)))
+  if (item.group === 'fastening/screws') return items.filter(p => p.group === item.group)
+  return items.filter(p => p.group === item.group && p.family === item.family && !isDrive(p))
+}
+
 // Some assemblies use a tooth count to select their ratio. Both controls
 // point to the same native design so the other selection always follows.
 export function driveChoices(item: Part, variant: Variant): Values {
@@ -151,7 +159,7 @@ export const filterValue = (p: Part, v: Variant, key: string) => {
 }
 
 const foldUnits = (s: string) => s.normalize('NFC').toLowerCase().replace(/['’ʼ]/g, '')
-  .replace(/\b(nu|hk|axk|lm|ge)\s*(\d+)\s*(uu|es|e)?\b/g, '$1$2$3 ')
+  .replace(/\b(nu|hk|axk|lmf?|ge|ucfl|f)\s*[-‐‑–]?\s*(\d+)\s*(uu|es|e|zz|2z|2rs)?\b/g, '$1$2$3 ')
   .replace(/(\d)\s*[-‐‑–]?\s*(zz|2z|2rs)\b/g, (_, n, suffix) => n + (suffix === '2z' ? 'zz' : suffix))
   .replace(/\bv[\s-]+belt/g, 'vbelt')
   .replace(/(?<!\p{L})[мm]\s*(?=\d)/gu, 'm').replace(/ø\s*(?=\d)/g, '')
@@ -218,11 +226,14 @@ export function search(index: ReturnType<typeof createIndex>, params: Params): R
   const size = fastenerSize(params.q || '')
   const envelope = foldUnits(params.q || '').match(/(?<![\p{L}\d.])(\d+(?:\.\d+)?)\s*[xх×]\s*(\d+(?:\.\d+)?)(?:\s*[xх×]\s*(\d+(?:\.\d+)?))?/u)
   const filters = filterNames.filter(key => params[key])
+  const flangeBearing = tokens.some(t => t === 'flange' || t === 'flanged') &&
+    tokens.some(t => t === 'bearing' || t === 'bearings') && !tokens.includes('plain')
   const hits = (where: string, token: string) => /^([mмzp]?\d+(\.\d+)?(:\d+(\.\d+)?)?)$/.test(token) ?
     where.split(' ').includes(token) : where.includes(token)
   const list = []
   for (const {item, title, common, variants} of index) {
     if (!inGroup(item, params.group)) continue
+    if (flangeBearing && item.family !== 'bearing') continue
     const terms = tokens.filter(term => !hits(common, term))
     const checkSize = item.family === 'bearing' && envelope ?
       (v: Variant) => bearingKeys.every((key,i) => !envelope[i+1] || parseFloat(v.specs[key]) === Number(envelope[i+1])) :
@@ -234,7 +245,13 @@ export function search(index: ReturnType<typeof createIndex>, params: Params): R
     const match = exact || candidates.find(({variant, dimensions, specs}) =>
       !variant.options.Thread && item.family !== 'plastic-screw' && terms.every(term => hits(dimensions, term) ||
         (!term.includes(':') && hits(specs, term))))
-    if (match) list.push({item, variant: match.variant, score: tokens.filter(t => hits(title, t)).length * 2 + Number(!!exact)})
+    if (match) {
+      // A shielded 608ZZ and a flanged F608ZZ share a suffix, not a designation.
+      const number = match.variant.options['Bearing number']
+      const designation = number && tokens.includes(normalize(number))
+      list.push({item, variant: match.variant, score: tokens.filter(t => hits(title, t)).length * 2 +
+        Number(!!exact) + (designation ? 2 : 0)})
+    }
   }
   return list.sort((a, b) => b.score - a.score)
 }

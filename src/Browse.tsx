@@ -112,6 +112,8 @@ export default function Browse({data, params, saved, toggleSave, change, results
         <a className="text-action" href={href({group:'fastening/self-tapping'})}>Self-tapping screws for printed parts <ArrowRight/></a>
       </div>}
       {group.id === 'motion/gears' && <a className="text-action" href={href({group:'motion/gear-drives'})}>Browse assembled gear drives <ArrowRight/></a>}
+      {group.id === 'motion/bearings' && !params.q &&
+        <a className="text-action" href={href({...params, q:'flanged bearings'})}>Flanged bearings <ArrowRight/></a>}
       {driveGroups.includes(group.id) && <div className="subgroups">
         {data.groups.filter(g => g.id !== group.id && (driveGroups.includes(g.id) || g.id === 'motion/gears')).map(g =>
           <a key={g.id} href={href({group:g.id})}><img src={data.items.find(p => p.group === g.id)?.image} alt=""/>{g.name}</a>)}

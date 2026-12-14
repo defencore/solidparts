@@ -20,17 +20,20 @@ order:
   - spur-gear
   - plastic-pan-head
   - cross-pan-head
-  - needle-thrust-bearing
+  - flanged-ball-bearing
   - spur-gear-pair
   - v-belt-drive
   - roller-chain-drive
   - helical-gear
+  - flanged-linear-bearing
   - planetary-gear-set
   - helical-gear-pair
   - worm-gear-drive
   - hex-standoff
   - rotary-shaft-seal
+  - two-bolt-flange-bearing
   - shoulder-screw
+  - needle-thrust-bearing
   - nylon-lock-nut
   - cup-point-set-screw
   - countersunk

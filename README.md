@@ -137,13 +137,18 @@ Hash links preserve the chosen variant, including the optional `&kit=yes` flag. 
 
 ## Bearings and bushings
 
-Search by designation (`608-2RS`, `NU 206`, `AXK 1528`, `LM8UU`) or by shaft diameter × outside diameter × overall width in millimeters. For drawn cups the first dimension is the shaft envelope inside the needles. Use **Bearing type** to compare families at the current bore. Check the displayed dimensions after switching, since each family has its own list of sizes.
+Search by designation (`608-2RS`, `NU 206`, `AXK 1528`, `LM8UU`) or by shaft diameter × outside diameter × overall width in millimeters. For drawn cups the first dimension is the shaft envelope inside the needles. Use the thumbnails or **Bearing type** to compare families at the current bore. Check the displayed dimensions after switching, since each family has its own list of sizes.
+
+**Flanged bearings** filters the group to three mounting styles. For F608ZZ and LMF8UU, the outside diameter fits the housing and the pocket depth excludes the flange. The LMF sleeve tool leaves mounting holes to the designer. On UCFL204 the outside diameter belongs to the insert. Check the housing footprint separately and use the three-hole cutter for the plate.
 
 Choose a row in **Config Table** before editing `Bore`, `OuterDiameter` or `Width`. For a tapered bearing, `Width` is the total assembly width and `CupWidth` is the outer ring width. Select the same number in the housing tool and set `DiameterAllowance` once across the diameter. The thrust families use flat axial seats. The internal profiles and rolling elements are representative, with no load or service life calculations.
 
 | Family | Generator under `tools/cad/` |
 | --- | --- |
 | Open, miniature, thin-section, sealed and shielded ball bearings | `radial_balls.py` |
+| F series with flanged outer rings | `flanged_balls.py` |
+| LMF round-flange linear bearings | `flanged_linear.py` |
+| UCFL two-bolt flange units | `flange_units.py` |
 | Angular contact and self-aligning ball bearings | `angular_bearings.py` |
 | Cylindrical rollers and drawn cups | `radial_rollers.py` |
 | Tapered rollers | `tapered_rollers.py` |

@@ -40,11 +40,15 @@ def polymer(p, bodies, name, color, density):
           pbr=dict(metallic=.04, roughness=.64, dielectric_ior=1.5))
 
 
+def linear_blank(bore, od, width, **sleeve):
+    return Part(Bore=bore, OuterDiameter=od, Width=width, **sleeve,
+                BallDia='(OuterDiameter - Bore) * 0.22', TrackRadius='Bore / 2 + BallDia * 1.02',
+                EdgeBreak='BallDia * 0.15')
+
+
 def linear(bore, od, width, GrooveSpacing, GrooveWidth, GrooveDiameter):
-    p = Part(Bore=bore, OuterDiameter=od, Width=width, GrooveSpacing=GrooveSpacing,
-             GrooveWidth=GrooveWidth, GrooveDiameter=GrooveDiameter,
-             GrooveInset='(Width - GrooveSpacing) / 2', BallDia='(OuterDiameter - Bore) * 0.22',
-             TrackRadius='Bore / 2 + BallDia * 1.02', EdgeBreak='BallDia * 0.15')
+    p = linear_blank(bore, od, width, GrooveSpacing=GrooveSpacing, GrooveWidth=GrooveWidth,
+                     GrooveDiameter=GrooveDiameter, GrooveInset='(Width - GrooveSpacing) / 2')
     # Revolve the complete turned section so both grooves track length changes.
     outer = 'OuterDiameter/2'
     root = 'GrooveDiameter/2'
@@ -58,7 +62,11 @@ def linear(bore, od, width, GrooveSpacing, GrooveWidth, GrooveDiameter):
     ]))
     p.add('solid.revolve', name='Grooved steel sleeve', axis='Z', body_name='Sleeve')
     p.finish('Sleeve', STEEL, .27)
+    add_linear_internals(p)
+    return p
 
+
+def add_linear_internals(p):
     # Both wipers are slightly recessed. Their lips locate the nominal shaft.
     for name, z in [('Front wiper', 'Width * 0.01'), ('Rear wiper', 'Width * 0.93')]:
         p.cylinder(name + ' blank', 'Bore + 2 * BallDia', 'Width * 0.06', z, body_name=name)
@@ -82,7 +90,6 @@ def linear(bore, od, width, GrooveSpacing, GrooveWidth, GrooveDiameter):
     p.add('solid.pattern.circular', name='Four ball tracks', bodies=[f'Ball {i}' for i in range(1, 7)],
           axis='Z', count=4, body_name_template='Ball {i}', body_name_start=7)
     p.finish([f'Ball {i}' for i in range(1, 25)], CHROME, .15)
-    return p
 
 
 def spherical(bore, od, width, RingWidth, SphereDiameter):

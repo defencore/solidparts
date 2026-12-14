@@ -4,10 +4,50 @@ import { CustomForm, supportsCustom, type Design } from './Custom'
 import { Save, Select } from './Browse'
 import ParameterGuide from './ParameterGuide'
 import type { Shared } from './App'
-import { bearingKeys, describe, driveChoices, driveGroups, driveSizes, driveSpeed, getItem, href, inGroup, isDrive, lineSpeed, matchingVariant, ref, route, sizes, solidcraft } from './model'
+import { bearingKeys, describe, driveChoices, driveGroups, driveSizes, driveSpeed, getItem, href, inGroup, isDrive, lineSpeed, matchingVariant, ref, route, sizes, solidcraft, typeChoices } from './model'
 import type { Catalog, EditControls, Part, Result, Values } from './model'
 
 const Viewer = lazy(() => import('./Viewer'))
+
+const typeLabels: Record<string, string> = {
+  'shoulder-screw': 'Shoulder',
+  'ball-bearing': 'Open ball', 'miniature-ball-bearing': 'Miniature', 'thin-section-bearing': 'Thin section',
+  'shielded-ball-bearing': 'Shielded', 'sealed-ball-bearing': 'Sealed', 'angular-contact-bearing': 'Angular contact',
+  'self-aligning-ball-bearing': 'Self-aligning', 'cylindrical-roller-bearing': 'Cylindrical',
+  'tapered-roller-bearing': 'Tapered', 'drawn-cup-needle-bearing': 'Needle',
+  'thrust-ball-bearing': 'Ball thrust', 'needle-thrust-bearing': 'Needle thrust',
+  'spherical-plain-bearing': 'Spherical plain', 'linear-ball-bearing': 'Linear',
+  'flanged-ball-bearing': 'Flanged ball', 'flanged-linear-bearing': 'Linear flange',
+  'two-bolt-flange-bearing': '2-bolt flange',
+  'internal-gear': 'Internal ring', 'gear-rack': 'Rack', 'bevel-gear': 'Bevel',
+  'spur-gear-pair': 'Spur', 'helical-gear-pair': 'Helical', 'herringbone-gear-pair': 'Herringbone',
+  'bevel-gear-pair': 'Bevel', 'spiral-bevel-gear-pair': 'Spiral bevel', 'hypoid-gear-pair': 'Hypoid',
+  'miter-gear-pair': 'Miter', 'planetary-gear-set': 'Planetary', 'worm-gear-drive': 'Worm',
+  'internal-gear-pair': 'Internal', 'compound-gear-train': 'Compound',
+  'v-belt-drive': 'V-belt', 'flat-belt-drive': 'Flat belt', 'timing-belt-drive': 'Timing belt',
+  'roller-chain-drive': 'Roller chain', 'duplex-chain-drive': 'Duplex chain',
+}
+
+function TypeButtons({item, parts, select}: {item: Part, parts: Part[], select: (part: Part) => void}) {
+  const heads = !!item.head || item.group === 'fastening/screws'
+  const label = item.family === 'set-screw' ? 'Point type' : heads ? 'Head type' :
+    item.family === 'bearing' ? 'Bearing type' : isDrive(item) ? 'Drive type' :
+    item.group === 'motion/gears' ? 'Gear type' : 'Part type'
+  const byStandard = ['nut','washer','pin'].includes(item.family || '')
+  const showLabel = heads || (label === 'Part type' && !byStandard)
+  return <div className={'field type-picker' + (showLabel ? '' : ' below-menu')}>
+    {showLabel && label}
+    <div className={heads ? 'heads' + (item.family === 'plastic-screw' ? ' plastic-heads' : '') : 'type-tiles'}
+      role="group" aria-label={label + ' thumbnails'}>
+      {parts.map(p => <button key={p.id} title={[p.name, p.standard].filter(Boolean).join(' · ')}
+        aria-label={p.head || (byStandard ? p.standard + ' · ' + p.name : p.name)}
+        aria-pressed={p.id === item.id} onClick={() => select(p)}>
+        <img src={p.image} alt=""/>
+        <span>{p.head || typeLabels[p.id] || (byStandard && p.standard !== 'Metric' ? p.standard : p.name)}</span>
+      </button>)}
+    </div>
+  </div>
+}
 
 function Specs({values}: {values: Values}) {
   return <dl>{Object.entries(values).map(([key,value]) => <div key={key}><dt>{key}</dt><dd>{value}</dd></div>)}</dl>
@@ -98,13 +138,11 @@ export default function Details({data, item, variant, kit, change, saved, toggle
   useEffect(()=>{ setDirty(false); setCopied(false); setCopyFail(false) },[formKey])
   const plastic = item.family === 'plastic-screw'
   const coupon = plastic && getItem(data.items,'pilot-test-strip')
-  const family = item.family && data.items.filter(p => item.group === 'fastening/screws'
-    ? p.group === item.group : p.family === item.family)
-  const point = item.family === 'set-screw'
+  const family = typeChoices(data.items, item)
   const bearing = item.family === 'bearing'
   const bearingSize = bearing ? Object.fromEntries(bearingKeys.map(key => [key,variant.specs[key]])) : {}
   const drive = isDrive(item)
-  const gears = item.group === 'motion/gears' ? data.items.filter(p => p.group === item.group) : []
+  const gear = item.group === 'motion/gears'
   const settings = driveChoices(item, variant)
   const edit = kit ? variant.kitEdit : variant.edit
   const model = kit ? variant.kitModel! : variant.model
@@ -154,7 +192,7 @@ export default function Details({data, item, variant, kit, change, saved, toggle
       </div>}
     </div>
     {copyFail && ready && <input className="copy-fallback" readOnly value={location.href} onFocus={e => e.target.select()} aria-label="Configuration link"/>}
-    <div className={'detail-grid'+(custom?' custom-grid':'')}>
+    <div className="detail-grid">
       {ready ? <Suspense fallback={<div className="viewer"><img src={item.image} alt={item.name}/></div>}>
         <Viewer item={item} variant={variant}/>
       </Suspense> : <div className="viewer custom-reference" aria-busy={design.busy}>
@@ -172,21 +210,19 @@ export default function Details({data, item, variant, kit, change, saved, toggle
         </div>}
         {drive && <label className="field">Drive type
           <span className="select-box">
-            <select value={item.name} onChange={e => selectPart(data.items.find(p => isDrive(p) && p.name === e.target.value)!)}>
+            <select value={item.name} onChange={e => selectPart(family.find(p => p.name === e.target.value)!)}>
               {data.groups.filter(g => driveGroups.includes(g.id)).map(g =>
                 <optgroup key={g.id} label={g.name}>
-                  {data.items.filter(p => isDrive(p) && p.group === g.id).map(p => <option key={p.id}>{p.name}</option>)}
+                  {family.filter(p => p.group === g.id).map(p => <option key={p.id}>{p.name}</option>)}
                 </optgroup>)}
             </select>
             <ChevronDown/>
           </span>
         </label>}
-        {gears.length > 1 && <Select label="Gear type" choices={gears.map(p => p.name)}
-          value={item.name} onSelect={name => selectPart(gears.find(p => p.name === name)!)}/>}
-        {!custom && family && family.length > 1 && <>
-          {bearing && <Select label="Bearing type" choices={family.map(p => p.name)} value={item.name}
+        {family.length > 1 && (!custom || gear || drive) && <>
+          {(bearing || gear) && <Select label={bearing ? 'Bearing type' : 'Gear type'} choices={family.map(p => p.name)} value={item.name}
             onSelect={name => selectPart(family.find(p => p.name === name)!)}/>}
-          {!plastic && !bearing && <label className="field">Standard
+          {item.family && !plastic && !bearing && <label className="field">Standard
             <span className="select-box">
               <select value={item.standard} onChange={e => selectPart(family.find(p => p.standard === e.target.value)!)}>
                 {family.map(p => <option key={p.id} value={p.standard}>
@@ -195,11 +231,7 @@ export default function Details({data, item, variant, kit, change, saved, toggle
               </select><ChevronDown/>
             </span>
           </label>}
-          {item.head && <div className="field">{point ? 'Point type' : 'Head type'}
-            <div className={'heads' + (plastic ? ' plastic-heads' : '')}>{family.filter(p=>p.head).map(p => <button key={p.id} title={p.name} aria-pressed={p.id === item.id} onClick={() => selectPart(p)}>
-              <img src={p.image} alt=""/><span>{p.head}</span>
-            </button>)}</div>
-          </div>}
+          <TypeButtons item={item} parts={family} select={selectPart}/>
         </>}
         {bearing && <div className="dimension-fields bearing-fields">
           {bearingKeys.map((key,i) => {

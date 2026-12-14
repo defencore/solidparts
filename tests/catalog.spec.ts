@@ -130,6 +130,51 @@ test('mobile navigation and detail view', async ({page}, testInfo) => {
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
 })
 
+test('bearing thumbnails preserve the shaft size and select the matching model and tool', async ({page}) => {
+  await page.setViewportSize({width:375,height:812})
+  await page.goto('./#group=motion%2Fbearings')
+  await page.getByRole('link',{name:'Flanged bearings',exact:true}).click()
+  await expect(page.locator('.part')).toHaveCount(3)
+  await page.goto('./#part=ball-bearing&size=608')
+  const tiles = page.getByRole('group',{name:'Bearing type thumbnails'})
+  const number = page.getByRole('combobox',{name:'Bearing number',exact:true})
+  const type = page.getByRole('combobox',{name:'Bearing type',exact:true})
+  await expect(tiles.locator('img')).toHaveCount(await type.locator('option').count())
+  for (const [name,code,part] of [
+    ['Flanged ball bearing','F608ZZ','flanged-ball-bearing'],
+    ['Flanged linear ball bearing','LMF8UU','flanged-linear-bearing'],
+    ['Two-bolt flange bearing','UCFL204','two-bolt-flange-bearing']
+  ]) {
+    if (code === 'UCFL204') await number.selectOption('LMF20UU')
+    const option = tiles.getByRole('button',{name,exact:true})
+    await option.click()
+    await expect(option).toHaveAttribute('aria-pressed','true')
+    await expect(type).toHaveValue(name)
+    await expect(number).toHaveValue(code)
+    await expect(page.getByRole('link',{name:'Download .sc'})).toHaveAttribute('href','data/'+part+'/model.sc')
+    await expect(page.getByRole('link',{name:'Seat tool .sc'})).toHaveAttribute('href','data/'+part+'/seats/'+code.toLowerCase()+'.sc')
+    await expect(page.locator('.parameter-guide')).toContainText(code === 'UCFL204' ? 'BoltSpacing' : 'FlangeThickness')
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375)
+})
+
+test('thumbnail selection stays in sync with standard, gear and drive menus', async ({page}) => {
+  for (const [part, menu, label, value] of [
+    ['hex-nut','Standard','DIN 6923 · Flange nut','DIN 6923'],
+    ['flat-washer','Standard','ISO 7090 · Chamfered washer','ISO 7090'],
+    ['dowel-pin','Standard','ISO 2341 · Headed clevis pin','ISO 2341'],
+    ['spur-gear','Gear type','Helical gear','Helical gear'],
+    ['spur-gear-pair','Drive type','Timing belt drive','Timing belt drive'],
+    ['timing-belt-drive','Drive type','Roller chain drive','Roller chain drive']
+  ]) {
+    await page.goto('./#part='+part)
+    const option = page.locator('.type-picker').getByRole('button',{name:label,exact:true})
+    await option.click()
+    await expect(option).toHaveAttribute('aria-pressed','true')
+    await expect(page.getByRole('combobox',{name:menu,exact:true})).toHaveValue(value)
+  }
+})
+
 test('navigate seal subgroups, search within a subgroup and change the selected size', async ({page}, testInfo) => {
   await page.goto('./')
   const nav = page.getByRole('navigation',{name:'Library navigation'})
