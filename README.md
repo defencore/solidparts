@@ -78,7 +78,7 @@ The [rotor](catalog/mechanisms/levers/pivot-rotor/item.yml) lists its own arm an
 
 ## Publishing and direct links
 
-[GitHub Actions](.github/workflows/pages.yml) validates the source catalog, exports previews with SolidCraft 0.63.0, builds the frontend and runs Chromium tests. Pull requests stop after testing. A push to `main` or a manual run on `main` also deploys the static `dist/` artifact to GitHub Pages. The repository's Pages source must be **GitHub Actions**. The custom domain is `solidcraft.defencore.com`. Keep the repository Pages domain setting and [CNAME](public/CNAME) in sync.
+[GitHub Actions](.github/workflows/pages.yml) validates the source catalog, exports previews with SolidCraft 0.63.0, builds the frontend and runs Chromium tests. Pull requests stop after testing. A push to `main` or a manual run on `main` also deploys the static `dist/` artifact to GitHub Pages. The repository's Pages source must be **GitHub Actions**. The custom domain is `solidparts.defencore.com`. Keep the repository Pages domain setting and [CNAME](public/CNAME) in sync.
 
 The browser passes the encoded absolute file URL to SolidCraft. The last deployment step checks the response from the custom domain for cross-origin access and a valid native archive. An HTTP preview on localhost supports downloading and 3D viewing. SolidCraft's hosted web application requires the files to be available over HTTPS.
 

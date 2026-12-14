@@ -71,6 +71,6 @@ jobs:
         run: |
           curl --fail --silent --show-error --retry 5 --retry-all-errors --retry-delay 8 \
             --header 'Origin: https://app.solidcraft.io' --dump-header headers.txt \
-            https://solidcraft.defencore.com/data/socket-head-cap/model.sc --output part.sc
+            https://solidparts.defencore.com/data/socket-head-cap/model.sc --output part.sc
           grep -Eiq '^access-control-allow-origin: (\*|https://app\.solidcraft\.io)[[:space:]]*$' headers.txt
           unzip -t part.sc document.json
