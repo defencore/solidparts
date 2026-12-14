@@ -1,7 +1,7 @@
 name: Spur gear pair
 standard: Single stage
 source: Assembly
-description: A 20-tooth pinion drives an external spur wheel with six lightening holes. Both gears turn on parallel axes.
+description: A pinion drives an external spur wheel on a parallel shaft. Tooth counts determine the speed reduction.
 application: Choose a reduction ratio for a parallel-shaft drive with a reversed output.
 principle: Drive the Input pinion joint in SolidCraft. The output turns in the opposite direction by the input angle divided by the ratio.
 keywords:
@@ -21,10 +21,25 @@ variants:
     options:
       Module: "1.5 mm"
       Ratio: "2:1"
+      Face width: "8 mm"
     specs:
       Input teeth: "20"
       Output teeth: "40"
-      Face width: "8 mm"
+      Pressure angle: "20°"
+      Output rotation: "Opposite input"
+      Material: "Steel"
+    seat:
+      Input bore: "8 mm"
+      Output bore: "12 mm"
+      Center distance: "45 mm"
+  - id: m1-5-z20-z40-wide
+    options:
+      Module: "1.5 mm"
+      Ratio: "2:1"
+      Face width: "10 mm"
+    specs:
+      Input teeth: "20"
+      Output teeth: "40"
       Pressure angle: "20°"
       Output rotation: "Opposite input"
       Material: "Steel"
@@ -36,10 +51,25 @@ variants:
     options:
       Module: "1.5 mm"
       Ratio: "1.5:1"
+      Face width: "8 mm"
     specs:
       Input teeth: "20"
       Output teeth: "30"
-      Face width: "8 mm"
+      Pressure angle: "20°"
+      Output rotation: "Opposite input"
+      Material: "Steel"
+    seat:
+      Input bore: "8 mm"
+      Output bore: "12 mm"
+      Center distance: "37.5 mm"
+  - id: m1-5-z20-z30-wide
+    options:
+      Module: "1.5 mm"
+      Ratio: "1.5:1"
+      Face width: "10 mm"
+    specs:
+      Input teeth: "20"
+      Output teeth: "30"
       Pressure angle: "20°"
       Output rotation: "Opposite input"
       Material: "Steel"
@@ -51,10 +81,25 @@ variants:
     options:
       Module: "1.5 mm"
       Ratio: "2.5:1"
+      Face width: "8 mm"
     specs:
       Input teeth: "20"
       Output teeth: "50"
-      Face width: "8 mm"
+      Pressure angle: "20°"
+      Output rotation: "Opposite input"
+      Material: "Steel"
+    seat:
+      Input bore: "8 mm"
+      Output bore: "12 mm"
+      Center distance: "52.5 mm"
+  - id: m1-5-z20-z50-wide
+    options:
+      Module: "1.5 mm"
+      Ratio: "2.5:1"
+      Face width: "10 mm"
+    specs:
+      Input teeth: "20"
+      Output teeth: "50"
       Pressure angle: "20°"
       Output rotation: "Opposite input"
       Material: "Steel"
@@ -66,10 +111,25 @@ variants:
     options:
       Module: "2 mm"
       Ratio: "2:1"
+      Face width: "10 mm"
     specs:
       Input teeth: "20"
       Output teeth: "40"
-      Face width: "10 mm"
+      Pressure angle: "20°"
+      Output rotation: "Opposite input"
+      Material: "Steel"
+    seat:
+      Input bore: "10 mm"
+      Output bore: "15 mm"
+      Center distance: "60 mm"
+  - id: m2-z20-z40-wide
+    options:
+      Module: "2 mm"
+      Ratio: "2:1"
+      Face width: "12 mm"
+    specs:
+      Input teeth: "20"
+      Output teeth: "40"
       Pressure angle: "20°"
       Output rotation: "Opposite input"
       Material: "Steel"
@@ -81,10 +141,25 @@ variants:
     options:
       Module: "2 mm"
       Ratio: "1.5:1"
+      Face width: "10 mm"
     specs:
       Input teeth: "20"
       Output teeth: "30"
-      Face width: "10 mm"
+      Pressure angle: "20°"
+      Output rotation: "Opposite input"
+      Material: "Steel"
+    seat:
+      Input bore: "10 mm"
+      Output bore: "15 mm"
+      Center distance: "50 mm"
+  - id: m2-z20-z30-wide
+    options:
+      Module: "2 mm"
+      Ratio: "1.5:1"
+      Face width: "12 mm"
+    specs:
+      Input teeth: "20"
+      Output teeth: "30"
       Pressure angle: "20°"
       Output rotation: "Opposite input"
       Material: "Steel"
@@ -96,10 +171,25 @@ variants:
     options:
       Module: "2 mm"
       Ratio: "2.5:1"
+      Face width: "10 mm"
     specs:
       Input teeth: "20"
       Output teeth: "50"
-      Face width: "10 mm"
+      Pressure angle: "20°"
+      Output rotation: "Opposite input"
+      Material: "Steel"
+    seat:
+      Input bore: "10 mm"
+      Output bore: "15 mm"
+      Center distance: "70 mm"
+  - id: m2-z20-z50-wide
+    options:
+      Module: "2 mm"
+      Ratio: "2.5:1"
+      Face width: "12 mm"
+    specs:
+      Input teeth: "20"
+      Output teeth: "50"
       Pressure angle: "20°"
       Output rotation: "Opposite input"
       Material: "Steel"

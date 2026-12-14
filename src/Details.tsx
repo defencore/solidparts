@@ -1,8 +1,9 @@
-import { lazy, Suspense, useState } from 'react'
-import { ArrowUpRight, Check, ChevronRight, Download, Link2, Network } from 'lucide-react'
+import { lazy, Suspense, useEffect, useState } from 'react'
+import { ArrowUpRight, Check, ChevronDown, ChevronRight, Download, Link2, Network, SlidersHorizontal } from 'lucide-react'
+import { CustomForm, supportsCustom, type Design } from './Custom'
 import { Save, Select } from './Browse'
 import type { Shared } from './App'
-import { describe, driveSpeed, getItem, href, inGroup, matchingVariant, ref, route, sizes, solidcraft } from './model'
+import { describe, driveChoices, driveGroups, driveSizes, driveSpeed, getItem, href, inGroup, isDrive, lineSpeed, matchingVariant, ref, route, sizes, solidcraft } from './model'
 import type { Catalog, Part, Result, Values } from './model'
 
 const Viewer = lazy(() => import('./Viewer'))
@@ -12,13 +13,18 @@ function Specs({values}: {values: Values}) {
 }
 
 function DriveSpeed({variant, rpm, setRpm}: Pick<Result,'variant'> & {rpm: string, setRpm: (rpm: string) => void}) {
-  const {options, specs} = variant
+  const {options, specs, seat} = variant
   const ratio = options.Ratio || specs.Ratio
   const output = rpm ? driveSpeed(variant, Number(rpm)) : null
+  const linear = rpm ? lineSpeed(variant, Number(rpm)) : null
+  const spacing = specs['Center distance'] || seat['Center distance']
   return <div className="speed">
-    <div className="row"><strong>{ratio ? 'Speed ratio' : 'Travel per turn'}</strong>
+    {specs['Target ratio'] && specs['Target ratio'] !== ratio && <div className="row target"><span>Target ratio</span><strong>{specs['Target ratio']}</strong></div>}
+    <div className="row"><strong>{ratio ? specs['Target ratio'] ? 'Actual ratio' : 'Speed ratio' : 'Travel per turn'}</strong>
       <strong>{ratio || specs['Travel per turn']}</strong>
     </div>
+    {specs['Planet teeth'] && <div className="row computed"><span>Sun / planet / ring teeth</span>
+      <strong>{options['Sun teeth']} / {specs['Planet teeth']} / {specs['Ring teeth']}</strong></div>}
     <div className="speed-fields">
       <label className="field">Input (rpm)
         <input type="number" min="0" step="any" inputMode="decimal" value={rpm} placeholder="rpm"
@@ -29,6 +35,10 @@ function DriveSpeed({variant, rpm, setRpm}: Pick<Result,'variant'> & {rpm: strin
           output.toLocaleString('en-US', {maximumFractionDigits: 3}) + (ratio ? ' rpm' : ' mm/s')}</output>
       </div>
     </div>
+    {linear !== null && <div className="row computed"><span>{options.Links ? 'Chain speed' : 'Belt speed'}</span>
+      <strong>{linear.toLocaleString('en-US',{maximumSignificantDigits:4})} m/s</strong></div>}
+    {spacing && <div className="row computed"><span>Center distance</span><strong>{parseFloat(spacing).toLocaleString('en-US',{maximumFractionDigits:3})} mm</strong></div>}
+    {specs['Shaft offset'] && <div className="row computed"><span>Shaft offset</span><strong>{parseFloat(specs['Shaft offset']).toFixed(3)} mm</strong></div>}
   </div>
 }
 
@@ -61,21 +71,41 @@ function Related({data, item, variant}: Result & {data: Catalog}) {
   </section>
 }
 
-export default function Details({data, item, variant, kit, change, saved, toggleSave}: Shared & Result) {
+export default function Details({data, item, variant, kit, change, saved, toggleSave, params, design}: Shared & Result & {design:Design}) {
   const [copied, setCopied] = useState(false)
   const [copyFail, setCopyFail] = useState(false)
   const [rpm, setRpm] = useState('60')
+  const [dirty,setDirty] = useState(false)
+  const custom = !!design.code || (params.mode === 'custom' && supportsCustom(item))
+  const ready = !custom || (!!design.variant && !dirty)
+  const formKey = item.id+'/'+params.size+'/'+params.mode
+  useEffect(()=>{ setDirty(false); setCopied(false); setCopyFail(false) },[formKey])
   const family = item.family && data.items.filter(p => p.family === item.family)
-  const drive = item.group === 'motion/gear-drives'
-  const gears = drive || item.group === 'motion/gears' ? data.items.filter(p => p.group === item.group) : []
+  const drive = isDrive(item)
+  const gears = item.group === 'motion/gears' ? data.items.filter(p => p.group === item.group) : []
+  const settings = driveChoices(item, variant)
   const model = kit ? variant.kitModel! : variant.model
+  const [localEditor,setLocalEditor] = useState(false)
+  useEffect(() => {
+    if (!['127.0.0.1','localhost','[::1]'].includes(location.hostname)) return
+    fetch('/solidcraft/build.json').then(r => r.ok && r.json()).then(data => {
+      if (data?.version && Array.isArray(data.files)) setLocalEditor(true)
+    }).catch(()=>{})
+  },[variant.id])
+  const published = !custom && variant.published && location.protocol === 'http:'
+  const editor = published ? solidcraft(model,false,'https://solidparts.defencore.com/') : solidcraft(model,localEditor)
+  const standard = custom && variant.specs['Helix angle'] ?
+    item.standard.replace(/\d+°/,variant.specs['Helix angle']) : variant.specs.Standard || item.standard
   const filename = item.id + '-' + variant.id
   const choose = (result: Result) => {
     change(route(result.item, result.variant, kit), true)
     setCopied(false)
   }
   function selectPart(next: Part) {
-    choose({item:next, variant:matchingVariant(next, variant.options)})
+    const preferred = drive && variant.specs.Ratio ? {...settings, Ratio:variant.specs.Ratio} : settings
+    const selected = matchingVariant(next, preferred)
+    if (custom && supportsCustom(next)) change({...route(next,selected),mode:'custom'},true)
+    else choose({item:next, variant:selected})
   }
   async function copyLink() {
     try {
@@ -91,22 +121,41 @@ export default function Details({data, item, variant, kit, change, saved, toggle
       <ChevronRight/>{item.name}
     </div>
     <div className="title-row">
-      <div><h1>{item.name}</h1><div className="meta">{item.standard && <span>{item.standard}</span>}<span>{item.source}</span><span>{describe(variant) || 'Native model'}</span></div></div>
-      <div className="tools">
+      <div><h1>{item.name}</h1><div className="meta">{ready && item.standard && <span>{standard}</span>}<span>{custom ? 'Custom configuration' : item.source}</span>{ready && <span>{describe(variant) || 'Native model'}</span>}</div></div>
+      {ready && <div className="tools">
         <button className="button subtle" onClick={copyLink}>{copied ? <Check/> : <Link2/>}{copied ? 'Copied' : 'Copy link'}</button>
         <Save saved={saved.includes(ref(item,variant,kit))} name={item.name} toggle={() => toggleSave({item, variant, kit})}/>
-      </div>
+      </div>}
     </div>
-    {copyFail && <input className="copy-fallback" readOnly value={location.href} onFocus={e => e.target.select()} aria-label="Configuration link"/>}
-    <div className="detail-grid">
-      <Suspense fallback={<div className="viewer"><img src={item.image} alt={item.name}/></div>}>
+    {copyFail && ready && <input className="copy-fallback" readOnly value={location.href} onFocus={e => e.target.select()} aria-label="Configuration link"/>}
+    <div className={'detail-grid'+(custom?' custom-grid':'')}>
+      {ready ? <Suspense fallback={<div className="viewer"><img src={item.image} alt={item.name}/></div>}>
         <Viewer item={item} variant={variant}/>
-      </Suspense>
+      </Suspense> : <div className="viewer custom-reference" aria-busy={design.busy}>
+        <img src={item.image} alt={item.name+' reference'}/>
+        <span className="model-label">Reference model</span>
+        <span className="viewer-tip" role="status">{design.busy ? 'Generating native geometry and 3D preview…' : 'Generate a model to see your dimensions.'}</span>
+      </div>}
       <section className="configure panel">
         <div className="row"><h2>Configuration</h2><button className="text-action" onClick={() => { setRpm('60'); change(route(item),true) }}>Reset</button></div>
-        {gears.length > 1 && <Select label={drive ? 'Drive type' : 'Gear type'} choices={gears.map(p => p.name)}
+        {supportsCustom(item) && <div className="config-switch" aria-label="Configuration mode" role="group">
+          <button aria-pressed={!custom} onClick={()=>change(route(item,matchingVariant(item,settings),kit),true)}>Catalog</button>
+          <button aria-pressed={custom} onClick={()=>{ if (!custom) change({...route(item,variant,kit),mode:'custom'},true) }}><SlidersHorizontal/>Custom</button>
+        </div>}
+        {drive && <label className="field">Drive type
+          <span className="select-box">
+            <select value={item.name} onChange={e => selectPart(data.items.find(p => isDrive(p) && p.name === e.target.value)!)}>
+              {data.groups.filter(g => driveGroups.includes(g.id)).map(g =>
+                <optgroup key={g.id} label={g.name}>
+                  {data.items.filter(p => isDrive(p) && p.group === g.id).map(p => <option key={p.id}>{p.name}</option>)}
+                </optgroup>)}
+            </select>
+            <ChevronDown/>
+          </span>
+        </label>}
+        {gears.length > 1 && <Select label="Gear type" choices={gears.map(p => p.name)}
           value={item.name} onSelect={name => selectPart(gears.find(p => p.name === name)!)}/>}
-        {family && family.length > 1 && <>
+        {!custom && family && family.length > 1 && <>
           <Select label="Standard" choices={family.map(p => p.standard)} value={item.standard}
             onSelect={value => selectPart(family.find(p => p.standard === value)!)}/>
           <div className="field">Head type
@@ -115,15 +164,19 @@ export default function Details({data, item, variant, kit, change, saved, toggle
             </button>)}</div>
           </div>
         </>}
+        {custom ? <CustomForm key={formKey} item={item} base={variant} design={design} edit={setDirty}
+          build={(part,size)=>change({part,size,kit:item.family==='screw' && params.kit==='yes'?'yes':''},true)}/> :
         <div className="dimension-fields">
-          {Object.entries(variant.options).map(([key,value],i) => {
-            const choices = sizes(item.variants.filter(v => Object.keys(variant.options).slice(0,i)
-              .every(k => v.options[k] === variant.options[k])).map(v => v.options[key]))
+          {Object.entries(settings).map(([key,value],i) => {
+            const choices = drive ? driveSizes(item, variant, key) :
+              sizes(item.variants.filter(v => Object.keys(variant.options).slice(0,i)
+                .every(k => v.options[k] === variant.options[k])).map(v => v.options[key]))
             return <Select key={key} label={key} value={value} choices={choices} onSelect={setting => choose({
-              item, variant:matchingVariant(item, {...variant.options,[key]:setting}, key)
+              item, variant:matchingVariant(item, {...settings,[key]:setting}, key)
             })}/>
           })}
-        </div>
+        </div>}
+        {ready && <>
         {drive && <DriveSpeed variant={variant} rpm={rpm} setRpm={setRpm}/>}
         {item.group === 'motion/gears' && <div className="pitch row">
           {variant.specs['Pitch diameter'] ?
@@ -136,16 +189,19 @@ export default function Details({data, item, variant, kit, change, saved, toggle
         {kit && <p className="hint">The cutting body is hidden in the .sc file. Reveal it in SolidCraft to cut the host part.</p>}
         <div className="downloads">
           <a className="button primary" href={model} download={filename + (kit ? '-with-seat' : '') + '.sc'}><Download/>Download .sc</a>
-          <a className="button subtle" target="_blank" rel="noreferrer" href={solidcraft(model)}>Open in SolidCraft <ArrowUpRight/></a>
+          {editor ? <a className="button subtle" target="_blank" rel="noreferrer" href={editor}>Open in SolidCraft <ArrowUpRight/></a> :
+            <><button className="button subtle" disabled>Open in SolidCraft <ArrowUpRight/></button>
+              <div className="custom-note">Local model · To open directly, start the local editor. You can also download the file and use File → Open.</div></>}
         </div>
+        </>}
       </section>
     </div>
-    {item.bom && <section className="panel tree">
+    {ready && !custom && item.bom && <section className="panel tree">
       <h2><Network/> Project tree</h2>
       <div className="tree-root"><code>{item.standard}</code> {item.name}</div>
       <Tree item={item} items={data.items} dimensions={{...variant.options,...variant.specs}}/>
     </section>}
-    <div className="detail-grid lower">
+    {ready && <div className="detail-grid lower">
       <section className="panel">
         <h2>About this {item.source === 'Assembly' ? 'assembly' : 'part'}</h2>
         <p>{item.description}</p>
@@ -160,7 +216,7 @@ export default function Details({data, item, variant, kit, change, saved, toggle
         <h2>Specifications</h2><Specs values={{...variant.options,...variant.specs}}/>
         <p className="hint">Nominal geometry for CAD layouts. Verify tolerances and fit before manufacture.</p>
       </section>
-    </div>
+    </div>}
     <Related item={item} variant={variant} data={data}/>
   </div>
 }

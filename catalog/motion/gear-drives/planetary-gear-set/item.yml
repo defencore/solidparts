@@ -20,85 +20,169 @@ keywords:
 variants:
   - id: m1-s18-p18-r54
     options:
-      Module: 1 mm
+      Module: "1 mm"
       Sun teeth: "18"
+      Face width: "6 mm"
     specs:
       Ratio: "4:1"
-      Input: Sun
-      Output: Carrier
-      Fixed member: Ring
-      Planets: 3
+      Input: "Sun"
+      Output: "Carrier"
+      Fixed member: "Ring"
+      Planets: "3"
       Planet teeth: "18"
       Ring teeth: "54"
-      Pressure angle: 20°
-      Face width: 6 mm
-      Outside diameter: 62.5 mm
-      Material: Steel
+      Pressure angle: "20°"
+      Outside diameter: "62.5 mm"
+      Material: "Steel"
     seat:
-      Sun bore: 8 mm
-      Planet bore: 6 mm
-      Planet pin circle: 36 mm
-      Pin spacing: 120°
+      Sun bore: "8 mm"
+      Planet bore: "6 mm"
+      Planet pin circle: "36 mm"
+      Pin spacing: "120°"
+  - id: m1-s18-p18-r54-wide
+    options:
+      Module: "1 mm"
+      Sun teeth: "18"
+      Face width: "8 mm"
+    specs:
+      Ratio: "4:1"
+      Input: "Sun"
+      Output: "Carrier"
+      Fixed member: "Ring"
+      Planets: "3"
+      Planet teeth: "18"
+      Ring teeth: "54"
+      Pressure angle: "20°"
+      Outside diameter: "62.5 mm"
+      Material: "Steel"
+    seat:
+      Sun bore: "8 mm"
+      Planet bore: "6 mm"
+      Planet pin circle: "36 mm"
+      Pin spacing: "120°"
   - id: m1-s24-p18-r60
     options:
-      Module: 1 mm
+      Module: "1 mm"
       Sun teeth: "24"
+      Face width: "6 mm"
     specs:
       Ratio: "3.5:1"
-      Input: Sun
-      Output: Carrier
-      Fixed member: Ring
-      Planets: 3
+      Input: "Sun"
+      Output: "Carrier"
+      Fixed member: "Ring"
+      Planets: "3"
       Planet teeth: "18"
       Ring teeth: "60"
-      Pressure angle: 20°
-      Face width: 6 mm
-      Outside diameter: 68.5 mm
-      Material: Steel
+      Pressure angle: "20°"
+      Outside diameter: "68.5 mm"
+      Material: "Steel"
     seat:
-      Sun bore: 8 mm
-      Planet bore: 6 mm
-      Planet pin circle: 42 mm
-      Pin spacing: 120°
+      Sun bore: "8 mm"
+      Planet bore: "6 mm"
+      Planet pin circle: "42 mm"
+      Pin spacing: "120°"
+  - id: m1-s24-p18-r60-wide
+    options:
+      Module: "1 mm"
+      Sun teeth: "24"
+      Face width: "8 mm"
+    specs:
+      Ratio: "3.5:1"
+      Input: "Sun"
+      Output: "Carrier"
+      Fixed member: "Ring"
+      Planets: "3"
+      Planet teeth: "18"
+      Ring teeth: "60"
+      Pressure angle: "20°"
+      Outside diameter: "68.5 mm"
+      Material: "Steel"
+    seat:
+      Sun bore: "8 mm"
+      Planet bore: "6 mm"
+      Planet pin circle: "42 mm"
+      Pin spacing: "120°"
   - id: m2-s18-p18-r54
     options:
-      Module: 2 mm
+      Module: "2 mm"
       Sun teeth: "18"
+      Face width: "12 mm"
     specs:
       Ratio: "4:1"
-      Input: Sun
-      Output: Carrier
-      Fixed member: Ring
-      Planets: 3
+      Input: "Sun"
+      Output: "Carrier"
+      Fixed member: "Ring"
+      Planets: "3"
       Planet teeth: "18"
       Ring teeth: "54"
-      Pressure angle: 20°
-      Face width: 12 mm
-      Outside diameter: 125 mm
-      Material: Steel
+      Pressure angle: "20°"
+      Outside diameter: "125 mm"
+      Material: "Steel"
     seat:
-      Sun bore: 16 mm
-      Planet bore: 12 mm
-      Planet pin circle: 72 mm
-      Pin spacing: 120°
+      Sun bore: "16 mm"
+      Planet bore: "12 mm"
+      Planet pin circle: "72 mm"
+      Pin spacing: "120°"
+  - id: m2-s18-p18-r54-wide
+    options:
+      Module: "2 mm"
+      Sun teeth: "18"
+      Face width: "14 mm"
+    specs:
+      Ratio: "4:1"
+      Input: "Sun"
+      Output: "Carrier"
+      Fixed member: "Ring"
+      Planets: "3"
+      Planet teeth: "18"
+      Ring teeth: "54"
+      Pressure angle: "20°"
+      Outside diameter: "125 mm"
+      Material: "Steel"
+    seat:
+      Sun bore: "16 mm"
+      Planet bore: "12 mm"
+      Planet pin circle: "72 mm"
+      Pin spacing: "120°"
   - id: m2-s24-p18-r60
     options:
-      Module: 2 mm
+      Module: "2 mm"
       Sun teeth: "24"
+      Face width: "12 mm"
     specs:
       Ratio: "3.5:1"
-      Input: Sun
-      Output: Carrier
-      Fixed member: Ring
-      Planets: 3
+      Input: "Sun"
+      Output: "Carrier"
+      Fixed member: "Ring"
+      Planets: "3"
       Planet teeth: "18"
       Ring teeth: "60"
-      Pressure angle: 20°
-      Face width: 12 mm
-      Outside diameter: 137 mm
-      Material: Steel
+      Pressure angle: "20°"
+      Outside diameter: "137 mm"
+      Material: "Steel"
     seat:
-      Sun bore: 16 mm
-      Planet bore: 12 mm
-      Planet pin circle: 84 mm
-      Pin spacing: 120°
+      Sun bore: "16 mm"
+      Planet bore: "12 mm"
+      Planet pin circle: "84 mm"
+      Pin spacing: "120°"
+  - id: m2-s24-p18-r60-wide
+    options:
+      Module: "2 mm"
+      Sun teeth: "24"
+      Face width: "14 mm"
+    specs:
+      Ratio: "3.5:1"
+      Input: "Sun"
+      Output: "Carrier"
+      Fixed member: "Ring"
+      Planets: "3"
+      Planet teeth: "18"
+      Ring teeth: "60"
+      Pressure angle: "20°"
+      Outside diameter: "137 mm"
+      Material: "Steel"
+    seat:
+      Sun bore: "16 mm"
+      Planet bore: "12 mm"
+      Planet pin circle: "84 mm"
+      Pin spacing: "120°"

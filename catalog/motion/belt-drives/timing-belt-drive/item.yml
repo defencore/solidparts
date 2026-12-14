@@ -1,0 +1,186 @@
+name: Timing belt drive
+standard: Synchronous belt
+source: Assembly
+description: A matched pair of flanged pulleys and a toothed belt with a custom trapezoidal section. The shaft spacing closes the pitch line with a whole number of belt teeth.
+application: Lay out a synchronized belt drive between parallel shafts. Verify tooth profile, pitch line, tension and engagement against the selected hardware.
+principle: Each input turn advances the belt by 16 pitches. The preview moves the teeth around the loop. In the native file, the teeth stay fixed and the pulley grooves realign every 22.5° of input rotation.
+keywords:
+  - synchronous drive
+  - toothed belt
+  - timing pulleys
+  - зубчастопасова передача
+  - синхронна передача
+  - зубчастий ремінь
+  - зубчастий пас
+  - пасова передача
+  - ремінна передача
+  - шківи
+variants:
+  - id: p5-r1p5-w12
+    options:
+      Pitch: "5 mm"
+      Ratio: "1.5:1"
+      Belt width: "12 mm"
+    specs:
+      Input teeth: "16"
+      Output teeth: "24"
+      Belt teeth: "56"
+      Input diameter: "25.4648 mm"
+      Center distance: "89.77418071 mm"
+      Output diameter: "38.1972 mm"
+      Belt pitch length: "280.000 mm"
+      Input wrap: "171.87°"
+      Output rotation: "Same as input"
+      Material: "Steel and elastomer"
+    seat:
+      Input bore: "8 mm"
+      Output bore: "10 mm"
+      Pulley face width: "16 mm"
+      Hub extension: "4 mm"
+  - id: p5-r1p5-w16
+    options:
+      Pitch: "5 mm"
+      Ratio: "1.5:1"
+      Belt width: "16 mm"
+    specs:
+      Input teeth: "16"
+      Output teeth: "24"
+      Belt teeth: "56"
+      Input diameter: "25.4648 mm"
+      Center distance: "89.77418071 mm"
+      Output diameter: "38.1972 mm"
+      Belt pitch length: "280.000 mm"
+      Input wrap: "171.87°"
+      Output rotation: "Same as input"
+      Material: "Steel and elastomer"
+    seat:
+      Input bore: "8 mm"
+      Output bore: "10 mm"
+      Pulley face width: "20 mm"
+      Hub extension: "4 mm"
+  - id: p5-r2-w12
+    options:
+      Pitch: "5 mm"
+      Ratio: "2:1"
+      Belt width: "12 mm"
+    specs:
+      Input teeth: "16"
+      Output teeth: "32"
+      Belt teeth: "56"
+      Input diameter: "25.4648 mm"
+      Center distance: "78.97134950 mm"
+      Output diameter: "50.9296 mm"
+      Belt pitch length: "280.000 mm"
+      Input wrap: "161.44°"
+      Output rotation: "Same as input"
+      Material: "Steel and elastomer"
+    seat:
+      Input bore: "8 mm"
+      Output bore: "10 mm"
+      Pulley face width: "16 mm"
+      Hub extension: "4 mm"
+  - id: p5-r2-w16
+    options:
+      Pitch: "5 mm"
+      Ratio: "2:1"
+      Belt width: "16 mm"
+    specs:
+      Input teeth: "16"
+      Output teeth: "32"
+      Belt teeth: "56"
+      Input diameter: "25.4648 mm"
+      Center distance: "78.97134950 mm"
+      Output diameter: "50.9296 mm"
+      Belt pitch length: "280.000 mm"
+      Input wrap: "161.44°"
+      Output rotation: "Same as input"
+      Material: "Steel and elastomer"
+    seat:
+      Input bore: "8 mm"
+      Output bore: "10 mm"
+      Pulley face width: "20 mm"
+      Hub extension: "4 mm"
+  - id: p8-r1p5-w12
+    options:
+      Pitch: "8 mm"
+      Ratio: "1.5:1"
+      Belt width: "12 mm"
+    specs:
+      Input teeth: "16"
+      Output teeth: "24"
+      Belt teeth: "56"
+      Input diameter: "40.7437 mm"
+      Center distance: "143.63868914 mm"
+      Output diameter: "61.1155 mm"
+      Belt pitch length: "448.000 mm"
+      Input wrap: "171.87°"
+      Output rotation: "Same as input"
+      Material: "Steel and elastomer"
+    seat:
+      Input bore: "8 mm"
+      Output bore: "10 mm"
+      Pulley face width: "16 mm"
+      Hub extension: "4 mm"
+  - id: p8-r1p5-w16
+    options:
+      Pitch: "8 mm"
+      Ratio: "1.5:1"
+      Belt width: "16 mm"
+    specs:
+      Input teeth: "16"
+      Output teeth: "24"
+      Belt teeth: "56"
+      Input diameter: "40.7437 mm"
+      Center distance: "143.63868914 mm"
+      Output diameter: "61.1155 mm"
+      Belt pitch length: "448.000 mm"
+      Input wrap: "171.87°"
+      Output rotation: "Same as input"
+      Material: "Steel and elastomer"
+    seat:
+      Input bore: "8 mm"
+      Output bore: "10 mm"
+      Pulley face width: "20 mm"
+      Hub extension: "4 mm"
+  - id: p8-r2-w12
+    options:
+      Pitch: "8 mm"
+      Ratio: "2:1"
+      Belt width: "12 mm"
+    specs:
+      Input teeth: "16"
+      Output teeth: "32"
+      Belt teeth: "56"
+      Input diameter: "40.7437 mm"
+      Center distance: "126.35415919 mm"
+      Output diameter: "81.4873 mm"
+      Belt pitch length: "448.000 mm"
+      Input wrap: "161.44°"
+      Output rotation: "Same as input"
+      Material: "Steel and elastomer"
+    seat:
+      Input bore: "8 mm"
+      Output bore: "10 mm"
+      Pulley face width: "16 mm"
+      Hub extension: "4 mm"
+  - id: p8-r2-w16
+    options:
+      Pitch: "8 mm"
+      Ratio: "2:1"
+      Belt width: "16 mm"
+    specs:
+      Input teeth: "16"
+      Output teeth: "32"
+      Belt teeth: "56"
+      Input diameter: "40.7437 mm"
+      Center distance: "126.35415919 mm"
+      Output diameter: "81.4873 mm"
+      Belt pitch length: "448.000 mm"
+      Input wrap: "161.44°"
+      Output rotation: "Same as input"
+      Material: "Steel and elastomer"
+    seat:
+      Input bore: "8 mm"
+      Output bore: "10 mm"
+      Pulley face width: "20 mm"
+      Hub extension: "4 mm"

@@ -18,10 +18,12 @@ def center(radius, i, offset=0):
     return [radius * math.cos(a), radius * math.sin(a), 0]
 
 
-def stage(module, sun, ring, radius):
-    width = 6 * module
-    part = Part(FaceWidth=width, SunBore=8*module, PlanetBore=6*module)
-    wheels = [('Ring', ring, '#818fa2'), ('Sun', sun, '#e2a454'), ('Planet', PLANET, '#c3ccd7')]
+def stage(module, sun, ring, radius, *, width=None, sun_bore=None, planet_bore=None):
+    planet = (ring - sun) // 2
+    width = 6 * module if width is None else width
+    part = Part(FaceWidth=width, SunBore=8*module if sun_bore is None else sun_bore,
+                PlanetBore=6*module if planet_bore is None else planet_bore)
+    wheels = [('Ring', ring, '#818fa2'), ('Sun', sun, '#e2a454'), ('Planet', planet, '#c3ccd7')]
     # The generated annulus has two extrusions. Tie both and each external
     # wheel to the same face width before making the separate shaft cuts.
     for name, teeth, _ in wheels:
@@ -33,7 +35,10 @@ def stage(module, sun, ring, radius):
         part.add('component.activate', component=name)
         if name == 'Ring':
             part.add('sketch.constraint.fix', sketch='Sketch1', fixed=True, entities=['c1'])
-        count = 2 * teeth * (FLANK + (name != 'Ring'))
+        # Only external teeth whose roots start below the base circle
+        # have a straight extension at the foot of each involute.
+        extension = name != 'Ring' and 1 - 2.5 / teeth < math.cos(math.radians(20))
+        count = 2 * teeth * (FLANK + extension)
         part.add('sketch.constraint.fix', sketch=f'Sketch{i+1}', fixed=True,
                  entities=[f'p{j+1}' for j in range(count)])
         body = name + ' gear'
@@ -43,11 +48,13 @@ def stage(module, sun, ring, radius):
         part.finish(body, color)
         part.add('component.activate', component='root')
 
-    # Ring spaces face the planets. Shift the sun by half a tooth pitch
-    # so its spaces do too. Each tooth count is divisible by three and
-    # the planets have an even tooth count, so the three copies align.
+    # At +X the outer planet tooth meets a gap in the ring. Its opposite
+    # side has a tooth for an even count and a gap for an odd count.
+    # When (sun + planet) is a multiple of three, the remaining two
+    # planet centers need the same world tooth phase as the first.
     part.add('occurrence.ground', occurrence='Ring:1', grounded=True)
-    part.add('occurrence.move', occurrence='Sun:1', axis=[0, 0, 1], angle=math.pi/sun)
+    if planet % 2 == 0:
+        part.add('occurrence.move', occurrence='Sun:1', axis=[0, 0, 1], angle=math.pi/sun)
     for _ in range(2):
         part.add('occurrence.copy', occurrence='Planet:1')
     for i in range(3):
@@ -60,7 +67,7 @@ def stage(module, sun, ring, radius):
     part.add('joint.motion_link', a='Input', b='Output', ratio=sun/(sun+ring))
     for i in range(1, 4):
         part.add('joint.as_built', type='revolute', name=f'Spin {i}', a='Carrier:1', b=f'Planet:{i}')
-        part.add('joint.motion_link', a='Output', b=f'Spin {i}', ratio=-ring/PLANET)
+        part.add('joint.motion_link', a='Output', b=f'Spin {i}', ratio=-ring/planet)
     part.add('joint.solve')
     part.add('inspect.interference')
     return part

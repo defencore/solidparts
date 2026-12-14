@@ -72,8 +72,8 @@ class Script:
         return json.dumps({'commands': self.commands})
 
 
-def design(style, d, length):
-    width, height, drive, depth = HEADS[style][d]
+def design(style, d, length, *, head=None, thread_length=None):
+    width, height, drive, depth = head or HEADS[style][d]
     body = LABELS[style][0]
     script = Script()
     add, parameter = script.add, script.parameter
@@ -93,6 +93,8 @@ def design(style, d, length):
     parameter('Length', length, 'Overall length' if style == FLAT else 'Under-head length')
     parameter('AcrossFlats' if style == HEX else 'HeadDiameter', width, 'Head width')
     parameter('HeadHeight', height, 'Axial head height')
+    if thread_length is not None:
+        parameter('ThreadLength', thread_length, 'Thread extent measured from the tip towards the head')
     if style != HEX:
         parameter('KeySize', drive, 'Hexagon width across flats')
         parameter('KeyDepth', depth, 'Hexagon recess depth')
@@ -130,14 +132,16 @@ def design(style, d, length):
             radius='KeySize * 0.59', top_radius='KeySize * 0.49', height='-KeySize * 0.10')
     # Let SolidCraft derive the metric coarse designation from the cylindrical face.
     extent = {} if style == HEX else {'length': '2 * Nominal + 12 mm'}
+    if thread_length is not None:
+        extent = {'length': 'ThreadLength'}
     add('solid.thread', name='Metric coarse thread', face=[d / 2, 0, -length * 0.8], modeled=True,
         tip='start', ease_out='short', **extent)
     add('material.assign', bodies=[body], material='Steel')
     return script.to_json()
 
 
-def check(style, d, length, report):
-    width, height, _, _ = HEADS[style][d]
+def check(style, d, length, report, *, head=None):
+    width, height, _, _ = head or HEADS[style][d]
     # The hexagonal stock has opposite corners on X and flats on Y.
     x = width / math.sqrt(3) if style == HEX else width / 2
     expected = [-x, -width / 2, -length, x, width / 2, 0 if style == FLAT else height]
@@ -200,15 +204,28 @@ def configurations():
     return [DEFAULT] + [(d, length) for d, lengths in LENGTHS.items()
                         for length in lengths if (d, length) != DEFAULT]
 
-def seat(style, d, *, kit):
+
+def seat_dimensions(style, d, head):
+    # Keep the same recess allowance above a low head. For a flush 90°
+    # screw the projected cone reaches the top plane beyond its actual rim.
+    _, clearance, bore, depth = THREADS[d]
+    height = (head or HEADS[style][d])[1]
+    if style == FLAT:
+        return clearance, d + 2 * height, 0
+    if style == CAP:
+        return clearance, bore, depth - d + height
+    return clearance, clearance, 0
+
+
+def seat(style, d, *, kit, head=None, through=40):
     # Tool and screw share their origin. The host part is the only subtraction target.
     script = Script()
     add, parameter = script.add, script.parameter
-    _, clearance, bore, depth = THREADS[d]
+    clearance, bore, depth = seat_dimensions(style, d, head)
     parameter('Clearance', clearance, 'Clearance hole diameter')
-    parameter('ThroughDepth', 'Length' if kit else 40, 'Distance from the datum to the lower end of the tool')
+    parameter('ThroughDepth', 'Length' if kit else through, 'Distance from the datum to the lower end of the tool')
     if style == FLAT:
-        parameter('SinkDiameter', d * 2.24, 'Theoretical diameter at the flush face')
+        parameter('SinkDiameter', bore, 'Theoretical diameter at the flush face')
         parameter('SinkDepth', '(SinkDiameter - Clearance) / 2', 'Depth to clearance diameter at 90 degrees')
     add('solid.cylinder', name='Clearance tool', body_name=CUTTER, diameter='Clearance',
         base=[0, 0, '-ThroughDepth'], height='ThroughDepth - SinkDepth' if style == FLAT else 'ThroughDepth')
@@ -227,16 +244,16 @@ def seat(style, d, *, kit):
     return script.to_json()
 
 
-def verify_seat(report, style, d, length=None):
-    _, clearance, bore, depth = THREADS[d]
-    radius = (bore if style == CAP else 2.24 * d if style == FLAT else clearance) / 2
-    expected = [-radius, -radius, -(length or 40), radius, radius, depth if style == CAP else 0]
+def verify_seat(report, style, d, length=None, *, head=None, through=40):
+    _, bore, depth = seat_dimensions(style, d, head)
+    radius = bore / 2
+    expected = [-radius, -radius, -(length or through), radius, radius, depth]
     cutter, = [b for b in report['bodies'] if b['name'] == CUTTER]
     actual = cutter['bbox']['min'] + cutter['bbox']['max']
     if not cutter['closed'] or any(abs(a - b) > 0.01 for a, b in zip(actual, expected)):
         raise ValueError(f'Invalid seat, expected {expected}, got {actual}')
     if length:
-        check(style, d, length, {'bodies': [b for b in report['bodies'] if b['name'] != CUTTER]})
+        check(style, d, length, {'bodies': [b for b in report['bodies'] if b['name'] != CUTTER]}, head=head)
 
 
 def make_seat(data):
@@ -288,9 +305,10 @@ def mm(value):
     return f'{value:g} mm'
 
 
-def variant(style, d, length):
-    width, height, drive, depth = HEADS[style][d]
-    pitch, clearance, bore, bore_depth = THREADS[d]
+def dimensions(style, d, *, head=None):
+    width, height, drive, depth = head or HEADS[style][d]
+    pitch = THREADS[d][0]
+    clearance, bore, bore_depth = seat_dimensions(style, d, head)
     specs = {'Pitch': mm(pitch), 'Head height': mm(height), 'Material': 'Steel'}
     seat_info = {'Clearance hole': mm(clearance)}
     if style == HEX:
@@ -298,10 +316,15 @@ def variant(style, d, length):
     else:
         specs.update({'Head diameter': mm(width), 'Hex key': mm(drive), 'Socket depth': mm(depth)})
     if style == FLAT:
-        seat_info.update({'Countersink diameter': mm(2.24 * d), 'Countersink angle': '90°'})
+        seat_info.update({'Countersink diameter': mm(bore), 'Countersink angle': '90°'})
         specs['Length datum'] = 'Top of head'
     if style == CAP:
         seat_info.update({'Counterbore diameter': mm(bore), 'Counterbore depth': mm(bore_depth)})
+    return specs, seat_info
+
+
+def variant(style, d, length):
+    specs, seat_info = dimensions(style, d)
     key = f'm{d}-{length}'
     return (f'  - id: {key}\n'
             f'    options: {{Thread: M{d}, Length: {mm(length)}}}\n'

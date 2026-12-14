@@ -7,9 +7,11 @@ export default function Viewer({item, variant}: Result) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const scene = useRef<ReturnType<typeof createScene> | null>(null)
   const previous = useRef('')
-  const [status, setStatus] = useState('loading')
+  const [loaded, setLoaded] = useState<{url: string, canMove: boolean} | null>(null)
+  const [failed, setFailed] = useState(false)
+  const status = failed ? 'error' : loaded?.url === variant.preview ? 'ready' : 'loading'
   const [expanded, setExpanded] = useState(false)
-  const [motion, setMotion] = useState(false)
+  const motion = status === 'ready' && loaded?.canMove
   const [playing, setPlaying] = useState(false)
   const [angle, setAngle] = useState(0)
   const rack = item.id === 'rack-and-pinion'
@@ -20,25 +22,24 @@ export default function Viewer({item, variant}: Result) {
     setAngle(0)
   }
   useEffect(() => {
-    try { scene.current = createScene(canvas.current!) } catch { setStatus('error') }
+    try { scene.current = createScene(canvas.current!) } catch { setFailed(true) }
     return () => { scene.current?.dispose(); scene.current = null }
   }, [])
   useEffect(() => {
     const control = new AbortController()
     if (scene.current) {
       rewind()
-      setMotion(false)
-      setStatus('loading')
-      const angle = item.family === 'screw' || item.group.endsWith('/pins') || item.group.endsWith('/spacers')
-      scene.current.load({item, variant}, control.signal, angle, previous.current !== item.id)
+      setFailed(false)
+      setLoaded(null)
+      const angled = item.family === 'screw' || item.group.endsWith('/pins') || item.group.endsWith('/spacers')
+      scene.current.load({item, variant}, control.signal, angled, previous.current !== item.id)
         .then(canMove => {
           if (!control.signal.aborted) {
             previous.current = item.id
-            setMotion(!!canMove)
-            setStatus('ready')
+            setLoaded({url:variant.preview,canMove:!!canMove})
           }
         })
-        .catch(() => { if (!control.signal.aborted) setStatus('error') })
+        .catch(() => { if (!control.signal.aborted) setFailed(true) })
     }
     return () => control.abort()
   }, [variant, item])
@@ -67,7 +68,7 @@ export default function Viewer({item, variant}: Result) {
     window.addEventListener('keydown', escape)
     return () => window.removeEventListener('keydown', escape)
   }, [expanded])
-  return <section className={'viewer' + (expanded ? ' expanded' : '')} aria-label="Model preview">
+  return <section className={'viewer' + (expanded ? ' expanded' : '')} aria-label="Model preview" aria-busy={status === 'loading'}>
     <canvas ref={canvas} aria-label={item.name + ' ' + variant.id} style={{visibility:status === 'ready' ? 'visible' : 'hidden'}}/>
     {status !== 'ready' && <img src={item.image} alt={item.name + ' reference render'}/>}
     <span className="model-label"><Box/> {status === 'ready' ? '3D view' : status === 'error' ? 'Reference render' : 'Loading 3D…'}</span>

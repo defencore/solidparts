@@ -42,12 +42,15 @@ jobs:
           key: geometry-0.63-${{ hashFiles('tools/meshes.mjs') }}-${{ hashFiles('catalog/**/*.sc') }}
           restore-keys: |
             geometry-0.63-${{ hashFiles('tools/meshes.mjs') }}-
+            geometry-0.63-
       - name: Compile the library and export native geometry
         run: npm run build
         env:
           SOLIDCRAFT_CLI: solidcraft
       - run: npx playwright install --with-deps --only-shell chromium
       - run: npm run test:ui
+        env:
+          SOLIDCRAFT_CLI: solidcraft
       - uses: actions/upload-pages-artifact@v4
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:

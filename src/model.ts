@@ -8,6 +8,7 @@ export interface Variant {
   preview: string
   seatModel?: string
   kitModel?: string
+  published?: boolean
 }
 export interface Group {
   id: string
@@ -43,8 +44,28 @@ export interface Result {
 }
 export type Params = Record<string, string>
 export const byNumber = new Intl.Collator('en', { numeric: true, sensitivity: 'base' }).compare
-export const sizes = (values: string[]) => Array.from(new Set(values)).sort(byNumber)
+export const sizes = (values: string[]) => Array.from(new Set(values))
+  .sort((a,b) => parseFloat(a) - parseFloat(b) || byNumber(a,b))
 export const describe = (v: Variant) => Object.values(v.options).join(' × ')
+export const driveGroups = ['motion/gear-drives', 'motion/belt-drives', 'motion/chain-drives']
+export const isDrive = (item: Part) => item.source === 'Assembly' && driveGroups.includes(item.group)
+
+// Some assemblies use a tooth count to select their ratio. Both controls
+// point to the same native design so the other selection always follows.
+export function driveChoices(item: Part, variant: Variant): Values {
+  const {options, specs} = variant
+  if (!isDrive(item) || options.Ratio || !specs.Ratio) return options
+  if (item.variants.every(v => v.specs.Ratio === specs.Ratio)) return options
+  return {Module: options.Module, Ratio: specs.Ratio, ...options}
+}
+
+export function driveSizes(item: Part, variant: Variant, key: string) {
+  // Show only widths that leave the selected module unchanged.
+  const variants = key === 'Face width'
+    ? item.variants.filter(v => v.options.Module === variant.options.Module)
+    : item.variants
+  return sizes(variants.map(v => driveChoices(item, v)[key]))
+}
 export const inGroup = (p: Part, group: string) => !group || p.group === group || p.group.startsWith(group + '/')
 // The two-segment form also covers bookmarks saved before kits were tracked.
 export const ref = (p: Part, v: Variant, kit = false) => p.id + '/' + v.id + (kit && v.kitModel ? '/kit' : '')
@@ -60,8 +81,13 @@ export const href = (params: Params) => '#' + new URLSearchParams(
 ).toString()
 export const route = (p: Part, v: Variant = p.variants[0], kit = false) =>
   ({part: p.id, size: v.id, kit: kit && v.kitModel ? 'yes' : ''})
-export const solidcraft = (path: string) =>
-  'https://app.solidcraft.io/?open=' + encodeURIComponent(new URL(path, window.location.href).href)
+export function solidcraft(path:string, localEditor=false, base=window.location.href) {
+  const url = new URL(path, base)
+  if (localEditor && url.origin === new URL(base).origin) {
+    return url.origin + '/solidcraft/?open=' + encodeURIComponent(url.pathname)
+  }
+  return url.protocol === 'https:' ? 'https://app.solidcraft.io/?open=' + encodeURIComponent(url.href) : undefined
+}
 
 // Drive ratios are specified as input revolutions : output revolutions.
 // Use the pitch circumference before rounding to get linear speed in mm/s.
@@ -74,38 +100,52 @@ export function driveSpeed(variant: Variant, rpm: number) {
   return Number.isFinite(speed) && speed >= 0 ? speed : null
 }
 
+export function lineSpeed({options, specs}: Variant, rpm: number) {
+  const step = parseFloat(options.Pitch)
+  // A chain moves by one pitch per tooth, not the pitch-circle arc length.
+  const travel = step ? step * Number(specs['Input teeth']) : Math.PI * parseFloat(options['Input diameter'])
+  const metresPerSecond = rpm * travel / 60000
+  return Number.isFinite(metresPerSecond) && metresPerSecond >= 0 ? metresPerSecond : null
+}
+
 export function matchingVariant(item: Part, preferred: Values, changed?: string) {
   // Preserve earlier dimensions when later choices are constrained by them.
   let possible = item.variants
-  for (const key of [changed, ...Object.keys(preferred)]) {
+  const drive = isDrive(item)
+  const priority = drive ? ['Module', 'Pitch', 'Ratio'] : []
+  for (const key of [changed, ...priority, ...Object.keys(preferred)]) {
     if (!key || !preferred[key]) continue
-    const matches = possible.filter(v => v.options[key] === preferred[key])
+    const matches = possible.filter(v => (drive ? driveChoices(item, v) : v.options)[key] === preferred[key])
     if (matches.length) possible = matches
   }
   return possible[0]
 }
 
-export const filterNames = ['source', 'standard', 'thread', 'material', 'module', 'ratio']
+export const filterNames = ['source', 'standard', 'thread', 'material', 'module', 'ratio', 'pitch']
 export const filterValue = (p: Part, v: Variant, key: string) => {
   if (key === 'source') return p.source
   if (key === 'standard') return p.standard
   if (key === 'thread') return v.options.Thread || v.options['Screw size']
   if (key === 'module') return v.options.Module
+  if (key === 'pitch') return v.options.Pitch
   if (key === 'ratio') return v.options.Ratio || v.specs.Ratio
   return v.specs.Material
 }
 
 const normalize = (s: string) => s.normalize('NFC').toLowerCase().replace(/['’ʼ]/g, '')
+  .replace(/\bv[\s-]+belt/g, 'vbelt')
   .replace(/(\d),(?=\d)/g, '$1.').replace(/(iso|din)\s+(?=\d)/g, '$1')
   .replace(/(\d)\s*[xх×]\s*(?=\d)/g, '$1 ').replace(/(\d)\s*(mm|мм)(?!\p{L})/gu, '$1')
   .replace(/(\d)\s*:\s*(?=\d)/g, '$1:').replace(/[^\p{L}\d.:]+/gu, ' ').trim()
 
 function gearTerms(v: Variant) {
-  if (!v.options.Module) return ''
   const module = parseFloat(v.options.Module)
+  const pitch = parseFloat(v.options.Pitch)
   const teeth = Object.entries({...v.options, ...v.specs})
     .filter(([key]) => /(^| )teeth$/i.test(key)).map(([,count]) => 'z' + count)
-  return ['module', 'модуль', 'm' + module, 'м' + module, ...teeth, v.specs.Ratio].join(' ')
+  const size = module ? ['module', 'модуль', 'm' + module, 'м' + module] :
+    pitch ? ['pitch', 'крок', 'p' + pitch] : [v.id]
+  return [...size, ...teeth, v.specs.Ratio].join(' ')
 }
 
 export function createIndex({items, groups}: Catalog) {
@@ -113,12 +153,13 @@ export function createIndex({items, groups}: Catalog) {
     const names = groups.filter(g => inGroup(item, g.id)).map(g => g.name)
     const title = normalize([item.name, item.standard, ...item.keywords, item.head, item.id].join(' '))
     const aliases = item.group === 'motion/gears' ? 'шестерні шестерня зубчасті колеса' :
-      item.group === 'motion/gear-drives' ? 'зубчасті передачі зубчаста передача' : ''
+      item.group === 'motion/gear-drives' ? 'зубчасті передачі зубчаста передача' :
+      item.group === 'motion/belt-drives' ? 'пасова передача пасові передачі ремінна передача пас ремінь' :
+      item.group === 'motion/chain-drives' ? 'ланцюгова передача ланцюгові передачі ланцюг зірочки' : ''
     const common = normalize([title, item.source, ...names, aliases].join(' '))
     const variants = item.variants.map(variant => ({
       variant,
-      dimensions: normalize([variant.options.Module ? gearTerms(variant) : variant.id,
-        ...Object.values(variant.options), variant.specs.Material].join(' ')),
+      dimensions: normalize([gearTerms(variant), ...Object.values(variant.options), variant.specs.Material].join(' ')),
       specs: normalize(Object.values(variant.specs).join(' ')),
     }))
     return {item, title, common, variants}
@@ -128,7 +169,7 @@ export function createIndex({items, groups}: Catalog) {
 export function search(index: ReturnType<typeof createIndex>, params: Params): Result[] {
   const tokens = normalize(params.q || '').split(/\s+/).filter(Boolean)
   const filters = filterNames.filter(key => params[key])
-  const hits = (where: string, token: string) => /^([mмz]?\d+(\.\d+)?(:\d+(\.\d+)?)?)$/.test(token) ?
+  const hits = (where: string, token: string) => /^([mмzp]?\d+(\.\d+)?(:\d+(\.\d+)?)?)$/.test(token) ?
     where.split(' ').includes(token) : where.includes(token)
   const list = []
   for (const {item, title, common, variants} of index) {

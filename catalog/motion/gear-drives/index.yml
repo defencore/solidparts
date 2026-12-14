@@ -1,7 +1,13 @@
 name: Gear drives
-description: Configure matched gears for parallel or intersecting shafts, planetary reduction or linear motion.
+description: Choose a module and ratio for parallel, intersecting or offset shafts, planetary reduction or linear motion.
 items:
   - spur-gear-pair/item.yml
+  - helical-gear-pair/item.yml
+  - herringbone-gear-pair/item.yml
+  - bevel-gear-pair/item.yml
+  - spiral-bevel-gear-pair/item.yml
+  - hypoid-gear-pair/item.yml
+  - worm-gear-drive/item.yml
   - compound-gear-train/item.yml
   - planetary-gear-set/item.yml
   - internal-gear-pair/item.yml

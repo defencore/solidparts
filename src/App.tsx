@@ -4,6 +4,7 @@ import { createIndex, getItem, href, inGroup, ref, resolve, route, search } from
 import type { Catalog, Params, Result } from './model'
 import Browse from './Browse'
 import Details from './Details'
+import { customCard, useDesign } from './Custom'
 
 function useStored<T,>(name: string, initial: T) {
   const key = 'solidparts-' + name
@@ -63,8 +64,12 @@ function Guide() {
     <p>Choose a category to see its subgroups. For example, open <a href="#group=sealing">Sealing</a> to browse <a href="#group=sealing%2Fstatic">static seals</a> or <a href="#group=sealing%2Frotary">rotary seals</a>. Use Filters to narrow the results by material or standard.</p>
     <h2>Reuse a model</h2>
     <p>Choose a configuration and drag the model to rotate it. Scroll to zoom. Download the native .sc file or open it directly in SolidCraft. Insert the design into your project to keep its feature history. Each link includes the selected size. Bookmarks and recent items stay in this browser.</p>
+    <h2>Build a custom model</h2>
+    <p>On a server with CAD generation enabled, open a screw or drive and select <strong>Custom</strong>. Enter the dimensions and press <strong>Generate model</strong>. The preview and download update together. Use Copy link or save the configuration to reopen it. The link includes the input parameters.</p>
+    <p>For a screw, select a standard, length and optional thread length. For a planetary stage, specify the target ratio and shaft bores. Leave sun teeth blank for automatic sizing. Check the actual ratio and tooth counts before downloading.</p>
     <h2>Configure gears and drives</h2>
-    <p>Start with <a href="#group=motion%2Fgears">an individual gear</a> or <a href="#group=motion%2Fgear-drives">an assembled drive</a>. Choose a module and tooth count or ratio. Try <a href="#q=spur+gear+m1.5+z24">spur gear m1.5 z24</a>. Each configuration has its own native model. For other dimensions, open the model in SolidCraft and edit its parameters. For helical wheels, use Edit Gear.</p>
+    <p>Start with <a href="#group=motion%2Fgears">an individual gear</a> or <a href="#group=motion%2Fgear-drives">a gear drive</a>. Choose a module and tooth count or ratio. On internal and planetary drives, changing the ratio selects the matching tooth count. For other dimensions, edit the parameters in SolidCraft. On a standalone helical wheel, use Edit Gear.</p>
+    <p>For <a href="#group=motion%2Fbelt-drives">belt drives</a>, select the pulley diameter or belt pitch, ratio and width. For <a href="#group=motion%2Fchain-drives">chain drives</a>, choose a pitch and link count. Shaft spacing follows the pitch and loop length. Changing the drive type keeps the selected ratio when a matching configuration exists.</p>
     <p>On a drive, drag the angle slider or press Play to inspect the motion at a slow preview speed. Enter the input speed to calculate the ideal output speed. For a rack the result is linear speed. These controls leave the downloaded file in its starting position.</p>
     <h2>Transfer a mounting seat</h2>
     <p>On a screw, select “Include seat tool” before downloading. Insert both bodies, then reveal <strong>CUT TOOL - Mounting seat</strong>. Set <strong>ThroughDepth</strong> to suit your host. Use <strong>Combine → Cut</strong> with only the tool as the cutter. Remove the tool from the finished assembly. The seat creates clearance geometry. Add a tapped hole separately if required.</p>
@@ -94,12 +99,13 @@ export default function App({data}: {data: Catalog}) {
   const searchBox = useRef<HTMLInputElement>(null)
   const index = useMemo(() => createIndex(data), [data])
   const item = getItem(data.items, params.part)
-  const variant = item && (item.variants.find(v => v.id === params.size) || item.variants[0])
+  const design = useDesign(item,params.size)
+  const variant = item && (design.variant || item.variants.find(v => v.id === params.size) || item.variants[0])
   const kit = !!variant?.kitModel && params.kit === 'yes'
   const selected = item?.group || params.view || params.group || ''
   const collection = params.view === 'saved' ? saved : params.view === 'recent' ? recent : null
   const results = useMemo(() => collection ?
-    collection.map(key => resolve(data.items, key)).filter(r => !!r) : search(index, params), [params, index, data, collection])
+    collection.map(key => resolve(data.items, key) || customCard(data.items,key)).filter(r => !!r) : search(index, params), [params, index, data, collection])
   const change = (next: Params, replace = false) => {
     if (replace) {
       history.replaceState(null, '', href(next))
@@ -125,12 +131,12 @@ export default function App({data}: {data: Catalog}) {
     return () => { window.removeEventListener('keydown', keyDown); window.removeEventListener('hashchange', sync) }
   }, [])
   useEffect(() => {
-    if (item && variant) {
+    if (item && variant && params.mode !== 'custom' && (!design.code || design.variant)) {
       const key = ref(item, variant, kit)
       setRecent(prev => [key, ...prev.filter(k => !k.startsWith(item.id + '/'))].slice(0, 16))
     }
     document.title = (item ? item.name + ' — ' : '') + 'SolidParts · SolidCraft library'
-  }, [item, variant, kit, setRecent])
+  }, [item, variant, kit, setRecent, params.mode, design.code, design.variant])
   useEffect(() => {
     const theme = dark ? 'dark' : 'light'
     document.documentElement.dataset.theme = theme
@@ -177,7 +183,7 @@ export default function App({data}: {data: Catalog}) {
       {menu && <button aria-label="Dismiss navigation" className="scrim" onClick={() => setMenu(false)}/>}
       <Sidebar data={data} selected={selected} close={() => setMenu(false)}/>
       <main>
-        {item && variant ? <Details {...shared} item={item} variant={variant} kit={kit} /> :
+        {item && variant ? <Details {...shared} item={item} variant={variant} kit={kit} design={design}/> :
         params.part ? <div className="empty"><h2>Part unavailable</h2><a href="#">Browse all parts</a></div> :
         params.view === 'guide' ? <Guide/> :
         <Browse {...shared} results={results} layout={layout} setLayout={setLayout} />}

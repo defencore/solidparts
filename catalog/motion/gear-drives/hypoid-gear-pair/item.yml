@@ -1,0 +1,179 @@
+name: Hypoid gear pair
+standard: Offset shafts
+source: Assembly
+description: A spiral pinion drives a larger wheel on perpendicular shafts separated by a nonzero offset.
+application: Route a drive shaft above or below the output axis. Choose the normal module, speed ratio and face width, then edit the bores in SolidCraft.
+principle: The pinion and wheel have different spiral angles. DriveAngle turns the pinion and sets the matching output rotation. Relieved tooth flanks approximate the mesh for layout studies.
+keywords:
+  - hypoid drive
+  - screw bevel gear
+  - offset bevel
+  - skew shafts
+  - differential
+  - гіпоїдна передача
+  - гіпоїдна зубчаста передача
+  - гіпоїдна пара
+  - гіпоїдна шестерня
+  - гіпоїдний редуктор
+  - зміщення осей
+variants:
+  - id: m2-z16-z32-w8
+    options:
+      Module: 2 mm
+      Ratio: "2:1"
+      Face width: 8 mm
+    specs:
+      Input teeth: "16"
+      Output teeth: "32"
+      Shaft offset: 9.449821 mm
+      Shaft angle: 90°
+      Module basis: Mean normal
+      Input pitch diameter: 39.258 mm
+      Output pitch diameter: 68.874 mm
+      Input spiral angle: 35.40°
+      Output spiral angle: -21.68°
+      Material: Steel
+    seat:
+      Input bore: 8 mm
+      Output bore: 12 mm
+      Hub extension: 4 mm
+  - id: m2-z16-z32-w6
+    options:
+      Module: 2 mm
+      Ratio: "2:1"
+      Face width: 6 mm
+    specs:
+      Input teeth: "16"
+      Output teeth: "32"
+      Shaft offset: 9.449821 mm
+      Shaft angle: 90°
+      Module basis: Mean normal
+      Input pitch diameter: 39.258 mm
+      Output pitch diameter: 68.874 mm
+      Input spiral angle: 35.40°
+      Output spiral angle: -21.68°
+      Material: Steel
+    seat:
+      Input bore: 8 mm
+      Output bore: 12 mm
+      Hub extension: 4 mm
+  - id: m2-z16-z24-w8
+    options:
+      Module: 2 mm
+      Ratio: "1.5:1"
+      Face width: 8 mm
+    specs:
+      Input teeth: "16"
+      Output teeth: "24"
+      Shaft offset: 6.708004 mm
+      Shaft angle: 90°
+      Module basis: Mean normal
+      Input pitch diameter: 41.253 mm
+      Output pitch diameter: 54.280 mm
+      Input spiral angle: 39.13°
+      Output spiral angle: -27.83°
+      Material: Steel
+    seat:
+      Input bore: 8 mm
+      Output bore: 12 mm
+      Hub extension: 4 mm
+  - id: m2-z16-z24-w6
+    options:
+      Module: 2 mm
+      Ratio: "1.5:1"
+      Face width: 6 mm
+    specs:
+      Input teeth: "16"
+      Output teeth: "24"
+      Shaft offset: 6.708004 mm
+      Shaft angle: 90°
+      Module basis: Mean normal
+      Input pitch diameter: 41.253 mm
+      Output pitch diameter: 54.280 mm
+      Input spiral angle: 39.13°
+      Output spiral angle: -27.83°
+      Material: Steel
+    seat:
+      Input bore: 8 mm
+      Output bore: 12 mm
+      Hub extension: 4 mm
+  - id: m1p5-z16-z32-w6
+    options:
+      Module: 1.5 mm
+      Ratio: "2:1"
+      Face width: 6 mm
+    specs:
+      Input teeth: "16"
+      Output teeth: "32"
+      Shaft offset: 7.087366 mm
+      Shaft angle: 90°
+      Module basis: Mean normal
+      Input pitch diameter: 29.443 mm
+      Output pitch diameter: 51.655 mm
+      Input spiral angle: 35.40°
+      Output spiral angle: -21.68°
+      Material: Steel
+    seat:
+      Input bore: 6 mm
+      Output bore: 9 mm
+      Hub extension: 3 mm
+  - id: m1p5-z16-z32-w4p5
+    options:
+      Module: 1.5 mm
+      Ratio: "2:1"
+      Face width: 4.5 mm
+    specs:
+      Input teeth: "16"
+      Output teeth: "32"
+      Shaft offset: 7.087366 mm
+      Shaft angle: 90°
+      Module basis: Mean normal
+      Input pitch diameter: 29.443 mm
+      Output pitch diameter: 51.655 mm
+      Input spiral angle: 35.40°
+      Output spiral angle: -21.68°
+      Material: Steel
+    seat:
+      Input bore: 6 mm
+      Output bore: 9 mm
+      Hub extension: 3 mm
+  - id: m1p5-z16-z24-w6
+    options:
+      Module: 1.5 mm
+      Ratio: "1.5:1"
+      Face width: 6 mm
+    specs:
+      Input teeth: "16"
+      Output teeth: "24"
+      Shaft offset: 5.031003 mm
+      Shaft angle: 90°
+      Module basis: Mean normal
+      Input pitch diameter: 30.940 mm
+      Output pitch diameter: 40.710 mm
+      Input spiral angle: 39.13°
+      Output spiral angle: -27.83°
+      Material: Steel
+    seat:
+      Input bore: 6 mm
+      Output bore: 9 mm
+      Hub extension: 3 mm
+  - id: m1p5-z16-z24-w4p5
+    options:
+      Module: 1.5 mm
+      Ratio: "1.5:1"
+      Face width: 4.5 mm
+    specs:
+      Input teeth: "16"
+      Output teeth: "24"
+      Shaft offset: 5.031003 mm
+      Shaft angle: 90°
+      Module basis: Mean normal
+      Input pitch diameter: 30.940 mm
+      Output pitch diameter: 40.710 mm
+      Input spiral angle: 39.13°
+      Output spiral angle: -27.83°
+      Material: Steel
+    seat:
+      Input bore: 6 mm
+      Output bore: 9 mm
+      Hub extension: 3 mm

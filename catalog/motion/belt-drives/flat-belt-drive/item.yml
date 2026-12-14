@@ -1,0 +1,306 @@
+name: Flat belt drive
+standard: Open belt
+source: Assembly
+description: Two parallel steel pulleys carry a continuous flat belt. Choose the input pitch diameter, reduction ratio, shaft spacing and belt width.
+application: Lay out a friction drive with parallel shafts. Check belt tension, tracking, shaft alignment and slip before specifying hardware.
+principle: Both pulleys rotate in the same direction. The ideal speed ratio equals the driven pitch diameter divided by the driver pitch diameter.
+keywords:
+  - flat belts
+  - belt transmission
+  - friction pulley
+  - open belt
+  - плоскопасова передача
+  - пасова передача
+  - ремінна передача
+  - плоский ремінь
+  - плоский пас
+  - шківи
+variants:
+  - id: d50-r1p5-w12-c125
+    options:
+      Input diameter: "50 mm"
+      Ratio: "1.5:1"
+      Center distance: "125 mm"
+      Belt width: "12 mm"
+    specs:
+      Belt thickness: "2.4 mm"
+      Output diameter: "75 mm"
+      Belt pitch length: "447.601 mm"
+      Input wrap: "168.52°"
+      Output rotation: "Same as input"
+      Material: "Steel and elastomer"
+    seat:
+      Input bore: "12 mm"
+      Output bore: "16 mm"
+      Pulley face width: "16 mm"
+      Hub extension: "4 mm"
+  - id: d50-r1p5-w18-c125
+    options:
+      Input diameter: "50 mm"
+      Ratio: "1.5:1"
+      Center distance: "125 mm"
+      Belt width: "18 mm"
+    specs:
+      Belt thickness: "2.4 mm"
+      Output diameter: "75 mm"
+      Belt pitch length: "447.601 mm"
+      Input wrap: "168.52°"
+      Output rotation: "Same as input"
+      Material: "Steel and elastomer"
+    seat:
+      Input bore: "12 mm"
+      Output bore: "16 mm"
+      Pulley face width: "22 mm"
+      Hub extension: "4 mm"
+  - id: d50-r1p5-w12-c165
+    options:
+      Input diameter: "50 mm"
+      Ratio: "1.5:1"
+      Center distance: "165 mm"
+      Belt width: "12 mm"
+    specs:
+      Belt thickness: "2.4 mm"
+      Output diameter: "75 mm"
+      Belt pitch length: "527.297 mm"
+      Input wrap: "171.31°"
+      Output rotation: "Same as input"
+      Material: "Steel and elastomer"
+    seat:
+      Input bore: "12 mm"
+      Output bore: "16 mm"
+      Pulley face width: "16 mm"
+      Hub extension: "4 mm"
+  - id: d50-r1p5-w18-c165
+    options:
+      Input diameter: "50 mm"
+      Ratio: "1.5:1"
+      Center distance: "165 mm"
+      Belt width: "18 mm"
+    specs:
+      Belt thickness: "2.4 mm"
+      Output diameter: "75 mm"
+      Belt pitch length: "527.297 mm"
+      Input wrap: "171.31°"
+      Output rotation: "Same as input"
+      Material: "Steel and elastomer"
+    seat:
+      Input bore: "12 mm"
+      Output bore: "16 mm"
+      Pulley face width: "22 mm"
+      Hub extension: "4 mm"
+  - id: d50-r2-w12-c125
+    options:
+      Input diameter: "50 mm"
+      Ratio: "2:1"
+      Center distance: "125 mm"
+      Belt width: "12 mm"
+    specs:
+      Belt thickness: "2.4 mm"
+      Output diameter: "100 mm"
+      Belt pitch length: "490.636 mm"
+      Input wrap: "156.93°"
+      Output rotation: "Same as input"
+      Material: "Steel and elastomer"
+    seat:
+      Input bore: "12 mm"
+      Output bore: "16 mm"
+      Pulley face width: "16 mm"
+      Hub extension: "4 mm"
+  - id: d50-r2-w18-c125
+    options:
+      Input diameter: "50 mm"
+      Ratio: "2:1"
+      Center distance: "125 mm"
+      Belt width: "18 mm"
+    specs:
+      Belt thickness: "2.4 mm"
+      Output diameter: "100 mm"
+      Belt pitch length: "490.636 mm"
+      Input wrap: "156.93°"
+      Output rotation: "Same as input"
+      Material: "Steel and elastomer"
+    seat:
+      Input bore: "12 mm"
+      Output bore: "16 mm"
+      Pulley face width: "22 mm"
+      Hub extension: "4 mm"
+  - id: d50-r2-w12-c165
+    options:
+      Input diameter: "50 mm"
+      Ratio: "2:1"
+      Center distance: "165 mm"
+      Belt width: "12 mm"
+    specs:
+      Belt thickness: "2.4 mm"
+      Output diameter: "100 mm"
+      Belt pitch length: "569.415 mm"
+      Input wrap: "162.57°"
+      Output rotation: "Same as input"
+      Material: "Steel and elastomer"
+    seat:
+      Input bore: "12 mm"
+      Output bore: "16 mm"
+      Pulley face width: "16 mm"
+      Hub extension: "4 mm"
+  - id: d50-r2-w18-c165
+    options:
+      Input diameter: "50 mm"
+      Ratio: "2:1"
+      Center distance: "165 mm"
+      Belt width: "18 mm"
+    specs:
+      Belt thickness: "2.4 mm"
+      Output diameter: "100 mm"
+      Belt pitch length: "569.415 mm"
+      Input wrap: "162.57°"
+      Output rotation: "Same as input"
+      Material: "Steel and elastomer"
+    seat:
+      Input bore: "12 mm"
+      Output bore: "16 mm"
+      Pulley face width: "22 mm"
+      Hub extension: "4 mm"
+  - id: d64-r1p5-w12-c125
+    options:
+      Input diameter: "64 mm"
+      Ratio: "1.5:1"
+      Center distance: "125 mm"
+      Belt width: "12 mm"
+    specs:
+      Belt thickness: "2.4 mm"
+      Output diameter: "96 mm"
+      Belt pitch length: "503.378 mm"
+      Input wrap: "165.29°"
+      Output rotation: "Same as input"
+      Material: "Steel and elastomer"
+    seat:
+      Input bore: "12 mm"
+      Output bore: "16 mm"
+      Pulley face width: "16 mm"
+      Hub extension: "4 mm"
+  - id: d64-r1p5-w18-c125
+    options:
+      Input diameter: "64 mm"
+      Ratio: "1.5:1"
+      Center distance: "125 mm"
+      Belt width: "18 mm"
+    specs:
+      Belt thickness: "2.4 mm"
+      Output diameter: "96 mm"
+      Belt pitch length: "503.378 mm"
+      Input wrap: "165.29°"
+      Output rotation: "Same as input"
+      Material: "Steel and elastomer"
+    seat:
+      Input bore: "12 mm"
+      Output bore: "16 mm"
+      Pulley face width: "22 mm"
+      Hub extension: "4 mm"
+  - id: d64-r1p5-w12-c165
+    options:
+      Input diameter: "64 mm"
+      Ratio: "1.5:1"
+      Center distance: "165 mm"
+      Belt width: "12 mm"
+    specs:
+      Belt thickness: "2.4 mm"
+      Output diameter: "96 mm"
+      Belt pitch length: "582.880 mm"
+      Input wrap: "168.87°"
+      Output rotation: "Same as input"
+      Material: "Steel and elastomer"
+    seat:
+      Input bore: "12 mm"
+      Output bore: "16 mm"
+      Pulley face width: "16 mm"
+      Hub extension: "4 mm"
+  - id: d64-r1p5-w18-c165
+    options:
+      Input diameter: "64 mm"
+      Ratio: "1.5:1"
+      Center distance: "165 mm"
+      Belt width: "18 mm"
+    specs:
+      Belt thickness: "2.4 mm"
+      Output diameter: "96 mm"
+      Belt pitch length: "582.880 mm"
+      Input wrap: "168.87°"
+      Output rotation: "Same as input"
+      Material: "Steel and elastomer"
+    seat:
+      Input bore: "12 mm"
+      Output bore: "16 mm"
+      Pulley face width: "22 mm"
+      Hub extension: "4 mm"
+  - id: d64-r2-w12-c125
+    options:
+      Input diameter: "64 mm"
+      Ratio: "2:1"
+      Center distance: "125 mm"
+      Belt width: "12 mm"
+    specs:
+      Belt thickness: "2.4 mm"
+      Output diameter: "128 mm"
+      Belt pitch length: "559.831 mm"
+      Input wrap: "150.33°"
+      Output rotation: "Same as input"
+      Material: "Steel and elastomer"
+    seat:
+      Input bore: "12 mm"
+      Output bore: "16 mm"
+      Pulley face width: "16 mm"
+      Hub extension: "4 mm"
+  - id: d64-r2-w18-c125
+    options:
+      Input diameter: "64 mm"
+      Ratio: "2:1"
+      Center distance: "125 mm"
+      Belt width: "18 mm"
+    specs:
+      Belt thickness: "2.4 mm"
+      Output diameter: "128 mm"
+      Belt pitch length: "559.831 mm"
+      Input wrap: "150.33°"
+      Output rotation: "Same as input"
+      Material: "Steel and elastomer"
+    seat:
+      Input bore: "12 mm"
+      Output bore: "16 mm"
+      Pulley face width: "22 mm"
+      Hub extension: "4 mm"
+  - id: d64-r2-w12-c165
+    options:
+      Input diameter: "64 mm"
+      Ratio: "2:1"
+      Center distance: "165 mm"
+      Belt width: "12 mm"
+    specs:
+      Belt thickness: "2.4 mm"
+      Output diameter: "128 mm"
+      Belt pitch length: "637.819 mm"
+      Input wrap: "157.63°"
+      Output rotation: "Same as input"
+      Material: "Steel and elastomer"
+    seat:
+      Input bore: "12 mm"
+      Output bore: "16 mm"
+      Pulley face width: "16 mm"
+      Hub extension: "4 mm"
+  - id: d64-r2-w18-c165
+    options:
+      Input diameter: "64 mm"
+      Ratio: "2:1"
+      Center distance: "165 mm"
+      Belt width: "18 mm"
+    specs:
+      Belt thickness: "2.4 mm"
+      Output diameter: "128 mm"
+      Belt pitch length: "637.819 mm"
+      Input wrap: "157.63°"
+      Output rotation: "Same as input"
+      Material: "Steel and elastomer"
+    seat:
+      Input bore: "12 mm"
+      Output bore: "16 mm"
+      Pulley face width: "22 mm"
+      Hub extension: "4 mm"

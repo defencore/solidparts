@@ -20,7 +20,7 @@ FLANK_POINTS = 10
 
 
 def mm(value):
-    return f'{value:g} mm'
+    return f'{value:.12g} mm'
 
 
 def spur_drive(module, output_teeth, compound):
@@ -74,7 +74,8 @@ def build(module, gears, params):
         part.add('sketch.edit', sketch=f'Sketch{bore}')
         part.add('sketch.constraint.fix', entity='c1.center', fixed=True)
         part.add('sketch.dimension', entities=['c1'], type='diameter', value=BORES[name])
-        if name in (WHEEL, OUTPUT):
+        # A wide bore may consume the annulus used for web openings.
+        if name in (WHEEL, OUTPUT) and params[BORES[name]] <= (.43 * teeth - 2) * module:
             # A six-hole web, with the window diameter controlled separately per wheel.
             pitch = module * teeth
             window = 'MiddleWindow' if name == WHEEL else 'OutputWindow'
@@ -91,7 +92,7 @@ def build(module, gears, params):
         part.add('component.activate', component='root')
 
     part.add('occurrence.ground', occurrence=INPUT + ':1', grounded=False)
-    # All gears have even tooth counts. A half-pitch turn puts a space on -X.
+    # Only even tooth counts need a half-pitch turn to put a space on -X.
     frame = dict(point=[0, 0, 0], z=[0, 0, 1], x=[1, 0, 0])
     positions = {INPUT: (0, 0), OUTPUT: ('CenterDistance', 0)}
     if WHEEL in gears:
@@ -101,7 +102,7 @@ def build(module, gears, params):
         distance, level = positions[name]
         part.add('joint.create', name=name, type='revolute', a=dict(occurrence=0, **frame),
                  b=dict(occurrence=name + ':1', **frame), flip=True, offset_x=distance, offset=level,
-                 angle=180/teeth if i % 2 else 0)
+                 angle=180/teeth if i % 2 and teeth % 2 == 0 else 0)
     for a, b in zip(gears, list(gears)[1:]):
         if a == WHEEL:
             part.add('joint.motion_link', a=a, b=b, ratio=1)

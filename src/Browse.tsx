@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { ArrowDownWideNarrow, ArrowRight, Bookmark, ChevronDown, ChevronLeft, ChevronRight, Clock3, LayoutGrid, List, SearchX, SlidersHorizontal, X } from 'lucide-react'
-import { byNumber, describe, filterNames, filterValue, getItem, href, inGroup, ref, route, sizes } from './model'
+import { byNumber, describe, driveGroups, filterNames, filterValue, getItem, href, inGroup, ref, route, sizes } from './model'
 import type { Catalog, Part, Result } from './model'
 import type { Shared } from './App'
 
@@ -106,7 +106,10 @@ export default function Browse({data, params, saved, toggleSave, change, results
       </div>
       <p>{group.description}</p>
       {group.id === 'motion/gears' && <a className="text-action" href={href({group:'motion/gear-drives'})}>Browse assembled gear drives <ArrowRight/></a>}
-      {group.id === 'motion/gear-drives' && <a className="text-action" href={href({group:'motion/gears'})}>Browse individual gears <ArrowRight/></a>}
+      {driveGroups.includes(group.id) && <div className="subgroups">
+        {data.groups.filter(g => g.id !== group.id && (driveGroups.includes(g.id) || g.id === 'motion/gears')).map(g =>
+          <a key={g.id} href={href({group:g.id})}><img src={data.items.find(p => p.group === g.id)?.image} alt=""/>{g.name}</a>)}
+      </div>}
       {children.length > 0 && <div className="subgroups">{children.map(g => <a key={g.id} href={href({group: g.id})}>
         <img src={data.items.find(p => inGroup(p, g.id))?.image} alt=""/>{g.name}</a>)}</div>}
     </div>}

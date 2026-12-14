@@ -1,0 +1,202 @@
+name: Roller chain drive
+standard: Single strand
+source: Assembly
+description: Two sprockets on parallel shafts carry a closed roller chain. Each inner link includes both rollers, and each outer link includes two pins.
+application: Select pitch and reduction ratio, then choose a link count to set the shaft spacing. Edit both bores independently in SolidCraft.
+principle: The driver advances the chain by one pitch per tooth. Both sprockets rotate in the same direction. The preview uses a constant average ratio and omits sag and speed fluctuations.
+keywords:
+  - chain and sprockets
+  - chain drive
+  - roller chain
+  - simplex
+  - roller sprocket
+  - ланцюгова передача
+  - ланцюговий привід
+  - роликовий ланцюг
+  - зірочка
+  - зірочки
+variants:
+  - id: p12-7-z12-z18-l36
+    options:
+      Pitch: 12.7 mm
+      Ratio: "1.5:1"
+      Links: "36"
+    specs:
+      Input teeth: 12
+      Output teeth: 18
+      Center distance: 132.8302 mm
+      Input pitch diameter: 49.069 mm
+      Output pitch diameter: 73.1364 mm
+      Chain length: 457.2 mm
+      Roller diameter: 7.62 mm
+      Inside width: 6.35 mm
+      Input wrap links: 6
+      Output wrap links: 10
+      Output rotation: Same as input
+      Material: Steel
+    seat:
+      Input bore: 12 mm
+      Output bore: 15 mm
+      Sprocket width: 5.334 mm
+      Hub width: 11.938 mm
+  - id: p12-7-z12-z18-l40
+    options:
+      Pitch: 12.7 mm
+      Ratio: "1.5:1"
+      Links: "40"
+    specs:
+      Input teeth: 12
+      Output teeth: 18
+      Center distance: 158.3171 mm
+      Input pitch diameter: 49.069 mm
+      Output pitch diameter: 73.1364 mm
+      Chain length: 508 mm
+      Roller diameter: 7.62 mm
+      Inside width: 6.35 mm
+      Input wrap links: 6
+      Output wrap links: 10
+      Output rotation: Same as input
+      Material: Steel
+    seat:
+      Input bore: 12 mm
+      Output bore: 15 mm
+      Sprocket width: 5.334 mm
+      Hub width: 11.938 mm
+  - id: p12-7-z12-z24-l36
+    options:
+      Pitch: 12.7 mm
+      Ratio: "2:1"
+      Links: "36"
+    specs:
+      Input teeth: 12
+      Output teeth: 24
+      Center distance: 111.6358 mm
+      Input pitch diameter: 49.069 mm
+      Output pitch diameter: 97.2985 mm
+      Chain length: 457.2 mm
+      Roller diameter: 7.62 mm
+      Inside width: 6.35 mm
+      Input wrap links: 5
+      Output wrap links: 13
+      Output rotation: Same as input
+      Material: Steel
+    seat:
+      Input bore: 12 mm
+      Output bore: 15 mm
+      Sprocket width: 5.334 mm
+      Hub width: 11.938 mm
+  - id: p12-7-z12-z24-l40
+    options:
+      Pitch: 12.7 mm
+      Ratio: "2:1"
+      Links: "40"
+    specs:
+      Input teeth: 12
+      Output teeth: 24
+      Center distance: 137.5287 mm
+      Input pitch diameter: 49.069 mm
+      Output pitch diameter: 97.2985 mm
+      Chain length: 508 mm
+      Roller diameter: 7.62 mm
+      Inside width: 6.35 mm
+      Input wrap links: 5
+      Output wrap links: 13
+      Output rotation: Same as input
+      Material: Steel
+    seat:
+      Input bore: 12 mm
+      Output bore: 15 mm
+      Sprocket width: 5.334 mm
+      Hub width: 11.938 mm
+  - id: p9-525-z12-z18-l36
+    options:
+      Pitch: 9.525 mm
+      Ratio: "1.5:1"
+      Links: "36"
+    specs:
+      Input teeth: 12
+      Output teeth: 18
+      Center distance: 99.6227 mm
+      Input pitch diameter: 36.8018 mm
+      Output pitch diameter: 54.8523 mm
+      Chain length: 342.9 mm
+      Roller diameter: 5.715 mm
+      Inside width: 4.7625 mm
+      Input wrap links: 6
+      Output wrap links: 10
+      Output rotation: Same as input
+      Material: Steel
+    seat:
+      Input bore: 10 mm
+      Output bore: 12 mm
+      Sprocket width: 4.0005 mm
+      Hub width: 8.9535 mm
+  - id: p9-525-z12-z18-l40
+    options:
+      Pitch: 9.525 mm
+      Ratio: "1.5:1"
+      Links: "40"
+    specs:
+      Input teeth: 12
+      Output teeth: 18
+      Center distance: 118.7379 mm
+      Input pitch diameter: 36.8018 mm
+      Output pitch diameter: 54.8523 mm
+      Chain length: 381 mm
+      Roller diameter: 5.715 mm
+      Inside width: 4.7625 mm
+      Input wrap links: 6
+      Output wrap links: 10
+      Output rotation: Same as input
+      Material: Steel
+    seat:
+      Input bore: 10 mm
+      Output bore: 12 mm
+      Sprocket width: 4.0005 mm
+      Hub width: 8.9535 mm
+  - id: p9-525-z12-z24-l36
+    options:
+      Pitch: 9.525 mm
+      Ratio: "2:1"
+      Links: "36"
+    specs:
+      Input teeth: 12
+      Output teeth: 24
+      Center distance: 83.7268 mm
+      Input pitch diameter: 36.8018 mm
+      Output pitch diameter: 72.9739 mm
+      Chain length: 342.9 mm
+      Roller diameter: 5.715 mm
+      Inside width: 4.7625 mm
+      Input wrap links: 5
+      Output wrap links: 13
+      Output rotation: Same as input
+      Material: Steel
+    seat:
+      Input bore: 10 mm
+      Output bore: 12 mm
+      Sprocket width: 4.0005 mm
+      Hub width: 8.9535 mm
+  - id: p9-525-z12-z24-l40
+    options:
+      Pitch: 9.525 mm
+      Ratio: "2:1"
+      Links: "40"
+    specs:
+      Input teeth: 12
+      Output teeth: 24
+      Center distance: 103.1465 mm
+      Input pitch diameter: 36.8018 mm
+      Output pitch diameter: 72.9739 mm
+      Chain length: 381 mm
+      Roller diameter: 5.715 mm
+      Inside width: 4.7625 mm
+      Input wrap links: 5
+      Output wrap links: 13
+      Output rotation: Same as input
+      Material: Steel
+    seat:
+      Input bore: 10 mm
+      Output bore: 12 mm
+      Sprocket width: 4.0005 mm
+      Hub width: 8.9535 mm

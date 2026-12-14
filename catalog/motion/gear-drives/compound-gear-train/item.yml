@@ -21,6 +21,7 @@ variants:
     options:
       Module: "1.5 mm"
       Ratio: "4:1"
+      Face width: "8 mm"
     specs:
       Input teeth: "20"
       Output teeth: "40"
@@ -28,7 +29,28 @@ variants:
       Intermediate pinion teeth: "20"
       First stage: "2:1"
       Second stage: "2:1"
-      Face width: "8 mm"
+      Pressure angle: "20°"
+      Output rotation: "Same as input"
+      Material: "Steel"
+    seat:
+      Input bore: "8 mm"
+      Output bore: "12 mm"
+      Intermediate bore: "10 mm"
+      First center distance: "45 mm"
+      Second center distance: "45 mm"
+      Axial gap: "2 mm"
+  - id: m1-5-z20-z40-z20-z40-wide
+    options:
+      Module: "1.5 mm"
+      Ratio: "4:1"
+      Face width: "10 mm"
+    specs:
+      Input teeth: "20"
+      Output teeth: "40"
+      Intermediate wheel teeth: "40"
+      Intermediate pinion teeth: "20"
+      First stage: "2:1"
+      Second stage: "2:1"
       Pressure angle: "20°"
       Output rotation: "Same as input"
       Material: "Steel"
@@ -43,6 +65,7 @@ variants:
     options:
       Module: "1.5 mm"
       Ratio: "3:1"
+      Face width: "8 mm"
     specs:
       Input teeth: "20"
       Output teeth: "30"
@@ -50,7 +73,28 @@ variants:
       Intermediate pinion teeth: "20"
       First stage: "2:1"
       Second stage: "1.5:1"
-      Face width: "8 mm"
+      Pressure angle: "20°"
+      Output rotation: "Same as input"
+      Material: "Steel"
+    seat:
+      Input bore: "8 mm"
+      Output bore: "12 mm"
+      Intermediate bore: "10 mm"
+      First center distance: "45 mm"
+      Second center distance: "37.5 mm"
+      Axial gap: "2 mm"
+  - id: m1-5-z20-z40-z20-z30-wide
+    options:
+      Module: "1.5 mm"
+      Ratio: "3:1"
+      Face width: "10 mm"
+    specs:
+      Input teeth: "20"
+      Output teeth: "30"
+      Intermediate wheel teeth: "40"
+      Intermediate pinion teeth: "20"
+      First stage: "2:1"
+      Second stage: "1.5:1"
       Pressure angle: "20°"
       Output rotation: "Same as input"
       Material: "Steel"
@@ -65,6 +109,7 @@ variants:
     options:
       Module: "1.5 mm"
       Ratio: "5:1"
+      Face width: "8 mm"
     specs:
       Input teeth: "20"
       Output teeth: "50"
@@ -72,7 +117,28 @@ variants:
       Intermediate pinion teeth: "20"
       First stage: "2:1"
       Second stage: "2.5:1"
-      Face width: "8 mm"
+      Pressure angle: "20°"
+      Output rotation: "Same as input"
+      Material: "Steel"
+    seat:
+      Input bore: "8 mm"
+      Output bore: "12 mm"
+      Intermediate bore: "10 mm"
+      First center distance: "45 mm"
+      Second center distance: "52.5 mm"
+      Axial gap: "2 mm"
+  - id: m1-5-z20-z40-z20-z50-wide
+    options:
+      Module: "1.5 mm"
+      Ratio: "5:1"
+      Face width: "10 mm"
+    specs:
+      Input teeth: "20"
+      Output teeth: "50"
+      Intermediate wheel teeth: "40"
+      Intermediate pinion teeth: "20"
+      First stage: "2:1"
+      Second stage: "2.5:1"
       Pressure angle: "20°"
       Output rotation: "Same as input"
       Material: "Steel"
@@ -87,6 +153,7 @@ variants:
     options:
       Module: "2 mm"
       Ratio: "4:1"
+      Face width: "10 mm"
     specs:
       Input teeth: "20"
       Output teeth: "40"
@@ -94,7 +161,28 @@ variants:
       Intermediate pinion teeth: "20"
       First stage: "2:1"
       Second stage: "2:1"
-      Face width: "10 mm"
+      Pressure angle: "20°"
+      Output rotation: "Same as input"
+      Material: "Steel"
+    seat:
+      Input bore: "10 mm"
+      Output bore: "15 mm"
+      Intermediate bore: "12 mm"
+      First center distance: "60 mm"
+      Second center distance: "60 mm"
+      Axial gap: "2 mm"
+  - id: m2-z20-z40-z20-z40-wide
+    options:
+      Module: "2 mm"
+      Ratio: "4:1"
+      Face width: "12 mm"
+    specs:
+      Input teeth: "20"
+      Output teeth: "40"
+      Intermediate wheel teeth: "40"
+      Intermediate pinion teeth: "20"
+      First stage: "2:1"
+      Second stage: "2:1"
       Pressure angle: "20°"
       Output rotation: "Same as input"
       Material: "Steel"
@@ -109,6 +197,7 @@ variants:
     options:
       Module: "2 mm"
       Ratio: "3:1"
+      Face width: "10 mm"
     specs:
       Input teeth: "20"
       Output teeth: "30"
@@ -116,7 +205,28 @@ variants:
       Intermediate pinion teeth: "20"
       First stage: "2:1"
       Second stage: "1.5:1"
-      Face width: "10 mm"
+      Pressure angle: "20°"
+      Output rotation: "Same as input"
+      Material: "Steel"
+    seat:
+      Input bore: "10 mm"
+      Output bore: "15 mm"
+      Intermediate bore: "12 mm"
+      First center distance: "60 mm"
+      Second center distance: "50 mm"
+      Axial gap: "2 mm"
+  - id: m2-z20-z40-z20-z30-wide
+    options:
+      Module: "2 mm"
+      Ratio: "3:1"
+      Face width: "12 mm"
+    specs:
+      Input teeth: "20"
+      Output teeth: "30"
+      Intermediate wheel teeth: "40"
+      Intermediate pinion teeth: "20"
+      First stage: "2:1"
+      Second stage: "1.5:1"
       Pressure angle: "20°"
       Output rotation: "Same as input"
       Material: "Steel"
@@ -131,6 +241,7 @@ variants:
     options:
       Module: "2 mm"
       Ratio: "5:1"
+      Face width: "10 mm"
     specs:
       Input teeth: "20"
       Output teeth: "50"
@@ -138,7 +249,28 @@ variants:
       Intermediate pinion teeth: "20"
       First stage: "2:1"
       Second stage: "2.5:1"
-      Face width: "10 mm"
+      Pressure angle: "20°"
+      Output rotation: "Same as input"
+      Material: "Steel"
+    seat:
+      Input bore: "10 mm"
+      Output bore: "15 mm"
+      Intermediate bore: "12 mm"
+      First center distance: "60 mm"
+      Second center distance: "70 mm"
+      Axial gap: "2 mm"
+  - id: m2-z20-z40-z20-z50-wide
+    options:
+      Module: "2 mm"
+      Ratio: "5:1"
+      Face width: "12 mm"
+    specs:
+      Input teeth: "20"
+      Output teeth: "50"
+      Intermediate wheel teeth: "40"
+      Intermediate pinion teeth: "20"
+      First stage: "2:1"
+      Second stage: "2.5:1"
       Pressure angle: "20°"
       Output rotation: "Same as input"
       Material: "Steel"

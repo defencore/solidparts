@@ -4,7 +4,10 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 import { OBJLoader } from 'three/addons/loaders/OBJLoader.js'
 import { gunzipSync, strFromU8 } from 'fflate'
 import { driveMotion } from './drive'
-import type { Result } from './model'
+import { chainMotion, restoreChainLinks } from './chain'
+import { beltPath, timingMotion } from './beltPath'
+import { isDrive } from './model'
+import type { Result, Variant } from './model'
 
 function readModel(bytes: ArrayBuffer, circular: boolean) {
   const text = strFromU8(gunzipSync(new Uint8Array(bytes)))
@@ -15,7 +18,7 @@ function readModel(bytes: ArrayBuffer, circular: boolean) {
     if (!(node instanceof THREE.Mesh)) return
     const name = node.material.name
     const [r,g,b] = colors[name] || [.68,.72,.78]
-    const matte = ['O_ring','Sealing_lip','Shoulder_washer','Steel_case'].includes(name)
+    const matte = ['O_ring','Sealing_lip','Shoulder_washer','Steel_case','Belt'].includes(name) || node.name.startsWith('Tooth ')
     node.material.dispose()
     node.material = new THREE.MeshStandardMaterial({
       color:new THREE.Color().setRGB(r,g,b,THREE.SRGBColorSpace),
@@ -23,6 +26,7 @@ function readModel(bytes: ArrayBuffer, circular: boolean) {
       side: THREE.DoubleSide,
     })
   })
+  if (colors.chainLinks) restoreChainLinks(group, colors.chainLinks)
   const bounds = new THREE.Box3().setFromObject(group, true)
   const center = bounds.getCenter(new THREE.Vector3())
   // A circular wheel only reaches the sides of its box. Fit its actual vertices
@@ -35,7 +39,9 @@ function readModel(bytes: ArrayBuffer, circular: boolean) {
       if (!(child instanceof THREE.Mesh)) continue
       const vertices = child.geometry.getAttribute('position')
       for (let i = 0; i < vertices.count; i++) {
-        maxSq = Math.max(maxSq, point.fromBufferAttribute(vertices, i).distanceToSquared(center))
+        point.fromBufferAttribute(vertices, i)
+        if (colors.chainLinks) point.applyMatrix4(child.matrixWorld)
+        maxSq = Math.max(maxSq, point.distanceToSquared(center))
       }
     }
     if (maxSq > 0) radius = Math.sqrt(maxSq)
@@ -55,17 +61,63 @@ function dispose(model: THREE.Group) {
   })
 }
 
+// A pair of printed registration marks makes travel visible on the smooth
+// continuous belt without adding any solid geometry to the model.
+function movingBelt(mesh: THREE.Mesh, {options, specs}: Variant) {
+  if (!(mesh.material instanceof THREE.MeshStandardMaterial)) return
+  const r = parseFloat(options['Input diameter'] || specs['Input diameter']) / 2
+  const R = parseFloat(specs['Output diameter']) / 2
+  const c = parseFloat(options['Center distance'] || specs['Center distance'])
+  const {length, point} = beltPath(r,R,c)
+  const mark = new THREE.Vector3()
+  mesh.material.onBeforeCompile = (shader: THREE.WebGLProgramParametersWithUniforms) => {
+    shader.uniforms.beltMark = {value:mark}
+    shader.vertexShader = 'varying vec2 beltPoint;\n' + shader.vertexShader.replace(
+      '#include <begin_vertex>', '#include <begin_vertex>\nbeltPoint = position.xy;')
+    shader.fragmentShader = 'uniform vec3 beltMark; varying vec2 beltPoint;\n' + shader.fragmentShader.replace(
+      '#include <color_fragment>', `#include <color_fragment>
+      vec2 delta = beltPoint - beltMark.xy;
+      float u = dot(delta, vec2(-sin(beltMark.z),cos(beltMark.z)));
+      float stripe = abs(abs(u)-1.6);
+      float ink = (1.0 - smoothstep(0.35, 0.8 + fwidth(u), stripe)) * (1.0 - smoothstep(6.0,7.0,length(delta)));
+      diffuseColor.rgb = mix(diffuseColor.rgb,vec3(0.68,0.79,0.94),ink);`)
+  }
+  const update = (angle: number) => {
+    const {x,y,a} = point(length/4 + r*angle)
+    mark.set(x,y,a)
+  }
+  update(0)
+  return update
+}
+
 function motionFor(model: THREE.Group, {item, variant}: Result) {
-  if (item.group !== 'motion/gear-drives') return
+  if (!isDrive(item)) return
   const motions = driveMotion(item.id, variant)
   const axes = model.children.map(mesh => {
     // Repeated planets carry their occurrence number in parentheses.
     const motion = motions[mesh.name.split(' (')[0]]
-    if (!(mesh instanceof THREE.Mesh) || !motion || !Number.isFinite(motion.spin)) return
-    // The OBJ stores vertices in assembly space. Each gear rotates about its own
-    // shaft, except the bevel wheels whose two axes intersect at the origin.
+    if (!(mesh instanceof THREE.Mesh)) return
+    if (!motion && item.group === 'motion/chain-drives') return chainMotion(mesh, variant)
+    if (mesh.name === 'Belt') return movingBelt(mesh, variant)
+    if (item.id === 'timing-belt-drive' && /^Tooth \d+$/.test(mesh.name)) {
+      const pose = timingMotion(variant, Number(mesh.name.slice(6)))
+      return (angle: number) => {
+        const {x,y,a} = pose(angle)
+        mesh.rotation.z = a
+        mesh.position.set(x,y,0)
+      }
+    }
+    if (!motion || !Number.isFinite(motion.spin) || motion.origin?.some(x => !Number.isFinite(x))) return
+    // Explicit shaft origins account for offset and intersecting axes.
     const center = new THREE.Vector3()
-    if (item.id !== 'miter-gear-pair') {
+    if (motion.origin) center.fromArray(motion.origin)
+    else if (motion.orbit) {
+      // An odd tooth count shifts a mesh's bounding-box center off its shaft.
+      const index = Number(mesh.name.match(/:(\d+)\)$/)?.[1] || 1)
+      const theta = (index-1) * 2*Math.PI / Number(variant.specs.Planets)
+      const radius = parseFloat(variant.seat['Planet pin circle'])/2
+      center.set(radius*Math.cos(theta),radius*Math.sin(theta),0)
+    } else {
       mesh.geometry.computeBoundingBox()
       mesh.geometry.boundingBox!.getCenter(center)
       center.z = 0
@@ -130,13 +182,23 @@ export function createScene(canvas: HTMLCanvasElement) {
       if (!response.ok) throw new Error('Mesh unavailable')
       const bytes = await response.arrayBuffer()
       if (signal.aborted) return
-      const next = readModel(bytes, result.item.group === 'motion/gears' || result.item.group === 'motion/gear-drives')
+      const next = readModel(bytes, result.item.group === 'motion/gears' || isDrive(result.item))
       if (model) { pivot.remove(model); dispose(model) }
       model = next
       move = motionFor(model, result)
       pivot.rotation.y = angled ? Math.PI / 3.6 : 0
       pivot.add(model)
-      if (reset) controls.reset()
+      if (reset) {
+        // Look into the toothed faces of right-angle pairs, away from the hubs.
+        const {id, group} = result.item
+        if (id === 'hypoid-gear-pair') controls.position0.set(-4,5,-1.5)
+        else if (['miter-gear-pair','bevel-gear-pair','spiral-bevel-gear-pair'].includes(id)) {
+          controls.position0.set(-4,5,-4)
+        } else if (group === 'motion/belt-drives' || group === 'motion/chain-drives') {
+          controls.position0.set(2,-5,5.4)
+        } else controls.position0.set(2,-5,3.8)
+        controls.reset()
+      }
       render()
       return !!move
     },

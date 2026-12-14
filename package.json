@@ -9,7 +9,11 @@
     "preview": "vite preview",
     "test": "node --test tests/*.test.mjs",
     "test:ui": "playwright test",
-    "meshes": "node tools/meshes.mjs"
+    "meshes": "node tools/meshes.mjs",
+    "generator": "node tools/design-server.mjs",
+    "editor": "node tools/install-editor.mjs",
+    "published": "node tools/published.mjs",
+    "test:generator": "node tools/check-generator.mjs"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "5.3.0",

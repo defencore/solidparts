@@ -19,121 +19,241 @@ keywords:
 variants:
   - id: m2-z20
     options:
-      Module: 2 mm
-      Pinion teeth: 20
+      Module: "2 mm"
+      Pinion teeth: "20"
+      Face width: "10 mm"
     specs:
-      Rack teeth: 28
-      Pitch diameter: 40 mm
-      Travel per turn: 125.664 mm
-      Rack length: 175.929 mm
-      Tooth pitch: 6.283 mm
-      Pressure angle: 20°
-      Face width: 10 mm
-      Rack height: 14.5 mm
-      Material: Steel and bronze
+      Rack teeth: "28"
+      Pitch diameter: "40 mm"
+      Travel per turn: "125.664 mm"
+      Rack length: "175.929 mm"
+      Tooth pitch: "6.283 mm"
+      Pressure angle: "20°"
+      Rack height: "14.5 mm"
+      Material: "Steel and bronze"
     seat:
-      Shaft diameter: 10 mm
-      Axis to pitch line: 20 mm
-      Mounting holes: 4 × Ø4.4 mm
-      Hole spacing: 50.265 mm
-      End offset: 12.566 mm
+      Shaft diameter: "10 mm"
+      Axis to pitch line: "20 mm"
+      Mounting holes: "4 × Ø4.4 mm"
+      Hole spacing: "50.265 mm"
+      End offset: "12.566 mm"
+  - id: m2-z20-wide
+    options:
+      Module: "2 mm"
+      Pinion teeth: "20"
+      Face width: "12 mm"
+    specs:
+      Rack teeth: "28"
+      Pitch diameter: "40 mm"
+      Travel per turn: "125.664 mm"
+      Rack length: "175.929 mm"
+      Tooth pitch: "6.283 mm"
+      Pressure angle: "20°"
+      Rack height: "14.5 mm"
+      Material: "Steel and bronze"
+    seat:
+      Shaft diameter: "10 mm"
+      Axis to pitch line: "20 mm"
+      Mounting holes: "4 × Ø4.4 mm"
+      Hole spacing: "50.265 mm"
+      End offset: "12.566 mm"
   - id: m2-z24
     options:
-      Module: 2 mm
-      Pinion teeth: 24
+      Module: "2 mm"
+      Pinion teeth: "24"
+      Face width: "10 mm"
     specs:
-      Rack teeth: 28
-      Pitch diameter: 48 mm
-      Travel per turn: 150.796 mm
-      Rack length: 175.929 mm
-      Tooth pitch: 6.283 mm
-      Pressure angle: 20°
-      Face width: 10 mm
-      Rack height: 14.5 mm
-      Material: Steel and bronze
+      Rack teeth: "28"
+      Pitch diameter: "48 mm"
+      Travel per turn: "150.796 mm"
+      Rack length: "175.929 mm"
+      Tooth pitch: "6.283 mm"
+      Pressure angle: "20°"
+      Rack height: "14.5 mm"
+      Material: "Steel and bronze"
     seat:
-      Shaft diameter: 10 mm
-      Axis to pitch line: 24 mm
-      Mounting holes: 4 × Ø4.4 mm
-      Hole spacing: 50.265 mm
-      End offset: 12.566 mm
+      Shaft diameter: "10 mm"
+      Axis to pitch line: "24 mm"
+      Mounting holes: "4 × Ø4.4 mm"
+      Hole spacing: "50.265 mm"
+      End offset: "12.566 mm"
+  - id: m2-z24-wide
+    options:
+      Module: "2 mm"
+      Pinion teeth: "24"
+      Face width: "12 mm"
+    specs:
+      Rack teeth: "28"
+      Pitch diameter: "48 mm"
+      Travel per turn: "150.796 mm"
+      Rack length: "175.929 mm"
+      Tooth pitch: "6.283 mm"
+      Pressure angle: "20°"
+      Rack height: "14.5 mm"
+      Material: "Steel and bronze"
+    seat:
+      Shaft diameter: "10 mm"
+      Axis to pitch line: "24 mm"
+      Mounting holes: "4 × Ø4.4 mm"
+      Hole spacing: "50.265 mm"
+      End offset: "12.566 mm"
   - id: m1-z20
     options:
-      Module: 1 mm
-      Pinion teeth: 20
+      Module: "1 mm"
+      Pinion teeth: "20"
+      Face width: "5 mm"
     specs:
-      Rack teeth: 28
-      Pitch diameter: 20 mm
-      Travel per turn: 62.832 mm
-      Rack length: 87.965 mm
-      Tooth pitch: 3.142 mm
-      Pressure angle: 20°
-      Face width: 5 mm
-      Rack height: 7.25 mm
-      Material: Steel and bronze
+      Rack teeth: "28"
+      Pitch diameter: "20 mm"
+      Travel per turn: "62.832 mm"
+      Rack length: "87.965 mm"
+      Tooth pitch: "3.142 mm"
+      Pressure angle: "20°"
+      Rack height: "7.25 mm"
+      Material: "Steel and bronze"
     seat:
-      Shaft diameter: 5 mm
-      Axis to pitch line: 10 mm
-      Mounting holes: 4 × Ø2.2 mm
-      Hole spacing: 25.133 mm
-      End offset: 6.283 mm
+      Shaft diameter: "5 mm"
+      Axis to pitch line: "10 mm"
+      Mounting holes: "4 × Ø2.2 mm"
+      Hole spacing: "25.133 mm"
+      End offset: "6.283 mm"
+  - id: m1-z20-wide
+    options:
+      Module: "1 mm"
+      Pinion teeth: "20"
+      Face width: "7 mm"
+    specs:
+      Rack teeth: "28"
+      Pitch diameter: "20 mm"
+      Travel per turn: "62.832 mm"
+      Rack length: "87.965 mm"
+      Tooth pitch: "3.142 mm"
+      Pressure angle: "20°"
+      Rack height: "7.25 mm"
+      Material: "Steel and bronze"
+    seat:
+      Shaft diameter: "5 mm"
+      Axis to pitch line: "10 mm"
+      Mounting holes: "4 × Ø2.2 mm"
+      Hole spacing: "25.133 mm"
+      End offset: "6.283 mm"
   - id: m1-z24
     options:
-      Module: 1 mm
-      Pinion teeth: 24
+      Module: "1 mm"
+      Pinion teeth: "24"
+      Face width: "5 mm"
     specs:
-      Rack teeth: 28
-      Pitch diameter: 24 mm
-      Travel per turn: 75.398 mm
-      Rack length: 87.965 mm
-      Tooth pitch: 3.142 mm
-      Pressure angle: 20°
-      Face width: 5 mm
-      Rack height: 7.25 mm
-      Material: Steel and bronze
+      Rack teeth: "28"
+      Pitch diameter: "24 mm"
+      Travel per turn: "75.398 mm"
+      Rack length: "87.965 mm"
+      Tooth pitch: "3.142 mm"
+      Pressure angle: "20°"
+      Rack height: "7.25 mm"
+      Material: "Steel and bronze"
     seat:
-      Shaft diameter: 5 mm
-      Axis to pitch line: 12 mm
-      Mounting holes: 4 × Ø2.2 mm
-      Hole spacing: 25.133 mm
-      End offset: 6.283 mm
+      Shaft diameter: "5 mm"
+      Axis to pitch line: "12 mm"
+      Mounting holes: "4 × Ø2.2 mm"
+      Hole spacing: "25.133 mm"
+      End offset: "6.283 mm"
+  - id: m1-z24-wide
+    options:
+      Module: "1 mm"
+      Pinion teeth: "24"
+      Face width: "7 mm"
+    specs:
+      Rack teeth: "28"
+      Pitch diameter: "24 mm"
+      Travel per turn: "75.398 mm"
+      Rack length: "87.965 mm"
+      Tooth pitch: "3.142 mm"
+      Pressure angle: "20°"
+      Rack height: "7.25 mm"
+      Material: "Steel and bronze"
+    seat:
+      Shaft diameter: "5 mm"
+      Axis to pitch line: "12 mm"
+      Mounting holes: "4 × Ø2.2 mm"
+      Hole spacing: "25.133 mm"
+      End offset: "6.283 mm"
   - id: m1p5-z20
     options:
-      Module: 1.5 mm
-      Pinion teeth: 20
+      Module: "1.5 mm"
+      Pinion teeth: "20"
+      Face width: "7.5 mm"
     specs:
-      Rack teeth: 28
-      Pitch diameter: 30 mm
-      Travel per turn: 94.248 mm
-      Rack length: 131.947 mm
-      Tooth pitch: 4.712 mm
-      Pressure angle: 20°
-      Face width: 7.5 mm
-      Rack height: 10.875 mm
-      Material: Steel and bronze
+      Rack teeth: "28"
+      Pitch diameter: "30 mm"
+      Travel per turn: "94.248 mm"
+      Rack length: "131.947 mm"
+      Tooth pitch: "4.712 mm"
+      Pressure angle: "20°"
+      Rack height: "10.875 mm"
+      Material: "Steel and bronze"
     seat:
-      Shaft diameter: 7.5 mm
-      Axis to pitch line: 15 mm
-      Mounting holes: 4 × Ø3.3 mm
-      Hole spacing: 37.699 mm
-      End offset: 9.425 mm
+      Shaft diameter: "7.5 mm"
+      Axis to pitch line: "15 mm"
+      Mounting holes: "4 × Ø3.3 mm"
+      Hole spacing: "37.699 mm"
+      End offset: "9.425 mm"
+  - id: m1p5-z20-wide
+    options:
+      Module: "1.5 mm"
+      Pinion teeth: "20"
+      Face width: "9.5 mm"
+    specs:
+      Rack teeth: "28"
+      Pitch diameter: "30 mm"
+      Travel per turn: "94.248 mm"
+      Rack length: "131.947 mm"
+      Tooth pitch: "4.712 mm"
+      Pressure angle: "20°"
+      Rack height: "10.875 mm"
+      Material: "Steel and bronze"
+    seat:
+      Shaft diameter: "7.5 mm"
+      Axis to pitch line: "15 mm"
+      Mounting holes: "4 × Ø3.3 mm"
+      Hole spacing: "37.699 mm"
+      End offset: "9.425 mm"
   - id: m1p5-z24
     options:
-      Module: 1.5 mm
-      Pinion teeth: 24
+      Module: "1.5 mm"
+      Pinion teeth: "24"
+      Face width: "7.5 mm"
     specs:
-      Rack teeth: 28
-      Pitch diameter: 36 mm
-      Travel per turn: 113.097 mm
-      Rack length: 131.947 mm
-      Tooth pitch: 4.712 mm
-      Pressure angle: 20°
-      Face width: 7.5 mm
-      Rack height: 10.875 mm
-      Material: Steel and bronze
+      Rack teeth: "28"
+      Pitch diameter: "36 mm"
+      Travel per turn: "113.097 mm"
+      Rack length: "131.947 mm"
+      Tooth pitch: "4.712 mm"
+      Pressure angle: "20°"
+      Rack height: "10.875 mm"
+      Material: "Steel and bronze"
     seat:
-      Shaft diameter: 7.5 mm
-      Axis to pitch line: 18 mm
-      Mounting holes: 4 × Ø3.3 mm
-      Hole spacing: 37.699 mm
-      End offset: 9.425 mm
+      Shaft diameter: "7.5 mm"
+      Axis to pitch line: "18 mm"
+      Mounting holes: "4 × Ø3.3 mm"
+      Hole spacing: "37.699 mm"
+      End offset: "9.425 mm"
+  - id: m1p5-z24-wide
+    options:
+      Module: "1.5 mm"
+      Pinion teeth: "24"
+      Face width: "9.5 mm"
+    specs:
+      Rack teeth: "28"
+      Pitch diameter: "36 mm"
+      Travel per turn: "113.097 mm"
+      Rack length: "131.947 mm"
+      Tooth pitch: "4.712 mm"
+      Pressure angle: "20°"
+      Rack height: "10.875 mm"
+      Material: "Steel and bronze"
+    seat:
+      Shaft diameter: "7.5 mm"
+      Axis to pitch line: "18 mm"
+      Mounting holes: "4 × Ø3.3 mm"
+      Hole spacing: "37.699 mm"
+      End offset: "9.425 mm"

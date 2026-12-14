@@ -1,0 +1,184 @@
+name: Spiral bevel gear pair
+standard: 25° spiral
+source: Assembly
+description: A matched right-angle reduction with opposite spiral hands and tapered teeth that curve from heel to toe.
+application: Choose the outer module, ratio and face width to check shaft positions and housing clearance. The pitch cones share an apex.
+principle: The spiral changes the tooth phase progressively along the face. Edit DriveAngle in SolidCraft to position the pair. The lofted flanks approximate back-cone involutes for layout studies.
+keywords:
+  - curved bevel
+  - spiral tooth
+  - spiral bevel reducer
+  - конічна передача
+  - спіральна конічна передача
+  - конічні шестерні з криволінійними зубцями
+  - спіральна конічна пара
+  - кутовий редуктор
+variants:
+  - id: m2-z16-z24-w8
+    options:
+      Module: 2 mm
+      Ratio: "1.5:1"
+      Face width: 8 mm
+    specs:
+      Input teeth: "16"
+      Output teeth: "24"
+      Input pitch diameter: 32 mm
+      Output pitch diameter: 48 mm
+      Input pitch angle: 33.69°
+      Output pitch angle: 56.31°
+      Shaft angle: 90°
+      Pressure angle: 20°
+      Spiral angle: 25°
+      Material: Steel
+    seat:
+      Input bore: 8 mm
+      Output bore: 12 mm
+      Hub extension: 4 mm
+      Outer cone distance: 28.84 mm
+  - id: m2-z16-z32-w8
+    options:
+      Module: 2 mm
+      Ratio: "2:1"
+      Face width: 8 mm
+    specs:
+      Input teeth: "16"
+      Output teeth: "32"
+      Input pitch diameter: 32 mm
+      Output pitch diameter: 64 mm
+      Input pitch angle: 26.57°
+      Output pitch angle: 63.43°
+      Shaft angle: 90°
+      Pressure angle: 20°
+      Spiral angle: 25°
+      Material: Steel
+    seat:
+      Input bore: 8 mm
+      Output bore: 12 mm
+      Hub extension: 4 mm
+      Outer cone distance: 35.78 mm
+  - id: m1-5-z16-z24-w6
+    options:
+      Module: 1.5 mm
+      Ratio: "1.5:1"
+      Face width: 6 mm
+    specs:
+      Input teeth: "16"
+      Output teeth: "24"
+      Input pitch diameter: 24 mm
+      Output pitch diameter: 36 mm
+      Input pitch angle: 33.69°
+      Output pitch angle: 56.31°
+      Shaft angle: 90°
+      Pressure angle: 20°
+      Spiral angle: 25°
+      Material: Steel
+    seat:
+      Input bore: 6 mm
+      Output bore: 9 mm
+      Hub extension: 3 mm
+      Outer cone distance: 21.63 mm
+  - id: m1-5-z16-z32-w6
+    options:
+      Module: 1.5 mm
+      Ratio: "2:1"
+      Face width: 6 mm
+    specs:
+      Input teeth: "16"
+      Output teeth: "32"
+      Input pitch diameter: 24 mm
+      Output pitch diameter: 48 mm
+      Input pitch angle: 26.57°
+      Output pitch angle: 63.43°
+      Shaft angle: 90°
+      Pressure angle: 20°
+      Spiral angle: 25°
+      Material: Steel
+    seat:
+      Input bore: 6 mm
+      Output bore: 9 mm
+      Hub extension: 3 mm
+      Outer cone distance: 26.83 mm
+  - id: m2-z16-z24-w7
+    options:
+      Module: 2 mm
+      Ratio: "1.5:1"
+      Face width: 7 mm
+    specs:
+      Input teeth: "16"
+      Output teeth: "24"
+      Input pitch diameter: 32 mm
+      Output pitch diameter: 48 mm
+      Input pitch angle: 33.69°
+      Output pitch angle: 56.31°
+      Shaft angle: 90°
+      Pressure angle: 20°
+      Spiral angle: 25°
+      Material: Steel
+    seat:
+      Input bore: 8 mm
+      Output bore: 12 mm
+      Hub extension: 4 mm
+      Outer cone distance: 28.84 mm
+  - id: m2-z16-z32-w7
+    options:
+      Module: 2 mm
+      Ratio: "2:1"
+      Face width: 7 mm
+    specs:
+      Input teeth: "16"
+      Output teeth: "32"
+      Input pitch diameter: 32 mm
+      Output pitch diameter: 64 mm
+      Input pitch angle: 26.57°
+      Output pitch angle: 63.43°
+      Shaft angle: 90°
+      Pressure angle: 20°
+      Spiral angle: 25°
+      Material: Steel
+    seat:
+      Input bore: 8 mm
+      Output bore: 12 mm
+      Hub extension: 4 mm
+      Outer cone distance: 35.78 mm
+  - id: m1-5-z16-z24-w5-25
+    options:
+      Module: 1.5 mm
+      Ratio: "1.5:1"
+      Face width: 5.25 mm
+    specs:
+      Input teeth: "16"
+      Output teeth: "24"
+      Input pitch diameter: 24 mm
+      Output pitch diameter: 36 mm
+      Input pitch angle: 33.69°
+      Output pitch angle: 56.31°
+      Shaft angle: 90°
+      Pressure angle: 20°
+      Spiral angle: 25°
+      Material: Steel
+    seat:
+      Input bore: 6 mm
+      Output bore: 9 mm
+      Hub extension: 3 mm
+      Outer cone distance: 21.63 mm
+  - id: m1-5-z16-z32-w5-25
+    options:
+      Module: 1.5 mm
+      Ratio: "2:1"
+      Face width: 5.25 mm
+    specs:
+      Input teeth: "16"
+      Output teeth: "32"
+      Input pitch diameter: 24 mm
+      Output pitch diameter: 48 mm
+      Input pitch angle: 26.57°
+      Output pitch angle: 63.43°
+      Shaft angle: 90°
+      Pressure angle: 20°
+      Spiral angle: 25°
+      Material: Steel
+    seat:
+      Input bore: 6 mm
+      Output bore: 9 mm
+      Hub extension: 3 mm
+      Outer cone distance: 26.83 mm

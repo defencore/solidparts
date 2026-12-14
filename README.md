@@ -13,6 +13,35 @@ npm run dev
 
 Both `npm run dev` and `npm run build` rebuild `public/data/` from [catalog/index.yml](catalog/index.yml). The first run exports meshes with SolidCraft. Later runs reuse matching files in `.cache/geometry/`. After editing catalog files, run `npm run catalog` and reload the page.
 
+### Local model generation
+
+Run the site with Python 3.12 or later and the SolidCraft CLI available to Vite. Both the development server and the local preview handle model generation. The static catalog works independently.
+
+1. Open a screw, a gear or a drive. Select **Custom**, change the dimensions and press **Generate model**.
+2. Check the preview, actual speed ratio and specifications. A planetary stage can choose its sun and planet tooth counts automatically. The target can differ from the achievable ratio. Fractional ratios such as `15:7` retain the exact tooth relationship.
+3. Use **Copy link**, bookmark the result, download its editable `.sc` file or use **Open in SolidCraft**. Changing the dimensions hides the old download until the new design is built.
+
+For example, `#part=socket-head-cap&size=v1_4mo_sqq_dp2_0` selects an ISO 4762 M6 screw with a 37.25 mm length and a 17.75 mm thread. `#part=planetary-gear-set&size=v1_127_30c_76w_7ps_5eg_0` selects a module of 1.375 mm, a target of 3.9:1, a 9.32 mm face and 10 and 7 mm bores.
+
+The optional local editor can open new designs over loopback HTTP. To prepare it and refresh links to previously published sizes, run these commands in the repository root.
+
+```sh
+npm run editor
+npm run published
+npm run build
+npm run preview -- --host 127.0.0.1 --port 4173 --strictPort
+```
+
+The first command downloads SolidCraft Web and checks its assets against the release manifest. Its files stay outside the static build. The second reads the public catalog into a local cache. The preview links to the public editor for matching model paths and preview hashes. For local designs it opens the editor at `/solidcraft/?open=…` with a same-origin file path. Without a local editor, use **Download .sc** and **File → Open**. The two setup commands are optional for generation.
+
+### Configuration links and the generator
+
+The item ID and versioned size encode the entire configuration. The field order and units are defined in [recipes.ts](src/recipes.ts). Version 1 stores the values as base-36 integers in thousandths. These identifiers are reproducible and readable by anyone with the link. Keep existing field order, numeric codes and units stable. Use a new version when changing the encoding.
+
+The generator accepts `GET` and `HEAD` requests for `/api/designs/<item>/<size>/` followed by `config.json`, `model.sc` or `preview.bin`. The screw families also supply `kit.sc` and `seat.sc`. A direct model request works with an empty cache. The worker validates numeric inputs, constructs a native design, checks the solids and exports the 3D preview from the same file. Temporary files are removed after generation. The server retains up to 16 results in memory and combines simultaneous requests for the same design.
+
+For a separate service, `npm run generator` listens on 127.0.0.1 and port 4174 by default. Set `PORT` to choose a different port. To enable custom generation on a static frontend, put the service behind HTTPS, allow the frontend and SolidCraft origins, and set `VITE_DESIGN_API` to the HTTPS URL ending in `/api/designs` at build time. Allow enough time for CAD processing and set request and resource limits on the proxy before exposing it publicly. The Pages build by itself serves the catalog presets. No model needs to be committed for an individual custom link.
+
 ## Check the site
 
 ```sh
@@ -22,7 +51,9 @@ npx playwright install chromium --only-shell
 npm run test:ui
 ```
 
-`npm test` checks catalog records and native files without running SolidCraft. The build type-checks the app and writes the static site to `dist/`. Playwright starts a preview of that build at `http://127.0.0.1:4173/`. Set `TEST_BASE_URL` to test an existing deployment instead.
+`npm test` checks catalog records and native files without running SolidCraft. The build type-checks the app and writes the static site to `dist/`. Playwright checks every drive size, custom links, mounting tools and invalid input. With the optional editor installed, it also loads native files in SolidCraft Web. Playwright starts a preview of that build at `http://127.0.0.1:4173/`. Set `TEST_BASE_URL` to test an existing deployment instead.
+
+For a native build and preview check across all configurable families, run `npm run test:generator` with the preview running. Pass one or more family IDs after `--` to limit the check. This command targets loopback only.
 
 ## Adding a part
 
@@ -80,9 +111,9 @@ The [rotor](catalog/mechanisms/levers/pivot-rotor/item.yml) lists its own arm an
 
 [GitHub Actions](.github/workflows/pages.yml) validates the source catalog, exports previews with SolidCraft 0.63.0, builds the frontend and runs Chromium tests. Pull requests stop after testing. A push to `main` or a manual run on `main` also deploys the static `dist/` artifact to GitHub Pages. The repository's Pages source must be **GitHub Actions**. The custom domain is `solidparts.defencore.com`. Keep the repository Pages domain setting and [CNAME](public/CNAME) in sync.
 
-The browser passes the encoded absolute file URL to SolidCraft. The last deployment step checks the response from the custom domain for cross-origin access and a valid native archive. An HTTP preview on localhost supports downloading and 3D viewing. SolidCraft's hosted web application requires the files to be available over HTTPS.
+The browser passes the encoded absolute file URL to SolidCraft. The last deployment step checks the response from the custom domain for cross-origin access and a valid native archive. The hosted editor requires HTTPS files. The optional local editor can open files on its own HTTP origin.
 
-Hash links preserve the chosen variant, including the optional `&kit=yes` flag. A copy in SolidCraft retains its native parameters. The site offers discrete, checked configurations. Change dimensions beyond those options in SolidCraft or generate another variant.
+Hash links preserve the chosen variant, including the optional `&kit=yes` flag. A copy in SolidCraft retains its native parameters. The catalog offers checked sizes. Custom generation adds user-configurable dimensions to supported families.
 
 ## Maintaining the catalog
 
@@ -92,9 +123,11 @@ Hash links preserve the chosen variant, including the optional `&kit=yes` flag. 
 - Source images are renders of the original geometry. To update a high-resolution card after editing a model, run `python3 tools/render.py socket-head-cap` with the SolidCraft CLI, a C++20 compiler and ImageMagick 7. Omit the ID to rebuild all images. If the folder has no image, the regular site build uses a transparent SolidCraft snapshot.
 - The site loads the catalog once and filters locally. It fetches a compressed mesh only for the selected configuration. The mesh contains exported normals and appearance colors. Manufacturing data and feature history stay in the native file.
 
-## Gears and gear drives
+## Gears, belts and chains
 
-The [gears](catalog/motion/gears/index.yml) and [gear drives](catalog/motion/gear-drives/index.yml) subgroups contain native parts and assemblies. Choose a module and the available tooth count, hand, width, shaft bore or ratio. For example, search for `m1.5 z24` or `рейкова передача м2 z24`. Individual part READMEs describe the editable parameters and checks.
+Browse [individual gears](catalog/motion/gears/index.yml), [gear drives](catalog/motion/gear-drives/index.yml), [belt drives](catalog/motion/belt-drives/index.yml) and [chain drives](catalog/motion/chain-drives/index.yml). Use **Drive type** to compare assemblies at the same input speed. The configurator keeps compatible settings across families. The ring and planetary drives synchronize the ratio and tooth count selectors. Every selection resolves to a complete native assembly.
+
+Search by module, tooth count, pitch or ratio. Try `m1.5 z24`, `рейкова передача м2 z24`, `timing belt p5` or `ланцюгова передача 12,7 2:1`. Each folder's README describes the editable parameters and checks.
 
 | Geometry | Generator under `tools/cad/` |
 | --- | --- |
@@ -106,11 +139,26 @@ The [gears](catalog/motion/gears/index.yml) and [gear drives](catalog/motion/gea
 | Single and compound spur drives | `gear_trains.py` |
 | Racks and rack drives | `racks.py` |
 | Planetary sets with fixed ring | `planetary.py` |
+| Additional face widths for spur, compound, internal, planetary and rack drives | `drive_widths.py` |
+| Helical and herringbone pairs | `helical_drives.py` |
+| Straight and spiral bevel reductions | `cone_drives.py` |
+| Hypoid pairs with offset shafts | `hypoid.py` |
+| Worm and wheel drives | `worm_drives.py` |
+| Flat, V-belt and timing drives | `belt_drives.py` |
+| Single and duplex roller chain drives | `chain_drives.py` |
 
-Run generators with Python from the repository root. Re-render the affected cards after changing a default geometry. Keep body names in sync with [drive.ts](src/drive.ts), which uses the named meshes from each native export to preview motion. Use the slider for a specific input angle or Play for a slow sweep. The independent speed calculator accepts input rpm and gives output rpm or linear rack speed in mm/s.
+Run generators with Python from the repository root. After regenerating a base family with extra face widths, run `python3 tools/cad/drive_widths.py --item <family-id>`. Re-render the affected cards after changing a default geometry. Keep body names in sync with [drive.ts](src/drive.ts), which uses the named meshes from each native export to preview motion. Chain previews reuse the exported inner and outer links with the occurrence transforms from the native file.
+
+Use the slider for a specific input angle or Play for a slow sweep. The independent speed calculator accepts input rpm and gives ideal output rpm or linear rack speed in mm/s. Belt and chain speed is in m/s. Timing belts and chains advance by one pitch per input tooth. Flat and V-belt calculations assume no slip.
+
+### Screw dimensions
+
+Custom screws cover ISO 4762, DIN 912, DIN 7984, ISO 7380-1, ISO 10642, DIN 7991, ISO 4017, ISO 4014, DIN 933 and DIN 931. Select M3, M4, M5, M6, M8 or M10. Lengths are measured under the head except on countersunk screws, which use overall length. Custom length and thread length use 0.01 mm increments. Blank thread length selects the automatic extent. M3 modeled threads are limited to 95 mm in this version of the CAD kernel. A selected head standard describes the reference geometry. An arbitrary custom length or thread extent may fall outside the standard product series.
 
 ## Model scope
 
 Catalog images and parametric models are generated locally. Standard names describe nominal families. Bearing internals are illustrative and the custom timing pulley needs a matching belt profile.
 
 Gear models are for layout and kinematic checks. The straight bevel flanks approximate back-cone involutes. The planetary set uses a virtual carrier, leaving its plates and pins to the host design. Verify tooth contact, tolerances, clearances and loads separately. Editing a helical or herringbone component with Edit Gear in SolidCraft 0.63.0 can reset its body material. Reassign steel after editing when material properties matter.
+
+Spiral bevel and hypoid models use approximate flanks. The worm wheel uses a cylindrical helical profile. The timing belt teeth move continuously in the browser. In the native file the teeth stay fixed and the pulley grooves realign in 22.5° increments. The chain animation uses average speed and omits sag and individual roller spin.

@@ -1,4 +1,7 @@
 name: Belt drives
-description: Pulleys for synchronous motion between spaced shafts.
+description: Choose the pulley size or tooth pitch, ratio and belt width for two parallel shafts.
 items:
+  - v-belt-drive/item.yml
+  - flat-belt-drive/item.yml
+  - timing-belt-drive/item.yml
   - timing-pulley/item.yml

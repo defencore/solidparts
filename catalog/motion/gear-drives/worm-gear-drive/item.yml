@@ -1,0 +1,370 @@
+name: Worm gear drive
+standard: Cylindrical worm
+source: Assembly
+description: A right-hand steel worm drives a bronze helical wheel on offset shafts at 90°. The wheel has a raised hub and the worm has two journal seats.
+application: Select the axial module, reduction and wheel bore to position the shafts. Use One worm turn in SolidCraft to inspect the linked motion.
+principle: Each input revolution advances the wheel by one tooth per worm start. The wheel uses a cylindrical involute approximation for layout. Verify contact against the intended cut tooth form before manufacture.
+keywords:
+  - worm and wheel
+  - worm gear set
+  - worm reducer
+  - worm screw
+  - crossed axes
+  - черв'ячна передача
+  - черв'ячний редуктор
+  - черв'як
+  - черв'ячне колесо
+  - черв'ячна пара
+variants:
+  - id: m2-z20-s1-d10
+    options:
+      Module: 2 mm
+      Ratio: "20:1"
+      Wheel bore: 10 mm
+    specs:
+      Worm starts: 1
+      Wheel teeth: 20
+      Center distance: 30 mm
+      Worm pitch diameter: 20 mm
+      Wheel pitch diameter: 40 mm
+      Face width: 10 mm
+      Worm lead: 6.283 mm
+      Lead angle: 5.711°
+      Hand: Right
+      Shaft angle: 90°
+      Material: Steel and bearing bronze
+    seat:
+      Hub extension: 4 mm
+      Worm journal: 10 mm
+      Journal length: 8 mm
+      Overall shaft length: 59.982 mm
+  - id: m2-z20-s2-d10
+    options:
+      Module: 2 mm
+      Ratio: "10:1"
+      Wheel bore: 10 mm
+    specs:
+      Worm starts: 2
+      Wheel teeth: 20
+      Center distance: 30 mm
+      Worm pitch diameter: 20 mm
+      Wheel pitch diameter: 40 mm
+      Face width: 10 mm
+      Worm lead: 12.566 mm
+      Lead angle: 11.310°
+      Hand: Right
+      Shaft angle: 90°
+      Material: Steel and bearing bronze
+    seat:
+      Hub extension: 4 mm
+      Worm journal: 10 mm
+      Journal length: 8 mm
+      Overall shaft length: 59.982 mm
+  - id: m2-z32-s1-d10
+    options:
+      Module: 2 mm
+      Ratio: "32:1"
+      Wheel bore: 10 mm
+    specs:
+      Worm starts: 1
+      Wheel teeth: 32
+      Center distance: 42 mm
+      Worm pitch diameter: 20 mm
+      Wheel pitch diameter: 64 mm
+      Face width: 10 mm
+      Worm lead: 6.283 mm
+      Lead angle: 5.711°
+      Hand: Right
+      Shaft angle: 90°
+      Material: Steel and bearing bronze
+    seat:
+      Hub extension: 4 mm
+      Worm journal: 10 mm
+      Journal length: 8 mm
+      Overall shaft length: 59.982 mm
+  - id: m2-z32-s2-d10
+    options:
+      Module: 2 mm
+      Ratio: "16:1"
+      Wheel bore: 10 mm
+    specs:
+      Worm starts: 2
+      Wheel teeth: 32
+      Center distance: 42 mm
+      Worm pitch diameter: 20 mm
+      Wheel pitch diameter: 64 mm
+      Face width: 10 mm
+      Worm lead: 12.566 mm
+      Lead angle: 11.310°
+      Hand: Right
+      Shaft angle: 90°
+      Material: Steel and bearing bronze
+    seat:
+      Hub extension: 4 mm
+      Worm journal: 10 mm
+      Journal length: 8 mm
+      Overall shaft length: 59.982 mm
+  - id: m1p5-z20-s1-d10
+    options:
+      Module: 1.5 mm
+      Ratio: "20:1"
+      Wheel bore: 10 mm
+    specs:
+      Worm starts: 1
+      Wheel teeth: 20
+      Center distance: 22.5 mm
+      Worm pitch diameter: 15 mm
+      Wheel pitch diameter: 30 mm
+      Face width: 7.5 mm
+      Worm lead: 4.712 mm
+      Lead angle: 5.711°
+      Hand: Right
+      Shaft angle: 90°
+      Material: Steel and bearing bronze
+    seat:
+      Hub extension: 3 mm
+      Worm journal: 7.5 mm
+      Journal length: 6 mm
+      Overall shaft length: 44.987 mm
+  - id: m1p5-z20-s2-d10
+    options:
+      Module: 1.5 mm
+      Ratio: "10:1"
+      Wheel bore: 10 mm
+    specs:
+      Worm starts: 2
+      Wheel teeth: 20
+      Center distance: 22.5 mm
+      Worm pitch diameter: 15 mm
+      Wheel pitch diameter: 30 mm
+      Face width: 7.5 mm
+      Worm lead: 9.425 mm
+      Lead angle: 11.310°
+      Hand: Right
+      Shaft angle: 90°
+      Material: Steel and bearing bronze
+    seat:
+      Hub extension: 3 mm
+      Worm journal: 7.5 mm
+      Journal length: 6 mm
+      Overall shaft length: 44.987 mm
+  - id: m1p5-z32-s1-d10
+    options:
+      Module: 1.5 mm
+      Ratio: "32:1"
+      Wheel bore: 10 mm
+    specs:
+      Worm starts: 1
+      Wheel teeth: 32
+      Center distance: 31.5 mm
+      Worm pitch diameter: 15 mm
+      Wheel pitch diameter: 48 mm
+      Face width: 7.5 mm
+      Worm lead: 4.712 mm
+      Lead angle: 5.711°
+      Hand: Right
+      Shaft angle: 90°
+      Material: Steel and bearing bronze
+    seat:
+      Hub extension: 3 mm
+      Worm journal: 7.5 mm
+      Journal length: 6 mm
+      Overall shaft length: 44.987 mm
+  - id: m1p5-z32-s2-d10
+    options:
+      Module: 1.5 mm
+      Ratio: "16:1"
+      Wheel bore: 10 mm
+    specs:
+      Worm starts: 2
+      Wheel teeth: 32
+      Center distance: 31.5 mm
+      Worm pitch diameter: 15 mm
+      Wheel pitch diameter: 48 mm
+      Face width: 7.5 mm
+      Worm lead: 9.425 mm
+      Lead angle: 11.310°
+      Hand: Right
+      Shaft angle: 90°
+      Material: Steel and bearing bronze
+    seat:
+      Hub extension: 3 mm
+      Worm journal: 7.5 mm
+      Journal length: 6 mm
+      Overall shaft length: 44.987 mm
+  - id: m2-z20-s1-d8
+    options:
+      Module: 2 mm
+      Ratio: "20:1"
+      Wheel bore: 8 mm
+    specs:
+      Worm starts: 1
+      Wheel teeth: 20
+      Center distance: 30 mm
+      Worm pitch diameter: 20 mm
+      Wheel pitch diameter: 40 mm
+      Face width: 10 mm
+      Worm lead: 6.283 mm
+      Lead angle: 5.711°
+      Hand: Right
+      Shaft angle: 90°
+      Material: Steel and bearing bronze
+    seat:
+      Hub extension: 4 mm
+      Worm journal: 10 mm
+      Journal length: 8 mm
+      Overall shaft length: 59.982 mm
+  - id: m2-z20-s2-d8
+    options:
+      Module: 2 mm
+      Ratio: "10:1"
+      Wheel bore: 8 mm
+    specs:
+      Worm starts: 2
+      Wheel teeth: 20
+      Center distance: 30 mm
+      Worm pitch diameter: 20 mm
+      Wheel pitch diameter: 40 mm
+      Face width: 10 mm
+      Worm lead: 12.566 mm
+      Lead angle: 11.310°
+      Hand: Right
+      Shaft angle: 90°
+      Material: Steel and bearing bronze
+    seat:
+      Hub extension: 4 mm
+      Worm journal: 10 mm
+      Journal length: 8 mm
+      Overall shaft length: 59.982 mm
+  - id: m2-z32-s1-d8
+    options:
+      Module: 2 mm
+      Ratio: "32:1"
+      Wheel bore: 8 mm
+    specs:
+      Worm starts: 1
+      Wheel teeth: 32
+      Center distance: 42 mm
+      Worm pitch diameter: 20 mm
+      Wheel pitch diameter: 64 mm
+      Face width: 10 mm
+      Worm lead: 6.283 mm
+      Lead angle: 5.711°
+      Hand: Right
+      Shaft angle: 90°
+      Material: Steel and bearing bronze
+    seat:
+      Hub extension: 4 mm
+      Worm journal: 10 mm
+      Journal length: 8 mm
+      Overall shaft length: 59.982 mm
+  - id: m2-z32-s2-d8
+    options:
+      Module: 2 mm
+      Ratio: "16:1"
+      Wheel bore: 8 mm
+    specs:
+      Worm starts: 2
+      Wheel teeth: 32
+      Center distance: 42 mm
+      Worm pitch diameter: 20 mm
+      Wheel pitch diameter: 64 mm
+      Face width: 10 mm
+      Worm lead: 12.566 mm
+      Lead angle: 11.310°
+      Hand: Right
+      Shaft angle: 90°
+      Material: Steel and bearing bronze
+    seat:
+      Hub extension: 4 mm
+      Worm journal: 10 mm
+      Journal length: 8 mm
+      Overall shaft length: 59.982 mm
+  - id: m1p5-z20-s1-d8
+    options:
+      Module: 1.5 mm
+      Ratio: "20:1"
+      Wheel bore: 8 mm
+    specs:
+      Worm starts: 1
+      Wheel teeth: 20
+      Center distance: 22.5 mm
+      Worm pitch diameter: 15 mm
+      Wheel pitch diameter: 30 mm
+      Face width: 7.5 mm
+      Worm lead: 4.712 mm
+      Lead angle: 5.711°
+      Hand: Right
+      Shaft angle: 90°
+      Material: Steel and bearing bronze
+    seat:
+      Hub extension: 3 mm
+      Worm journal: 7.5 mm
+      Journal length: 6 mm
+      Overall shaft length: 44.987 mm
+  - id: m1p5-z20-s2-d8
+    options:
+      Module: 1.5 mm
+      Ratio: "10:1"
+      Wheel bore: 8 mm
+    specs:
+      Worm starts: 2
+      Wheel teeth: 20
+      Center distance: 22.5 mm
+      Worm pitch diameter: 15 mm
+      Wheel pitch diameter: 30 mm
+      Face width: 7.5 mm
+      Worm lead: 9.425 mm
+      Lead angle: 11.310°
+      Hand: Right
+      Shaft angle: 90°
+      Material: Steel and bearing bronze
+    seat:
+      Hub extension: 3 mm
+      Worm journal: 7.5 mm
+      Journal length: 6 mm
+      Overall shaft length: 44.987 mm
+  - id: m1p5-z32-s1-d8
+    options:
+      Module: 1.5 mm
+      Ratio: "32:1"
+      Wheel bore: 8 mm
+    specs:
+      Worm starts: 1
+      Wheel teeth: 32
+      Center distance: 31.5 mm
+      Worm pitch diameter: 15 mm
+      Wheel pitch diameter: 48 mm
+      Face width: 7.5 mm
+      Worm lead: 4.712 mm
+      Lead angle: 5.711°
+      Hand: Right
+      Shaft angle: 90°
+      Material: Steel and bearing bronze
+    seat:
+      Hub extension: 3 mm
+      Worm journal: 7.5 mm
+      Journal length: 6 mm
+      Overall shaft length: 44.987 mm
+  - id: m1p5-z32-s2-d8
+    options:
+      Module: 1.5 mm
+      Ratio: "16:1"
+      Wheel bore: 8 mm
+    specs:
+      Worm starts: 2
+      Wheel teeth: 32
+      Center distance: 31.5 mm
+      Worm pitch diameter: 15 mm
+      Wheel pitch diameter: 48 mm
+      Face width: 7.5 mm
+      Worm lead: 9.425 mm
+      Lead angle: 11.310°
+      Hand: Right
+      Shaft angle: 90°
+      Material: Steel and bearing bronze
+    seat:
+      Hub extension: 3 mm
+      Worm journal: 7.5 mm
+      Journal length: 6 mm
+      Overall shaft length: 44.987 mm

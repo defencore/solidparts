@@ -8,6 +8,7 @@ import { basename, join, resolve } from 'node:path'
 import { promisify } from 'node:util'
 import { pathToFileURL } from 'node:url'
 import { gzip } from 'node:zlib'
+import { compactChain } from './chain-mesh.mjs'
 
 const run = promisify(execFile)
 const compress = promisify(gzip)
@@ -38,12 +39,12 @@ export async function thumbnail(file, key) {
   return out
 }
 
-async function exportMesh(file, key) {
-  const out = join(cache, key + '.bin')
+export async function exportMesh(file, key, folder = cache, chain = file.includes('/chain-drives/')) {
+  const out = join(folder, key + '.bin')
   if (existsSync(out)) return out
-  await mkdir(cache, { recursive: true })
-  const obj = join(cache, key + '.obj')
-  const mtl = join(cache, key + '.mtl')
+  await mkdir(folder, { recursive: true })
+  const obj = join(folder, key + '.obj')
+  const mtl = join(folder, key + '.mtl')
   const result = await solidcraft(['run', file, '--chord', '0.018', '--out', obj])
   const report = JSON.parse(result.stdout)
   if (!report.bodies.length || report.bodies.some(b => !b.closed || !(b.volume_mm3 > 0))) {
@@ -57,7 +58,9 @@ async function exportMesh(file, key) {
   }
   // Keep CAD vertex normals at hard edges and analytic curves. Compact the text
   // to 1 µm positions and 5-decimal normals before transport compression.
-  const text = (await readFile(obj, 'utf8')).replace(/^(v|vn) (.+)$/gm, (_, type, values) =>
+  let source = await readFile(obj, 'utf8')
+  if (chain) source = compactChain(source, await readFile(file), colors)
+  const text = source.replace(/^(v|vn) (.+)$/gm, (_, type, values) =>
     type + ' ' + values.split(' ').map(x => +Number(x).toFixed(type === 'v' ? 3 : 5)).join(' '))
   const bytes = await compress(JSON.stringify(colors) + '\n' + text)
   await writeFile(out + '.tmp', bytes)

@@ -144,6 +144,16 @@ export async function collect(root = 'catalog') {
 
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
   const { catalog, jobs } = await collect()
+  // A local preview may include designs that have never been published.
+  // Reuse the public HTTPS link only for a matching path and native-file hash.
+  try {
+    const published = JSON.parse(await readFile('.cache/published-catalog.json','utf8'))
+    const byPath = new Map(published.items.flatMap(i=>i.variants.map(v=>[v.model,v])))
+    for (const item of catalog.items) for (const v of item.variants) {
+      const live = byPath.get(v.model)
+      v.published = live?.preview === v.preview && live?.kitModel === v.kitModel
+    }
+  } catch (error) { if (error.code !== 'ENOENT') throw error }
   await rm(output, { recursive: true, force: true })
   await inParallel(jobs)
   await writeFile(join(output, 'catalog.json'), JSON.stringify(catalog))

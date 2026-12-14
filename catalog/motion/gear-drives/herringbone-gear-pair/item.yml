@@ -1,0 +1,171 @@
+name: Herringbone gear pair
+standard: Double helix 30°
+source: Assembly
+description: Two steel wheels with opposed helical rows meeting at the middle of each face. The mating wheel reverses the hand of each row.
+application: Use this double-helical stage to lay out parallel shafts with balanced axial reactions when the two rows share the load equally. Align both midplanes.
+principle: The input and output turn in opposite directions. In SolidCraft, drive the Input pinion joint or play One pinion turn. Both rows follow the chosen face width and helix angle.
+keywords:
+  - double helical gear pair
+  - double helical gears
+  - chevron drive
+  - herringbone gears
+  - herringbore
+  - V teeth
+  - шевронна передача
+  - шевронні шестерні
+  - шевронна зубчаста пара
+  - шевронний редуктор
+  - подвійна косозуба передача
+variants:
+  - id: m2-z20-z30-w16
+    options:
+      Module: "2 mm"
+      Ratio: "1.5:1"
+      Face width: "16 mm"
+    specs:
+      Input teeth: "20"
+      Output teeth: "30"
+      Input pitch diameter: "40 mm"
+      Output pitch diameter: "60 mm"
+      Helix angle: "30°"
+      Pressure angle: "20°"
+      Output rotation: "Opposite input"
+      Material: "Steel"
+      Width per row: "8 mm"
+    seat:
+      Input bore: "10 mm"
+      Output bore: "12 mm"
+      Center distance: "50 mm"
+  - id: m2-z20-z30-w12
+    options:
+      Module: "2 mm"
+      Ratio: "1.5:1"
+      Face width: "12 mm"
+    specs:
+      Input teeth: "20"
+      Output teeth: "30"
+      Input pitch diameter: "40 mm"
+      Output pitch diameter: "60 mm"
+      Helix angle: "30°"
+      Pressure angle: "20°"
+      Output rotation: "Opposite input"
+      Material: "Steel"
+      Width per row: "6 mm"
+    seat:
+      Input bore: "10 mm"
+      Output bore: "12 mm"
+      Center distance: "50 mm"
+  - id: m2-z20-z20-w16
+    options:
+      Module: "2 mm"
+      Ratio: "1:1"
+      Face width: "16 mm"
+    specs:
+      Input teeth: "20"
+      Output teeth: "20"
+      Input pitch diameter: "40 mm"
+      Output pitch diameter: "40 mm"
+      Helix angle: "30°"
+      Pressure angle: "20°"
+      Output rotation: "Opposite input"
+      Material: "Steel"
+      Width per row: "8 mm"
+    seat:
+      Input bore: "10 mm"
+      Output bore: "12 mm"
+      Center distance: "40 mm"
+  - id: m2-z20-z20-w12
+    options:
+      Module: "2 mm"
+      Ratio: "1:1"
+      Face width: "12 mm"
+    specs:
+      Input teeth: "20"
+      Output teeth: "20"
+      Input pitch diameter: "40 mm"
+      Output pitch diameter: "40 mm"
+      Helix angle: "30°"
+      Pressure angle: "20°"
+      Output rotation: "Opposite input"
+      Material: "Steel"
+      Width per row: "6 mm"
+    seat:
+      Input bore: "10 mm"
+      Output bore: "12 mm"
+      Center distance: "40 mm"
+  - id: m1p5-z20-z30-w16
+    options:
+      Module: "1.5 mm"
+      Ratio: "1.5:1"
+      Face width: "16 mm"
+    specs:
+      Input teeth: "20"
+      Output teeth: "30"
+      Input pitch diameter: "30 mm"
+      Output pitch diameter: "45 mm"
+      Helix angle: "30°"
+      Pressure angle: "20°"
+      Output rotation: "Opposite input"
+      Material: "Steel"
+      Width per row: "8 mm"
+    seat:
+      Input bore: "8 mm"
+      Output bore: "10 mm"
+      Center distance: "37.5 mm"
+  - id: m1p5-z20-z30-w12
+    options:
+      Module: "1.5 mm"
+      Ratio: "1.5:1"
+      Face width: "12 mm"
+    specs:
+      Input teeth: "20"
+      Output teeth: "30"
+      Input pitch diameter: "30 mm"
+      Output pitch diameter: "45 mm"
+      Helix angle: "30°"
+      Pressure angle: "20°"
+      Output rotation: "Opposite input"
+      Material: "Steel"
+      Width per row: "6 mm"
+    seat:
+      Input bore: "8 mm"
+      Output bore: "10 mm"
+      Center distance: "37.5 mm"
+  - id: m1p5-z20-z20-w16
+    options:
+      Module: "1.5 mm"
+      Ratio: "1:1"
+      Face width: "16 mm"
+    specs:
+      Input teeth: "20"
+      Output teeth: "20"
+      Input pitch diameter: "30 mm"
+      Output pitch diameter: "30 mm"
+      Helix angle: "30°"
+      Pressure angle: "20°"
+      Output rotation: "Opposite input"
+      Material: "Steel"
+      Width per row: "8 mm"
+    seat:
+      Input bore: "8 mm"
+      Output bore: "10 mm"
+      Center distance: "30 mm"
+  - id: m1p5-z20-z20-w12
+    options:
+      Module: "1.5 mm"
+      Ratio: "1:1"
+      Face width: "12 mm"
+    specs:
+      Input teeth: "20"
+      Output teeth: "20"
+      Input pitch diameter: "30 mm"
+      Output pitch diameter: "30 mm"
+      Helix angle: "30°"
+      Pressure angle: "20°"
+      Output rotation: "Opposite input"
+      Material: "Steel"
+      Width per row: "6 mm"
+    seat:
+      Input bore: "8 mm"
+      Output bore: "10 mm"
+      Center distance: "30 mm"

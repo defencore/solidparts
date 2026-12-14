@@ -1,0 +1,5 @@
+name: Chain drives
+description: Choose the pitch, sprocket ratio and number of links for a single or double roller chain.
+items:
+  - roller-chain-drive/item.yml
+  - duplex-chain-drive/item.yml

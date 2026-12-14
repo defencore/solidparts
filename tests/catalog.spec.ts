@@ -1,4 +1,24 @@
-import { test, expect } from '@playwright/test'
+import { test, expect, type Page } from '@playwright/test'
+
+async function editorUrl(page: Page, path: string) {
+  const link = page.getByRole('link',{name:'Open in SolidCraft',exact:true})
+  const location = new URL(page.url())
+  const model = new URL(path,location).href
+  const data = await (await page.request.get('./data/catalog.json')).json()
+  const published = data.items.some((item:{variants:{model:string,kitModel?:string,published?:boolean}[]}) =>
+    item.variants.some(v=>v.published && (path === v.model || path === v.kitModel)))
+  if (location.protocol === 'http:' && published) {
+    await expect(link).toHaveAttribute('href','https://app.solidcraft.io/?open='+encodeURIComponent('https://solidparts.defencore.com/'+path))
+  } else if (location.protocol === 'https:') {
+    await expect(link).toHaveAttribute('href','https://app.solidcraft.io/?open='+encodeURIComponent(model))
+  } else if ((await (await page.request.get('/solidcraft/build.json')).json()).version) {
+    await expect(link).toHaveAttribute('href',location.origin+'/solidcraft/?open='+encodeURIComponent(new URL(model).pathname))
+  } else {
+    await expect(link).toHaveCount(0)
+    await expect(page.locator('.downloads')).toContainText('File → Open')
+  }
+  return model
+}
 
 test('browse, search and configure a matching screw and cutter', async ({page}, testInfo) => {
   const errors: string[] = []
@@ -31,11 +51,7 @@ test('browse, search and configure a matching screw and cutter', async ({page}, 
   await page.getByRole('button',{name:'Socket cap',exact:true}).click()
   await expect(standard).toHaveValue('ISO 4762')
   await page.getByLabel('Include seat tool').check()
-  const link = page.getByRole('link',{name:'Open in SolidCraft',exact:true})
-  const url = new URL((await link.getAttribute('href'))!)
-  expect(url.origin).toBe('https://app.solidcraft.io')
-  const model = url.searchParams.get('open')!
-  expect(model).toContain('/data/socket-head-cap/kits/m6-20.sc')
+  const model = await editorUrl(page,'data/socket-head-cap/kits/m6-20.sc')
   const pending = page.waitForEvent('download')
   await page.getByRole('link',{name:'Download .sc'}).click()
   const download = await pending
@@ -127,8 +143,8 @@ test('navigate seal subgroups, search within a subgroup and change the selected 
   await page.getByRole('combobox',{name:'Housing bore'}).selectOption('35 mm')
   await expect(download).toHaveAttribute('href','data/rotary-shaft-seal/model.sc')
   await expect(page.locator('.model-label')).toHaveText('3D view',{timeout:15000})
-  await expect(page.locator('a[href^="http"]')).toHaveCount(1)
-  await expect(page.locator('a[href^="http"]')).toHaveAccessibleName('Open in SolidCraft')
+  await editorUrl(page,'data/rotary-shaft-seal/model.sc')
+  await expect(page.locator('a[href^="http"]:not(.downloads a)')).toHaveCount(0)
   await page.screenshot({path:testInfo.outputPath('seal.png')})
   await page.setViewportSize({width:360,height:800})
   await page.screenshot({path:testInfo.outputPath('seal-mobile.png'),fullPage:true})
@@ -165,11 +181,11 @@ test('gear configurations change the native download and preserve earlier bookma
 })
 
 test('drive motion, reduction ratio and rack speed track the chosen configuration', async ({page}, info) => {
-  test.setTimeout(90000)
+  test.setTimeout(180000)
   const errors: string[] = []
   page.on('pageerror', error => errors.push(error.message))
   await page.goto('./#group=motion%2Fgear-drives')
-  await expect(page.locator('.part')).toHaveCount(6)
+  await expect(page.locator('.part')).toHaveCount(12)
   await expect(page.locator('.part img').first()).toBeVisible()
   await page.getByRole('link',{name:/Spur gear pair/}).click()
   const speed = page.getByLabel('Calculated speed')
@@ -179,14 +195,20 @@ test('drive motion, reduction ratio and rack speed track the chosen configuratio
   await expect(speed).toHaveText('48 rpm')
   const drive = page.getByRole('combobox',{name:'Drive type'})
   const options = await drive.locator('option').allTextContents()
+  expect(options).toHaveLength(17)
+  expect(await drive.locator('optgroup').count()).toBe(3)
+  page.on('console', msg => {
+    if (msg.type() === 'error' && /shader|webgl/i.test(msg.text())) errors.push(msg.text())
+  })
   const slider = page.getByRole('slider',{name:'Input angle'})
   for (const name of options) {
     await drive.selectOption(name)
     await expect(page.locator('h1')).toHaveText(name)
-    await expect(page.locator('.model-label')).toHaveText('3D view',{timeout:15000})
-    await expect(slider).toBeVisible()
+    await expect(page.locator('.model-label'),name).toHaveText('3D view',{timeout:30000})
+    await expect(slider,name).toBeVisible()
+    await expect(speed).toHaveText(/^[0-9,.]+ (rpm|mm\/s)$/)
     await slider.fill('30')
-    await expect(page.locator('.motion span')).toHaveText('30°')
+    await expect(page.locator('.motion span')).toHaveText('30°',{timeout:10000})
     if (!process.env.CI) await page.screenshot({path:info.outputPath(name + '.png')})
     await page.getByRole('button',{name:'Reset view'}).click()
     await expect(slider).toHaveValue('0')
@@ -202,4 +224,85 @@ test('drive motion, reduction ratio and rack speed track the chosen configuratio
   if (!process.env.CI) await page.screenshot({path:info.outputPath('mobile-rack.png'),fullPage:true})
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360)
   expect(errors).toEqual([])
+})
+
+test('select a gear ratio, pitch, belt width and link count in the native configurator', async ({page}, info) => {
+  test.setTimeout(90000)
+  const option = (name: string) => page.getByRole('combobox',{name,exact:true})
+  const download = page.getByRole('link',{name:'Download .sc'})
+  const speed = page.getByLabel('Calculated speed')
+  const model = page.locator('.model-label')
+  await page.goto('./#part=planetary-gear-set')
+  await option('Ratio').selectOption('3.5:1')
+  await expect(option('Sun teeth')).toHaveValue('24')
+  await option('Sun teeth').selectOption('18')
+  await expect(option('Ratio')).toHaveValue('4:1')
+  await option('Drive type').selectOption('Worm gear drive')
+  await option('Module').selectOption('2 mm')
+  await option('Ratio').selectOption('20:1')
+  await option('Wheel bore').selectOption('10 mm')
+  await expect(speed).toHaveText('3 rpm')
+  await expect(model).toHaveText('3D view',{timeout:30000})
+  await option('Drive type').selectOption('Flat belt drive')
+  await option('Input diameter').selectOption('64 mm')
+  await option('Ratio').selectOption('2:1')
+  await option('Center distance').selectOption('165 mm')
+  await option('Belt width').selectOption('18 mm')
+  await expect(download).toHaveAttribute('href',/flat-belt-drive\/variants\/d64-r2-w18-c165.sc/)
+  await expect(speed).toHaveText('30 rpm')
+  await option('Drive type').selectOption('Timing belt drive')
+  await option('Pitch').selectOption('8 mm')
+  await option('Belt width').selectOption('16 mm')
+  await expect(option('Ratio')).toHaveValue('2:1')
+  await expect(model).toHaveText('3D view',{timeout:30000})
+  await page.getByRole('slider',{name:'Input angle'}).fill('90')
+  await page.setViewportSize({width:375,height:812})
+  await page.getByRole('button',{name:'Use dark theme'}).click()
+  await option('Drive type').selectOption('Roller chain drive')
+  await option('Pitch').selectOption('12.7 mm')
+  await option('Ratio').selectOption('1.5:1')
+  await option('Links').selectOption('40')
+  await expect(speed).toHaveText('40 rpm')
+  await expect(download).toHaveAttribute('href',/roller-chain-drive\/variants\/p12-7-z12-z18-l40.sc/)
+  await expect(model).toHaveText('3D view',{timeout:30000})
+  await page.getByRole('slider',{name:'Input angle'}).fill('105')
+  await expect(page.locator('.motion span')).toHaveText('105°')
+  if (!process.env.CI) await page.screenshot({path:info.outputPath('chain-mobile.png'),fullPage:true})
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375)
+  const file = page.waitForEvent('download')
+  await download.click()
+  expect((await file).suggestedFilename()).toBe('roller-chain-drive-p12-7-z12-z18-l40.sc')
+  await page.reload()
+  await expect(option('Links')).toHaveValue('40')
+  await expect(option('Pitch')).toHaveValue('12.7 mm')
+})
+
+test('drive filters open the matching size and width choices preserve module', async ({page}) => {
+  const option = (name: string) => page.getByRole('combobox',{name,exact:true})
+  await page.goto('./#group=motion%2Fchain-drives')
+  await page.getByRole('button',{name:'Filters',exact:true}).click()
+  await option('Pitch').selectOption('9.525 mm')
+  await option('Ratio').selectOption('2:1')
+  await expect(page.locator('.part')).toHaveCount(2)
+  await page.locator('.part').filter({hasText:'Duplex chain drive'}).getByRole('link').click()
+  await expect(option('Pitch')).toHaveValue('9.525 mm')
+  await expect(option('Ratio')).toHaveValue('2:1')
+  await expect(page.locator('.speed')).toContainText('0.1143 m/s')
+  await option('Drive type').selectOption('Spiral bevel gear pair')
+  await expect(option('Ratio')).toHaveValue('2:1')
+  await option('Module').selectOption('1.5 mm')
+  await expect(option('Face width').locator('option')).toHaveText(['5.25 mm','6 mm'])
+  await option('Face width').selectOption('5.25 mm')
+  await expect(option('Module')).toHaveValue('1.5 mm')
+  await option('Module').selectOption('2 mm')
+  await expect(option('Face width').locator('option')).toHaveText(['7 mm','8 mm'])
+  await expect(option('Ratio')).toHaveValue('2:1')
+  await page.getByRole('searchbox').fill('double helical (herringbore)')
+  await expect(page.locator('.part h2')).toHaveText('Herringbone gear pair')
+})
+
+test('the default socket cap opens its original published model from the local catalog', async ({page}) => {
+  await page.goto('./#part=socket-head-cap')
+  await editorUrl(page,'data/socket-head-cap/model.sc')
+  await expect(page.getByRole('link',{name:'Download .sc'})).toHaveAttribute('href','data/socket-head-cap/model.sc')
 })
