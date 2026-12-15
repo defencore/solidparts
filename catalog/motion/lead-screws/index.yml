@@ -8,3 +8,5 @@ items:
   - t8-lead-screw/item.yml
   - t8-flange-nut/item.yml
   - t8-screw-drive/item.yml
+  - t8-two-hole-nut/item.yml
+  - t8-two-hole-drive/item.yml

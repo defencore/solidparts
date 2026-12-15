@@ -160,6 +160,25 @@ def build(pitch, teeth, count, duplex, *, wraps=None, bores=None):
     return p
 
 
+def verify_pose(tree, pitch, teeth, count, duplex, steps=0):
+    distance, driver, driven, pins = layout(teeth, count)
+    children = tree['components'][0]['children']
+    poses = {component['name']: component['transform'] for component in children}
+    for name, angle, x, z in (('Input', driver, 0, INPUT), ('Output', driven, distance, teeth)):
+        pose = poses[name + ' sprocket:1']
+        phase = angle + steps * math.tau / z
+        assert math.dist(pose[3][:3], [x * pitch, 0, 0]) < .001
+        assert math.dist(pose[0][:2], [math.cos(phase), math.sin(phase)]) < 1e-7
+    for i, name, z in link_placements(count, duplex):
+        pose = poses[name]
+        row = {'RowPitch/2': 1, '-RowPitch/2': -1, 0: 0}[z]
+        assert abs(pose[3][2] - row * .825 * pitch / 2) < .001
+        pin = complex(*pose[3][:2])
+        next_pin = pin + pitch * complex(*pose[0][:2])
+        assert abs(pin - pins[(i+steps)%count] * pitch) < .001
+        assert abs(next_pin - pins[(i+steps+1)%count] * pitch) < .001
+
+
 def verify(model, pitch, teeth, count, edited, duplex):
     delta = int(edited)
     args = ['--in', model]
@@ -189,17 +208,8 @@ def verify(model, pitch, teeth, count, edited, duplex):
                    for face in link['faces'] if (c := face.get('cylinder'))
                    and abs(c['radius'] - .4*pitch) < .001}
         assert len(centers) == 2 and abs(math.dist(*centers) - pitch) < .001, centers
-    distance, _, _, pins = layout(teeth, count)
-    children = tree['components'][0]['children']
-    poses = {component['name']: component['transform'] for component in children}
-    for i, name, z in link_placements(count, duplex):
-        pose = poses[name]
-        row = {'RowPitch/2': 1, '-RowPitch/2': -1, 0: 0}[z]
-        assert abs(pose[3][2] - row * .825 * pitch / 2) < .001
-        pin = complex(*pose[3][:2])
-        next_pin = pin + pitch * complex(*pose[0][:2])
-        assert abs(pin - pins[i] * pitch) < .001
-        assert abs(next_pin - pins[(i+1)%count] * pitch) < .001
+    verify_pose(tree, pitch, teeth, count, duplex)
+    distance = layout(teeth, count)[0]
     for result, axis, bore, n in [(first, 0, ib, INPUT), (second, distance*pitch, ob, teeth)]:
         cylinders = [f['cylinder'] for f in result['faces'] if 'cylinder' in f]
         assert any(abs(c['radius']*2 - bore - delta) < .001

@@ -93,7 +93,8 @@ function movingBelt(mesh: THREE.Mesh, {options, specs}: Variant) {
 }
 
 const hasMotion = (item: Result['item']) => isDrive(item) || item.family === 'differential' ||
-  item.group === 'motion/reducers' || item.family === 'friction-drive' || item.id === 't8-screw-drive'
+  item.group === 'motion/reducers' || item.family === 'friction-drive' ||
+  (item.group === 'motion/lead-screws' && item.source === 'Assembly')
 
 function motionFor(model: THREE.Group, {item, variant}: Result) {
   if (!hasMotion(item)) return machineMotion(model,{item,variant})

@@ -13,7 +13,8 @@ const Viewer = lazy(() => import('./Viewer'))
 const typeLabels: Record<string, string> = {
   'opposed-heat-set-insert':'Opposed', 'short-heat-set-insert':'Short',
   'stepped-heat-set-insert':'Stepped', 'flanged-heat-set-insert':'Heat-set flange',
-  't8-lead-screw':'T8 screw', 't8-flange-nut':'T8 nut', 't8-screw-drive':'T8 assembly',
+  't8-lead-screw':'T8 screw', 't8-flange-nut':'4-hole nut', 't8-screw-drive':'4-hole drive',
+  't8-two-hole-nut':'2-hole nut', 't8-two-hole-drive':'2-hole drive',
   'geneva-drive':'Geneva', 'cam-follower':'Cam', 'slider-crank':'Crank', 'ratchet-drive':'Ratchet',
   'v-slot-carriage':'Carriage', 'v-slot-wheel':'V-wheel', 'friction-wheel-pair':'Parallel', 'disc-variator':'Disc',
   'mal-air-cylinder':'Round', 'sc-air-cylinder':'Tie rods',

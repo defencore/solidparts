@@ -21,6 +21,8 @@ ANGLES = {
     "v-slot-carriage": (34, 36, -33),
     "t8-lead-screw": (24, 21, -54),
     "t8-screw-drive": (28, 18, -52),
+    "t8-two-hole-nut": (-69, -42, -8),
+    "t8-two-hole-drive": (-68, -21, -48),
     "geneva-drive": (28, 62, 0),
     "ratchet-drive": (35, 66, 0),
     "cam-follower": (45, 62, 5),

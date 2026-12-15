@@ -98,6 +98,8 @@ export function typeChoices(items: Part[], item: Part) {
 
 // Match interfaces whose names differ between the two component drawings.
 const pairings: [string,string,string,string][] = [
+  ['t8-two-hole-nut','Thread','t8-two-hole-drive','Thread'],
+  ['t8-flange-nut','Thread','t8-screw-drive','Thread'],
   ['grooved-pin','Diameter','crescent-ring','Shaft diameter'],
   ['linear-shaft','Diameter','linear-bearing-block','Bore'],
   ['flat-belt','Pitch diameter','flat-belt-pulley','Pitch diameter'],

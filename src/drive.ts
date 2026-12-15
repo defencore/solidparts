@@ -40,6 +40,7 @@ export function driveMotion(id: string, {options, specs, seat}: Variant): Record
       const wheel: Motion = {axis:'x',origin:[0,0,r],spin:parseFloat(options['Contact radius'])/r}
       return {Disc:input,Fork:{spin:0},Follower:wheel,Tire:wheel}
     }
+    case 't8-two-hole-drive':
     case 't8-screw-drive':
       return {'Lead screw':{...input,spin:-1}, 'Travel nut':{spin:0,axial:parseFloat(specs['Lead per turn'])/(2*Math.PI)}}
     case 'two-pinion-differential':

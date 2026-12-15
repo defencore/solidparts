@@ -2,7 +2,7 @@ name: Duplex chain drive
 standard: Double strand
 source: Assembly
 description: Two rows of rollers run on a pair of double sprockets. Common pins and a middle plate keep the two rows in phase.
-application: Choose the pitch, reduction ratio and link count for the shaft spacing. Check the wider hub and chain envelope against the available space.
+application: Choose the pitch, reduction ratio and link count for the shaft spacing. In SolidCraft, set LinkAdvance to 1 or -1 to index both rows forward or backward by one pitch, or 0 to reset. Fractions round to whole pitches.
 principle: Each tooth engages a roller in both rows. The shafts turn in the same direction. Changing the number of rows changes the chain width and leaves the speed ratio unchanged.
 keywords:
   - double roller chain

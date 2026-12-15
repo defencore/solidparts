@@ -2,7 +2,7 @@ name: Roller chain drive
 standard: Single strand
 source: Assembly
 description: Two sprockets on parallel shafts carry a closed roller chain. Each inner link includes both rollers, and each outer link includes two pins.
-application: Select pitch and reduction ratio, then choose a link count to set the shaft spacing. Edit both bores independently in SolidCraft.
+application: Select pitch, reduction ratio and link count to set the shaft spacing. In SolidCraft, edit both bores independently. Set LinkAdvance to 1 or -1 to index forward or backward by one pitch, or 0 to reset. Fractions round to whole pitches.
 principle: The driver advances the chain by one pitch per tooth. Both sprockets rotate in the same direction. The preview uses a constant average ratio and omits sag and speed fluctuations.
 keywords:
   - chain and sprockets

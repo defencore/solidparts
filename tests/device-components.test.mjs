@@ -57,9 +57,12 @@ test('component searches distinguish size, thread notation and Ukrainian terms',
   assert.equal(find('карданний шарнір')[0],'universal-joint')
   assert.equal(find('роликова каретка')[0],'v-slot-carriage')
   assert.ok(find('планетарний редуктор').includes('inline-speed-reducer'))
-  for (const q of ['T8 lead 8 Ø8 L300mm','T8 lead 2 Ø8 L100mm']) {
-    assert.deepEqual(find(q),['t8-screw-drive','t8-lead-screw'])
+  assert.deepEqual(find('T8 lead 8 Ø8 L300mm'),['t8-screw-drive','t8-lead-screw'])
+  assert.deepEqual(find('T8 lead 2 Ø8 L100mm').sort(),['t8-lead-screw','t8-screw-drive','t8-two-hole-drive'])
+  for (const q of ['TR8x2','гайка ТР8х2','TR8×2 гайка з двома вушками','T8 two-hole brass nut']) {
+    assert.equal(find(q)[0],'t8-two-hole-nut')
   }
+  assert.ok(!find('T8×4').includes('t8-two-hole-nut'))
   assert.ok(find('T8×4').includes('t8-flange-nut'))
   assert.equal(find('Disc magnet 10x3')[0],'disc-magnet')
   assert.equal(find('Ring shim 8,1×0,2')[0],'ring-shim')
@@ -68,7 +71,32 @@ test('component searches distinguish size, thread notation and Ukrainian terms',
   for (const id of ['s-hook','v-belt','acme-lead-screw','roller-chain-sprocket']) {
     assert.equal(find(part(id).name)[0],id)
   }
-  assert.deepEqual(find('Tr 8x2').sort(),['tr-flange-nut','tr-lead-screw'])
+  assert.deepEqual(find('Tr 8x2').sort(),['t8-two-hole-drive','t8-two-hole-nut','tr-flange-nut','tr-lead-screw'])
+})
+
+test('the narrow TR8×2 flange and the assembled nut have the same mounting dimensions', async () => {
+  const nut = part('t8-two-hole-nut')
+  assert.ok(typeChoices(items,part('t8-flange-nut')).includes(nut))
+  const drive = matingPart(items,nut,nut.variants[0])
+  assert.equal(drive.item.id,'t8-two-hole-drive')
+  assert.equal(matingPart(items,drive.item,drive.variant).item,nut)
+  const screw = matchingVariant(part('t8-lead-screw'),drive.variant.options)
+  assert.equal(screw.options.Thread,'T8×2')
+  assert.equal(screw.options.Length,'100 mm')
+  for (const item of [nut,drive.item]) {
+    const [v] = item.variants
+    const path = 'catalog/'+item.group+'/'+v.model.slice(5)
+    const doc = JSON.parse(strFromU8(unzipSync(await readFile(path))['document.json']))
+    const params = Object.fromEntries(doc.params.map(p=>[p.name,parseFloat(p.expr)]))
+    for (const [k,n] of Object.entries({
+      Major:8,Pitch:2,Starts:1,NutLength:10.5,Hub:10.2,FlangeLength:27,FlangeWidth:12.6,
+      EndRadius:12,Thickness:3.5,FlangeOffset:5,HoleSpacing:18,Hole:3,
+    })) {
+      assert.equal(params[k],n,k)
+      assert.ok(v.edit.names.includes(k),k)
+    }
+    assert.equal(params.NutLength-params.FlangeOffset-params.Thickness,2)
+  }
 })
 
 test('heat-set inserts share a selector and preserve the thread when switching designs', () => {
@@ -84,7 +112,7 @@ test('heat-set inserts share a selector and preserve the thread when switching d
 })
 
 test('the preview and native motion study agree on travel and reduction', async () => {
-  for (const id of ['inline-speed-reducer','right-angle-reducer','t8-screw-drive']) {
+  for (const id of ['inline-speed-reducer','right-angle-reducer','t8-screw-drive','t8-two-hole-drive']) {
     const item = part(id)
     for (const v of item.variants) {
       const path = 'catalog/'+item.group+'/'+v.model.slice(5)
@@ -95,7 +123,7 @@ test('the preview and native motion study agree on travel and reduction', async 
       const link = assembly.links.find(l=>l.a===input.joint)
       assert.ok(assembly.joints.some(j=>j.id===link.b),path)
       assert.equal(input.points[1][1],2*Math.PI)
-      if (id==='t8-screw-drive') {
+      if (id.startsWith('t8-')) {
         const lead = parseFloat(v.specs['Axial pitch'])*Number(v.specs.Starts)
         assert.equal(lead,parseFloat(v.specs['Lead per turn']))
         assert.equal(motion['Lead screw'].spin,-1)
@@ -104,6 +132,25 @@ test('the preview and native motion study agree on travel and reduction', async 
         assert.equal(input.points.at(-1)[1],0)
       } else {
         assert.equal(link.ratio,id==='inline-speed-reducer' ? motion.Carrier.spin : motion.Driven.spin)
+      }
+    }
+  }
+})
+
+test('native chain indexing drives both sprockets and every individual link', async () => {
+  for (const id of ['roller-chain-drive','duplex-chain-drive']) {
+    const item = part(id)
+    for (const v of item.variants) {
+      const path = 'catalog/'+item.group+'/'+v.model.slice(5)
+      const doc = JSON.parse(strFromU8(unzipSync(await readFile(path))['document.json']))
+      assert.ok(v.edit.names.includes('LinkAdvance'),path)
+      assert.equal(doc.params.find(p=>p.name==='LinkAdvance').expr,'0')
+      const [input,output,...links] = doc.assembly.joints
+      assert.match(input.exprs.angle,/Steps/)
+      assert.match(output.exprs.angle,/Steps/)
+      assert.equal(links.length,Number(v.options.Links)*(id==='duplex-chain-drive' ? 1.5 : 1))
+      for (const link of links) {
+        for (const property of ['offset_x','offset_y','angle']) assert.match(link.exprs[property],/Steps/,path)
       }
     }
   }

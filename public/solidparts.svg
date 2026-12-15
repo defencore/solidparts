@@ -1,18 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 100" role="img" aria-labelledby="name">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 96" role="img" aria-labelledby="name">
   <title id="name">SolidParts</title>
+  <style>
+    /* Keep the letter openings clear at header and favicon sizes. */
+    @media (max-width: 47px) {
+      #faceted { display: none }
+      #compact { display: inline }
+    }
+  </style>
   <defs>
-    <linearGradient id="top" x1=".12" y1=".2" x2=".86" y2=".9">
-      <stop stop-color="#5bc4ff"/><stop offset="1" stop-color="#3196fa"/>
+    <linearGradient id="top" x1=".2" y1=".1" x2=".8" y2=".9">
+      <stop stop-color="#53c5ff"/><stop offset="1" stop-color="#2694ff"/>
     </linearGradient>
-    <linearGradient id="side" x1="0" y1="0" x2=".7" y2="1">
-      <stop stop-color="#239bff"/><stop offset="1" stop-color="#065be0"/>
+    <linearGradient id="left" x1=".1" y1="0" x2=".8" y2="1">
+      <stop stop-color="#299bff"/><stop offset="1" stop-color="#105de1"/>
     </linearGradient>
-    <linearGradient id="front" x1="0" y1="0" x2=".75" y2=".9">
-      <stop stop-color="#1a66cd"/><stop offset="1" stop-color="#063590"/>
+    <linearGradient id="right" x1=".2" y1=".1" x2=".8" y2=".9">
+      <stop stop-color="#216de5"/><stop offset="1" stop-color="#103da7"/>
     </linearGradient>
   </defs>
-  <path fill="url(#top)" d="M44 0 84 23 44 46 4 23Z"/>
-  <path fill="url(#side)" d="M1 27 41.5 50.4V99L16 84.3V69l8-4.6v-4L1 47.1Z"/>
-  <path fill="#024bc5" opacity=".36" d="m16 69 25.5 14.7V99L16 84.3Z"/>
-  <path fill="url(#front)" fill-rule="evenodd" d="M46.5 50.4 87 27v33L60 75.6v15.6L46.5 99ZM60 55v10l16-9.2v-10Z"/>
+  <path fill="url(#top)" d="M44 0 81.2 21.7 44 43.4 6.8 21.7Z"/>
+  <g id="compact" display="none">
+    <path fill="url(#left)" d="M0 29 6 25.5 42 46.5V53L36 56.5 12 42.5V49.5L42 67V92.5L36 96 0 75V68.5L6 65 30 79V72L0 54.5Z"/>
+    <path fill="url(#right)" fill-rule="evenodd" d="M46 46.5 82 25.5 88 29V59L60.4 75.1V91.1L52 96 46 92.5ZM60.4 51V63L77.2 53.2V41.2Z"/>
+  </g>
+  <g id="faceted">
+    <!-- S -->
+    <path fill="url(#left)" d="M0 29.7 35.4 50.35V58.65L7.8 42.55V52.75L35.4 68.85V95.65L0 75V66.7L28.2 83.15V72.95L0 56.5Z"/>
+    <path fill="#318ffa" d="M.6 28.65 6 25.5 41.4 46.15 36 49.3Z
+      M9.6 52.4 15 49.25 41.4 64.65 36 67.8Z M.6 65.65 6 62.5 27 74.75V81.05Z"/>
+    <path fill="url(#left)" d="M36.6 50.35 42 47.2V55.5L36.6 58.65Z
+      M36.6 68.85 42 65.7V92.5L36.6 95.65Z M9 43.95 14.4 47.1V48.2L9 51.35Z"/>
+    <!-- P -->
+    <path fill="url(#right)" fill-rule="evenodd" d="M52.6 50.35 88 29.7V59L60.4 75.1V91.1L52.6 95.65Z
+      M59.8 54.45 80.2 42.55V55.25L59.8 67.15Z"/>
+    <path fill="#2168dc" d="M46.6 46.15 82 25.5 87.4 28.65 52 49.3Z M61 58.75 73 51.75 78.4 54.9 61 65.05Z"/>
+    <path fill="url(#right)" d="M46 47.2 51.4 50.35V95.65L46 92.5Z M79 43.95 73.6 47.1V50.7L79 53.85Z"/>
+  </g>
 </svg>

@@ -9,6 +9,7 @@ from motion import CHROME, ROOT, Part, run
 
 GROUP = 'motion/lead-screws'
 SCREW, NUT, DRIVE = 't8-lead-screw', 't8-flange-nut', 't8-screw-drive'
+TWO_HOLE_NUT, TWO_HOLE_DRIVE = 't8-two-hole-nut', 't8-two-hole-drive'
 UNITS = {'Starts': '', 'DriveAngle': 'deg'}
 
 
@@ -52,14 +53,36 @@ def nut(p):
     p.finish('Travel nut', '#cb903c', material='Brass')
 
 
-def link(p):
+def two_hole_nut(p):
+    p.cylinder('Locating sleeve', 'Hub', 'NutLength', body_name='Travel nut')
+    # EndX is where each straight edge meets the circular end of an ear.
+    p.add('parameters.add', name='EndX', expression='FlangeLength/2 - EndRadius + '
+          'sqrt(EndRadius*EndRadius - FlangeWidth*FlangeWidth/4)')
+    p.add('sketch.create', name='Two ears', plane='XY', offset='FlangeOffset')
+    p.add('sketch.line', points=[['-EndX', '-FlangeWidth/2'], ['EndX', '-FlangeWidth/2']], infer=False)
+    p.add('sketch.line', points=[['EndX', 'FlangeWidth/2'], ['-EndX', 'FlangeWidth/2']], infer=False)
+    p.add('sketch.arc.three_point', start='l1.end', end='l2.start', through=['FlangeLength/2', 0])
+    p.add('sketch.arc.three_point', start='l2.end', end='l1.start', through=['-FlangeLength/2', 0])
+    p.add('sketch.solve')
+    p.add('sketch.finish')
+    p.add('solid.extrude', name='Mounting ears', operation='join', distance='Thickness')
+    p.add('browser.visibility', items=['Two ears'], visible=False)
+    for side, x in [('Left', '-HoleSpacing/2'), ('Right', 'HoleSpacing/2')]:
+        p.add('solid.cylinder', name=side + ' through hole', diameter='Hole', height='Thickness + 2 mm',
+              base=[x, 0, 'FlangeOffset - 1 mm'], operation='cut')
+    p.bore('NutLength', 'Major - 0.96*Pitch')
+    thread(p, internal=True)
+    p.finish('Travel nut', '#cb903c', material='Brass')
+
+
+def link(p, make_nut):
     # The neutral placement must be an integer multiple of pitch. Turning
     # the screw clockwise viewed from +Z moves the non-rotating nut along +Z.
     p.add('parameters.add', name='Home', expression='round((Length - NutLength)/(2*Pitch))*Pitch')
     p.add('parameters.add', name='Stroke', expression='Length - NutLength - 2*Pitch')
     p.add('parameters.add', name='Travel', expression='min(Stroke + Pitch - Home, '
           'max(Pitch - Home, Position + Lead * DriveAngle / 360 deg))')
-    for component, make in [('Screw', screw), ('Nut', nut)]:
+    for component, make in [('Screw', screw), ('Nut', make_nut)]:
         p.add('component.create', name=component, grounded=False)
         make(p)
         p.add('component.activate', component='root')
@@ -80,22 +103,32 @@ def model(d):
     for key, value in d.items():
         p.add('parameters.add', name=key, unit=UNITS.get(key, 'mm'), expression=str(value))
     p.add('parameters.add', name='Lead', expression='Pitch * Starts')
+    make_nut = two_hole_nut if 'HoleSpacing' in d else nut
+    # Validate the pattern with a second winding, then save the single start.
+    # A count of one is valid but would leave the creation step with no change.
+    if d['Starts'] == 1:
+        p.add('parameters.change', changes={'Starts': '2'})
     if 'NutLength' not in d:
         screw(p)
     elif 'Length' not in d:
-        nut(p)
+        make_nut(p)
     else:
-        link(p)
+        link(p, make_nut)
+    if d['Starts'] == 1:
+        p.add('parameters.change', changes={'Starts': '1'})
     return p
 
 
 def dimensions(slug, starts, length):
     d = dict(Major=8, Pitch=2, Starts=starts)
-    if slug != NUT:
+    if slug not in (NUT, TWO_HOLE_NUT):
         d.update(Length=length)
-    if slug != SCREW:
+    if slug in (TWO_HOLE_NUT, TWO_HOLE_DRIVE):
+        d.update(NutLength=10.5, Hub=10.2, FlangeLength=27, FlangeWidth=12.6, EndRadius=12,
+                 Thickness=3.5, FlangeOffset=5, HoleSpacing=18, Hole=3)
+    elif slug != SCREW:
         d.update(NutLength=15, Hub=10.2, Flange=22, Thickness=3.5, BoltCircle=16, Hole=3.5)
-    if slug == DRIVE:
+    if slug in (DRIVE, TWO_HOLE_DRIVE):
         d.update(Position=0, DriveAngle=0)
     return d
 
@@ -164,8 +197,11 @@ def verify_motion(path):
 
 
 def generate(slug):
+    ears = slug in (TWO_HOLE_NUT, TWO_HOLE_DRIVE)
+    assembly = slug in (DRIVE, TWO_HOLE_DRIVE)
+    standalone_nut = slug in (NUT, TWO_HOLE_NUT)
     common = ['T8', 'T8 leadscrew', '3D printer', 'Z axis', 'CNC', 'ЧПК', 'Т8', '3д принтер',
-              'трапецеїдальна різьба', 'багатозахідна різьба', 'хід за оберт']
+              'трапецеїдальна різьба', 'однозахідна різьба' if ears else 'багатозахідна різьба', 'хід за оберт']
     principle = ('Pitch is the spacing between adjacent crests. Lead equals Pitch times Starts. '
                  'Use the same T8 designation on both parts. T8×8 advances 8 mm per turn with four starts.')
     notes = {'Major': 'Screw outside diameter.', 'Pitch': 'Axial spacing between adjacent crests.',
@@ -173,26 +209,47 @@ def generate(slug):
     options = {'Thread': lambda d: f"T8×{d['Pitch'] * d['Starts']}"}
     seat = {}
     extra = {}
-    if slug != NUT:
+    if not standalone_nut:
         common.extend(['power screw', 'lead screw', 'ходовий гвинт', 'трапецеїдальний гвинт'])
         options['Length'] = 'Length'
         seat['Root diameter'] = lambda d: mm(d['Major'] - d['Pitch'])
     if slug != SCREW:
         common.extend(['lead screw nut', 'travel nut', 'гайка ходового гвинта', 'трапецеїдальна гайка'])
+    if ears:
+        common.extend(['two-hole nut', 'two-ear nut', 'two lug nut', 'двовуха гайка',
+                       'гайка з двома вушками', 'латунна гайка', 'два отвори', 'ТР8×2'])
+        principle = ('The TR8×2 thread has one start and advances 2 mm per revolution. '
+                     'FlangeOffset locates the underside of the ears from the lower end. '
+                     'HoleSpacing measures between centers. Keep EndRadius larger than half of FlangeWidth.')
+        notes.update(EndRadius='Radius of each shallow arc at the end of the flange.',
+                     FlangeOffset='Sleeve length below the flange. Leave room for Thickness within NutLength.',
+                     HoleSpacing='Center distance between the two through holes.')
+        seat.update({'Nut length': 'NutLength', 'Pilot diameter': 'Hub', 'Flange length': 'FlangeLength',
+                     'Flange width': 'FlangeWidth', 'End radius': 'EndRadius', 'Flange thickness': 'Thickness',
+                     'Lower projection': 'FlangeOffset', 'Upper projection': lambda d:
+                     mm(d['NutLength'] - d['Thickness'] - d['FlangeOffset']),
+                     'Hole spacing': 'HoleSpacing', 'Hole diameter': 'Hole'})
+    elif slug != SCREW:
         seat.update({'Nut length': 'NutLength', 'Pilot diameter': 'Hub', 'Flange diameter': 'Flange',
                      'Flange thickness': 'Thickness', 'Bolt circle': 'BoltCircle', 'Hole diameter': 'Hole'})
-    if slug == DRIVE:
-        name = 'T8 lead screw and nut assembly'
-        description = 'A rotating screw and a sliding brass nut joined by a native screw motion link.'
+    if assembly:
+        name = 'T8 lead screw and two-hole nut assembly' if ears else 'T8 lead screw and nut assembly'
+        description = ('A 100 mm screw drives a two-ear brass nut along its axis through a native screw joint.'
+                       if ears else 'A rotating screw and a sliding brass nut joined by a native screw motion link.')
         application = 'Check travel and mounting clearance on a printer Z axis or a small CNC carriage.'
         principle += (' Set Position in mm from the middle of the screw and DriveAngle in degrees for '
                       'additional rotation. Travel follows both inputs and stops one pitch from either '
                       'end. Play One turn and return to see the nut move.')
         notes.update(Position='Offset from the central starting point. Leave at zero to drive by angle.',
                      DriveAngle='Positive angles turn the screw clockwise from +Z and advance the nut along +Z.')
+        prefix = 'T8.02.00.' if ears else 'T8.01.00.'
         extra = dict(source='Assembly', bodies=2, bom=[
-            dict(item=SCREW, code='T8.01.00.001', quantity=1),
-            dict(item=NUT, code='T8.01.00.002', quantity=1)])
+            dict(item=SCREW, code=prefix + '001', quantity=1),
+            dict(item=TWO_HOLE_NUT if ears else NUT, code=prefix + '002', quantity=1)])
+    elif slug == TWO_HOLE_NUT:
+        name = 'T8 two-hole brass nut'
+        description = 'Single-start travel nut with a narrow two-ear flange and two plain through holes.'
+        application = 'Mount a linear carriage on 18 mm centers where a round four-hole flange is too wide.'
     elif slug == NUT:
         name = 'T8 flanged brass nut'
         description = 'Travel nut with a circular pilot, four fixing holes and a matching internal helix.'
@@ -203,14 +260,14 @@ def generate(slug):
         description = 'Steel screw with a 2 mm axial pitch and one, two or four right-handed starts.'
         application = 'Choose the lead for the required travel per motor turn, then set the shaft length.'
         principle += ' Length includes both ends. The thread clearances are for layout.'
-    presets = [(4, 100), (2, 100), (1, 100)]
-    if slug != NUT:
+    presets = [(1, 100)] if ears else [(4, 100), (2, 100), (1, 100)]
+    if not ears and not standalone_nut:
         presets.insert(1, (4, 300))
     rows = [dimensions(slug, starts, length) for starts, length in presets]
     build(GROUP, slug, name, model, rows, options=options, seat=seat, specs=specifications,
-          description=description, application=application, principle=principle, standard='T8',
+          description=description, application=application, principle=principle, standard='TR8×2' if ears else 'T8',
           units=UNITS, notes=notes, keywords=common, **extra)
-    if slug == DRIVE:
+    if assembly:
         folder = ROOT / 'lead-screws' / slug
         for path in (folder / 'variants').glob('*.sc'):
             seed_pose(path)
@@ -219,5 +276,5 @@ def generate(slug):
 
 
 if __name__ == '__main__':
-    for name in sys.argv[1:] or [NUT, SCREW, DRIVE]:
+    for name in sys.argv[1:] or [NUT, SCREW, DRIVE, TWO_HOLE_NUT, TWO_HOLE_DRIVE]:
         generate(name)

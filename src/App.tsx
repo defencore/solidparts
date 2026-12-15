@@ -172,7 +172,7 @@ export default function App({data}: {data: Catalog}) {
   return <>
     <header>
       <button className="icon mobile" aria-label="Open menu" onClick={() => setMenu(true)}><Menu/></button>
-      <a className="brand" href="#"><img src="./solidparts.svg" alt="" />SolidParts</a>
+      <a className="brand" href="#"><img src="./solidparts.svg?v=2" width="33" height="36" alt="" />SolidParts</a>
       <div className="search">
         <Search/>
         <input ref={searchBox} type="search" aria-label="Search parts"

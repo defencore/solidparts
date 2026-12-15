@@ -1,0 +1,10 @@
+name: "T8 lead screw and two-hole nut assembly"
+standard: "TR8×2"
+source: "Assembly"
+description: "A 100 mm screw drives a two-ear brass nut along its axis through a native screw joint."
+application: "Check travel and mounting clearance on a printer Z axis or a small CNC carriage."
+principle: "The TR8×2 thread has one start and advances 2 mm per revolution. FlangeOffset locates the underside of the ears from the lower end. HoleSpacing measures between centers. Keep EndRadius larger than half of FlangeWidth. Set Position in mm from the middle of the screw and DriveAngle in degrees for additional rotation. Travel follows both inputs and stops one pitch from either end. Play One turn and return to see the nut move."
+keywords: ["T8", "T8 leadscrew", "3D printer", "Z axis", "CNC", "ЧПК", "Т8", "3д принтер", "трапецеїдальна різьба", "однозахідна різьба", "хід за оберт", "power screw", "lead screw", "ходовий гвинт", "трапецеїдальний гвинт", "lead screw nut", "travel nut", "гайка ходового гвинта", "трапецеїдальна гайка", "two-hole nut", "two-ear nut", "two lug nut", "двовуха гайка", "гайка з двома вушками", "латунна гайка", "два отвори", "ТР8×2"]
+bom: [{"item": "t8-lead-screw", "code": "T8.02.00.001", "quantity": 1}, {"item": "t8-two-hole-nut", "code": "T8.02.00.002", "quantity": 1}]
+variants:
+  - {"id": "s8-2-1-100-10p5-10p2-27-12p6-12-3p5-5-18-3-0-0", "options": {"Thread": "T8×2", "Length": "100 mm"}, "specs": {"Major diameter": "8 mm", "Axial pitch": "2 mm", "Starts": "1", "Lead per turn": "2 mm", "Included angle": "30°", "Travel range": "85.5 mm", "Material": "Steel / brass"}, "seat": {"Root diameter": "6 mm", "Nut length": "10.5 mm", "Pilot diameter": "10.2 mm", "Flange length": "27 mm", "Flange width": "12.6 mm", "End radius": "12 mm", "Flange thickness": "3.5 mm", "Lower projection": "5 mm", "Upper projection": "2 mm", "Hole spacing": "18 mm", "Hole diameter": "3 mm"}}

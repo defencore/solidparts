@@ -5,6 +5,7 @@ function Dimensions({names}: Pick<EditControls, 'names'>) {
 }
 
 function MotionGuide({item,variant}: {item:Part,variant:Variant}) {
+  if (item.group === 'motion/chain-drives' && variant.edit?.names.includes('LinkAdvance')) return <p>In SolidCraft, set <code>LinkAdvance</code> to <code>1</code> to advance one pitch or <code>-1</code> to reverse one pitch. Each step turns the input sprocket 30° and the output {360/Number(variant.specs['Output teeth'])}°. Values round to whole pitches. Use <code>0</code> to restore the starting position.</p>
   if (item.group === 'motion/reducers') return <p>Play <b>One input turn</b> in SolidCraft, or edit <code>InputAngle</code> to inspect a position. A full turn gives {item.id === 'inline-speed-reducer' ? '90° at the carrier' : '−180° at the output bevel gear'}.</p>
   if (item.family === 'kinematic' || item.family === 'friction-drive') return <p>Set <code>DriveAngle</code> to <code>0 deg</code>, then try <code>45 deg</code> and <code>90 deg</code>. The driven parts follow the input. {item.id === 'disc-variator' && <>Move <code>ContactRadius</code> to change the speed ratio.</>}</p>
   if (item.id === 'tool-balancer') return <p>Vary <code>Extension</code> from zero to {variant.seat['Maximum extension']}. The line, hook, drum and spring follow together. Set <code>HookSwivel</code> independently.</p>
@@ -95,8 +96,9 @@ export default function ParameterGuide({item, variant, edit}: {item:Part, varian
       {item.id === 'cross-pin-pinion' && <p><code>HubLength</code> sets the axial projection. Keep <code>PinDiameter</code> below both <code>Bore</code> and <code>HubLength</code>.</p>}
       {item.group === 'motion/lead-screws' && <p>Use the same <code>Major</code> and <code>Pitch</code> on the screw and its nut. {item.id.startsWith('t8-') ?
         <>Match <code>Starts</code> as well. The {variant.specs['Axial pitch']} pitch and {variant.specs.Starts} {variant.specs.Starts === '1' ? 'start give' : 'starts give'} {variant.specs['Lead per turn']} per revolution.
-          {item.id === 't8-screw-drive' && <> Play <b>One turn and return</b>, or change <code>DriveAngle</code> with <code>Position = 0 mm</code> to start from the middle.</>}</> :
+          {item.source === 'Assembly' && <> Play <b>One turn and return</b>, or change <code>DriveAngle</code> with <code>Position = 0 mm</code> to start from the middle.</>}</> :
         <>Enter both in millimeters, even for Acme sizes. These single-start profiles advance one pitch per turn.</>}</p>}
+      {item.group === 'motion/lead-screws' && names.includes('HoleSpacing') && <p>Set <code>HoleSpacing</code> to the center distance between the two mounting holes and <code>Hole</code> to their diameter. <code>FlangeOffset</code> measures from the long end of the hub to the near flange face. The opposite end projects by <code>NutLength - FlangeOffset - Thickness</code>.</p>}
       {item.group === 'fastening/inserts' && <p>Choose the thread before editing the insert envelope. Check the actual mounting hole and depth against the selected insert and base material.</p>}
       {names.includes('Stroke') && names.includes('Extension') && <p>Set <code>Stroke</code> first. Use <code>Extension = 0 mm</code> for the retracted position and <code>Extension = Stroke</code> for full travel.</p>}
       {item.group === 'motion/adapters' && <p>Set <code>Bore</code> for the shaft seat and <code>Outside</code> for the main body.{names.includes('Journal') && <> Use <code>Journal</code> and <code>JournalLength</code> for the projecting end.</>}</p>}
