@@ -1,0 +1,10 @@
+name: Fluid ports & flanges
+description: Plan tank penetrations, removable covers and face seals. Check the bolt circle or mounting centers.
+items:
+  - slip-on-flange/item.yml
+  - blind-flange/item.yml
+  - hose-tail-flange/item.yml
+  - square-port-flange/item.yml
+  - oval-port-flange/item.yml
+  - ring-groove-flange/item.yml
+  - tank-bulkhead/item.yml

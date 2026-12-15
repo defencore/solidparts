@@ -1,0 +1,14 @@
+name: "Unthreaded hex spacer"
+standard: "Metric"
+source: "Purchased"
+description: "Hexagonal brass spacer with a straight screw clearance bore."
+application: "Place a through bolt between boards and use the hex flats for a keyed recess."
+principle: "Width is measured across the flats. Length sets the clear gap between boards."
+keywords: ["PCB", "standoff", "друкована плата", "стійка", "through spacer", "шестигранна втулка"]
+family: "standoff"
+variants:
+  - {"id": "s3p2-10-5p5", "options": {"Bore": "3.2 mm", "Length": "10 mm"}, "specs": {"Material": "Brass"}, "seat": {"Width": "5.5 mm"}}
+  - {"id": "s3p2-6-5p5", "options": {"Bore": "3.2 mm", "Length": "6 mm"}, "specs": {"Material": "Brass"}, "seat": {"Width": "5.5 mm"}}
+  - {"id": "s3p2-15-5p5", "options": {"Bore": "3.2 mm", "Length": "15 mm"}, "specs": {"Material": "Brass"}, "seat": {"Width": "5.5 mm"}}
+  - {"id": "s4p3-12-7", "options": {"Bore": "4.3 mm", "Length": "12 mm"}, "specs": {"Material": "Brass"}, "seat": {"Width": "7 mm"}}
+  - {"id": "s5p3-20-8", "options": {"Bore": "5.3 mm", "Length": "20 mm"}, "specs": {"Material": "Brass"}, "seat": {"Width": "8 mm"}}

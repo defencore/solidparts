@@ -1,0 +1,12 @@
+name: "Low-profile toe clamp"
+standard: "Metric"
+source: "Custom"
+description: "Short slotted clamp with a thin projecting toe and a raised heel."
+application: "Hold a shallow ledge while leaving room around the top face."
+principle: "ToeHeight sets the underside of the projecting pad above the table. Slot controls the mounting clearance. Dimensions are nominal. Set fits for the mating hardware."
+keywords: ["edge clamp", "low hold down", "низькопрофільний притиск", "крайовий прихват"]
+variants:
+  - {"id": "s36-18-10-6p6-3", "options": {"Length": "36 mm"}, "specs": {"Width": "18 mm", "Height": "10 mm", "Slot": "6.6 mm", "Toe height": "3 mm"}, "seat": {}}
+  - {"id": "s48-24-14-9-4", "options": {"Length": "48 mm"}, "specs": {"Width": "24 mm", "Height": "14 mm", "Slot": "9 mm", "Toe height": "4 mm"}, "seat": {}}
+  - {"id": "s60-30-18-11-5", "options": {"Length": "60 mm"}, "specs": {"Width": "30 mm", "Height": "18 mm", "Slot": "11 mm", "Toe height": "5 mm"}, "seat": {}}
+  - {"id": "s75-36-22-13p5-6", "options": {"Length": "75 mm"}, "specs": {"Width": "36 mm", "Height": "22 mm", "Slot": "13.5 mm", "Toe height": "6 mm"}, "seat": {}}

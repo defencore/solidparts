@@ -1,0 +1,11 @@
+name: "PCB with adjustment slots"
+standard: "Metric"
+source: "Custom"
+description: "Four parallel capsule slots allow horizontal alignment on fixed posts."
+application: "Align board-edge connectors to openings in a faceplate."
+principle: "Travel is the distance between the two semicircular ends. The total slot length is Travel plus Hole."
+keywords: ["PCB", "плата", "друкована плата", "adjustable board", "плата з пазами"]
+variants:
+  - {"id": "s60-40-45-30-3p2-6-1p6", "options": {"Length": "60 mm", "Width": "40 mm"}, "specs": {"Thickness": "1.6 mm", "Material": "FR-4"}, "seat": {"Hole diameter": "3.2 mm", "Spacing X": "45 mm", "Spacing Y": "30 mm", "Slot travel": "6 mm"}}
+  - {"id": "s40-20-29-13-2p7-4-1p2", "options": {"Length": "40 mm", "Width": "20 mm"}, "specs": {"Thickness": "1.2 mm", "Material": "FR-4"}, "seat": {"Hole diameter": "2.7 mm", "Spacing X": "29 mm", "Spacing Y": "13 mm", "Slot travel": "4 mm"}}
+  - {"id": "s100-50-80-40-3p2-10-1p6", "options": {"Length": "100 mm", "Width": "50 mm"}, "specs": {"Thickness": "1.6 mm", "Material": "FR-4"}, "seat": {"Hole diameter": "3.2 mm", "Spacing X": "80 mm", "Spacing Y": "40 mm", "Slot travel": "10 mm"}}

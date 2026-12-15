@@ -37,6 +37,9 @@ variants:
   - {"id": "d16-50", "options": {"Diameter": "16 mm", "Length": "50 mm"}, "specs": {"Material": "Carbon steel"}, "seat": {"Nominal bore": "16 mm"}}
   - {"id": "d16-100", "options": {"Diameter": "16 mm", "Length": "100 mm"}, "specs": {"Material": "Carbon steel"}, "seat": {"Nominal bore": "16 mm"}}
   - {"id": "d16-200", "options": {"Diameter": "16 mm", "Length": "200 mm"}, "specs": {"Material": "Carbon steel"}, "seat": {"Nominal bore": "16 mm"}}
+  - {"id": "d17-50", "options": {"Diameter": "17 mm", "Length": "50 mm"}, "specs": {"Material": "Carbon steel"}, "seat": {"Nominal bore": "17 mm"}}
+  - {"id": "d17-100", "options": {"Diameter": "17 mm", "Length": "100 mm"}, "specs": {"Material": "Carbon steel"}, "seat": {"Nominal bore": "17 mm"}}
+  - {"id": "d17-200", "options": {"Diameter": "17 mm", "Length": "200 mm"}, "specs": {"Material": "Carbon steel"}, "seat": {"Nominal bore": "17 mm"}}
   - {"id": "d18-50", "options": {"Diameter": "18 mm", "Length": "50 mm"}, "specs": {"Material": "Carbon steel"}, "seat": {"Nominal bore": "18 mm"}}
   - {"id": "d18-100", "options": {"Diameter": "18 mm", "Length": "100 mm"}, "specs": {"Material": "Carbon steel"}, "seat": {"Nominal bore": "18 mm"}}
   - {"id": "d18-200", "options": {"Diameter": "18 mm", "Length": "200 mm"}, "specs": {"Material": "Carbon steel"}, "seat": {"Nominal bore": "18 mm"}}

@@ -1,0 +1,12 @@
+name: "Snap-on duct cover"
+standard: "Metric"
+source: "Purchased"
+description: "Cover strip with inward latches on both long edges."
+application: "Check clearance above a closed wiring duct."
+principle: "Match Width, Wall and Length to the open duct. Position the underside at the duct height."
+keywords: ["duct lid", "raceway cover", "кришка кабельного каналу", "кришка короба"]
+variants:
+  - {"id": "s40-2-100", "options": {"Width": "40 mm"}, "specs": {"Wall": "2 mm", "Length": "100 mm", "Material": "PVC"}, "seat": {}}
+  - {"id": "s25-1p5-100", "options": {"Width": "25 mm"}, "specs": {"Wall": "1.5 mm", "Length": "100 mm", "Material": "PVC"}, "seat": {}}
+  - {"id": "s60-2p5-100", "options": {"Width": "60 mm"}, "specs": {"Wall": "2.5 mm", "Length": "100 mm", "Material": "PVC"}, "seat": {}}
+  - {"id": "s80-2p5-100", "options": {"Width": "80 mm"}, "specs": {"Wall": "2.5 mm", "Length": "100 mm", "Material": "PVC"}, "seat": {}}

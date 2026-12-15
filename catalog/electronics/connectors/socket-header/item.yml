@@ -1,0 +1,11 @@
+name: "Female socket header 1×4"
+standard: "Metric"
+source: "Purchased"
+description: "Four hollow contact sleeves with straight solder tails in a single-row body."
+application: "Check mating depth and board clearance against a four-pin vertical header."
+principle: "Opening is the clear width at each contact. Depth measures insertion from the top. Contact springs are omitted."
+keywords: ["female connector", "socket strip", "гніздова колодка", "гніздо", "роз’єм мама"]
+variants:
+  - {"id": "s2p54-8p5-6p5-0p78-0p16-0p55-3", "options": {"Pitch": "2.54 mm"}, "specs": {"Housing height": "8.5 mm", "Socket depth": "6.5 mm", "Mouth width": "0.78 mm"}, "seat": {"PCB tail": "3 mm", "Tail width": "0.55 mm"}}
+  - {"id": "s2-6p4-4p4-0p64-0p15-0p46-2p5", "options": {"Pitch": "2 mm"}, "specs": {"Housing height": "6.4 mm", "Socket depth": "4.4 mm", "Mouth width": "0.64 mm"}, "seat": {"PCB tail": "2.5 mm", "Tail width": "0.46 mm"}}
+  - {"id": "s1p27-4p5-3p3-0p5-0p1-0p36-2", "options": {"Pitch": "1.27 mm"}, "specs": {"Housing height": "4.5 mm", "Socket depth": "3.3 mm", "Mouth width": "0.5 mm"}, "seat": {"PCB tail": "2 mm", "Tail width": "0.36 mm"}}

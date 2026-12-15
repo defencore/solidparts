@@ -1,0 +1,7 @@
+name: Wiring & power distribution
+description: Cable terminations, entries, routing and connection hardware for equipment layouts.
+groups:
+  - terminals/index.yml
+  - cable-entry/index.yml
+  - wire-routing/index.yml
+  - distribution/index.yml

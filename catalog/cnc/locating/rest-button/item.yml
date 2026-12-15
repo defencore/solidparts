@@ -1,0 +1,12 @@
+name: "Press-in rest button"
+standard: "Metric"
+source: "Custom"
+description: "Flat bearing pad with a locating shank and an undercut at the seating face."
+application: "Set three support points under an uneven casting or a machined plate."
+principle: "Height sets the work plane above the fixture. Pilot is the nominal shank diameter before fit allowances. Dimensions are nominal. Set fits for the mating hardware."
+keywords: ["support pad", "work rest", "опорна кнопка", "опорний палець"]
+variants:
+  - {"id": "s4-12-6-10", "options": {"Height": "4 mm"}, "specs": {"Diameter": "12 mm", "Pilot": "6 mm", "Shank": "10 mm"}, "seat": {}}
+  - {"id": "s6-16-8-12", "options": {"Height": "6 mm"}, "specs": {"Diameter": "16 mm", "Pilot": "8 mm", "Shank": "12 mm"}, "seat": {}}
+  - {"id": "s8-20-10-15", "options": {"Height": "8 mm"}, "specs": {"Diameter": "20 mm", "Pilot": "10 mm", "Shank": "15 mm"}, "seat": {}}
+  - {"id": "s10-25-12-18", "options": {"Height": "10 mm"}, "specs": {"Diameter": "25 mm", "Pilot": "12 mm", "Shank": "18 mm"}, "seat": {}}

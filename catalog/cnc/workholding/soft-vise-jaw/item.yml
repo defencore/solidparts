@@ -1,0 +1,12 @@
+name: "Stepped soft vise jaw"
+standard: "Metric"
+source: "Custom"
+description: "Machinable aluminum jaw with a locating ledge and two recessed fixing holes."
+application: "Create a custom pocket or nest on the movable or fixed side of a vise."
+principle: "Set the screw spacing with Pitch and the screw centerline with AxisHeight. Step sets the width and depth of the ledge. Dimensions are nominal. Set fits for the mating hardware."
+keywords: ["vice jaw", "machinable jaw", "soft jaw", "м’яка губка", "губка лещат"]
+variants:
+  - {"id": "s75-15-25-45-10-6p6-11-7-3", "options": {"Length": "75 mm"}, "specs": {"Width": "15 mm", "Height": "25 mm", "Pitch": "45 mm", "Axis height": "10 mm", "Hole": "6.6 mm", "Seat": "11 mm", "Depth": "7 mm", "Step": "3 mm"}, "seat": {}}
+  - {"id": "s100-20-32-60-14-9-15-9-4", "options": {"Length": "100 mm"}, "specs": {"Width": "20 mm", "Height": "32 mm", "Pitch": "60 mm", "Axis height": "14 mm", "Hole": "9 mm", "Seat": "15 mm", "Depth": "9 mm", "Step": "4 mm"}, "seat": {}}
+  - {"id": "s125-22-40-80-16-11-18-11-5", "options": {"Length": "125 mm"}, "specs": {"Width": "22 mm", "Height": "40 mm", "Pitch": "80 mm", "Axis height": "16 mm", "Hole": "11 mm", "Seat": "18 mm", "Depth": "11 mm", "Step": "5 mm"}, "seat": {}}
+  - {"id": "s150-25-45-100-20-11-18-11-6", "options": {"Length": "150 mm"}, "specs": {"Width": "25 mm", "Height": "45 mm", "Pitch": "100 mm", "Axis height": "20 mm", "Hole": "11 mm", "Seat": "18 mm", "Depth": "11 mm", "Step": "6 mm"}, "seat": {}}

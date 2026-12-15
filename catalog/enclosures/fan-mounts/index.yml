@@ -1,0 +1,8 @@
+name: Fans, blowers & mounts
+description: Check impeller motion, fan spacing, bolt patterns and duct connections for equipment cooling.
+items:
+  - axial-fan/item.yml
+  - radial-blower/item.yml
+  - fan-angle-mount/item.yml
+  - fan-adapter-plate/item.yml
+  - fan-duct-reducer/item.yml

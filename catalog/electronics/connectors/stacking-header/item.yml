@@ -1,0 +1,11 @@
+name: "Stacking socket header 1×6"
+standard: "Metric"
+source: "Purchased"
+description: "Six sockets on molded end spacers with extended through-board tails."
+application: "Pass signals through a board stack while retaining access from above."
+principle: "Tail is measured from the housing underside. Subtract Stand and board thickness for the free length below the PCB."
+keywords: ["stackable connector", "long pins", "shield header", "міжплатний роз’єм", "довгі контакти"]
+variants:
+  - {"id": "s2p54-8p5-6p5-0p78-0p16-0p55-11-1p4", "options": {"Pitch": "2.54 mm"}, "specs": {"Housing height": "8.5 mm", "Socket depth": "6.5 mm", "Mouth width": "0.78 mm", "Foot height": "1.4 mm"}, "seat": {"PCB tail": "11 mm", "Tail width": "0.55 mm"}}
+  - {"id": "s2-6p4-4p4-0p64-0p15-0p46-9-1", "options": {"Pitch": "2 mm"}, "specs": {"Housing height": "6.4 mm", "Socket depth": "4.4 mm", "Mouth width": "0.64 mm", "Foot height": "1 mm"}, "seat": {"PCB tail": "9 mm", "Tail width": "0.46 mm"}}
+  - {"id": "s1p27-4p5-3p3-0p5-0p1-0p36-7-0p75", "options": {"Pitch": "1.27 mm"}, "specs": {"Housing height": "4.5 mm", "Socket depth": "3.3 mm", "Mouth width": "0.5 mm", "Foot height": "0.75 mm"}, "seat": {"PCB tail": "7 mm", "Tail width": "0.36 mm"}}

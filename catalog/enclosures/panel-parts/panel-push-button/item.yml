@@ -1,0 +1,12 @@
+name: "Momentary panel push button"
+standard: "Metric"
+source: "Purchased"
+description: "Flush spring-return actuator with a threaded metal barrel and two rear terminals."
+application: "Check finger access, the panel opening, nut clearance and wire space behind a control panel."
+principle: "Change Press from zero to Travel to lower the plunger, compress the spring and seat the contact bridge. Hide Case to inspect the moving parts. PanelThickness sets the mounting nut position. The nut has a plain clearance bore. This is a mechanical layout without electrical or force ratings."
+keywords: ["momentary", "pushbutton", "panel switch", "metal button", "normally open", "1NO", "кнопка", "без фіксації", "моментна кнопка", "панельна кнопка", "вимикач"]
+variants:
+  - {"id": "s16-19-11p6-2-12-1-19-2p5-5p8-1-0-2", "options": {"Panel hole": "16 mm"}, "specs": {"Cap diameter": "11.6 mm", "Bezel diameter": "19 mm", "Barrel depth": "12 mm", "Travel": "1 mm", "Spring wire": "0.352 mm", "Spring diameter": "5.12 mm", "Material": "Steel / acetal / copper"}, "seat": {"Panel thickness": "2 mm", "Nut flats": "19 mm", "Thread pitch": "1 mm", "Rear projection": "19.8 mm"}}
+  - {"id": "s12-14-8-1p6-10-0p75-14-2-4p4-0p75-0-2", "options": {"Panel hole": "12 mm"}, "specs": {"Cap diameter": "8 mm", "Bezel diameter": "14 mm", "Barrel depth": "10 mm", "Travel": "0.75 mm", "Spring wire": "0.264 mm", "Spring diameter": "3.84 mm", "Material": "Steel / acetal / copper"}, "seat": {"Panel thickness": "2 mm", "Nut flats": "14 mm", "Thread pitch": "0.75 mm", "Rear projection": "16.4 mm"}}
+  - {"id": "s19-22-15-2-14-1-22-3-8-1p2-0-2", "options": {"Panel hole": "19 mm"}, "specs": {"Cap diameter": "15 mm", "Bezel diameter": "22 mm", "Barrel depth": "14 mm", "Travel": "1.2 mm", "Spring wire": "0.418 mm", "Spring diameter": "6.08 mm", "Material": "Steel / acetal / copper"}, "seat": {"Panel thickness": "2 mm", "Nut flats": "22 mm", "Thread pitch": "1 mm", "Rear projection": "24 mm"}}
+  - {"id": "s22-25-17p8-2-15p5-1-25-3-6p4-1p5-0-2", "options": {"Panel hole": "22 mm"}, "specs": {"Cap diameter": "17.8 mm", "Bezel diameter": "25 mm", "Barrel depth": "15.5 mm", "Travel": "1.5 mm", "Spring wire": "0.484 mm", "Spring diameter": "7.04 mm", "Material": "Steel / acetal / copper"}, "seat": {"Panel thickness": "2 mm", "Nut flats": "25 mm", "Thread pitch": "1 mm", "Rear projection": "23.9 mm"}}

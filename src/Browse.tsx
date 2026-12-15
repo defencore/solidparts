@@ -7,6 +7,21 @@ import type { Shared } from './App'
 const shaftGroups = ['motion/shaft-hardware','motion/springs','motion/couplings','motion/adapters','motion/linear-guides','motion/differentials']
 const transmissionGroups = [...driveGroups,'motion/gears','motion/differentials','motion/reducers']
 const relatedGroups = [
+  ['electronics/boards','electronics/connectors','electronics/packages','fastening/board-hardware'],
+  ['electronics/cooling','enclosures/fan-mounts','enclosures/ventilation'],
+  ['enclosures/sections','enclosures/end-caps','enclosures/frame-brackets','enclosures/joining-plates'],
+  ['wiring/wire-routing','wiring/cable-entry','enclosures/cable-routing'],
+  ['wiring/terminals','wiring/distribution','electronics/connectors'],
+  ['cnc/tooling','cnc/locating','cnc/workholding','cnc/drill-jigs'],
+  ['cnc/sensors','enclosures/panel-parts','wiring/cable-entry'],
+  ['mechanisms/controls','mechanisms/handwheels','mechanisms/lever-parts'],
+  ['fluid/tanks','fluid/flanges','fluid/hose-barbs','fluid/socket-fittings'],
+  ['fastening/specialty-washers','fastening/washers','fastening/specialty-nuts','fastening/nuts'],
+  ['fastening/rivets','fastening/board-hardware','fastening/spacers'],
+  ['cnc/steppers','cnc/fittings','motion/couplings','motion/lead-screws'],
+  ['motion/shaft-supports','motion/shaft-hardware','motion/linear-motion','motion/bearings'],
+  ['enclosures/sections','enclosures/framing','cnc/rails','enclosures/feet'],
+  ['enclosures/panel-parts','enclosures/cable-routing','enclosures/sections'],
   ['cnc','motion/lead-screws','motion/linear-guides','motion/belt-drives','fastening/inserts'],
   ['cnc/rails','cnc/fittings','motion/lead-screws','motion/linear-motion'],
   ['cnc/printing','cnc/pneumatics','fastening/inserts','fastening/self-tapping'],
@@ -90,6 +105,7 @@ export function Select({label, value, choices, onSelect, placeholder}: {
 
 export function PartMeta({part}: {part: Part}) {
   const bores = part.family === 'bearing' ? part.variants.map(v => parseFloat(v.specs.Bore)) :
+    part.group === 'motion/shaft-supports' ? part.variants.map(v => parseFloat(v.options.Bore)) :
     part.family === 'retaining-ring' ? part.variants.map(v => parseFloat(Object.values(v.options)[0])) : []
   return <div className="meta">
     <span>{part.standard || part.source}</span>
@@ -179,6 +195,8 @@ export default function Browse({data, params, saved, toggleSave, change, results
       {filterNames.map(key => {
         const values = sizesFor(key)
         const label = key === 'groove' ? 'Groove diameter' : key === 'wire' ? 'Wire diameter' :
+          key === 'cutout' ? 'Panel hole' : key === 'wall' ? 'Wall thickness' :
+          key === 'fan' ? 'Fan size' : key === 'hose' ? 'Hose ID' : key === 'tube' ? 'Tube OD' :
           bearingKeys[bearingFilters.indexOf(key)] || key[0].toUpperCase() + key.slice(1)
         return values.length ? <Select key={key} label={label} value={params[key]}
           choices={values} placeholder="Any" onSelect={value => change({...params,[key]:value},true)}/> : null

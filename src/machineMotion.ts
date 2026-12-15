@@ -1,16 +1,29 @@
 import {Euler, Group, Mesh, MeshStandardMaterial, Quaternion, Vector3} from 'three'
 import {balancerMotion} from './balancer'
-import {doorMotion, initialPedalAngle} from './doorMotion'
+import {doorMotion, initialPedalAngle, springMotion} from './doorMotion'
 import {kinematicMotion} from './kinematic'
 import type {Result,Variant} from './model'
 
 const rad = Math.PI/180
 const cylinder = (id:string) => id === 'mal-air-cylinder' || id === 'sc-air-cylinder'
+const mountedBearing = (id:string) => id === 'kp-pillow-block' || id === 'kfl-flange-unit'
+const collarHome = 5 // ShaftAngle in the exported bearing models, in degrees
+const turningBody: Record<string,string> = {
+  'axial-fan':'Impeller', 'radial-blower':'Impeller', 'encoder-disc':'Disk', 'dial-knob':'Dial',
+  'spoke-handwheel':'Handwheel', 'dish-handwheel':'Handwheel', 'perforated-handwheel':'Handwheel',
+  'single-crank':'Handwheel',
+}
 
 // The canvas passes a degree slider through the same radians interface as
 // the gear previews. Prismatic controls display millimetres instead.
 export function motionRange(id: string, v: Variant) {
+  if (mountedBearing(id) || id.endsWith('-stepper') || turningBody[id])
+    return {min:0,max:360,home:mountedBearing(id) ? collarHome : 0,speed:45,label:'Shaft angle'}
   switch(id) {
+    case 'panel-push-button': {
+      const max = parseFloat(v.specs.Travel)
+      return {min:0,max,home:0,speed:max/2,label:'Button travel',unit:'mm'}
+    }
     case 'rack-and-pinion': return {min:-60,max:60,home:0,speed:24}
     case 'link-chain': return {min:-60,max:60,home:0,speed:24,label:'Link swing'}
     case 'floor-lock': return {min:0,max:40,home:initialPedalAngle(v)/rad,speed:10,label:'Pedal angle'}
@@ -50,6 +63,47 @@ function cardan(group: Group, v: Variant) {
 export function machineMotion(model: Group, result: Result) {
   const {item,variant:v} = result
   const id = item.id
+  if (item.family === 'stepper' || turningBody[id]) {
+    const rotor = model.getObjectByName(turningBody[id] || 'Rotor')
+    if (!rotor) return
+    const grip = id === 'single-crank' && model.getObjectByName('Sleeve')
+    const radius = parseFloat(v.options.Radius)
+    if (grip) {
+      // Frame the entire orbit around the spindle, not only the arm at rest.
+      const reach = radius + parseFloat(v.specs['Grip diameter'])/2
+      const halfDepth = -model.position.z / model.scale.x
+      const scale = 1/Math.hypot(reach,halfDepth)
+      model.position.set(0,0,-halfDepth*scale)
+      model.scale.setScalar(scale)
+    }
+    return (angle:number) => {
+      rotor.rotation.z = angle
+      if (grip) grip.position.set(radius*(Math.cos(angle)-1), radius*Math.sin(angle), 0)
+    }
+  }
+  if (mountedBearing(id)) {
+    const inner = model.getObjectByName('Inner ring')
+    const balls = model.children.filter(m => m.name.startsWith('Ball '))
+    if (!inner || !balls.length) return
+    const ratio = .5*(1-parseFloat(v.specs['Ball diameter'])/parseFloat(v.specs['Pitch diameter']))
+    return (angle:number) => {
+      inner.rotation.z = angle - collarHome*rad
+      for (const ball of balls) ball.rotation.z = inner.rotation.z * ratio
+    }
+  }
+  if (id === 'panel-push-button') {
+    const plunger = model.getObjectByName('Plunger'), bridge = model.getObjectByName('Contact bridge')
+    const spring = model.getObjectByName('Return spring')
+    if (!plunger || !bridge || !(spring instanceof Mesh)) return
+    const depth = parseFloat(v.specs['Barrel depth']), travel = parseFloat(v.specs.Travel)
+    const offset = parseFloat(v.specs['Spring wire'])/2 + .02
+    const compress = springMotion(spring,'z',0,-depth+travel+2.8+offset,-2-offset)
+    return (angle:number) => {
+      const dz = -angle/rad
+      plunger.position.z = bridge.position.z = dz
+      compress(dz)
+    }
+  }
   if (item.family === 'kinematic') return kinematicMotion(model,result)
   if (id === 'floor-lock' || id === 'hydraulic-door-closer') return doorMotion(model,result)
   if (id === 'tool-balancer') return balancerMotion(model,v)

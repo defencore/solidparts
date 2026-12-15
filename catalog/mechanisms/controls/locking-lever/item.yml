@@ -1,0 +1,12 @@
+name: "Offset clamping lever"
+standard: "Metric"
+source: "Purchased"
+description: "One-sided clamping arm with a deep round boss and a broad fingertip end."
+application: "Check the swept clearance of a fixed lever on a sliding stop. Reach ends at the tip center."
+principle: "Height starts at the seating face. Keep TapDepth inside the boss. The socket has a cosmetic metric thread. Choose a matching thread row before editing the grip."
+keywords: ["clamp lever", "locking handle", "важіль затиску", "затискний важіль"]
+variants:
+  - {"id": "s6-22-13-55-11", "options": {"Thread": "M6", "Reach": "55 mm"}, "specs": {"Height": "22 mm", "Material": "Polyamide"}, "seat": {"Tap depth": "13 mm", "Pitch": "1 mm"}}
+  - {"id": "s5-18-10-40-9", "options": {"Thread": "M5", "Reach": "40 mm"}, "specs": {"Height": "18 mm", "Material": "Polyamide"}, "seat": {"Tap depth": "10 mm", "Pitch": "0.8 mm"}}
+  - {"id": "s8-28-17-75-15", "options": {"Thread": "M8", "Reach": "75 mm"}, "specs": {"Height": "28 mm", "Material": "Polyamide"}, "seat": {"Tap depth": "17 mm", "Pitch": "1.25 mm"}}
+  - {"id": "s10-34-22-95-18", "options": {"Thread": "M10", "Reach": "95 mm"}, "specs": {"Height": "34 mm", "Material": "Polyamide"}, "seat": {"Tap depth": "22 mm", "Pitch": "1.5 mm"}}

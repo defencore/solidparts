@@ -1,0 +1,12 @@
+name: "Square draw-collet block"
+standard: "Metric"
+source: "Custom"
+description: "Square indexing body with a tapered collet seat, straight through bore and clipped corners."
+application: "Position a draw-in collet on any of four reference faces in a vise."
+principle: "Match Mouth, Bore and SeatLength to the collet taper. The collet and draw nut are separate components. Dimensions are nominal. Set fits for the mating hardware."
+keywords: ["collet holder", "square index block", "цанговий блок", "тримач цанги"]
+variants:
+  - {"id": "s25-40-18-12-15", "options": {"Width": "25 mm"}, "specs": {"Length": "40 mm", "Mouth": "18 mm", "Bore": "12 mm", "Seat length": "15 mm"}, "seat": {}}
+  - {"id": "s32-50-24-16-20", "options": {"Width": "32 mm"}, "specs": {"Length": "50 mm", "Mouth": "24 mm", "Bore": "16 mm", "Seat length": "20 mm"}, "seat": {}}
+  - {"id": "s40-65-30-20-25", "options": {"Width": "40 mm"}, "specs": {"Length": "65 mm", "Mouth": "30 mm", "Bore": "20 mm", "Seat length": "25 mm"}, "seat": {}}
+  - {"id": "s50-80-38-26-30", "options": {"Width": "50 mm"}, "specs": {"Length": "80 mm", "Mouth": "38 mm", "Bore": "26 mm", "Seat length": "30 mm"}, "seat": {}}

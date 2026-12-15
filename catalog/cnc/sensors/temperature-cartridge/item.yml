@@ -1,0 +1,12 @@
+name: "Cartridge temperature probe"
+standard: "Metric"
+source: "Purchased"
+description: "Cylindrical temperature probe with two insulated lead stubs."
+application: "Check a sensor bore in a heater block and space for the leads."
+principle: "Height is the insertion length. Tail starts at the sheath end. The leads are straight and the core is omitted."
+keywords: ["thermistor", "heater block probe", "PT100", "термістор", "термодатчик", "датчик температури"]
+variants:
+  - {"id": "s3-15-0p8-25", "options": {"Diameter": "3 mm", "Length": "15 mm"}, "specs": {"Material": "Steel / insulation"}, "seat": {"Wire diameter": "0.8 mm", "Lead projection": "25 mm"}}
+  - {"id": "s3-20-0p8-30", "options": {"Diameter": "3 mm", "Length": "20 mm"}, "specs": {"Material": "Steel / insulation"}, "seat": {"Wire diameter": "0.8 mm", "Lead projection": "30 mm"}}
+  - {"id": "s4-25-1-35", "options": {"Diameter": "4 mm", "Length": "25 mm"}, "specs": {"Material": "Steel / insulation"}, "seat": {"Wire diameter": "1 mm", "Lead projection": "35 mm"}}
+  - {"id": "s6-30-1p4-40", "options": {"Diameter": "6 mm", "Length": "30 mm"}, "specs": {"Material": "Steel / insulation"}, "seat": {"Wire diameter": "1.4 mm", "Lead projection": "40 mm"}}

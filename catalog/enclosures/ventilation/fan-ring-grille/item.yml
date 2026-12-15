@@ -1,0 +1,11 @@
+name: "Concentric fan grille"
+standard: "Metric"
+source: "Custom"
+description: "Three flat rings span the opening on four radial supports."
+application: "Place a circular grille over a fan cutout on a machine cover."
+principle: "Match Pitch to the center spacing of the four fan holes. Bar sets the width of both rings and supports."
+keywords: ["axial fan", "вентилятор", "охолодження", "вентиляція", "кільцева решітка", "ring guard"]
+variants:
+  - {"id": "s80-71p5-4p5-74-2-2p5", "options": {"Fan size": "80 mm", "Thickness": "2 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Hole pitch": "71.5 mm", "Hole diameter": "4.5 mm", "Clear opening": "74 mm", "Bar width": "2.5 mm"}}
+  - {"id": "s40-32-3p4-36-2-1p4", "options": {"Fan size": "40 mm", "Thickness": "2 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Hole pitch": "32 mm", "Hole diameter": "3.4 mm", "Clear opening": "36 mm", "Bar width": "1.4 mm"}}
+  - {"id": "s120-105-4p5-112-2-3p5", "options": {"Fan size": "120 mm", "Thickness": "2 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Hole pitch": "105 mm", "Hole diameter": "4.5 mm", "Clear opening": "112 mm", "Bar width": "3.5 mm"}}

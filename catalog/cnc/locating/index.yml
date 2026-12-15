@@ -1,0 +1,10 @@
+name: Workpiece locators
+description: Position a part from its holes, faces or outside diameter.
+items:
+  - round-locating-pin/item.yml
+  - diamond-locating-pin/item.yml
+  - bullet-locating-pin/item.yml
+  - conical-locator/item.yml
+  - rest-button/item.yml
+  - vee-block/item.yml
+  - fixture-key/item.yml

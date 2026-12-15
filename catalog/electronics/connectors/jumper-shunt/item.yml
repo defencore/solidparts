@@ -1,0 +1,11 @@
+name: "Two-pin jumper shunt"
+standard: "Metric"
+source: "Purchased"
+description: "Insulated bridge with two square pin entries and grip ridges at the closed end."
+application: "Reserve room to install or remove a configuration link over two adjacent pins."
+principle: "The entry face sits at Z zero. Match Pitch to the header and keep pin insertion within Depth. The contact is simplified."
+keywords: ["jumper cap", "shunt link", "перемичка", "джампер"]
+variants:
+  - {"id": "s2p54-6p5-6p1-0p78", "options": {"Pitch": "2.54 mm"}, "specs": {"Height": "6.5 mm", "Insertion": "6.1 mm"}, "seat": {"Opening": "0.78 mm", "Width": "5.08 mm"}}
+  - {"id": "s2-5-4p4-0p64", "options": {"Pitch": "2 mm"}, "specs": {"Height": "5 mm", "Insertion": "4.4 mm"}, "seat": {"Opening": "0.64 mm", "Width": "4 mm"}}
+  - {"id": "s1p27-3p6-3p2-0p5", "options": {"Pitch": "1.27 mm"}, "specs": {"Height": "3.6 mm", "Insertion": "3.2 mm"}, "seat": {"Opening": "0.5 mm", "Width": "2.54 mm"}}

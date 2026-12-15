@@ -1,0 +1,11 @@
+name: "Straight pin header 1×4"
+standard: "Metric"
+source: "Purchased"
+description: "Single row of four square posts passing through an insulating strip."
+application: "Locate a straight plug-in connector on a prototype or control board."
+principle: "Reach is the exposed length above the housing. Tail is the projection below the PCB seating plane."
+keywords: ["male pin strip", "Dupont", "штирьовий роз’єм", "гребінка", "штифти"]
+variants:
+  - {"id": "s2p54-0p64-2p54-6-3", "options": {"Pitch": "2.54 mm"}, "specs": {"Housing height": "2.54 mm", "Mating length": "6 mm"}, "seat": {"Square pin": "0.64 mm", "PCB tail": "3 mm"}}
+  - {"id": "s2-0p5-2-4-2p5", "options": {"Pitch": "2 mm"}, "specs": {"Housing height": "2 mm", "Mating length": "4 mm"}, "seat": {"Square pin": "0.5 mm", "PCB tail": "2.5 mm"}}
+  - {"id": "s1p27-0p4-1p5-3-2", "options": {"Pitch": "1.27 mm"}, "specs": {"Housing height": "1.5 mm", "Mating length": "3 mm"}, "seat": {"Square pin": "0.4 mm", "PCB tail": "2 mm"}}

@@ -1,0 +1,12 @@
+name: "Round locating pin"
+standard: "Metric"
+source: "Custom"
+description: "Shouldered primary locator with a short lead chamfer and a ground cylindrical land."
+application: "Set the first datum hole of a pallet or removable nest."
+principle: "Diameter fits the workpiece. Pilot fits the base. Projection starts above the shoulder. Dimensions are nominal. Set fits for the mating hardware."
+keywords: ["fixture pin", "datum pin", "установчий палець", "базувальний палець"]
+variants:
+  - {"id": "s6-8-8-12-3", "options": {"Diameter": "6 mm"}, "specs": {"Pilot": "8 mm", "Projection": "8 mm", "Shank": "12 mm", "Shoulder": "3 mm"}, "seat": {}}
+  - {"id": "s8-10-10-15-4", "options": {"Diameter": "8 mm"}, "specs": {"Pilot": "10 mm", "Projection": "10 mm", "Shank": "15 mm", "Shoulder": "4 mm"}, "seat": {}}
+  - {"id": "s10-12-12-18-5", "options": {"Diameter": "10 mm"}, "specs": {"Pilot": "12 mm", "Projection": "12 mm", "Shank": "18 mm", "Shoulder": "5 mm"}, "seat": {}}
+  - {"id": "s12-16-15-22-6", "options": {"Diameter": "12 mm"}, "specs": {"Pilot": "16 mm", "Projection": "15 mm", "Shank": "22 mm", "Shoulder": "6 mm"}, "seat": {}}

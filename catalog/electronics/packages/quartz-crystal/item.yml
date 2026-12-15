@@ -1,0 +1,12 @@
+name: "HC-49 quartz crystal"
+standard: "Metric"
+source: "Purchased"
+description: "Oval metal can with a rolled base outline and two wire leads."
+application: "Choose a low or tall case to check oscillator placement."
+principle: "Length and Width include the flange. Rim sets its height. Pitch controls the two lead centers."
+keywords: ["HC49", "HC49S", "crystal", "кварц", "кварцовий резонатор"]
+variants:
+  - {"id": "s11p5-4p7-3p5-4p88-0p43-6-0p45", "options": {"Height": "3.5 mm"}, "specs": {"Length": "11.5 mm", "Width": "4.7 mm"}, "seat": {"Lead spacing": "4.88 mm", "Wire diameter": "0.43 mm", "Lead length": "6 mm"}}
+  - {"id": "s11p5-4p7-2p5-4p88-0p43-6-0p45", "options": {"Height": "2.5 mm"}, "specs": {"Length": "11.5 mm", "Width": "4.7 mm"}, "seat": {"Lead spacing": "4.88 mm", "Wire diameter": "0.43 mm", "Lead length": "6 mm"}}
+  - {"id": "s11p5-4p7-4p5-4p88-0p43-6-0p45", "options": {"Height": "4.5 mm"}, "specs": {"Length": "11.5 mm", "Width": "4.7 mm"}, "seat": {"Lead spacing": "4.88 mm", "Wire diameter": "0.43 mm", "Lead length": "6 mm"}}
+  - {"id": "s11p5-4p7-13p5-4p88-0p43-10-0p45", "options": {"Height": "13.5 mm"}, "specs": {"Length": "11.5 mm", "Width": "4.7 mm"}, "seat": {"Lead spacing": "4.88 mm", "Wire diameter": "0.43 mm", "Lead length": "10 mm"}}

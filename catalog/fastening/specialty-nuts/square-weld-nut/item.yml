@@ -1,0 +1,12 @@
+name: "Square weld nut"
+standard: "Metric"
+source: "Purchased"
+description: "Square body with a central locating pilot and four raised welding pads."
+application: "Locate a threaded attachment on a sheet frame."
+principle: "Pilot is the register diameter. Projection measures each pad before welding. Height excludes the pilot and pads. The metric thread is cosmetic. Select the thread size in Config Table."
+keywords: ["nut", "гайка", "projection weld", "приварна гайка"]
+family: "nut"
+variants:
+  - {"id": "s6-10-5-7p5-0p75", "options": {"Thread": "M6", "Height": "5 mm"}, "specs": {"Material": "Steel", "Thread pitch": "1 mm", "Thread geometry": "Cosmetic"}, "seat": {"Width": "10 mm", "Pilot": "7.5 mm", "Projection": "0.75 mm"}}
+  - {"id": "s5-9-4p2-6p5-0p65", "options": {"Thread": "M5", "Height": "4.2 mm"}, "specs": {"Material": "Steel", "Thread pitch": "0.8 mm", "Thread geometry": "Cosmetic"}, "seat": {"Width": "9 mm", "Pilot": "6.5 mm", "Projection": "0.65 mm"}}
+  - {"id": "s8-14-6p5-10p5-1", "options": {"Thread": "M8", "Height": "6.5 mm"}, "specs": {"Material": "Steel", "Thread pitch": "1.25 mm", "Thread geometry": "Cosmetic"}, "seat": {"Width": "14 mm", "Pilot": "10.5 mm", "Projection": "1 mm"}}

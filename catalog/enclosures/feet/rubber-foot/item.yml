@@ -1,0 +1,14 @@
+name: "Recessed rubber foot"
+standard: "Metric"
+source: "Purchased"
+description: "Round rubber foot with a recessed steel washer and a through hole."
+application: "Mount a printer, small machine or instrument case with a screw from the contact side."
+principle: "The flat mounting face is at Z = 0. Hole clears the shank. Keep the screw head smaller than Recess and shorter than Depth so it stays inside the foot."
+keywords: ["screw-on feet", "rubber bumper", "гумова ніжка", "гумові ніжки", "ніжка під гвинт"]
+variants:
+  - {"id": "s24-11-6-12-6-1", "options": {"Diameter": "24 mm", "Height": "11 mm"}, "specs": {"Material": "Rubber / steel"}, "seat": {"Through hole": "6 mm", "Recess diameter": "12 mm", "Recess depth": "6 mm", "Washer thickness": "1 mm"}}
+  - {"id": "s12p7-6p35-3p1-6p35-4-0p5", "options": {"Diameter": "12.7 mm", "Height": "6.35 mm"}, "specs": {"Material": "Rubber / steel"}, "seat": {"Through hole": "3.1 mm", "Recess diameter": "6.35 mm", "Recess depth": "4 mm", "Washer thickness": "0.5 mm"}}
+  - {"id": "s19-7p2-4p8-9p6-3p2-0p8", "options": {"Diameter": "19 mm", "Height": "7.2 mm"}, "specs": {"Material": "Rubber / steel"}, "seat": {"Through hole": "4.8 mm", "Recess diameter": "9.6 mm", "Recess depth": "3.2 mm", "Washer thickness": "0.8 mm"}}
+  - {"id": "s19-9p5-3p17-9p5-4-0p5", "options": {"Diameter": "19 mm", "Height": "9.5 mm"}, "specs": {"Material": "Rubber / steel"}, "seat": {"Through hole": "3.17 mm", "Recess diameter": "9.5 mm", "Recess depth": "4 mm", "Washer thickness": "0.5 mm"}}
+  - {"id": "s26p5-13-4p7-9p5-5-0p8", "options": {"Diameter": "26.5 mm", "Height": "13 mm"}, "specs": {"Material": "Rubber / steel"}, "seat": {"Through hole": "4.7 mm", "Recess diameter": "9.5 mm", "Recess depth": "5 mm", "Washer thickness": "0.8 mm"}}
+  - {"id": "s37-15-6-12-8-1", "options": {"Diameter": "37 mm", "Height": "15 mm"}, "specs": {"Material": "Rubber / steel"}, "seat": {"Through hole": "6 mm", "Recess diameter": "12 mm", "Recess depth": "8 mm", "Washer thickness": "1 mm"}}

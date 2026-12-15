@@ -1,0 +1,10 @@
+name: Rivets & eyelets
+description: Compare shanks, preformed heads, tubular ends and blind fasteners.
+items:
+  - round-head-rivet/item.yml
+  - flat-head-rivet/item.yml
+  - countersunk-rivet/item.yml
+  - semi-tubular-rivet/item.yml
+  - tubular-eyelet/item.yml
+  - split-rivet/item.yml
+  - blind-rivet/item.yml

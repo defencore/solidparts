@@ -32,6 +32,8 @@ SHAFT_NOTES = {
 
 def shaft_table(slug):
     diameters = KEYWAYS if slug == 'keyed-shaft' else DIAMETERS
+    if slug == 'round-shaft':
+        diameters = sorted((*DIAMETERS, 17))  # KP003 and KFL003 journals
     default = SHAFT_DEFAULTS[slug]
     sizes = [(d, length) for d in diameters for length in (50, 100, 200)]
     sizes.remove(default)

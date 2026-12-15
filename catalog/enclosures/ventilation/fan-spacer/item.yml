@@ -1,0 +1,11 @@
+name: "Recessed fan spacer"
+standard: "Metric"
+source: "Custom"
+description: "A rigid spacer with four recessed screw seats and a circular throat."
+application: "Stand a fan off a wall or create clearance behind a grille."
+principle: "Match Pitch to the center spacing of the four fan holes. Depth controls the head pocket. Keep it below Thickness."
+keywords: ["axial fan", "вентилятор", "охолодження", "вентиляція", "проставка вентилятора", "fan shroud"]
+variants:
+  - {"id": "s80-71p5-4p5-74-10-7p5-3p5", "options": {"Fan size": "80 mm", "Thickness": "10 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Hole pitch": "71.5 mm", "Hole diameter": "4.5 mm", "Clear opening": "74 mm", "Head recess": "7.5 mm", "Recess depth": "3.5 mm"}}
+  - {"id": "s40-32-3p4-36-10-6p5-3p5", "options": {"Fan size": "40 mm", "Thickness": "10 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Hole pitch": "32 mm", "Hole diameter": "3.4 mm", "Clear opening": "36 mm", "Head recess": "6.5 mm", "Recess depth": "3.5 mm"}}
+  - {"id": "s120-105-4p5-112-10-7p5-3p5", "options": {"Fan size": "120 mm", "Thickness": "10 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Hole pitch": "105 mm", "Hole diameter": "4.5 mm", "Clear opening": "112 mm", "Head recess": "7.5 mm", "Recess depth": "3.5 mm"}}

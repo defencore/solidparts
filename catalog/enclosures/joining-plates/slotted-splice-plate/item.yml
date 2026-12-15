@@ -1,0 +1,11 @@
+name: "Slotted splice plate"
+standard: "Metric"
+source: "Custom"
+description: "Four rounded slots allow adjustment along the rail."
+application: "Set a small axial gap between rail ends before tightening."
+principle: "Match Pitch to the extrusion grid and Hole to the fasteners. Travel is the distance between the two arc centers of each slot."
+keywords: ["V-slot", "T-slot", "2020", "3030", "4040", "joining plate", "з’єднувальна пластина", "профіль", "adjustable splice", "овальні пази"]
+variants:
+  - {"id": "s20-3-5p5-8", "options": {"Profile pitch": "20 mm", "Thickness": "3 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Fastener clearance": "5.5 mm", "Mounting points": "4", "Adjustment travel": "8 mm"}}
+  - {"id": "s30-4-6p6-12", "options": {"Profile pitch": "30 mm", "Thickness": "4 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Fastener clearance": "6.6 mm", "Mounting points": "4", "Adjustment travel": "12 mm"}}
+  - {"id": "s40-5-9-16", "options": {"Profile pitch": "40 mm", "Thickness": "5 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Fastener clearance": "9 mm", "Mounting points": "4", "Adjustment travel": "16 mm"}}

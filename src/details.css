@@ -19,6 +19,10 @@
 .panel dd { font-weight:600; text-align:right }
 .seat { margin:14px 0 0 }
 .configure { display:flex; gap:18px; flex-direction:column }
+.matches summary { color:var(--accent); font-size:13px; font-weight:600; cursor:pointer }
+.matches .text-action { display:flex; gap:9px; margin-top:8px }
+.matches .text-action img { width:40px; height:32px; object-fit:contain }
+.matches .text-action svg { width:15px; height:15px; margin-left:auto }
 .dimension-fields { display:flex; flex-wrap:wrap; gap:13px }
 .field { display:flex; flex-direction:column; gap:7px; font-weight:600; font-size:13px; line-height:1.4; color:var(--text); min-width:0 }
 .dimension-fields .field { flex:1 1 124px }

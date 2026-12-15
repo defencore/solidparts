@@ -1,0 +1,12 @@
+name: "Drill size gauge plate"
+standard: "Metric"
+source: "Custom"
+description: "Slim gauge with six graduated through holes and a hanging eye."
+application: "Organize unmarked drill shanks by diameter on the bench."
+principle: "Start beside the hanging eye. Each hole adds Increment to the preceding diameter. Allow clearance before making a physical gauge. Dimensions are nominal. Set fits for the mating hardware."
+keywords: ["drill index", "diameter checker", "калібр для свердел", "шаблон свердла"]
+variants:
+  - {"id": "s1-0p5-7-15-2", "options": {"First": "1 mm"}, "specs": {"Increment": "0.5 mm", "Pitch": "7 mm", "Width": "15 mm", "Thickness": "2 mm"}, "seat": {}}
+  - {"id": "s4-0p5-10-18-2", "options": {"First": "4 mm"}, "specs": {"Increment": "0.5 mm", "Pitch": "10 mm", "Width": "18 mm", "Thickness": "2 mm"}, "seat": {}}
+  - {"id": "s7-0p5-13-22-2p5", "options": {"First": "7 mm"}, "specs": {"Increment": "0.5 mm", "Pitch": "13 mm", "Width": "22 mm", "Thickness": "2.5 mm"}, "seat": {}}
+  - {"id": "s10-1-20-28-3", "options": {"First": "10 mm"}, "specs": {"Increment": "1 mm", "Pitch": "20 mm", "Width": "28 mm", "Thickness": "3 mm"}, "seat": {}}

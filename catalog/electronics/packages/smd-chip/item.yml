@@ -1,0 +1,14 @@
+name: "Two-terminal chip package"
+standard: "Metric"
+source: "Purchased"
+description: "Ceramic chip body with two flush metal end terminations."
+application: "Check space for chip resistors or small capacitors inside a board assembly."
+principle: "Length includes both end terminals. Adjust Height for the chosen component. Codes use the imperial naming convention."
+keywords: ["SMD", "чіп резистор", "чип"]
+variants:
+  - {"id": "s2-1p25-0p55-0p4-0p05", "options": {"Package": "0805"}, "specs": {"Length": "2 mm", "Width": "1.25 mm", "Height": "0.55 mm"}, "seat": {"Termination length": "0.4 mm"}}
+  - {"id": "s1-0p5-0p35-0p2-0p03", "options": {"Package": "0402"}, "specs": {"Length": "1 mm", "Width": "0.5 mm", "Height": "0.35 mm"}, "seat": {"Termination length": "0.2 mm"}}
+  - {"id": "s1p6-0p8-0p45-0p3-0p04", "options": {"Package": "0603"}, "specs": {"Length": "1.6 mm", "Width": "0.8 mm", "Height": "0.45 mm"}, "seat": {"Termination length": "0.3 mm"}}
+  - {"id": "s3p2-1p6-0p65-0p5-0p06", "options": {"Package": "1206"}, "specs": {"Length": "3.2 mm", "Width": "1.6 mm", "Height": "0.65 mm"}, "seat": {"Termination length": "0.5 mm"}}
+  - {"id": "s3p2-2p5-0p7-0p5-0p06", "options": {"Package": "1210"}, "specs": {"Length": "3.2 mm", "Width": "2.5 mm", "Height": "0.7 mm"}, "seat": {"Termination length": "0.5 mm"}}
+  - {"id": "s6p3-3p2-0p8-0p7-0p08", "options": {"Package": "2512"}, "specs": {"Length": "6.3 mm", "Width": "3.2 mm", "Height": "0.8 mm"}, "seat": {"Termination length": "0.7 mm"}}

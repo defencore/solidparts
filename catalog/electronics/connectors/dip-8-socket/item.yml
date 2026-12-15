@@ -1,0 +1,11 @@
+name: "Open-frame DIP-8 socket"
+standard: "Metric"
+source: "Purchased"
+description: "Eight-contact socket with an open center, a locating notch and two rows of recessed contacts."
+application: "Check installed height for a removable dual in-line device."
+principle: "Rows is the distance between contact rows. Depth measures available lead insertion. The elastic contacts are simplified."
+keywords: ["DIP8", "IC socket", "панелька DIP", "панелька мікросхеми"]
+variants:
+  - {"id": "s2p54-5-4-0p72-0p16-0p48-3-7p62", "options": {"Height": "5 mm"}, "specs": {"Lead pitch": "2.54 mm", "Row spacing": "7.62 mm", "Socket depth": "4 mm"}, "seat": {"PCB tail": "3 mm", "Tail width": "0.48 mm"}}
+  - {"id": "s2p54-4p2-3p45-0p72-0p16-0p48-2p8-7p62", "options": {"Height": "4.2 mm"}, "specs": {"Lead pitch": "2.54 mm", "Row spacing": "7.62 mm", "Socket depth": "3.45 mm"}, "seat": {"PCB tail": "2.8 mm", "Tail width": "0.48 mm"}}
+  - {"id": "s2p54-7-5-0p72-0p16-0p48-3p5-7p62", "options": {"Height": "7 mm"}, "specs": {"Lead pitch": "2.54 mm", "Row spacing": "7.62 mm", "Socket depth": "5 mm"}, "seat": {"PCB tail": "3.5 mm", "Tail width": "0.48 mm"}}

@@ -1,0 +1,12 @@
+name: "Snap-in LED clip"
+standard: "Metric"
+source: "Purchased"
+description: "Split nylon sleeve with four retaining fingers and a recessed seat for a flanged LED."
+application: "Use Diameter to select the LED and PanelHole to size the enclosure cutout."
+principle: "PanelThickness locates the snap shoulder below the bezel. Match Flange and Lip to the LED base. Use 25 mm leads with 8 and 10 mm clips to reach beyond the sleeve. The fingers are in their seated position. Allow for flex during installation."
+keywords: ["led holder", "indicator bezel", "panel mount", "кліпса", "тримач світлодіода", "світлодіод"]
+variants:
+  - {"id": "s5-5p8-1-6p35-8-6p8-1p5-1-0p45", "options": {"Diameter": "5 mm", "Panel hole": "6.35 mm"}, "specs": {"Bezel diameter": "8 mm", "Overall length": "6.8 mm", "Material": "Nylon"}, "seat": {"Panel thickness": "1.5 mm", "LED flange": "5.8 mm", "Lens bore": "5.1 mm"}}
+  - {"id": "s3-3p8-0p8-4p4-6-5-1-1-0p45", "options": {"Diameter": "3 mm", "Panel hole": "4.4 mm"}, "specs": {"Bezel diameter": "6 mm", "Overall length": "5 mm", "Material": "Nylon"}, "seat": {"Panel thickness": "1 mm", "LED flange": "3.8 mm", "Lens bore": "3.1 mm"}}
+  - {"id": "s8-9-1p4-12-14-16p5-2-1p5-0p8", "options": {"Diameter": "8 mm", "Panel hole": "12 mm"}, "specs": {"Bezel diameter": "14 mm", "Overall length": "16.5 mm", "Material": "Nylon"}, "seat": {"Panel thickness": "2 mm", "LED flange": "9 mm", "Lens bore": "8.1 mm"}}
+  - {"id": "s10-11-1p5-14-16-18-2-1p5-0p8", "options": {"Diameter": "10 mm", "Panel hole": "14 mm"}, "specs": {"Bezel diameter": "16 mm", "Overall length": "18 mm", "Material": "Nylon"}, "seat": {"Panel thickness": "2 mm", "LED flange": "11 mm", "Lens bore": "10.1 mm"}}

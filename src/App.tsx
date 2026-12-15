@@ -19,6 +19,8 @@ const parseHash = () => Object.fromEntries(new URLSearchParams(location.hash.sli
 
 function Sidebar({data, selected, close}: {data: Catalog, selected: string, close: () => void}) {
   const [hidden, setHidden] = useState<string[]>([])
+  const roots = data.groups.filter(g => !g.parent).map(g => g.id)
+  const collapsed = roots.every(id => hidden.includes(id))
   function tree(parent: string, depth = 0): React.ReactNode {
     return data.groups.filter(g => g.parent === parent).map(group => {
       const parts = data.items.filter(p => inGroup(p, group.id))
@@ -46,7 +48,11 @@ function Sidebar({data, selected, close}: {data: Catalog, selected: string, clos
       <a className={'nav-item' + (!selected ? ' selected' : '')} href="#" onClick={close}><LayoutGrid/> All parts <small>{data.items.length}</small></a>
       <a className={'nav-item' + (selected === 'recent' ? ' selected' : '')} href="#view=recent" onClick={close}><Clock3/> Recently viewed</a>
       <div className="side-rule" />
-      <div className="side-title">Categories</div>
+      <div className="side-title">Categories
+        <button className="text-action" onClick={() => setHidden(collapsed ? [] : roots)}>
+          {collapsed ? 'Expand all' : 'Collapse all'}
+        </button>
+      </div>
       {tree('')}
     </nav>
     <div className="side-foot">
@@ -62,6 +68,7 @@ function Guide() {
     <h2>Find a dimension</h2>
     <p>Press <kbd>/</kbd> to search by name, designation or size. Try <a href="#q=M6x20">M6×20</a>, <a href="#q=ISO4762">ISO 4762</a> or <a href="#q=608">608</a>. The matching size opens automatically. All dimensions are metric.</p>
     <p>Choose a category to see its subgroups. For example, open <a href="#group=sealing">Sealing</a> to browse <a href="#group=sealing%2Fstatic">static seals</a> or <a href="#group=sealing%2Frotary">rotary seals</a>. Use Filters to narrow the results by material or standard.</p>
+    <p>Try <a href="#q=fan+80x80x25">fan 80×80×25</a>, <a href="#q=SMD+0603">SMD 0603</a> or <a href="#q=PCB+85x56">PCB 85×56</a>. Pick a fan size to see matching mounting plates and guards. In SolidCraft, play <b>One impeller turn</b> or edit <b>ShaftAngle</b> to turn the rotor inside the housing.</p>
     <p>Find a <a href="#group=motion%2Fbearings">bearing</a> by number such as <b>608-2RS</b> or <b>LM8UU</b>, or by bore × outside diameter × width in millimeters. Try <b>8 × 22 × 7</b>. Pick a type from the thumbnails or the menu. Switching types keeps the bore when available. In SolidCraft, select the same number in the bearing and its separate seat tool.</p>
     <p>For a flanged bearing, choose a <a href="#part=flanged-ball-bearing">locating rim</a> for a rotating shaft, a <a href="#part=flanged-linear-bearing">round flange</a> for linear travel, or a <a href="#part=two-bolt-flange-bearing">two-bolt housing</a> for a mounting plate. Check the flange dimensions separately from the bearing outside diameter.</p>
     <h2>Reuse a model</h2>

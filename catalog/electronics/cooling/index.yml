@@ -1,0 +1,8 @@
+name: Passive cooling
+description: Heat sinks and interface pads for assemblies with limited clearance.
+items:
+  - plate-fin-heatsink/item.yml
+  - pin-fin-heatsink/item.yml
+  - radial-heatsink/item.yml
+  - u-channel-heatsink/item.yml
+  - thermal-pad/item.yml

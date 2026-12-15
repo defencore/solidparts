@@ -1,0 +1,12 @@
+name: "Copper busbar link"
+standard: "Metric"
+source: "Purchased"
+description: "Flat copper bridge with rounded palms and a through hole at each end."
+application: "Bridge two stud positions in a wiring layout."
+principle: "Pitch measures the stud spacing. Keep Width above Hole and check Gauge against the nut engagement."
+keywords: ["copper bridge", "battery link", "мідна перемичка", "перемичка клем"]
+variants:
+  - {"id": "s25-6p6-15-2", "options": {"Pitch": "25 mm", "Hole": "6.6 mm"}, "specs": {"Width": "15 mm", "Gauge": "2 mm", "Material": "Copper"}, "seat": {}}
+  - {"id": "s20-5p5-12-2", "options": {"Pitch": "20 mm", "Hole": "5.5 mm"}, "specs": {"Width": "12 mm", "Gauge": "2 mm", "Material": "Copper"}, "seat": {}}
+  - {"id": "s30-8p5-18-3", "options": {"Pitch": "30 mm", "Hole": "8.5 mm"}, "specs": {"Width": "18 mm", "Gauge": "3 mm", "Material": "Copper"}, "seat": {}}
+  - {"id": "s40-10p5-22-4", "options": {"Pitch": "40 mm", "Hole": "10.5 mm"}, "specs": {"Width": "22 mm", "Gauge": "4 mm", "Material": "Copper"}, "seat": {}}

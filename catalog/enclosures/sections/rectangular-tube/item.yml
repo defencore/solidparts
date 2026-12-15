@@ -1,0 +1,24 @@
+name: "Rectangular aluminum tube"
+standard: "Metric"
+source: "Purchased"
+description: "Hollow rectangular section with a constant wall on all four sides."
+application: "Size the crossbeam of a gantry or a rectangular equipment frame."
+principle: "Length is the cut length along Z. Dimensions refer to the outside section with sharp corners."
+keywords: ["rectangular tube", "box section", "прямокутна труба", "профільна труба", "aluminium", "алюміній", "алюмінієвий профіль", "алюмінієва"]
+variants:
+  - {"id": "s40-20-2-100", "options": {"Width": "40 mm", "Height": "20 mm", "Wall": "2 mm", "Length": "100 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Inside width": "36 mm", "Inside height": "16 mm"}}
+  - {"id": "s40-20-2-300", "options": {"Width": "40 mm", "Height": "20 mm", "Wall": "2 mm", "Length": "300 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Inside width": "36 mm", "Inside height": "16 mm"}}
+  - {"id": "s20-10-1-100", "options": {"Width": "20 mm", "Height": "10 mm", "Wall": "1 mm", "Length": "100 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Inside width": "18 mm", "Inside height": "8 mm"}}
+  - {"id": "s20-10-1-300", "options": {"Width": "20 mm", "Height": "10 mm", "Wall": "1 mm", "Length": "300 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Inside width": "18 mm", "Inside height": "8 mm"}}
+  - {"id": "s25-15-1p5-100", "options": {"Width": "25 mm", "Height": "15 mm", "Wall": "1.5 mm", "Length": "100 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Inside width": "22 mm", "Inside height": "12 mm"}}
+  - {"id": "s25-15-1p5-300", "options": {"Width": "25 mm", "Height": "15 mm", "Wall": "1.5 mm", "Length": "300 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Inside width": "22 mm", "Inside height": "12 mm"}}
+  - {"id": "s30-15-1p5-100", "options": {"Width": "30 mm", "Height": "15 mm", "Wall": "1.5 mm", "Length": "100 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Inside width": "27 mm", "Inside height": "12 mm"}}
+  - {"id": "s30-15-1p5-300", "options": {"Width": "30 mm", "Height": "15 mm", "Wall": "1.5 mm", "Length": "300 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Inside width": "27 mm", "Inside height": "12 mm"}}
+  - {"id": "s30-20-2-100", "options": {"Width": "30 mm", "Height": "20 mm", "Wall": "2 mm", "Length": "100 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Inside width": "26 mm", "Inside height": "16 mm"}}
+  - {"id": "s30-20-2-300", "options": {"Width": "30 mm", "Height": "20 mm", "Wall": "2 mm", "Length": "300 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Inside width": "26 mm", "Inside height": "16 mm"}}
+  - {"id": "s40-20-1p5-100", "options": {"Width": "40 mm", "Height": "20 mm", "Wall": "1.5 mm", "Length": "100 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Inside width": "37 mm", "Inside height": "17 mm"}}
+  - {"id": "s40-20-1p5-300", "options": {"Width": "40 mm", "Height": "20 mm", "Wall": "1.5 mm", "Length": "300 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Inside width": "37 mm", "Inside height": "17 mm"}}
+  - {"id": "s50-25-2-100", "options": {"Width": "50 mm", "Height": "25 mm", "Wall": "2 mm", "Length": "100 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Inside width": "46 mm", "Inside height": "21 mm"}}
+  - {"id": "s50-25-2-300", "options": {"Width": "50 mm", "Height": "25 mm", "Wall": "2 mm", "Length": "300 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Inside width": "46 mm", "Inside height": "21 mm"}}
+  - {"id": "s60-40-2-100", "options": {"Width": "60 mm", "Height": "40 mm", "Wall": "2 mm", "Length": "100 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Inside width": "56 mm", "Inside height": "36 mm"}}
+  - {"id": "s60-40-2-300", "options": {"Width": "60 mm", "Height": "40 mm", "Wall": "2 mm", "Length": "300 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Inside width": "56 mm", "Inside height": "36 mm"}}

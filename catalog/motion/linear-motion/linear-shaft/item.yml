@@ -16,3 +16,5 @@ variants:
   - {"id": "s12-200-5-12", "options": {"Diameter": "12 mm", "Length": "200 mm"}, "specs": {"Material": "Steel"}, "seat": {"End pilot": "5 mm", "Pilot depth": "12 mm"}}
   - {"id": "s16-100-6p8-16", "options": {"Diameter": "16 mm", "Length": "100 mm"}, "specs": {"Material": "Steel"}, "seat": {"End pilot": "6.8 mm", "Pilot depth": "16 mm"}}
   - {"id": "s16-200-6p8-16", "options": {"Diameter": "16 mm", "Length": "200 mm"}, "specs": {"Material": "Steel"}, "seat": {"End pilot": "6.8 mm", "Pilot depth": "16 mm"}}
+  - {"id": "s20-100-8p5-20", "options": {"Diameter": "20 mm", "Length": "100 mm"}, "specs": {"Material": "Steel"}, "seat": {"End pilot": "8.5 mm", "Pilot depth": "20 mm"}}
+  - {"id": "s20-200-8p5-20", "options": {"Diameter": "20 mm", "Length": "200 mm"}, "specs": {"Material": "Steel"}, "seat": {"End pilot": "8.5 mm", "Pilot depth": "20 mm"}}

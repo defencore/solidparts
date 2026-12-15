@@ -1,0 +1,12 @@
+name: "Open fork clamp"
+standard: "Metric"
+source: "Custom"
+description: "Open-ended clamping strap with an inclined solid nose and a round slot root."
+application: "Slip a strap under a loosened clamp nut from the side of the fixture."
+principle: "Length includes both prongs. Set Slot for stud clearance and retain enough width on each side for support. Dimensions are nominal. Set fits for the mating hardware."
+keywords: ["forked hold down", "U clamp", "вилковий прихват", "відкритий притиск"]
+variants:
+  - {"id": "s63-16-10-6p6", "options": {"Length": "63 mm"}, "specs": {"Width": "16 mm", "Height": "10 mm", "Slot": "6.6 mm"}, "seat": {}}
+  - {"id": "s80-20-14-9", "options": {"Length": "80 mm"}, "specs": {"Width": "20 mm", "Height": "14 mm", "Slot": "9 mm"}, "seat": {}}
+  - {"id": "s100-25-18-11", "options": {"Length": "100 mm"}, "specs": {"Width": "25 mm", "Height": "18 mm", "Slot": "11 mm"}, "seat": {}}
+  - {"id": "s125-32-22-13p5", "options": {"Length": "125 mm"}, "specs": {"Width": "32 mm", "Height": "22 mm", "Slot": "13.5 mm"}, "seat": {}}

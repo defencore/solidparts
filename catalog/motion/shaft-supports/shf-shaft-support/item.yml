@@ -1,0 +1,14 @@
+name: "SHF flanged shaft support"
+standard: "SHF"
+source: "Purchased"
+description: "Split guide rod clamp with two flange ears."
+application: "Fix the end of a linear shaft perpendicular to a printer or CNC side panel."
+principle: "Set Bore to the shaft diameter. Match MountPitch to the frame holes. The cross screw closes the slit. Fasteners and clamping deformation are omitted. Check the mounting dimensions of your particular support before drilling."
+keywords: ["CNC", "3D printer", "shaft holder", "linear shaft clamp", "опора вала", "опора валу", "тримач вала", "кріплення напрямного валу", "ЧПК", "кінцева опора", "фланцева опора"]
+variants:
+  - {"id": "s8-43-10-5-24-20-32-5p5-4-1p2", "options": {"Bore": "8 mm", "Model": "SHF8"}, "specs": {"Width": "43 mm", "Height": "24 mm", "Depth": "10 mm", "Material": "Aluminum"}, "seat": {"Hole spacing": "32 mm", "Hole diameter": "5.5 mm", "Mounting thickness": "5 mm", "Clamp screw": "M4"}}
+  - {"id": "s6-43-10-5-24-20-32-5p5-4-1p2", "options": {"Bore": "6 mm", "Model": "SHF6"}, "specs": {"Width": "43 mm", "Height": "24 mm", "Depth": "10 mm", "Material": "Aluminum"}, "seat": {"Hole spacing": "32 mm", "Hole diameter": "5.5 mm", "Mounting thickness": "5 mm", "Clamp screw": "M4"}}
+  - {"id": "s10-43-10-5-24-20-32-5p5-4-1p2", "options": {"Bore": "10 mm", "Model": "SHF10"}, "specs": {"Width": "43 mm", "Height": "24 mm", "Depth": "10 mm", "Material": "Aluminum"}, "seat": {"Hole spacing": "32 mm", "Hole diameter": "5.5 mm", "Mounting thickness": "5 mm", "Clamp screw": "M4"}}
+  - {"id": "s12-47-13-7-28-25-36-5p5-4-1p5", "options": {"Bore": "12 mm", "Model": "SHF12"}, "specs": {"Width": "47 mm", "Height": "28 mm", "Depth": "13 mm", "Material": "Aluminum"}, "seat": {"Hole spacing": "36 mm", "Hole diameter": "5.5 mm", "Mounting thickness": "7 mm", "Clamp screw": "M4"}}
+  - {"id": "s16-50-16-8-31-28-40-5p5-4-1p5", "options": {"Bore": "16 mm", "Model": "SHF16"}, "specs": {"Width": "50 mm", "Height": "31 mm", "Depth": "16 mm", "Material": "Aluminum"}, "seat": {"Hole spacing": "40 mm", "Hole diameter": "5.5 mm", "Mounting thickness": "8 mm", "Clamp screw": "M4"}}
+  - {"id": "s20-60-20-8-37-34-48-7-5-2", "options": {"Bore": "20 mm", "Model": "SHF20"}, "specs": {"Width": "60 mm", "Height": "37 mm", "Depth": "20 mm", "Material": "Aluminum"}, "seat": {"Hole spacing": "48 mm", "Hole diameter": "7 mm", "Mounting thickness": "8 mm", "Clamp screw": "M5"}}

@@ -1,0 +1,13 @@
+name: "Flat head solid rivet"
+standard: "Metric"
+source: "Purchased"
+description: "Low flat head with a chamfered perimeter and solid cylindrical tail."
+application: "Use a broad bearing face in a thin cover or linkage."
+principle: "Set HeadHeight for clearance and Length for the shank before forming."
+keywords: ["rivet", "заклепка", "solid", "плоска головка"]
+family: "rivet"
+variants:
+  - {"id": "s4-12-8-1p6", "options": {"Diameter": "4 mm", "Length": "12 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Head diameter": "8 mm", "Head height": "1.6 mm"}}
+  - {"id": "s3-8-6-1p2", "options": {"Diameter": "3 mm", "Length": "8 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Head diameter": "6 mm", "Head height": "1.2 mm"}}
+  - {"id": "s5-16-10-2", "options": {"Diameter": "5 mm", "Length": "16 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Head diameter": "10 mm", "Head height": "2 mm"}}
+  - {"id": "s6-20-12-2p4", "options": {"Diameter": "6 mm", "Length": "20 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Head diameter": "12 mm", "Head height": "2.4 mm"}}

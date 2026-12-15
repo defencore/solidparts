@@ -1,0 +1,7 @@
+name: Panel components
+description: Lay out round indicators, clips, power sockets and momentary push buttons in an instrument panel.
+items:
+  - panel-push-button/item.yml
+  - panel-dc-jack/item.yml
+  - through-hole-led/item.yml
+  - led-panel-clip/item.yml

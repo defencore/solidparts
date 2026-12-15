@@ -4,5 +4,7 @@ groups:
   - kinematic/index.yml
   - levers/index.yml
   - lever-parts/index.yml
+  - controls/index.yml
+  - handwheels/index.yml
   - cable-fittings/index.yml
   - handling/index.yml

@@ -1,0 +1,12 @@
+name: "Slotted angle plate"
+standard: "Metric"
+source: "Custom"
+description: "Right-angle fixture with two side webs and longitudinal slots in both mounting faces."
+application: "Hold a workpiece square to a milling table or inspection surface."
+principle: "Height is the overall upright dimension. Set Pitch to the spacing between slot centerlines on either face. Dimensions are nominal. Set fits for the mating hardware."
+keywords: ["angle iron fixture", "right angle plate", "кутова плита", "установчий косинець"]
+variants:
+  - {"id": "s65-75-55-9-7-25", "options": {"Height": "65 mm"}, "specs": {"Length": "75 mm", "Width": "55 mm", "Wall": "9 mm", "Slot": "7 mm", "Pitch": "25 mm"}, "seat": {}}
+  - {"id": "s90-100-70-12-9-32", "options": {"Height": "90 mm"}, "specs": {"Length": "100 mm", "Width": "70 mm", "Wall": "12 mm", "Slot": "9 mm", "Pitch": "32 mm"}, "seat": {}}
+  - {"id": "s115-125-90-15-11-40", "options": {"Height": "115 mm"}, "specs": {"Length": "125 mm", "Width": "90 mm", "Wall": "15 mm", "Slot": "11 mm", "Pitch": "40 mm"}, "seat": {}}
+  - {"id": "s140-150-110-18-14-50", "options": {"Height": "140 mm"}, "specs": {"Length": "150 mm", "Width": "110 mm", "Wall": "18 mm", "Slot": "14 mm", "Pitch": "50 mm"}, "seat": {}}

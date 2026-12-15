@@ -1,0 +1,10 @@
+name: Tube sockets
+description: Route rigid tubes through joining sleeves and branches. Select by tube outside diameter.
+items:
+  - socket-coupling/item.yml
+  - reducing-socket/item.yml
+  - socket-elbow/item.yml
+  - socket-tee/item.yml
+  - socket-cross/item.yml
+  - socket-end-cap/item.yml
+  - reducer-bushing/item.yml

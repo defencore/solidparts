@@ -1,0 +1,18 @@
+name: "Double-stud vibration mount"
+standard: "Type A"
+source: "Purchased"
+description: "Cylindrical rubber isolator bonded to steel end plates with two threaded studs."
+application: "Check motor and frame spacing before designing a mounting bracket."
+principle: "Height spans the two mounting faces without compression. StudLength measures the projection from each male face. Confirm the exact end fittings for the selected mount. This layout omits load and deflection."
+keywords: ["anti vibration", "rubber bobbin", "silent block", "damper", "vibration isolator", "віброізолятор", "віброопора", "демпфер", "віброгасник", "гумова опора", "male male", "дві шпильки"]
+variants:
+  - {"id": "s6-20-20-20-2", "options": {"Thread": "M6", "Diameter": "20 mm", "Height": "20 mm"}, "specs": {"Pitch": "1 mm", "Material": "Rubber / steel"}, "seat": {"Stud projection": "20 mm", "End plate thickness": "2 mm", "Overall length": "60 mm"}}
+  - {"id": "s4-10-10-10-1p2", "options": {"Thread": "M4", "Diameter": "10 mm", "Height": "10 mm"}, "specs": {"Pitch": "0.7 mm", "Material": "Rubber / steel"}, "seat": {"Stud projection": "10 mm", "End plate thickness": "1.2 mm", "Overall length": "30 mm"}}
+  - {"id": "s4-15-15-10-1p4", "options": {"Thread": "M4", "Diameter": "15 mm", "Height": "15 mm"}, "specs": {"Pitch": "0.7 mm", "Material": "Rubber / steel"}, "seat": {"Stud projection": "10 mm", "End plate thickness": "1.4 mm", "Overall length": "35 mm"}}
+  - {"id": "s5-15-15-12-1p4", "options": {"Thread": "M5", "Diameter": "15 mm", "Height": "15 mm"}, "specs": {"Pitch": "0.8 mm", "Material": "Rubber / steel"}, "seat": {"Stud projection": "12 mm", "End plate thickness": "1.4 mm", "Overall length": "39 mm"}}
+  - {"id": "s5-20-20-15-2", "options": {"Thread": "M5", "Diameter": "20 mm", "Height": "20 mm"}, "specs": {"Pitch": "0.8 mm", "Material": "Rubber / steel"}, "seat": {"Stud projection": "15 mm", "End plate thickness": "2 mm", "Overall length": "50 mm"}}
+  - {"id": "s6-20-15-20-2", "options": {"Thread": "M6", "Diameter": "20 mm", "Height": "15 mm"}, "specs": {"Pitch": "1 mm", "Material": "Rubber / steel"}, "seat": {"Stud projection": "20 mm", "End plate thickness": "2 mm", "Overall length": "55 mm"}}
+  - {"id": "s8-30-20-20-2", "options": {"Thread": "M8", "Diameter": "30 mm", "Height": "20 mm"}, "specs": {"Pitch": "1.25 mm", "Material": "Rubber / steel"}, "seat": {"Stud projection": "20 mm", "End plate thickness": "2 mm", "Overall length": "60 mm"}}
+  - {"id": "s8-30-30-20-2", "options": {"Thread": "M8", "Diameter": "30 mm", "Height": "30 mm"}, "specs": {"Pitch": "1.25 mm", "Material": "Rubber / steel"}, "seat": {"Stud projection": "20 mm", "End plate thickness": "2 mm", "Overall length": "70 mm"}}
+  - {"id": "s10-50-30-25-2", "options": {"Thread": "M10", "Diameter": "50 mm", "Height": "30 mm"}, "specs": {"Pitch": "1.5 mm", "Material": "Rubber / steel"}, "seat": {"Stud projection": "25 mm", "End plate thickness": "2 mm", "Overall length": "80 mm"}}
+  - {"id": "s10-50-50-25-2", "options": {"Thread": "M10", "Diameter": "50 mm", "Height": "50 mm"}, "specs": {"Pitch": "1.5 mm", "Material": "Rubber / steel"}, "seat": {"Stud projection": "25 mm", "End plate thickness": "2 mm", "Overall length": "100 mm"}}

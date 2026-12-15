@@ -1,0 +1,12 @@
+name: "Ring crimp lug"
+standard: "Metric"
+source: "Purchased"
+description: "Closed eye with a tubular crimp barrel and separate sleeve."
+application: "Connect a lead to a threaded stud."
+principle: "Hole fits the stud. Bore is the free barrel diameter. Reach runs from the shoulder to the stud axis."
+keywords: ["ring terminal", "eyelet", "кільцева клема", "кільцевий наконечник"]
+variants:
+  - {"id": "s4p3-2p3-8-7-3p6-9", "options": {"Hole": "4.3 mm", "Bore": "2.3 mm"}, "specs": {"Width": "8 mm", "Reach": "7 mm", "Barrel": "3.6 mm", "Grip": "9 mm", "Material": "Tinned copper and PVC"}, "seat": {}}
+  - {"id": "s3p2-1p7-6p4-6-3-8", "options": {"Hole": "3.2 mm", "Bore": "1.7 mm"}, "specs": {"Width": "6.4 mm", "Reach": "6 mm", "Barrel": "3 mm", "Grip": "8 mm", "Material": "Tinned copper and PVC"}, "seat": {}}
+  - {"id": "s5p3-2p3-9p5-8-3p6-9", "options": {"Hole": "5.3 mm", "Bore": "2.3 mm"}, "specs": {"Width": "9.5 mm", "Reach": "8 mm", "Barrel": "3.6 mm", "Grip": "9 mm", "Material": "Tinned copper and PVC"}, "seat": {}}
+  - {"id": "s6p4-3p4-12-10-5-11", "options": {"Hole": "6.4 mm", "Bore": "3.4 mm"}, "specs": {"Width": "12 mm", "Reach": "10 mm", "Barrel": "5 mm", "Grip": "11 mm", "Material": "Tinned copper and PVC"}, "seat": {}}

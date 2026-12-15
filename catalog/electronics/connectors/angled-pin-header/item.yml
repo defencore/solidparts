@@ -1,0 +1,11 @@
+name: "Right-angle pin header 1×4"
+standard: "Metric"
+source: "Purchased"
+description: "Four bent terminals in a strip with horizontal mating ends and vertical solder tails."
+application: "Reserve space alongside a board edge for cable access."
+principle: "Offset runs from the PCB hole row to the back of the insulating strip. Lead elbows have square corners."
+keywords: ["male connector", "90 degree header", "кутовий роз’єм", "кутова гребінка"]
+variants:
+  - {"id": "s2p54-0p64-2p54-6-3-2p54", "options": {"Pitch": "2.54 mm"}, "specs": {"Housing height": "2.54 mm", "Mating length": "6 mm", "Offset": "2.54 mm"}, "seat": {"Square pin": "0.64 mm", "PCB tail": "3 mm"}}
+  - {"id": "s2-0p5-2-4-2p5-2", "options": {"Pitch": "2 mm"}, "specs": {"Housing height": "2 mm", "Mating length": "4 mm", "Offset": "2 mm"}, "seat": {"Square pin": "0.5 mm", "PCB tail": "2.5 mm"}}
+  - {"id": "s1p27-0p4-1p5-3-2-1p27", "options": {"Pitch": "1.27 mm"}, "specs": {"Housing height": "1.5 mm", "Mating length": "3 mm", "Offset": "1.27 mm"}, "seat": {"Square pin": "0.4 mm", "PCB tail": "2 mm"}}

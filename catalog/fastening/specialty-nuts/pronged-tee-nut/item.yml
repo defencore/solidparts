@@ -1,0 +1,13 @@
+name: "Four prong tee nut"
+standard: "Metric"
+source: "Purchased"
+description: "Thin flange with four pointed tangs surrounding a threaded sleeve."
+application: "Fit a captive thread to a plywood base or machine cover."
+principle: "Barrel is the sleeve diameter. Prong sets the height of the four tangs above the flange. The metric thread is cosmetic. Select the thread size in Config Table."
+keywords: ["nut", "гайка", "T nut", "забивна гайка", "врізна гайка"]
+family: "nut"
+variants:
+  - {"id": "s6-19-10-1p2-8-6", "options": {"Thread": "M6", "Height": "10 mm"}, "specs": {"Material": "Steel", "Thread pitch": "1 mm", "Thread geometry": "Cosmetic"}, "seat": {"Outer": "19 mm", "Flange": "1.2 mm", "Barrel": "8 mm", "Prong": "6 mm"}}
+  - {"id": "s4-15-8-1-5p5-4", "options": {"Thread": "M4", "Height": "8 mm"}, "specs": {"Material": "Steel", "Thread pitch": "0.7 mm", "Thread geometry": "Cosmetic"}, "seat": {"Outer": "15 mm", "Flange": "1 mm", "Barrel": "5.5 mm", "Prong": "4 mm"}}
+  - {"id": "s5-17-9-1-6p5-5", "options": {"Thread": "M5", "Height": "9 mm"}, "specs": {"Material": "Steel", "Thread pitch": "0.8 mm", "Thread geometry": "Cosmetic"}, "seat": {"Outer": "17 mm", "Flange": "1 mm", "Barrel": "6.5 mm", "Prong": "5 mm"}}
+  - {"id": "s8-22-12-1p5-10-7", "options": {"Thread": "M8", "Height": "12 mm"}, "specs": {"Material": "Steel", "Thread pitch": "1.25 mm", "Thread geometry": "Cosmetic"}, "seat": {"Outer": "22 mm", "Flange": "1.5 mm", "Barrel": "10 mm", "Prong": "7 mm"}}

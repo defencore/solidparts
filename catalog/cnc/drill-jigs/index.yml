@@ -1,0 +1,10 @@
+name: Drilling & tapping jigs
+description: Set out drill guides, depth stops and checking tools.
+items:
+  - press-fit-drill-bushing/item.yml
+  - headed-drill-bushing/item.yml
+  - slip-renewable-bushing/item.yml
+  - drill-depth-stop/item.yml
+  - drill-gauge-plate/item.yml
+  - tapping-guide/item.yml
+  - cross-drill-jig/item.yml

@@ -1,0 +1,12 @@
+name: "Adhesive snap cable clip"
+standard: "Metric"
+source: "Purchased"
+description: "Open annular clip on a rectangular foot and a separate adhesive pad."
+application: "Hold one cable on a flat surface with top access."
+principle: "Cable controls the seat diameter. Keep Gap narrower than Cable. The jaws are shown unloaded."
+keywords: ["cord clip", "snap clip", "самоклейна кліпса", "фіксатор кабелю"]
+variants:
+  - {"id": "s6-16-12-1p2-4-0p8", "options": {"Cable": "6 mm"}, "specs": {"Width": "16 mm", "Depth": "12 mm", "Wall": "1.2 mm", "Gap": "4 mm", "Pad": "0.8 mm", "Material": "Nylon and foam tape"}, "seat": {}}
+  - {"id": "s4-12-10-1-2p8-0p7", "options": {"Cable": "4 mm"}, "specs": {"Width": "12 mm", "Depth": "10 mm", "Wall": "1 mm", "Gap": "2.8 mm", "Pad": "0.7 mm", "Material": "Nylon and foam tape"}, "seat": {}}
+  - {"id": "s8-20-14-1p5-5p5-1", "options": {"Cable": "8 mm"}, "specs": {"Width": "20 mm", "Depth": "14 mm", "Wall": "1.5 mm", "Gap": "5.5 mm", "Pad": "1 mm", "Material": "Nylon and foam tape"}, "seat": {}}
+  - {"id": "s12-26-18-2-8-1", "options": {"Cable": "12 mm"}, "specs": {"Width": "26 mm", "Depth": "18 mm", "Wall": "2 mm", "Gap": "8 mm", "Pad": "1 mm", "Material": "Nylon and foam tape"}, "seat": {}}

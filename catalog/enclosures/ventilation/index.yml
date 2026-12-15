@@ -1,0 +1,10 @@
+name: Grilles & ventilation
+description: Match fan fitting patterns or choose a passive vent for an enclosure panel.
+items:
+  - fan-ring-grille/item.yml
+  - fan-slat-grille/item.yml
+  - fan-spacer/item.yml
+  - fan-gasket/item.yml
+  - fan-duct-flange/item.yml
+  - rectangular-vent/item.yml
+  - round-vent/item.yml

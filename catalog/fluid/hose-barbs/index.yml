@@ -1,0 +1,10 @@
+name: Hose barbs & plugs
+description: Join, split or terminate flexible hose. Select by the relaxed inside diameter.
+items:
+  - hose-mender/item.yml
+  - reducing-hose-mender/item.yml
+  - barbed-elbow/item.yml
+  - barbed-tee/item.yml
+  - barbed-cross/item.yml
+  - bulkhead-barb/item.yml
+  - hose-plug/item.yml

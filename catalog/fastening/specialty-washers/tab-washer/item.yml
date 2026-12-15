@@ -1,0 +1,12 @@
+name: "Single tab washer"
+standard: "Metric"
+source: "Purchased"
+description: "Flat locking disc with an extended rectangular tongue."
+application: "Locate the tongue against a stationary edge on the mounting surface."
+principle: "TabLength is measured from the rim. The tongue is shown before bending."
+keywords: ["washer", "шайба", "lock tab", "стопорна шайба з лапкою"]
+family: "washer"
+variants:
+  - {"id": "s8p4-20-1-7-12", "options": {"Bore": "8.4 mm", "Thickness": "1 mm"}, "specs": {"Material": "Steel"}, "seat": {"Outer": "20 mm", "Tab width": "7 mm", "Tab length": "12 mm"}}
+  - {"id": "s6p4-16-0p8-6-10", "options": {"Bore": "6.4 mm", "Thickness": "0.8 mm"}, "specs": {"Material": "Steel"}, "seat": {"Outer": "16 mm", "Tab width": "6 mm", "Tab length": "10 mm"}}
+  - {"id": "s10p5-24-1p2-8-15", "options": {"Bore": "10.5 mm", "Thickness": "1.2 mm"}, "specs": {"Material": "Steel"}, "seat": {"Outer": "24 mm", "Tab width": "8 mm", "Tab length": "15 mm"}}

@@ -1,0 +1,11 @@
+name: "Twin-pin extrusion cap"
+standard: "Metric"
+source: "Custom"
+description: "A rounded end cover with two split pins."
+application: "Close the end of a slotted aluminum extrusion."
+principle: "The pins align with the two outermost core bores. Pin follows the nominal untapped bore. Depth excludes the cover thickness."
+keywords: ["profile cap", "extrusion plug", "заглушка профілю", "торцева кришка", "2040", "2060", "2080"]
+variants:
+  - {"id": "s20-40-3-4p2-7", "options": {"Profile": "20×40"}, "specs": {"Material": "Polyethylene"}, "seat": {"Pin diameter": "4.2 mm", "Pin length": "7 mm", "Head thickness": "3 mm", "Pin spacing": "20 mm"}}
+  - {"id": "s20-60-3-4p2-7", "options": {"Profile": "20×60"}, "specs": {"Material": "Polyethylene"}, "seat": {"Pin diameter": "4.2 mm", "Pin length": "7 mm", "Head thickness": "3 mm", "Pin spacing": "40 mm"}}
+  - {"id": "s20-80-3-4p2-7", "options": {"Profile": "20×80"}, "specs": {"Material": "Polyethylene"}, "seat": {"Pin diameter": "4.2 mm", "Pin length": "7 mm", "Head thickness": "3 mm", "Pin spacing": "60 mm"}}

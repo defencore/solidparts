@@ -79,8 +79,13 @@ Mesh readMesh(const string &file) {
         } else if (line.starts_with("usemtl ")) {
             const auto name = line.substr(7);
             color = palette.at(name);
-            finish = name == "O_ring" || name == "Sealing_lip" ? Finish::rubber :
-                     name == "Shoulder_washer" ? Finish::nylon :
+            finish = name == "O_ring" || name == "Sealing_lip" || name == "Rubber_foot" ||
+                     name == "Rubber_core" || name == "Polyurethane_pad" || name == "Bond_layer" ||
+                     name == "Fan_gasket" || name == "Grommet" ? Finish::rubber :
+                     name == "Tube_plug" || name == "Sleeve_cap" || name == "Profile_cap" ||
+                     name == "Grip" || name == "Impeller" || name == "Shroud" || name == "Board" ||
+                     name == "Shoulder_washer" || name == "Lens" || name == "Clip" ||
+                     name == "Plunger" || name == "P_clip" || name == "Tie_mount" ? Finish::nylon :
                      name == "Crush_washer" ? Finish::copper :
                      name == "Steel_case" ? Finish::coating : Finish::metal;
         } else if (line.starts_with("f ")) {

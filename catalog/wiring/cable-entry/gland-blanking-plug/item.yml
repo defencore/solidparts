@@ -1,0 +1,12 @@
+name: "Cable entry blanking plug"
+standard: "Metric"
+source: "Purchased"
+description: "Solid blanking plug with a slotted hex head."
+application: "Close an unused panel entry in an enclosure layout."
+principle: "Set Nominal for the hole and Projection for the space below the head. Threaded seats use nominal cylinders without helix."
+keywords: ["stopping plug", "blind plug", "заглушка кабельного вводу", "заглушка гермовводу"]
+variants:
+  - {"id": "s20-24-5-8-2p4", "options": {"Nominal": "20 mm"}, "specs": {"Flats": "24 mm", "Height": "5 mm", "Projection": "8 mm", "Slot": "2.4 mm", "Material": "Nylon"}, "seat": {}}
+  - {"id": "s12-16-4-7-1p5", "options": {"Nominal": "12 mm"}, "specs": {"Flats": "16 mm", "Height": "4 mm", "Projection": "7 mm", "Slot": "1.5 mm", "Material": "Nylon"}, "seat": {}}
+  - {"id": "s16-20-4-7-2", "options": {"Nominal": "16 mm"}, "specs": {"Flats": "20 mm", "Height": "4 mm", "Projection": "7 mm", "Slot": "2 mm", "Material": "Nylon"}, "seat": {}}
+  - {"id": "s25-30-6-9-3", "options": {"Nominal": "25 mm"}, "specs": {"Flats": "30 mm", "Height": "6 mm", "Projection": "9 mm", "Slot": "3 mm", "Material": "Nylon"}, "seat": {}}

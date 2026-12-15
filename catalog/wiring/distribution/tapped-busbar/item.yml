@@ -1,0 +1,12 @@
+name: "Tapped copper busbar"
+standard: "Metric"
+source: "Purchased"
+description: "Copper bar with six tapped positions and two end fixings."
+application: "Check terminal spacing and insulator positions on a distribution bar."
+principle: "Pitch separates all eight centers. Margin is the distance from an end fixing to the bar end. Threads are cosmetic. The model is for layout and carries no electrical rating."
+keywords: ["distribution rail", "power bar", "мідна шина", "розподільна шина"]
+variants:
+  - {"id": "s20-5-6-20-6p6-10", "options": {"Width": "20 mm", "Height": "5 mm"}, "specs": {"Nominal": "6 mm", "Pitch": "20 mm", "Hole": "6.6 mm", "Margin": "10 mm", "Material": "Copper"}, "seat": {}}
+  - {"id": "s15-5-5-15-5p5-8", "options": {"Width": "15 mm", "Height": "5 mm"}, "specs": {"Nominal": "5 mm", "Pitch": "15 mm", "Hole": "5.5 mm", "Margin": "8 mm", "Material": "Copper"}, "seat": {}}
+  - {"id": "s25-5-6-25-6p6-12", "options": {"Width": "25 mm", "Height": "5 mm"}, "specs": {"Nominal": "6 mm", "Pitch": "25 mm", "Hole": "6.6 mm", "Margin": "12 mm", "Material": "Copper"}, "seat": {}}
+  - {"id": "s30-10-8-30-9-15", "options": {"Width": "30 mm", "Height": "10 mm"}, "specs": {"Nominal": "8 mm", "Pitch": "30 mm", "Hole": "9 mm", "Margin": "15 mm", "Material": "Copper"}, "seat": {}}

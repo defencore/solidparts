@@ -1,0 +1,11 @@
+name: "Hose tail flange"
+standard: "Metric"
+source: "Purchased"
+description: "A three-ridge tail opens directly through a round mounting plate."
+application: "Take a flexible hose from a flat panel without an elbow."
+principle: "Hose sets the relaxed hose bore and Reach sets the exposed stem. Pitch is the four-hole bolt circle diameter."
+keywords: ["barbed outlet", "штуцер", "fluid port", "фланець", "патрубок"]
+variants:
+  - {"id": "s50-36-5p5-6-10-20", "options": {"Hose ID": "10 mm", "Flange OD": "50 mm"}, "specs": {"Thickness": "6 mm", "Material": "Aluminum", "Tail length": "20 mm"}, "seat": {"Bolt circle": "36 mm", "Mounting hole": "5.5 mm"}}
+  - {"id": "s42-30-4p5-5-8-16", "options": {"Hose ID": "8 mm", "Flange OD": "42 mm"}, "specs": {"Thickness": "5 mm", "Material": "Aluminum", "Tail length": "16 mm"}, "seat": {"Bolt circle": "30 mm", "Mounting hole": "4.5 mm"}}
+  - {"id": "s62-46-6p6-8-12-23", "options": {"Hose ID": "12 mm", "Flange OD": "62 mm"}, "specs": {"Thickness": "8 mm", "Material": "Aluminum", "Tail length": "23 mm"}, "seat": {"Bolt circle": "46 mm", "Mounting hole": "6.6 mm"}}

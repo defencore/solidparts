@@ -1,0 +1,12 @@
+name: "Flanged gland locknut"
+standard: "Metric"
+source: "Purchased"
+description: "Low hex retaining nut with an integral panel flange."
+application: "Reserve wrench space behind a gland in a thin enclosure wall."
+principle: "Match Nominal to the gland. Height includes the flange. Threaded seats use nominal cylinders without helix."
+keywords: ["backnut", "gland nut", "контргайка гермовводу", "гайка кабельного вводу"]
+variants:
+  - {"id": "s20-24-6-27", "options": {"Nominal": "20 mm"}, "specs": {"Flats": "24 mm", "Height": "6 mm", "Flange": "27 mm", "Material": "Nylon"}, "seat": {}}
+  - {"id": "s12-17-5-19", "options": {"Nominal": "12 mm"}, "specs": {"Flats": "17 mm", "Height": "5 mm", "Flange": "19 mm", "Material": "Nylon"}, "seat": {}}
+  - {"id": "s16-22-5-24", "options": {"Nominal": "16 mm"}, "specs": {"Flats": "22 mm", "Height": "5 mm", "Flange": "24 mm", "Material": "Nylon"}, "seat": {}}
+  - {"id": "s25-30-7-33", "options": {"Nominal": "25 mm"}, "specs": {"Flats": "30 mm", "Height": "7 mm", "Flange": "33 mm", "Material": "Nylon"}, "seat": {}}

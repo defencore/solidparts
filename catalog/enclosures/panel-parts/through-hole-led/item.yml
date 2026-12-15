@@ -1,0 +1,16 @@
+name: "Round through-hole LED"
+standard: "Metric"
+source: "Purchased"
+description: "Domed indicator with two square leads and a flat on the cathode side."
+application: "Set the spacing between the PCB and front panel, then choose a clip for the lens diameter."
+principle: "Height includes the flange. LeadLength measures the long lead below the lens. The cathode ends 1 mm above the anode tip. Lens clearance is for a bare lens. Use the clip cutout when fitting a holder."
+keywords: ["LED diode", "THT", "indicator", "round led", "світлодіод", "світлодіоди", "індикатор"]
+variants:
+  - {"id": "s5-5p8-8p6-1-2p54-0p5-8", "options": {"Diameter": "5 mm", "Lead length": "8 mm"}, "specs": {"Body height": "8.6 mm", "Lead spacing": "2.54 mm", "Square lead": "0.5 mm", "Material": "Diffused epoxy / copper"}, "seat": {"Flange diameter": "5.8 mm", "Flange thickness": "1 mm", "Lens clearance": "5.1 mm"}}
+  - {"id": "s5-5p8-8p6-1-2p54-0p5-25", "options": {"Diameter": "5 mm", "Lead length": "25 mm"}, "specs": {"Body height": "8.6 mm", "Lead spacing": "2.54 mm", "Square lead": "0.5 mm", "Material": "Diffused epoxy / copper"}, "seat": {"Flange diameter": "5.8 mm", "Flange thickness": "1 mm", "Lens clearance": "5.1 mm"}}
+  - {"id": "s3-3p8-5p3-0p8-2p54-0p5-8", "options": {"Diameter": "3 mm", "Lead length": "8 mm"}, "specs": {"Body height": "5.3 mm", "Lead spacing": "2.54 mm", "Square lead": "0.5 mm", "Material": "Diffused epoxy / copper"}, "seat": {"Flange diameter": "3.8 mm", "Flange thickness": "0.8 mm", "Lens clearance": "3.1 mm"}}
+  - {"id": "s3-3p8-5p3-0p8-2p54-0p5-25", "options": {"Diameter": "3 mm", "Lead length": "25 mm"}, "specs": {"Body height": "5.3 mm", "Lead spacing": "2.54 mm", "Square lead": "0.5 mm", "Material": "Diffused epoxy / copper"}, "seat": {"Flange diameter": "3.8 mm", "Flange thickness": "0.8 mm", "Lens clearance": "3.1 mm"}}
+  - {"id": "s8-9-11-1p4-2p54-0p5-8", "options": {"Diameter": "8 mm", "Lead length": "8 mm"}, "specs": {"Body height": "11 mm", "Lead spacing": "2.54 mm", "Square lead": "0.5 mm", "Material": "Diffused epoxy / copper"}, "seat": {"Flange diameter": "9 mm", "Flange thickness": "1.4 mm", "Lens clearance": "8.1 mm"}}
+  - {"id": "s8-9-11-1p4-2p54-0p5-25", "options": {"Diameter": "8 mm", "Lead length": "25 mm"}, "specs": {"Body height": "11 mm", "Lead spacing": "2.54 mm", "Square lead": "0.5 mm", "Material": "Diffused epoxy / copper"}, "seat": {"Flange diameter": "9 mm", "Flange thickness": "1.4 mm", "Lens clearance": "8.1 mm"}}
+  - {"id": "s10-11-13p5-1p5-2p54-0p5-8", "options": {"Diameter": "10 mm", "Lead length": "8 mm"}, "specs": {"Body height": "13.5 mm", "Lead spacing": "2.54 mm", "Square lead": "0.5 mm", "Material": "Diffused epoxy / copper"}, "seat": {"Flange diameter": "11 mm", "Flange thickness": "1.5 mm", "Lens clearance": "10.1 mm"}}
+  - {"id": "s10-11-13p5-1p5-2p54-0p5-25", "options": {"Diameter": "10 mm", "Lead length": "25 mm"}, "specs": {"Body height": "13.5 mm", "Lead spacing": "2.54 mm", "Square lead": "0.5 mm", "Material": "Diffused epoxy / copper"}, "seat": {"Flange diameter": "11 mm", "Flange thickness": "1.5 mm", "Lens clearance": "10.1 mm"}}

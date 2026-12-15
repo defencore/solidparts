@@ -1,0 +1,13 @@
+name: "Fan pattern adapter plate"
+standard: "Metric"
+source: "Purchased"
+description: "Flat conversion plate with two concentric square bolt patterns and one air passage."
+application: "Fit a smaller fan to an existing enclosure opening."
+principle: "Side measures the outside edge. Pitch and SmallPitch set the two bolt patterns. The clear opening follows the smaller fan size row."
+keywords: ["fan converter", "перехідна пластина", "адаптер вентилятора"]
+variants:
+  - {"id": "s80-71p5-4p5-2p5-3-60-50-4p5", "options": {"Fan size": "80 mm", "Small fan": "60 mm"}, "specs": {"Thickness": "3 mm", "Material": "Aluminum"}, "seat": {"Hole pitch": "71.5 mm", "Hole diameter": "4.5 mm", "Clear opening": "55 mm", "Inner pitch": "50 mm", "Inner holes": "4.5 mm"}}
+  - {"id": "s120-105-4p5-3-3-80-71p5-4p5", "options": {"Fan size": "120 mm", "Small fan": "80 mm"}, "specs": {"Thickness": "3 mm", "Material": "Aluminum"}, "seat": {"Hole pitch": "105 mm", "Hole diameter": "4.5 mm", "Clear opening": "74 mm", "Inner pitch": "71.5 mm", "Inner holes": "4.5 mm"}}
+  - {"id": "s60-50-4p5-2-3-40-32-3p4", "options": {"Fan size": "60 mm", "Small fan": "40 mm"}, "specs": {"Thickness": "3 mm", "Material": "Aluminum"}, "seat": {"Hole pitch": "50 mm", "Hole diameter": "4.5 mm", "Clear opening": "36 mm", "Inner pitch": "32 mm", "Inner holes": "3.4 mm"}}
+  - {"id": "s92-82p5-4p5-3-3-80-71p5-4p5", "options": {"Fan size": "92 mm", "Small fan": "80 mm"}, "specs": {"Thickness": "3 mm", "Material": "Aluminum"}, "seat": {"Hole pitch": "82.5 mm", "Hole diameter": "4.5 mm", "Clear opening": "74 mm", "Inner pitch": "71.5 mm", "Inner holes": "4.5 mm"}}
+  - {"id": "s120-105-4p5-3p5-3-92-82p5-4p5", "options": {"Fan size": "120 mm", "Small fan": "92 mm"}, "specs": {"Thickness": "3 mm", "Material": "Aluminum"}, "seat": {"Hole pitch": "105 mm", "Hole diameter": "4.5 mm", "Clear opening": "85 mm", "Inner pitch": "82.5 mm", "Inner holes": "4.5 mm"}}

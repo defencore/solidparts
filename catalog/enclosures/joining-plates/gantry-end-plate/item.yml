@@ -1,0 +1,11 @@
+name: "Gantry end plate"
+standard: "Metric"
+source: "Custom"
+description: "Eight fasteners surround a central access hole on a square grid."
+application: "Connect the ends of parallel frame members and leave a passage for a lead screw."
+principle: "Match Pitch to the extrusion grid and Hole to the fasteners. Access changes the center cutout independently of the mounting grid."
+keywords: ["V-slot", "T-slot", "2020", "3030", "4040", "joining plate", "з’єднувальна пластина", "профіль", "2060", "gantry", "торцева пластина порталу"]
+variants:
+  - {"id": "s20-3-5p5-20", "options": {"Profile pitch": "20 mm", "Thickness": "3 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Fastener clearance": "5.5 mm", "Mounting points": "8", "Center opening": "20 mm"}}
+  - {"id": "s30-4-6p6-30", "options": {"Profile pitch": "30 mm", "Thickness": "4 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Fastener clearance": "6.6 mm", "Mounting points": "8", "Center opening": "30 mm"}}
+  - {"id": "s40-5-9-40", "options": {"Profile pitch": "40 mm", "Thickness": "5 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Fastener clearance": "9 mm", "Mounting points": "8", "Center opening": "40 mm"}}

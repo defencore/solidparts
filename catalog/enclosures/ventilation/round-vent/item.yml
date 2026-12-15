@@ -1,0 +1,11 @@
+name: "Perforated round vent"
+standard: "Metric"
+source: "Custom"
+description: "A circular cover with three mounting holes and 37 smaller ventilation holes."
+application: "Cover a round ventilation port in a removable enclosure wall."
+principle: "BoltCircle sets the fixing diameter. Keep Perforation below one tenth of Diameter."
+keywords: ["round grille", "perforated plate", "вентиляційна решітка", "перфорована кришка"]
+variants:
+  - {"id": "s80-2-3p4-65p6-5p2", "options": {"Diameter": "80 mm", "Thickness": "2 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Fixing circle": "65.6 mm", "Hole diameter": "3.4 mm", "Vent holes": "5.2 mm"}}
+  - {"id": "s60-2-3p4-49p2-3p9", "options": {"Diameter": "60 mm", "Thickness": "2 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Fixing circle": "49.2 mm", "Hole diameter": "3.4 mm", "Vent holes": "3.9 mm"}}
+  - {"id": "s100-2-3p4-82-6p5", "options": {"Diameter": "100 mm", "Thickness": "2 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Fixing circle": "82 mm", "Hole diameter": "3.4 mm", "Vent holes": "6.5 mm"}}

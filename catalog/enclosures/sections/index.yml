@@ -1,0 +1,10 @@
+name: Tubes, angles & mounting rails
+description: Choose a stock section for a frame, an enclosure edge or a row of DIN rail modules. Set the cut length in SolidCraft.
+items:
+  - square-tube/item.yml
+  - rectangular-tube/item.yml
+  - round-tube/item.yml
+  - aluminum-angle/item.yml
+  - u-channel/item.yml
+  - flat-bar/item.yml
+  - din-rail/item.yml

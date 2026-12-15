@@ -1,0 +1,12 @@
+name: "Fixture grid plate"
+standard: "Metric"
+source: "Custom"
+description: "Rectangular fixture plate with a five-by-three grid of plain locator bores and four recessed fixings."
+application: "Plan repeatable nests and stops for small batches of workpieces."
+principle: "Pitch sets both grid directions. The fixing pattern spans five pitches by three. Locator is the plain pin bore diameter. Dimensions are nominal. Set fits for the mating hardware."
+keywords: ["tooling plate", "jig plate", "hole grid", "установча плита", "координатна плита"]
+variants:
+  - {"id": "s15-10-5-4p5-8-4p5", "options": {"Pitch": "15 mm"}, "specs": {"Thickness": "10 mm", "Locator": "5 mm", "Hole": "4.5 mm", "Seat": "8 mm", "Seat depth": "4.5 mm"}, "seat": {}}
+  - {"id": "s20-12-6-5p5-9p5-5p5", "options": {"Pitch": "20 mm"}, "specs": {"Thickness": "12 mm", "Locator": "6 mm", "Hole": "5.5 mm", "Seat": "9.5 mm", "Seat depth": "5.5 mm"}, "seat": {}}
+  - {"id": "s25-16-8-6p6-11-7", "options": {"Pitch": "25 mm"}, "specs": {"Thickness": "16 mm", "Locator": "8 mm", "Hole": "6.6 mm", "Seat": "11 mm", "Seat depth": "7 mm"}, "seat": {}}
+  - {"id": "s40-20-12-9-15-9", "options": {"Pitch": "40 mm"}, "specs": {"Thickness": "20 mm", "Locator": "12 mm", "Hole": "9 mm", "Seat": "15 mm", "Seat depth": "9 mm"}, "seat": {}}

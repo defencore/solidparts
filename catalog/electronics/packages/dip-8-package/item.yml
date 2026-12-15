@@ -1,0 +1,11 @@
+name: "DIP-8 through-hole package"
+standard: "Metric"
+source: "Purchased"
+description: "Dual in-line body with eight formed flat leads and a recessed pin-one index."
+application: "Check a through-hole device against a socket and nearby parts."
+principle: "Lift sets clearance under the case. Tail extends below the PCB plane. Row spacing is measured at the straight tails."
+keywords: ["DIP8", "PDIP", "ІС", "мікросхема", "корпус DIP"]
+variants:
+  - {"id": "s9p8-6p35-3p3-2p54-7p62-0p46-0p25-0p5-3p3", "options": {"Length": "9.8 mm", "Width": "6.35 mm", "Height": "3.3 mm"}, "specs": {"Tail": "3.3 mm", "Pin width": "0.46 mm"}, "seat": {"Lead pitch": "2.54 mm", "Row spacing": "7.62 mm", "Standoff": "0.5 mm"}}
+  - {"id": "s9p4-6p2-3-2p54-7p62-0p46-0p25-0p4-3", "options": {"Length": "9.4 mm", "Width": "6.2 mm", "Height": "3 mm"}, "specs": {"Tail": "3 mm", "Pin width": "0.46 mm"}, "seat": {"Lead pitch": "2.54 mm", "Row spacing": "7.62 mm", "Standoff": "0.4 mm"}}
+  - {"id": "s10p16-6p6-3p8-2p54-7p62-0p5-0p25-0p6-3p8", "options": {"Length": "10.16 mm", "Width": "6.6 mm", "Height": "3.8 mm"}, "specs": {"Tail": "3.8 mm", "Pin width": "0.5 mm"}, "seat": {"Lead pitch": "2.54 mm", "Row spacing": "7.62 mm", "Standoff": "0.6 mm"}}

@@ -1,0 +1,12 @@
+name: "Slotted sensor bracket"
+standard: "Metric"
+source: "Custom"
+description: "Right-angle sensor support with two adjustment slots and a round register."
+application: "Move a barrel sensor toward a passing flag before tightening the foot screws."
+principle: "AxisHeight starts at the underside of the base. Travel measures the distance between the slot end centers."
+keywords: ["proximity bracket", "тримач датчика", "кронштейн датчика", "кутник датчика"]
+variants:
+  - {"id": "s12p5-32-36-23-24-2-4p5-10-20", "options": {"Panel hole": "12.5 mm", "Axis height": "23 mm"}, "specs": {"Material": "Steel"}, "seat": {"Slot width": "4.5 mm", "Slot travel": "10 mm", "Hole pitch": "20 mm"}}
+  - {"id": "s8p5-25-28-18-20-1p5-3p5-8-16", "options": {"Panel hole": "8.5 mm", "Axis height": "18 mm"}, "specs": {"Material": "Steel"}, "seat": {"Slot width": "3.5 mm", "Slot travel": "8 mm", "Hole pitch": "16 mm"}}
+  - {"id": "s18p5-40-45-28-28-2-5p5-12-26", "options": {"Panel hole": "18.5 mm", "Axis height": "28 mm"}, "specs": {"Material": "Steel"}, "seat": {"Slot width": "5.5 mm", "Slot travel": "12 mm", "Hole pitch": "26 mm"}}
+  - {"id": "s30p5-55-60-37-35-3-6p6-16-38", "options": {"Panel hole": "30.5 mm", "Axis height": "37 mm"}, "specs": {"Material": "Steel"}, "seat": {"Slot width": "6.6 mm", "Slot travel": "16 mm", "Hole pitch": "38 mm"}}

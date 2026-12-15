@@ -1,0 +1,10 @@
+name: Clamps & vise accessories
+description: Lay out a clamp stack or adapt a vise to a workpiece.
+items:
+  - step-block/item.yml
+  - strap-clamp/item.yml
+  - fork-clamp/item.yml
+  - gooseneck-clamp/item.yml
+  - toe-clamp/item.yml
+  - machinist-parallel/item.yml
+  - soft-vise-jaw/item.yml

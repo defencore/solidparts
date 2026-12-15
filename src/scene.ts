@@ -20,7 +20,11 @@ function readModel(bytes: ArrayBuffer, circular: boolean) {
     if (!(node instanceof THREE.Mesh)) return
     const name = node.material.name
     const [r,g,b] = colors[name] || [.68,.72,.78]
-    const matte = ['O_ring','Sealing_lip','Shoulder_washer','Steel_case','Belt'].includes(name) || node.name.startsWith('Tooth ')
+    const matte = ['O_ring','Sealing_lip','Shoulder_washer','Steel_case','Belt',
+      'Rubber_foot','Rubber_core','Polyurethane_pad','Bond_layer','Grommet','P_clip','Tie_mount',
+      'Foam_pad','Lens','Clip','Plunger','Socket','Tube_plug','Sleeve_cap','Profile_cap','Fan_gasket',
+      'Board','Impeller','Shroud','Grip','Fork','Header']
+      .includes(name) || node.name.startsWith('Tooth ')
     node.material.dispose()
     node.material = new THREE.MeshStandardMaterial({
       color:new THREE.Color().setRGB(r,g,b,THREE.SRGBColorSpace),
@@ -144,6 +148,9 @@ function motionFor(model: THREE.Group, {item, variant}: Result) {
 
 export function createScene(canvas: HTMLCanvasElement) {
   const renderer = new THREE.WebGLRenderer({canvas, alpha:true, antialias:true})
+  // Keep reflected highlights on broad faces below the white background.
+  renderer.toneMapping = THREE.NeutralToneMapping
+  renderer.toneMappingExposure = .76
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2))
   const scene = new THREE.Scene()
   const pmrem = new THREE.PMREMGenerator(renderer)
@@ -152,7 +159,7 @@ export function createScene(canvas: HTMLCanvasElement) {
   scene.environment = lighting.texture
   room.dispose()
   pmrem.dispose()
-  scene.environmentIntensity = 1.65
+  scene.environmentIntensity = 1.15
   const key = new THREE.DirectionalLight(0xf8fbff, 1.65)
   key.position.set(4,-3,8)
   const rim = new THREE.DirectionalLight(0xdcedff, 1.4)
@@ -194,16 +201,23 @@ export function createScene(canvas: HTMLCanvasElement) {
       if (model) { pivot.remove(model); dispose(model) }
       model = next
       move = motionFor(model, result)
-      pivot.rotation.y = angled ? Math.PI / 3.6 : 0
+      const {id, group} = result.item
+      // Stand housings on their feet and show the open end of long sections.
+      pivot.rotation.set(group === 'motion/shaft-supports' ? Math.PI/2 : 0,
+        group === 'enclosures/sections' ? -Math.PI/5 : angled ? Math.PI/3.6 : 0, 0)
       pivot.add(model)
       if (reset) {
         // Look into the toothed faces of right-angle pairs, away from the hubs.
-        const {id, group} = result.item
         if (id === 'hypoid-gear-pair') controls.position0.set(-4,5,-1.5)
         else if (id === 'right-angle-reducer') controls.position0.set(2,-6,2.2)
         else if (id === 'inline-speed-reducer') controls.position0.set(2,-4,6)
         else if (id === 'hydraulic-door-closer') controls.position0.set(1,-5,6)
         else if (id === 's-hook' || result.item.family === 'kinematic') controls.position0.set(1,-2,7)
+        else if (group === 'motion/shaft-supports') controls.position0.set(2,-6,3.5)
+        else if (group === 'enclosures/fan-mounts' || group === 'enclosures/ventilation' ||
+                 group === 'enclosures/joining-plates' || group === 'electronics/boards' ||
+                 group === 'mechanisms/handwheels' || id === 'encoder-disc') controls.position0.set(2,-3,7)
+        else if (group === 'enclosures/sections') controls.position0.set(0,4,6)
         else if (result.item.family === 'extrusion') controls.position0.set(2,-3,7)
         else if (['miter-gear-pair','bevel-gear-pair','spiral-bevel-gear-pair'].includes(id)) {
           controls.position0.set(-4,5,-4)

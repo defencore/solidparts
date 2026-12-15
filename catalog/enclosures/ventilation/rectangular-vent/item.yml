@@ -1,0 +1,11 @@
+name: "Slotted panel vent"
+standard: "Metric"
+source: "Custom"
+description: "A rectangular plate with nine vertical slots and four mounting holes."
+application: "Vent a narrow enclosure wall above a controller or power supply."
+principle: "Inset sets the fixing centers from both adjacent edges. Slot changes the width of each opening."
+keywords: ["panel grille", "slotted cover", "вентиляційна решітка", "щілинна вентиляція"]
+variants:
+  - {"id": "s100-50-2-5-3p4-6p25", "options": {"Width": "100 mm", "Height": "50 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Slot width": "5 mm", "Hole diameter": "3.4 mm", "Fixing inset": "6.25 mm", "Thickness": "2 mm"}}
+  - {"id": "s80-40-2-4-3p4-5", "options": {"Width": "80 mm", "Height": "40 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Slot width": "4 mm", "Hole diameter": "3.4 mm", "Fixing inset": "5 mm", "Thickness": "2 mm"}}
+  - {"id": "s150-75-2-7p5-3p4-9p375", "options": {"Width": "150 mm", "Height": "75 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Slot width": "7.5 mm", "Hole diameter": "3.4 mm", "Fixing inset": "9.375 mm", "Thickness": "2 mm"}}

@@ -1,0 +1,14 @@
+name: "Square nut"
+standard: "Metric"
+source: "Purchased"
+description: "Four wrench flats with a turned bevel on one end."
+application: "Capture a thread in a square pocket in a printed bracket or rail."
+principle: "Width is the distance between opposite flats. Allow clearance for the pocket walls. The metric thread is cosmetic. Select the thread size in Config Table."
+keywords: ["nut", "гайка", "captive nut", "квадратна гайка"]
+family: "nut"
+variants:
+  - {"id": "s6-10-5", "options": {"Thread": "M6", "Height": "5 mm"}, "specs": {"Material": "Steel", "Thread pitch": "1 mm", "Thread geometry": "Cosmetic"}, "seat": {"Width": "10 mm"}}
+  - {"id": "s3-5p5-2p4", "options": {"Thread": "M3", "Height": "2.4 mm"}, "specs": {"Material": "Steel", "Thread pitch": "0.5 mm", "Thread geometry": "Cosmetic"}, "seat": {"Width": "5.5 mm"}}
+  - {"id": "s4-7-3p2", "options": {"Thread": "M4", "Height": "3.2 mm"}, "specs": {"Material": "Steel", "Thread pitch": "0.7 mm", "Thread geometry": "Cosmetic"}, "seat": {"Width": "7 mm"}}
+  - {"id": "s5-8-4", "options": {"Thread": "M5", "Height": "4 mm"}, "specs": {"Material": "Steel", "Thread pitch": "0.8 mm", "Thread geometry": "Cosmetic"}, "seat": {"Width": "8 mm"}}
+  - {"id": "s8-13-6p5", "options": {"Thread": "M8", "Height": "6.5 mm"}, "specs": {"Material": "Steel", "Thread pitch": "1.25 mm", "Thread geometry": "Cosmetic"}, "seat": {"Width": "13 mm"}}

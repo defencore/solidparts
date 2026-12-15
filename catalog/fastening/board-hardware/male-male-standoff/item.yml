@@ -1,0 +1,14 @@
+name: "Male to male hex standoff"
+standard: "Metric"
+source: "Purchased"
+description: "Brass hexagonal pillar with a male thread on each end."
+application: "Join two tapped supports with room to grip the center flats."
+principle: "Length is the shoulder spacing. Stud controls the projection at both ends. The metric thread is cosmetic. Select the thread size in Config Table."
+keywords: ["PCB", "standoff", "друкована плата", "стійка", "double male", "двостороння стійка", "тато-тато"]
+family: "standoff"
+variants:
+  - {"id": "s3-12-5p5-6", "options": {"Thread": "M3", "Length": "12 mm"}, "specs": {"Material": "Brass", "Thread pitch": "0.5 mm", "Thread geometry": "Cosmetic"}, "seat": {"Width": "5.5 mm", "Stud": "6 mm"}}
+  - {"id": "s3-6-5p5-5", "options": {"Thread": "M3", "Length": "6 mm"}, "specs": {"Material": "Brass", "Thread pitch": "0.5 mm", "Thread geometry": "Cosmetic"}, "seat": {"Width": "5.5 mm", "Stud": "5 mm"}}
+  - {"id": "s3-20-5p5-6", "options": {"Thread": "M3", "Length": "20 mm"}, "specs": {"Material": "Brass", "Thread pitch": "0.5 mm", "Thread geometry": "Cosmetic"}, "seat": {"Width": "5.5 mm", "Stud": "6 mm"}}
+  - {"id": "s4-15-7-8", "options": {"Thread": "M4", "Length": "15 mm"}, "specs": {"Material": "Brass", "Thread pitch": "0.7 mm", "Thread geometry": "Cosmetic"}, "seat": {"Width": "7 mm", "Stud": "8 mm"}}
+  - {"id": "s5-20-8-10", "options": {"Thread": "M5", "Length": "20 mm"}, "specs": {"Material": "Brass", "Thread pitch": "0.8 mm", "Thread geometry": "Cosmetic"}, "seat": {"Width": "8 mm", "Stud": "10 mm"}}

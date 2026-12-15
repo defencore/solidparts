@@ -1,0 +1,11 @@
+name: "Slip-on tube flange"
+standard: "Metric"
+source: "Purchased"
+description: "A circular plate and raised hub with a continuous tube-size opening."
+application: "Mount a tube passing through a tank wall or removable lid."
+principle: "Tube sets the slip bore. Add clearance to suit the joint. Pitch is the four-hole bolt circle diameter."
+keywords: ["slip on", "приварний", "fluid port", "фланець", "патрубок"]
+variants:
+  - {"id": "s50-36-5p5-6-16-2-12", "options": {"Tube OD": "16 mm", "Flange OD": "50 mm"}, "specs": {"Thickness": "6 mm", "Material": "Aluminum", "Boss height": "12 mm"}, "seat": {"Bolt circle": "36 mm", "Mounting hole": "5.5 mm"}}
+  - {"id": "s42-30-4p5-5-12-1p5-10", "options": {"Tube OD": "12 mm", "Flange OD": "42 mm"}, "specs": {"Thickness": "5 mm", "Material": "Aluminum", "Boss height": "10 mm"}, "seat": {"Bolt circle": "30 mm", "Mounting hole": "4.5 mm"}}
+  - {"id": "s62-46-6p6-8-20-2-15", "options": {"Tube OD": "20 mm", "Flange OD": "62 mm"}, "specs": {"Thickness": "8 mm", "Material": "Aluminum", "Boss height": "15 mm"}, "seat": {"Bolt circle": "46 mm", "Mounting hole": "6.6 mm"}}

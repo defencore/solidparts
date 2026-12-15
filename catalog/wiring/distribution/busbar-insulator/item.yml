@@ -1,0 +1,12 @@
+name: "Busbar support insulator"
+standard: "Metric"
+source: "Purchased"
+description: "Ribbed insulating post with separate brass inserts at opposite ends."
+application: "Space a connection bar above a mounting plate."
+principle: "Height sets the face spacing. Keep each insert Depth below half the height. Threads are cosmetic. The model is for layout and carries no electrical rating."
+keywords: ["insulated standoff", "bus support", "опорний ізолятор", "ізолятор шини"]
+variants:
+  - {"id": "s30-6-30-12-9", "options": {"Height": "30 mm", "Nominal": "6 mm"}, "specs": {"Outside": "30 mm", "Insert": "12 mm", "Depth": "9 mm", "Material": "Polyester and brass"}, "seat": {}}
+  - {"id": "s20-5-22-10-7", "options": {"Height": "20 mm", "Nominal": "5 mm"}, "specs": {"Outside": "22 mm", "Insert": "10 mm", "Depth": "7 mm", "Material": "Polyester and brass"}, "seat": {}}
+  - {"id": "s40-8-36-15-12", "options": {"Height": "40 mm", "Nominal": "8 mm"}, "specs": {"Outside": "36 mm", "Insert": "15 mm", "Depth": "12 mm", "Material": "Polyester and brass"}, "seat": {}}
+  - {"id": "s51-10-42-19-15", "options": {"Height": "51 mm", "Nominal": "10 mm"}, "specs": {"Outside": "42 mm", "Insert": "19 mm", "Depth": "15 mm", "Material": "Polyester and brass"}, "seat": {}}

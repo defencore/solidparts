@@ -1,0 +1,12 @@
+name: "Tapered lever grip"
+standard: "Metric"
+source: "Purchased"
+description: "Long tapered grip with a cylindrical end band and an axial threaded socket."
+application: "Fit a hand-operated feed lever. The larger end faces away from the thread."
+principle: "Height starts at the seating face. Keep TapDepth inside the boss. The socket has a cosmetic metric thread. Choose a matching thread row before editing the grip."
+keywords: ["lever handle", "taper handle", "конічне руківʼя", "ручка важеля"]
+variants:
+  - {"id": "s8-70-24-26-9", "options": {"Thread": "M8", "Diameter": "26 mm"}, "specs": {"Height": "70 mm", "Material": "Polyamide"}, "seat": {"Tap depth": "24 mm", "Pitch": "1.25 mm"}}
+  - {"id": "s6-50-18-20-7", "options": {"Thread": "M6", "Diameter": "20 mm"}, "specs": {"Height": "50 mm", "Material": "Polyamide"}, "seat": {"Tap depth": "18 mm", "Pitch": "1 mm"}}
+  - {"id": "s10-85-28-32-12", "options": {"Thread": "M10", "Diameter": "32 mm"}, "specs": {"Height": "85 mm", "Material": "Polyamide"}, "seat": {"Tap depth": "28 mm", "Pitch": "1.5 mm"}}
+  - {"id": "s12-100-32-38-14", "options": {"Thread": "M12", "Diameter": "38 mm"}, "specs": {"Height": "100 mm", "Material": "Polyamide"}, "seat": {"Tap depth": "32 mm", "Pitch": "1.75 mm"}}

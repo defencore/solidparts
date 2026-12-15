@@ -1,0 +1,13 @@
+name: "Snap-in PCB support"
+standard: "Metric"
+source: "Purchased"
+description: "Nylon post with a split tapered catch and a blind screw pilot underneath."
+application: "Support a board with a screw from the chassis side and a push fit at the top."
+principle: "Board sets the gap below the catch. Use a mounting hole between Post and Barb. The clip is shown relaxed."
+keywords: ["PCB", "standoff", "друкована плата", "стійка", "snap lock", "nylon", "защіпка", "фіксатор плати"]
+family: "standoff"
+variants:
+  - {"id": "s1p6-10-6-3p1-4-3-1p1-2p5", "options": {"Board": "1.6 mm", "Length": "10 mm"}, "specs": {"Material": "Nylon"}, "seat": {"Foot": "6 mm", "Post": "3.1 mm", "Barb": "4 mm", "Tip": "3 mm", "Split": "1.1 mm", "Pilot": "2.5 mm"}}
+  - {"id": "s1p6-6-6-3p1-4-3-1p1-2p5", "options": {"Board": "1.6 mm", "Length": "6 mm"}, "specs": {"Material": "Nylon"}, "seat": {"Foot": "6 mm", "Post": "3.1 mm", "Barb": "4 mm", "Tip": "3 mm", "Split": "1.1 mm", "Pilot": "2.5 mm"}}
+  - {"id": "s1p6-15-6-3p1-4-3-1p1-2p5", "options": {"Board": "1.6 mm", "Length": "15 mm"}, "specs": {"Material": "Nylon"}, "seat": {"Foot": "6 mm", "Post": "3.1 mm", "Barb": "4 mm", "Tip": "3 mm", "Split": "1.1 mm", "Pilot": "2.5 mm"}}
+  - {"id": "s2-12-8-3p9-5-4-1p4-3p3", "options": {"Board": "2 mm", "Length": "12 mm"}, "specs": {"Material": "Nylon"}, "seat": {"Foot": "8 mm", "Post": "3.9 mm", "Barb": "5 mm", "Tip": "4 mm", "Split": "1.4 mm", "Pilot": "3.3 mm"}}

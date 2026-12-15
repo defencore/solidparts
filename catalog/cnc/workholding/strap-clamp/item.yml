@@ -1,0 +1,12 @@
+name: "Stepped strap clamp"
+standard: "Metric"
+source: "Custom"
+description: "Slotted clamping arm with a tapered nose and three steps under the heel."
+application: "Bridge from a workpiece edge to a step block on the table."
+principle: "The lower face of the nose sets the contact plane. Match Run and Rise to the support. Slot is stud clearance. Dimensions are nominal. Set fits for the mating hardware."
+keywords: ["step clamp", "hold down strap", "ступінчастий прихват", "притискна планка"]
+variants:
+  - {"id": "s63-16-10-6p6-2-3", "options": {"Length": "63 mm"}, "specs": {"Width": "16 mm", "Height": "10 mm", "Slot": "6.6 mm", "Rise": "2 mm", "Run": "3 mm"}, "seat": {}}
+  - {"id": "s80-20-14-9-3-4", "options": {"Length": "80 mm"}, "specs": {"Width": "20 mm", "Height": "14 mm", "Slot": "9 mm", "Rise": "3 mm", "Run": "4 mm"}, "seat": {}}
+  - {"id": "s100-25-18-11-4-5", "options": {"Length": "100 mm"}, "specs": {"Width": "25 mm", "Height": "18 mm", "Slot": "11 mm", "Rise": "4 mm", "Run": "5 mm"}, "seat": {}}
+  - {"id": "s125-32-22-13p5-5-6", "options": {"Length": "125 mm"}, "specs": {"Width": "32 mm", "Height": "22 mm", "Slot": "13.5 mm", "Rise": "5 mm", "Run": "6 mm"}, "seat": {}}

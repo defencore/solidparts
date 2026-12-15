@@ -1,0 +1,12 @@
+name: "Bullet nose locating pin"
+standard: "Metric"
+source: "Custom"
+description: "Long pilot nose with a two-stage taper and a full-diameter locating band."
+application: "Guide a removable plate onto a nest before the datum faces meet."
+principle: "Lead consumes part of Projection. Keep a cylindrical length below the nose for final location. Dimensions are nominal. Set fits for the mating hardware."
+keywords: ["long lead pin", "jig pin", "напрямний палець", "палець із заходом"]
+variants:
+  - {"id": "s6-8-8-12-3-4p8", "options": {"Diameter": "6 mm"}, "specs": {"Pilot": "8 mm", "Projection": "8 mm", "Shank": "12 mm", "Shoulder": "3 mm", "Lead": "4.8 mm"}, "seat": {}}
+  - {"id": "s8-10-10-15-4-6p4", "options": {"Diameter": "8 mm"}, "specs": {"Pilot": "10 mm", "Projection": "10 mm", "Shank": "15 mm", "Shoulder": "4 mm", "Lead": "6.4 mm"}, "seat": {}}
+  - {"id": "s10-12-12-18-5-8", "options": {"Diameter": "10 mm"}, "specs": {"Pilot": "12 mm", "Projection": "12 mm", "Shank": "18 mm", "Shoulder": "5 mm", "Lead": "8 mm"}, "seat": {}}
+  - {"id": "s12-16-15-22-6-9p6", "options": {"Diameter": "12 mm"}, "specs": {"Pilot": "16 mm", "Projection": "15 mm", "Shank": "22 mm", "Shoulder": "6 mm", "Lead": "9.6 mm"}, "seat": {}}

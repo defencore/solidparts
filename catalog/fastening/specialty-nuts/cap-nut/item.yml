@@ -1,0 +1,13 @@
+name: "Domed cap nut"
+standard: "Metric"
+source: "Purchased"
+description: "Closed hex nut with a hemispherical crown and a blind thread."
+application: "Cover the exposed end of a threaded stud on an enclosure."
+principle: "Check stud projection against TapDepth. Height includes the crown. The metric thread is cosmetic. Select the thread size in Config Table."
+keywords: ["nut", "гайка", "acorn nut", "ковпачкова гайка"]
+family: "nut"
+variants:
+  - {"id": "s6-10-12-5-9p5-10", "options": {"Thread": "M6", "Height": "12 mm"}, "specs": {"Material": "Steel", "Thread pitch": "1 mm", "Thread geometry": "Cosmetic"}, "seat": {"Width": "10 mm", "Hex height": "5 mm", "Dome": "9.5 mm", "Tap depth": "10 mm"}}
+  - {"id": "s4-7-8-3p2-6p5-6p5", "options": {"Thread": "M4", "Height": "8 mm"}, "specs": {"Material": "Steel", "Thread pitch": "0.7 mm", "Thread geometry": "Cosmetic"}, "seat": {"Width": "7 mm", "Hex height": "3.2 mm", "Dome": "6.5 mm", "Tap depth": "6.5 mm"}}
+  - {"id": "s5-8-10-4-7p5-8", "options": {"Thread": "M5", "Height": "10 mm"}, "specs": {"Material": "Steel", "Thread pitch": "0.8 mm", "Thread geometry": "Cosmetic"}, "seat": {"Width": "8 mm", "Hex height": "4 mm", "Dome": "7.5 mm", "Tap depth": "8 mm"}}
+  - {"id": "s8-13-15-6p5-12p5-12", "options": {"Thread": "M8", "Height": "15 mm"}, "specs": {"Material": "Steel", "Thread pitch": "1.25 mm", "Thread geometry": "Cosmetic"}, "seat": {"Width": "13 mm", "Hex height": "6.5 mm", "Dome": "12.5 mm", "Tap depth": "12 mm"}}

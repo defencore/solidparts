@@ -1,0 +1,11 @@
+name: "Wiring duct divider"
+standard: "Metric"
+source: "Purchased"
+description: "Upright partition with a wide foot and two offset holes."
+application: "Separate parallel cable bundles inside a wide wiring duct."
+principle: "Rise includes the foot. Keep the partition below the cover and position the foot on the duct floor."
+keywords: ["wireway partition", "duct separator", "перегородка кабельного каналу", "розділювач проводів"]
+variants:
+  - {"id": "s55-16-2-100-4p2", "options": {"Rise": "55 mm"}, "specs": {"Foot": "16 mm", "Wall": "2 mm", "Length": "100 mm", "Hole": "4.2 mm", "Material": "PVC"}, "seat": {}}
+  - {"id": "s35-12-1p5-100-3p2", "options": {"Rise": "35 mm"}, "specs": {"Foot": "12 mm", "Wall": "1.5 mm", "Length": "100 mm", "Hole": "3.2 mm", "Material": "PVC"}, "seat": {}}
+  - {"id": "s74-20-2p5-100-4p5", "options": {"Rise": "74 mm"}, "specs": {"Foot": "20 mm", "Wall": "2.5 mm", "Length": "100 mm", "Hole": "4.5 mm", "Material": "PVC"}, "seat": {}}

@@ -1,0 +1,13 @@
+name: "PCB edge guide foot"
+standard: "Metric"
+source: "Purchased"
+description: "Screw-mounted nylon foot with a raised slot for the edge of a board."
+application: "Place opposing feet along the sides of a board without drilling the board."
+principle: "Length sets the height to the lower lip. Choose Groove slightly larger than the board thickness."
+keywords: ["PCB", "standoff", "друкована плата", "стійка", "card guide", "опора плати", "напрямна плати"]
+family: "standoff"
+variants:
+  - {"id": "s1p8-8-16-12-3p4", "options": {"Groove": "1.8 mm", "Length": "8 mm"}, "specs": {"Material": "Nylon"}, "seat": {"Width": "16 mm", "Depth": "12 mm", "Bore": "3.4 mm"}}
+  - {"id": "s1p2-6-14-10-3p4", "options": {"Groove": "1.2 mm", "Length": "6 mm"}, "specs": {"Material": "Nylon"}, "seat": {"Width": "14 mm", "Depth": "10 mm", "Bore": "3.4 mm"}}
+  - {"id": "s1p8-12-16-12-3p4", "options": {"Groove": "1.8 mm", "Length": "12 mm"}, "specs": {"Material": "Nylon"}, "seat": {"Width": "16 mm", "Depth": "12 mm", "Bore": "3.4 mm"}}
+  - {"id": "s2p3-10-20-16-4p5", "options": {"Groove": "2.3 mm", "Length": "10 mm"}, "specs": {"Material": "Nylon"}, "seat": {"Width": "20 mm", "Depth": "16 mm", "Bore": "4.5 mm"}}

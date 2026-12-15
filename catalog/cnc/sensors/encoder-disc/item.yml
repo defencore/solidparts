@@ -1,0 +1,12 @@
+name: "Slotted encoder disk"
+standard: "Metric"
+source: "Purchased"
+description: "Flat encoder wheel with rectangular through windows and a raised central hub."
+application: "Check the reading radius and fork clearance for an optical position sensor."
+principle: "Slots sets the number of windows. Change ShaftAngle to rotate the disk. Keep SlotWidth below the inner window pitch."
+keywords: ["encoder wheel", "slotted disc", "енкодер", "диск енкодера", "кодове колесо"]
+variants:
+  - {"id": "s6-50-14-8-1-36-1p6-0", "options": {"Bore": "6 mm", "Slots": "36"}, "specs": {"Material": "Aluminum"}, "seat": {"Outside diameter": "50 mm", "Hub diameter": "14 mm", "Disk thickness": "1 mm", "Reading radius": "20.25 mm"}}
+  - {"id": "s5-32-12-6-0p8-20-1p5-0", "options": {"Bore": "5 mm", "Slots": "20"}, "specs": {"Material": "Aluminum"}, "seat": {"Outside diameter": "32 mm", "Hub diameter": "12 mm", "Disk thickness": "0.8 mm", "Reading radius": "12.96 mm"}}
+  - {"id": "s8-65-18-10-1p2-60-1p25-0", "options": {"Bore": "8 mm", "Slots": "60"}, "specs": {"Material": "Aluminum"}, "seat": {"Outside diameter": "65 mm", "Hub diameter": "18 mm", "Disk thickness": "1.2 mm", "Reading radius": "26.325 mm"}}
+  - {"id": "s10-90-22-12-1p5-100-1-0", "options": {"Bore": "10 mm", "Slots": "100"}, "specs": {"Material": "Aluminum"}, "seat": {"Outside diameter": "90 mm", "Hub diameter": "22 mm", "Disk thickness": "1.5 mm", "Reading radius": "36.45 mm"}}

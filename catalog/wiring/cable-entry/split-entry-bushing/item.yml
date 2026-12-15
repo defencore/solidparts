@@ -1,0 +1,12 @@
+name: "Split snap bushing"
+standard: "Metric"
+source: "Purchased"
+description: "Radially split sleeve with a flat flange and tapered retaining lip."
+application: "Protect an existing cable where it passes through a panel cutout."
+principle: "PanelHole locates the sleeve. Match PanelThickness to the wall. Gap is the unloaded slit width."
+keywords: ["split bushing", "snap bushing", "розрізна втулка", "втулка з прорізом"]
+variants:
+  - {"id": "s16-1p5-12-20-1", "options": {"Panel hole": "16 mm", "Panel thickness": "1.5 mm"}, "specs": {"Bore": "12 mm", "Outside": "20 mm", "Gap": "1 mm", "Material": "Nylon"}, "seat": {}}
+  - {"id": "s12-1-8-15-0p8", "options": {"Panel hole": "12 mm", "Panel thickness": "1 mm"}, "specs": {"Bore": "8 mm", "Outside": "15 mm", "Gap": "0.8 mm", "Material": "Nylon"}, "seat": {}}
+  - {"id": "s20-2-15-24-1p2", "options": {"Panel hole": "20 mm", "Panel thickness": "2 mm"}, "specs": {"Bore": "15 mm", "Outside": "24 mm", "Gap": "1.2 mm", "Material": "Nylon"}, "seat": {}}
+  - {"id": "s25-2p5-19-30-1p5", "options": {"Panel hole": "25 mm", "Panel thickness": "2.5 mm"}, "specs": {"Bore": "19 mm", "Outside": "30 mm", "Gap": "1.5 mm", "Material": "Nylon"}, "seat": {}}

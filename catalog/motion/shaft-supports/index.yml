@@ -1,0 +1,7 @@
+name: Shaft supports
+description: Clamp a fixed linear guide or support a rotating shaft with a compact mounted bearing.
+items:
+  - sk-shaft-support/item.yml
+  - shf-shaft-support/item.yml
+  - kp-pillow-block/item.yml
+  - kfl-flange-unit/item.yml

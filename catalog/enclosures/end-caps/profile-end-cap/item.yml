@@ -1,0 +1,11 @@
+name: "Single-pin extrusion cap"
+standard: "Metric"
+source: "Custom"
+description: "A rounded end cover with a central split pin."
+application: "Close the end of a slotted aluminum extrusion."
+principle: "Pin follows the nominal untapped bore. Depth excludes the cover thickness."
+keywords: ["profile cap", "extrusion plug", "заглушка профілю", "торцева кришка", "2020", "3030", "4040"]
+variants:
+  - {"id": "s20-3-4p2-8", "options": {"Profile": "20×20"}, "specs": {"Material": "Polyethylene"}, "seat": {"Pin diameter": "4.2 mm", "Pin length": "8 mm", "Head thickness": "3 mm"}}
+  - {"id": "s30-3-6p8-8", "options": {"Profile": "30×30"}, "specs": {"Material": "Polyethylene"}, "seat": {"Pin diameter": "6.8 mm", "Pin length": "8 mm", "Head thickness": "3 mm"}}
+  - {"id": "s40-3-6p8-8", "options": {"Profile": "40×40"}, "specs": {"Material": "Polyethylene"}, "seat": {"Pin diameter": "6.8 mm", "Pin length": "8 mm", "Head thickness": "3 mm"}}

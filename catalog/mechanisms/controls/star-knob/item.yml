@@ -1,0 +1,12 @@
+name: "Six-lobe star knob"
+standard: "Metric"
+source: "Purchased"
+description: "Six scallops form finger grips around a raised clamping boss."
+application: "Hand-tighten a fence, stop or slotted guide. The lower boss clears the slot edges."
+principle: "Height starts at the seating face. Keep TapDepth inside the boss. The socket has a cosmetic metric thread. Choose a matching thread row before editing the grip."
+keywords: ["clamping knob", "star nut", "ручка зірочка", "ручка зірка", "затискна ручка"]
+variants:
+  - {"id": "s6-22-12-40-12-15", "options": {"Thread": "M6", "Diameter": "40 mm"}, "specs": {"Height": "22 mm", "Material": "Polyamide"}, "seat": {"Tap depth": "12 mm", "Pitch": "1 mm"}}
+  - {"id": "s5-18-10-32-10-12", "options": {"Thread": "M5", "Diameter": "32 mm"}, "specs": {"Height": "18 mm", "Material": "Polyamide"}, "seat": {"Tap depth": "10 mm", "Pitch": "0.8 mm"}}
+  - {"id": "s8-28-16-50-15-19", "options": {"Thread": "M8", "Diameter": "50 mm"}, "specs": {"Height": "28 mm", "Material": "Polyamide"}, "seat": {"Tap depth": "16 mm", "Pitch": "1.25 mm"}}
+  - {"id": "s10-34-20-63-18-24", "options": {"Thread": "M10", "Diameter": "63 mm"}, "specs": {"Height": "34 mm", "Material": "Polyamide"}, "seat": {"Tap depth": "20 mm", "Pitch": "1.5 mm"}}

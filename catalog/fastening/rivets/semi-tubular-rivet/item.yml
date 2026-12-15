@@ -1,0 +1,12 @@
+name: "Semi-tubular rivet"
+standard: "Metric"
+source: "Purchased"
+description: "Brass shoulder with a blind axial recess in the forming end."
+application: "Retain a hinge leaf or a stack of washers with a rollable tail."
+principle: "Recess sets the hollow length from the tip. Keep it shorter than Length."
+keywords: ["rivet", "заклепка", "hollow tail", "напівпустотіла заклепка"]
+family: "rivet"
+variants:
+  - {"id": "s4-10-8-1p5-2p5-3", "options": {"Diameter": "4 mm", "Length": "10 mm"}, "specs": {"Material": "Brass"}, "seat": {"Head diameter": "8 mm", "Head height": "1.5 mm", "Bore": "2.5 mm", "Recess": "3 mm"}}
+  - {"id": "s3-8-6-1p1-1p8-2", "options": {"Diameter": "3 mm", "Length": "8 mm"}, "specs": {"Material": "Brass"}, "seat": {"Head diameter": "6 mm", "Head height": "1.1 mm", "Bore": "1.8 mm", "Recess": "2 mm"}}
+  - {"id": "s5-12-10-1p8-3p2-4", "options": {"Diameter": "5 mm", "Length": "12 mm"}, "specs": {"Material": "Brass"}, "seat": {"Head diameter": "10 mm", "Head height": "1.8 mm", "Bore": "3.2 mm", "Recess": "4 mm"}}

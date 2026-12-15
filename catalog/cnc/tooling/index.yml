@@ -1,0 +1,10 @@
+name: Machine tooling
+description: Set up fixture plates, work supports and tool holders.
+items:
+  - fixture-grid-plate/item.yml
+  - slotted-angle-plate/item.yml
+  - indexing-plate/item.yml
+  - dead-center/item.yml
+  - faceplate/item.yml
+  - boring-bar-holder/item.yml
+  - collet-block/item.yml

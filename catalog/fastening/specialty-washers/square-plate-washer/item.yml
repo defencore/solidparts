@@ -1,0 +1,13 @@
+name: "Square plate washer"
+standard: "Metric"
+source: "Purchased"
+description: "Square bearing plate with a concentric screw clearance hole."
+application: "Bridge a wide adjustment slot or distribute force on a panel."
+principle: "Width sets both edges of the square. Keep Bore smaller than Width."
+keywords: ["washer", "шайба", "load spreading", "квадратна шайба"]
+family: "washer"
+variants:
+  - {"id": "s9-30-3", "options": {"Bore": "9 mm", "Thickness": "3 mm"}, "specs": {"Material": "Steel"}, "seat": {"Width": "30 mm"}}
+  - {"id": "s6p6-22-2", "options": {"Bore": "6.6 mm", "Thickness": "2 mm"}, "specs": {"Material": "Steel"}, "seat": {"Width": "22 mm"}}
+  - {"id": "s11-40-4", "options": {"Bore": "11 mm", "Thickness": "4 mm"}, "specs": {"Material": "Steel"}, "seat": {"Width": "40 mm"}}
+  - {"id": "s13p5-50-5", "options": {"Bore": "13.5 mm", "Thickness": "5 mm"}, "specs": {"Material": "Steel"}, "seat": {"Width": "50 mm"}}

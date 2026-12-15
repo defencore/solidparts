@@ -1,0 +1,10 @@
+name: Wire routing
+description: Organize harnesses, wiring ducts and cable identification.
+items:
+  - slotted-wiring-duct/item.yml
+  - duct-cover/item.yml
+  - duct-end-cap/item.yml
+  - duct-divider/item.yml
+  - cable-comb/item.yml
+  - cable-marker-sleeve/item.yml
+  - snap-cable-clamp/item.yml

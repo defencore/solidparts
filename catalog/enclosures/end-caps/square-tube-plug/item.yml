@@ -1,0 +1,13 @@
+name: "Square tube plug"
+standard: "Metric"
+source: "Custom"
+description: "A hollow square insert with three retaining fins and a flush perimeter."
+application: "Close the open end of a frame tube without increasing the outside section."
+principle: "Wall sets the tube wall. The fins match the nominal inside section in the installed state. Allow for the actual corner radii and fit before fabrication."
+keywords: ["ribbed plug", "square tube", "заглушка труби", "ребриста заглушка", "квадратна"]
+variants:
+  - {"id": "s20-2-12-2-0p7-1p3", "options": {"Tube width": "20 mm", "Tube wall": "2 mm"}, "specs": {"Material": "Polyethylene"}, "seat": {"Insertion depth": "12 mm", "Head thickness": "2 mm", "Skirt thickness": "1.3 mm", "Rib projection": "0.7 mm"}}
+  - {"id": "s15-1p5-9-2-0p7-1p3", "options": {"Tube width": "15 mm", "Tube wall": "1.5 mm"}, "specs": {"Material": "Polyethylene"}, "seat": {"Insertion depth": "9 mm", "Head thickness": "2 mm", "Skirt thickness": "1.3 mm", "Rib projection": "0.7 mm"}}
+  - {"id": "s25-2-15-2-0p7-1p3", "options": {"Tube width": "25 mm", "Tube wall": "2 mm"}, "specs": {"Material": "Polyethylene"}, "seat": {"Insertion depth": "15 mm", "Head thickness": "2 mm", "Skirt thickness": "1.3 mm", "Rib projection": "0.7 mm"}}
+  - {"id": "s30-2-16-2-0p7-1p3", "options": {"Tube width": "30 mm", "Tube wall": "2 mm"}, "specs": {"Material": "Polyethylene"}, "seat": {"Insertion depth": "16 mm", "Head thickness": "2 mm", "Skirt thickness": "1.3 mm", "Rib projection": "0.7 mm"}}
+  - {"id": "s40-2-16-2-0p7-1p3", "options": {"Tube width": "40 mm", "Tube wall": "2 mm"}, "specs": {"Material": "Polyethylene"}, "seat": {"Insertion depth": "16 mm", "Head thickness": "2 mm", "Skirt thickness": "1.3 mm", "Rib projection": "0.7 mm"}}

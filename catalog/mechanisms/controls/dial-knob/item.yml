@@ -1,0 +1,12 @@
+name: "Fluted indicator knob"
+standard: "Metric"
+source: "Purchased"
+description: "Fluted instrument dial with a recessed pointer line and a wide skirt."
+application: "Set the panel clearance and pointer direction on a rotary control."
+principle: "Bore is the shaft diameter. Set ShaftAngle in degrees to read the pointer from the positive X axis."
+keywords: ["potentiometer knob", "rotary knob", "ручка потенціометра", "регулятор", "лімб"]
+variants:
+  - {"id": "s6-25-17-3-1-0", "options": {"Bore": "6 mm", "Diameter": "25 mm"}, "specs": {"Height": "17 mm", "Material": "Aluminum"}, "seat": {"Skirt thickness": "3 mm"}}
+  - {"id": "s4-16-12-2-0p8-0", "options": {"Bore": "4 mm", "Diameter": "16 mm"}, "specs": {"Height": "12 mm", "Material": "Aluminum"}, "seat": {"Skirt thickness": "2 mm"}}
+  - {"id": "s5-20-14-2-1-0", "options": {"Bore": "5 mm", "Diameter": "20 mm"}, "specs": {"Height": "14 mm", "Material": "Aluminum"}, "seat": {"Skirt thickness": "2 mm"}}
+  - {"id": "s8-32-22-4-1p2-0", "options": {"Bore": "8 mm", "Diameter": "32 mm"}, "specs": {"Height": "22 mm", "Material": "Aluminum"}, "seat": {"Skirt thickness": "4 mm"}}

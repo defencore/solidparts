@@ -1,0 +1,13 @@
+name: "Three-spoke handwheel"
+standard: "Metric"
+source: "Purchased"
+description: "Three radial spokes connect a raised boss to a beveled rim."
+application: "Drive a feed screw or position a machine table by hand."
+principle: "Select the bore and rim diameter together. Height is the axial boss length. Set ShaftAngle in degrees to check the wheel orientation."
+keywords: ["hand wheel", "штурвал", "spoked wheel", "маховик зі спицями"]
+variants:
+  - {"id": "s12-100-26-28-12-7-0-11p2", "options": {"Bore": "12 mm", "Diameter": "100 mm"}, "specs": {"Rim width": "12 mm", "Material": "Aluminum"}, "seat": {"Hub diameter": "28 mm", "Hub length": "26 mm"}}
+  - {"id": "s8-63-20-21-8-5-0-8", "options": {"Bore": "8 mm", "Diameter": "63 mm"}, "specs": {"Rim width": "8 mm", "Material": "Aluminum"}, "seat": {"Hub diameter": "21 mm", "Hub length": "20 mm"}}
+  - {"id": "s10-80-23-24-10-6-0-9p6", "options": {"Bore": "10 mm", "Diameter": "80 mm"}, "specs": {"Rim width": "10 mm", "Material": "Aluminum"}, "seat": {"Hub diameter": "24 mm", "Hub length": "23 mm"}}
+  - {"id": "s14-125-30-34-15-8-0-12p8", "options": {"Bore": "14 mm", "Diameter": "125 mm"}, "specs": {"Rim width": "15 mm", "Material": "Aluminum"}, "seat": {"Hub diameter": "34 mm", "Hub length": "30 mm"}}
+  - {"id": "s16-160-36-40-18-10-0-16", "options": {"Bore": "16 mm", "Diameter": "160 mm"}, "specs": {"Rim width": "18 mm", "Material": "Aluminum"}, "seat": {"Hub diameter": "40 mm", "Hub length": "36 mm"}}

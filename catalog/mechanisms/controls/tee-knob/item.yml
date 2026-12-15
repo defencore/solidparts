@@ -1,0 +1,12 @@
+name: "T-bar knob"
+standard: "Metric"
+source: "Purchased"
+description: "A transverse cylindrical grip on a tall tapped stem."
+application: "Pull a sliding pin or turn a threaded spindle. Allow the full crossbar swing."
+principle: "Height starts at the seating face. Keep TapDepth inside the boss. The socket has a cosmetic metric thread. Choose a matching thread row before editing the grip."
+keywords: ["T handle", "tee grip", "Т-подібна ручка", "руківʼя"]
+variants:
+  - {"id": "s6-32-14-60-16", "options": {"Thread": "M6", "Span": "60 mm"}, "specs": {"Height": "32 mm", "Material": "Polyamide"}, "seat": {"Tap depth": "14 mm", "Pitch": "1 mm"}}
+  - {"id": "s5-25-12-50-13", "options": {"Thread": "M5", "Span": "50 mm"}, "specs": {"Height": "25 mm", "Material": "Polyamide"}, "seat": {"Tap depth": "12 mm", "Pitch": "0.8 mm"}}
+  - {"id": "s8-40-16-80-22", "options": {"Thread": "M8", "Span": "80 mm"}, "specs": {"Height": "40 mm", "Material": "Polyamide"}, "seat": {"Tap depth": "16 mm", "Pitch": "1.25 mm"}}
+  - {"id": "s10-48-20-100-26", "options": {"Thread": "M10", "Span": "100 mm"}, "specs": {"Height": "48 mm", "Material": "Polyamide"}, "seat": {"Tap depth": "20 mm", "Pitch": "1.5 mm"}}

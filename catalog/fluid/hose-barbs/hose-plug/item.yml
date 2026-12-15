@@ -1,0 +1,12 @@
+name: "Barbed hose plug"
+standard: "Metric"
+source: "Purchased"
+description: "Three tapered ridges on each tail and a straight clamping land at the root."
+application: "Close a disconnected line while laying out the circuit."
+principle: "Hose is the relaxed inside diameter. Reach runs from the stop to the tip. Each ridge is 12% larger than the selected hose bore. Check the fit with the actual tubing."
+keywords: ["end stopper", "заглушка", "barb", "hose", "шланг", "штуцер", "ялинка"]
+variants:
+  - {"id": "s8-16-4", "options": {"Hose ID": "8 mm"}, "specs": {"Tail length": "16 mm", "Material": "Brass"}, "seat": {"Crest diameter": "8.96 mm"}}
+  - {"id": "s6-13-3", "options": {"Hose ID": "6 mm"}, "specs": {"Tail length": "13 mm", "Material": "Brass"}, "seat": {"Crest diameter": "6.72 mm"}}
+  - {"id": "s10-20-5", "options": {"Hose ID": "10 mm"}, "specs": {"Tail length": "20 mm", "Material": "Brass"}, "seat": {"Crest diameter": "11.2 mm"}}
+  - {"id": "s12-23-6", "options": {"Hose ID": "12 mm"}, "specs": {"Tail length": "23 mm", "Material": "Brass"}, "seat": {"Crest diameter": "13.44 mm"}}

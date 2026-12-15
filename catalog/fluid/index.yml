@@ -1,0 +1,7 @@
+name: Fluid routing
+description: Low-pressure coolant circuits, hose and tank fittings for nominal layout. No pressure ratings are implied.
+groups:
+  - hose-barbs/index.yml
+  - socket-fittings/index.yml
+  - flanges/index.yml
+  - tanks/index.yml

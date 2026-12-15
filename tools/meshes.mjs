@@ -19,6 +19,15 @@ const cli = process.env.SOLIDCRAFT_CLI || (existsSync(mac) ? mac : 'solidcraft-c
 const cache = resolve('.cache/geometry')
 export const hash = (bytes, revision = 'obj-v5') => createHash('sha256').update(revision).update(bytes).digest('hex').slice(0, 20)
 
+// Limit tessellation on long cylindrical surfaces and repeated rolling elements.
+// The source archive still defines the public URL. Include the display recipe
+// in the local cache key so restored geometry follows the current tolerance.
+function previewRecipe(file) {
+  if (file.includes('/motion/bearings/')) return 'bearing-0.0018'
+  if (/\/(?:shaft-hardware\/(?:round-shaft|d-shaft|keyed-shaft|stepped-shaft)|linear-guides|linear-motion|belt-drives|lead-screws)\//.test(file)) return .055
+  if (/\/(?:fluid|wiring|electronics|joining-plates|frame-brackets|ventilation|end-caps|tooling|workholding|locating|drill-jigs|controls|handwheels|fan-mounts|sensors)\//.test(file)) return .035
+}
+
 async function solidcraft(args) {
   try {
     // The Python launcher also reads SOLIDCRAFT_CLI. Do not point it back at itself.
@@ -51,7 +60,7 @@ export async function exportMesh(file, key, folder = cache, chain = file.include
     const result = join(work, key + '.bin')
     // Repack cached v4 exports without re-running the CAD kernel. An older
     // mesh is reused only for the exact same source file.
-    const prior = folder === cache && join(cache, hash(await readFile(file), 'obj-v4') + '.bin')
+    const prior = folder === cache && !previewRecipe(file) && join(cache, hash(await readFile(file), 'obj-v4') + '.bin')
     if (prior && existsSync(prior)) {
       const raw = gunzipSync(await readFile(prior))
       const split = raw.indexOf(10) + 1
@@ -83,7 +92,16 @@ async function saveMesh(out, metadata, obj, compact) {
 
 async function writeMesh(file, obj, mtl, out, chain, compact) {
   let chord = .018
-  if (file.includes('/cnc/rails/profile-') || file.includes('/cnc/pneumatics/')) {
+  const recipe = previewRecipe(file)
+  if (typeof recipe === 'number') {
+    chord = recipe
+  } else if (file.includes('/sections/round-tube/')) {
+    chord = .065
+  } else if (file.includes('/cnc/steppers/') || file.includes('/motion/shaft-supports/')) {
+    chord = .04
+  } else if (file.includes('/enclosures/feet/') || file.includes('/cable-routing/panel-grommet/')) {
+    chord = .03
+  } else if (file.includes('/cnc/rails/profile-') || file.includes('/cnc/pneumatics/')) {
     // Long journals otherwise accumulate hundreds of redundant axial rings.
     // Cap the display chord in mm. This does not change the native profile.
     if (file.includes('/rails/profile-')) chord = .09
@@ -109,7 +127,7 @@ async function writeMesh(file, obj, mtl, out, chain, compact) {
     const archive = unzipSync(await readFile(file), {filter: entry => entry.name === 'document.json'})
     const doc = JSON.parse(strFromU8(archive['document.json']))
     const diameter = parseFloat(doc.params.find(p => p.name === 'OuterDiameter')?.expr)
-    if (diameter > 0) chord = Math.max(.004, diameter * .001)
+    if (diameter > 0) chord = Math.min(.3, Math.max(.006, diameter * .0018))
   }
   const result = await solidcraft(['run', file, '--chord', String(chord), '--out', obj])
   const report = JSON.parse(result.stdout)
@@ -136,15 +154,18 @@ async function writeMesh(file, obj, mtl, out, chain, compact) {
 export async function pruneGeometry(previews) {
   if (!existsSync(cache)) return
   const live = new Set(previews.map(path => basename(path, '.bin')))
+  const cached = new Set()
+  for (const key of live) cached.add(pending.has(key) ? basename(await pending.get(key),'.bin') : key)
   for (const name of await readdir(cache)) {
-    const key = /^([a-f0-9]{20})\.(bin|png)$/.exec(name)?.[1]
-    if (key && !live.has(key)) await rm(join(cache, name), {force:true})
+    const match = /^([a-f0-9]{20})\.(bin|png)$/.exec(name)
+    if (match && !(match[2] === 'bin' ? cached : live).has(match[1])) await rm(join(cache, name), {force:true})
   }
 }
 
 const pending = new Map()
 export function mesh(file, key) {
-  if (!pending.has(key)) pending.set(key, exportMesh(file, key))
+  const recipe = previewRecipe(file)
+  if (!pending.has(key)) pending.set(key, exportMesh(file, recipe ? hash(key, String(recipe)) : key))
   return pending.get(key)
 }
 

@@ -1,0 +1,11 @@
+name: "Radial fin heat sink"
+standard: "Metric"
+source: "Purchased"
+description: "Circular spreader with twelve radial plates and a drilled central hub."
+application: "Fit a round heat sink to a central post inside a cylindrical enclosure."
+principle: "Diameter controls the base. Core sets the hub diameter. Keep Hole smaller than Core."
+keywords: ["охолодження", "thermal management", "radial heatsink", "радіальний радіатор"]
+variants:
+  - {"id": "s40-18-14-3-4p3-1p6", "options": {"Diameter": "40 mm", "Height": "18 mm"}, "specs": {"Base thickness": "3 mm", "Material": "Aluminum", "Hub diameter": "14 mm"}, "seat": {"Mounting hole": "4.3 mm", "Fin thickness": "1.6 mm"}}
+  - {"id": "s25-10-10-2-3p2-1", "options": {"Diameter": "25 mm", "Height": "10 mm"}, "specs": {"Base thickness": "2 mm", "Material": "Aluminum", "Hub diameter": "10 mm"}, "seat": {"Mounting hole": "3.2 mm", "Fin thickness": "1 mm"}}
+  - {"id": "s60-25-20-4-5p3-2", "options": {"Diameter": "60 mm", "Height": "25 mm"}, "specs": {"Base thickness": "4 mm", "Material": "Aluminum", "Hub diameter": "20 mm"}, "seat": {"Mounting hole": "5.3 mm", "Fin thickness": "2 mm"}}

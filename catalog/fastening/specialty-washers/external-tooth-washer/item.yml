@@ -1,0 +1,13 @@
+name: "External tooth lock washer"
+standard: "Metric"
+source: "Purchased"
+description: "Twelve outward teeth on a continuous inner ring."
+application: "Fit beneath a wide head or flange."
+principle: "Lift sets the free contact height on either side of the sheet. The inclined teeth are shown unloaded."
+keywords: ["washer", "шайба", "star washer", "зубчаста шайба", "зовнішні зубці"]
+family: "washer"
+variants:
+  - {"id": "s6p4-11-0p7-1p25-1p7-0p24", "options": {"Bore": "6.4 mm", "Thickness": "0.7 mm"}, "specs": {"Material": "Steel"}, "seat": {"Outer": "11 mm", "Depth": "1.25 mm", "Tooth width": "1.7 mm", "Lift": "0.24 mm"}}
+  - {"id": "s4p3-8-0p5-0p95-1p1-0p18", "options": {"Bore": "4.3 mm", "Thickness": "0.5 mm"}, "specs": {"Material": "Steel"}, "seat": {"Outer": "8 mm", "Depth": "0.95 mm", "Tooth width": "1.1 mm", "Lift": "0.18 mm"}}
+  - {"id": "s5p3-10-0p6-1p2-1p45-0p21", "options": {"Bore": "5.3 mm", "Thickness": "0.6 mm"}, "specs": {"Material": "Steel"}, "seat": {"Outer": "10 mm", "Depth": "1.2 mm", "Tooth width": "1.45 mm", "Lift": "0.21 mm"}}
+  - {"id": "s8p4-15-0p8-1p85-2p1-0p3", "options": {"Bore": "8.4 mm", "Thickness": "0.8 mm"}, "specs": {"Material": "Steel"}, "seat": {"Outer": "15 mm", "Depth": "1.85 mm", "Tooth width": "2.1 mm", "Lift": "0.3 mm"}}

@@ -1,0 +1,11 @@
+name: "Keyed box header 2×5"
+standard: "Metric"
+source: "Purchased"
+description: "Recessed ten-pin board connector with a polarization notch in the front wall."
+application: "Check access for a keyed ribbon cable socket."
+principle: "Pitch sets row and column spacing. Reach starts at the recess floor. Keep the pin tips inside the shroud."
+keywords: ["IDC10", "2x5", "ribbon cable", "IDC", "роз’єм шлейфа", "штирьовий роз’єм"]
+variants:
+  - {"id": "s2p54-0p64-20p3-8p9-9-1p1-2p5-6-3-4p5", "options": {"Pitch": "2.54 mm"}, "specs": {"Length": "20.3 mm", "Width": "8.9 mm", "Height": "9 mm", "Key width": "4.5 mm"}, "seat": {"Square pin": "0.64 mm", "PCB tail": "3 mm"}}
+  - {"id": "s2-0p5-16-7-7p5-0p9-2-5-2p5-3p6", "options": {"Pitch": "2 mm"}, "specs": {"Length": "16 mm", "Width": "7 mm", "Height": "7.5 mm", "Key width": "3.6 mm"}, "seat": {"Square pin": "0.5 mm", "PCB tail": "2.5 mm"}}
+  - {"id": "s1p27-0p4-12p7-5p1-5p5-0p8-1p5-3p5-2-2p8", "options": {"Pitch": "1.27 mm"}, "specs": {"Length": "12.7 mm", "Width": "5.1 mm", "Height": "5.5 mm", "Key width": "2.8 mm"}, "seat": {"Square pin": "0.4 mm", "PCB tail": "2 mm"}}

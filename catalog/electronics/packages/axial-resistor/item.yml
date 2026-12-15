@@ -1,0 +1,12 @@
+name: "Axial lead resistor"
+standard: "Metric"
+source: "Purchased"
+description: "Cylindrical resistor body between two capped axial leads."
+application: "Check lead forming space and the axial envelope of an unbent resistor."
+principle: "Length measures the ceramic center. Add a Cap and LeadLength at each end for the overall span."
+keywords: ["through hole", "THT", "axial resistor", "резистор", "осьовий"]
+variants:
+  - {"id": "s5p2-2p3-0p55-0p55-25", "options": {"Body length": "6.3 mm", "Diameter": "2.3 mm"}, "specs": {"End cap": "0.55 mm"}, "seat": {"Wire diameter": "0.55 mm", "Free lead": "25 mm"}}
+  - {"id": "s2p6-1p7-0p35-0p45-20", "options": {"Body length": "3.3 mm", "Diameter": "1.7 mm"}, "specs": {"End cap": "0.35 mm"}, "seat": {"Wire diameter": "0.45 mm", "Free lead": "20 mm"}}
+  - {"id": "s7p5-3p1-0p75-0p65-25", "options": {"Body length": "9 mm", "Diameter": "3.1 mm"}, "specs": {"End cap": "0.75 mm"}, "seat": {"Wire diameter": "0.65 mm", "Free lead": "25 mm"}}
+  - {"id": "s10-4p1-0p8-0p8-28", "options": {"Body length": "11.6 mm", "Diameter": "4.1 mm"}, "specs": {"End cap": "0.8 mm"}, "seat": {"Wire diameter": "0.8 mm", "Free lead": "28 mm"}}

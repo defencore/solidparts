@@ -1,0 +1,11 @@
+name: "Straight splice plate"
+standard: "Metric"
+source: "Custom"
+description: "Four inline holes straddle the joint between two rails."
+application: "Bridge a butt joint with two fasteners on each side."
+principle: "Match Pitch to the extrusion grid and Hole to the fasteners. The hole centers and trimmed outline follow the same grid."
+keywords: ["V-slot", "T-slot", "2020", "3030", "4040", "joining plate", "з’єднувальна пластина", "профіль", "mending strip", "пряма накладка"]
+variants:
+  - {"id": "s20-3-5p5", "options": {"Profile pitch": "20 mm", "Thickness": "3 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Fastener clearance": "5.5 mm", "Mounting points": "4"}}
+  - {"id": "s30-4-6p6", "options": {"Profile pitch": "30 mm", "Thickness": "4 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Fastener clearance": "6.6 mm", "Mounting points": "4"}}
+  - {"id": "s40-5-9", "options": {"Profile pitch": "40 mm", "Thickness": "5 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Fastener clearance": "9 mm", "Mounting points": "4"}}

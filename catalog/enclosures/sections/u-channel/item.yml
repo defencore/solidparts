@@ -1,0 +1,20 @@
+name: "Aluminum U-channel"
+standard: "Metric"
+source: "Purchased"
+description: "Open channel with two equal flanges and a flat web."
+application: "Guide a sliding panel or capture the edge of a removable cover."
+principle: "Length is the cut length along Z. Dimensions refer to the outside section with sharp corners."
+keywords: ["U profile", "U channel", "швелер", "П-профіль", "П-подібний профіль", "aluminium", "алюміній", "алюмінієвий профіль", "алюмінієва"]
+variants:
+  - {"id": "s20-15-2-100", "options": {"Width": "20 mm", "Height": "15 mm", "Wall": "2 mm", "Length": "100 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Clear width": "16 mm", "Clear depth": "13 mm"}}
+  - {"id": "s20-15-2-300", "options": {"Width": "20 mm", "Height": "15 mm", "Wall": "2 mm", "Length": "300 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Clear width": "16 mm", "Clear depth": "13 mm"}}
+  - {"id": "s10-10-1-100", "options": {"Width": "10 mm", "Height": "10 mm", "Wall": "1 mm", "Length": "100 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Clear width": "8 mm", "Clear depth": "9 mm"}}
+  - {"id": "s10-10-1-300", "options": {"Width": "10 mm", "Height": "10 mm", "Wall": "1 mm", "Length": "300 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Clear width": "8 mm", "Clear depth": "9 mm"}}
+  - {"id": "s15-15-1p5-100", "options": {"Width": "15 mm", "Height": "15 mm", "Wall": "1.5 mm", "Length": "100 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Clear width": "12 mm", "Clear depth": "13.5 mm"}}
+  - {"id": "s15-15-1p5-300", "options": {"Width": "15 mm", "Height": "15 mm", "Wall": "1.5 mm", "Length": "300 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Clear width": "12 mm", "Clear depth": "13.5 mm"}}
+  - {"id": "s20-20-2-100", "options": {"Width": "20 mm", "Height": "20 mm", "Wall": "2 mm", "Length": "100 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Clear width": "16 mm", "Clear depth": "18 mm"}}
+  - {"id": "s20-20-2-300", "options": {"Width": "20 mm", "Height": "20 mm", "Wall": "2 mm", "Length": "300 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Clear width": "16 mm", "Clear depth": "18 mm"}}
+  - {"id": "s25-15-2-100", "options": {"Width": "25 mm", "Height": "15 mm", "Wall": "2 mm", "Length": "100 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Clear width": "21 mm", "Clear depth": "13 mm"}}
+  - {"id": "s25-15-2-300", "options": {"Width": "25 mm", "Height": "15 mm", "Wall": "2 mm", "Length": "300 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Clear width": "21 mm", "Clear depth": "13 mm"}}
+  - {"id": "s30-20-2-100", "options": {"Width": "30 mm", "Height": "20 mm", "Wall": "2 mm", "Length": "100 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Clear width": "26 mm", "Clear depth": "18 mm"}}
+  - {"id": "s30-20-2-300", "options": {"Width": "30 mm", "Height": "20 mm", "Wall": "2 mm", "Length": "300 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Clear width": "26 mm", "Clear depth": "18 mm"}}

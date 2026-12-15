@@ -1,0 +1,12 @@
+name: "Tee tube socket"
+standard: "Metric"
+source: "Purchased"
+description: "Two straight sockets and one perpendicular outlet."
+application: "Add a branch while preserving the main line."
+principle: "Tube is the mating outside diameter. Depth sets the insertion length. Sockets show the nominal fit without installation clearance or bond film."
+keywords: ["tee", "трійник", "pipe", "socket", "труба", "фітинг"]
+variants:
+  - {"id": "s16-15-2p5-2", "options": {"Tube OD": "16 mm"}, "specs": {"Material": "Polypropylene", "Wall": "2.5 mm"}, "seat": {"Insertion depth": "15 mm"}}
+  - {"id": "s12-12-2-1p5", "options": {"Tube OD": "12 mm"}, "specs": {"Material": "Polypropylene", "Wall": "2 mm"}, "seat": {"Insertion depth": "12 mm"}}
+  - {"id": "s20-18-3-2", "options": {"Tube OD": "20 mm"}, "specs": {"Material": "Polypropylene", "Wall": "3 mm"}, "seat": {"Insertion depth": "18 mm"}}
+  - {"id": "s25-21-3p5-2p5", "options": {"Tube OD": "25 mm"}, "specs": {"Material": "Polypropylene", "Wall": "3.5 mm"}, "seat": {"Insertion depth": "21 mm"}}

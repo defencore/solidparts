@@ -1,0 +1,12 @@
+name: "Tapped ball knob"
+standard: "Metric"
+source: "Purchased"
+description: "Spherical grip with a flat mounting foot and a blind tapped socket."
+application: "Finish a machine lever or a selector rod. Check hand clearance around the ball."
+principle: "Height starts at the seating face. Keep TapDepth inside the boss. The socket has a cosmetic metric thread. Choose a matching thread row before editing the grip."
+keywords: ["ball handle", "lever knob", "кульова ручка", "кулька важеля"]
+variants:
+  - {"id": "s6-27-13-25", "options": {"Thread": "M6", "Diameter": "25 mm"}, "specs": {"Height": "27 mm", "Material": "Polyamide"}, "seat": {"Tap depth": "13 mm", "Pitch": "1 mm"}}
+  - {"id": "s5-22-11-20", "options": {"Thread": "M5", "Diameter": "20 mm"}, "specs": {"Height": "22 mm", "Material": "Polyamide"}, "seat": {"Tap depth": "11 mm", "Pitch": "0.8 mm"}}
+  - {"id": "s8-35-17-32", "options": {"Thread": "M8", "Diameter": "32 mm"}, "specs": {"Height": "35 mm", "Material": "Polyamide"}, "seat": {"Tap depth": "17 mm", "Pitch": "1.25 mm"}}
+  - {"id": "s10-43-21-40", "options": {"Thread": "M10", "Diameter": "40 mm"}, "specs": {"Height": "43 mm", "Material": "Polyamide"}, "seat": {"Tap depth": "21 mm", "Pitch": "1.5 mm"}}

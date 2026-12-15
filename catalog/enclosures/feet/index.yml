@@ -1,0 +1,7 @@
+name: Feet & vibration mounts
+description: Choose a low-profile adhesive foot, a recessed screw mount or a rubber isolator with metric end fittings.
+items:
+  - rubber-foot/item.yml
+  - adhesive-foot/item.yml
+  - stud-vibration-mount/item.yml
+  - socket-vibration-mount/item.yml

@@ -1,0 +1,7 @@
+name: Electronics
+description: Mechanical layouts for circuit boards, electronic packages, connectors and passive cooling.
+groups:
+  - boards/index.yml
+  - packages/index.yml
+  - connectors/index.yml
+  - cooling/index.yml

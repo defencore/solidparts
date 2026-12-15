@@ -3,4 +3,8 @@ description: Route cables, flexible carriers and pipes along the frame.
 items:
   - cable-carrier-link/item.yml
   - cable-tie/item.yml
+  - adhesive-tie-mount/item.yml
+  - saddle-tie-mount/item.yml
+  - cable-p-clip/item.yml
+  - panel-grommet/item.yml
   - pipe-saddle/item.yml

@@ -5,6 +5,12 @@ function Dimensions({names}: Pick<EditControls, 'names'>) {
 }
 
 function MotionGuide({item,variant}: {item:Part,variant:Variant}) {
+  if (item.id === 'axial-fan' || item.id === 'radial-blower') return <p>Set <code>ShaftAngle</code> to <code>45 deg</code> to inspect blade clearance or play <b>One impeller turn</b>. Measure <code>Pitch</code> between adjacent mounting holes.</p>
+  if (item.id === 'encoder-disc') return <p>Set <code>ShaftAngle</code> to <code>360 deg / Slots</code> to advance one window. At {variant.options.Slots} slots this is {360/Number(variant.options.Slots)}°.</p>
+  if (item.group === 'mechanisms/handwheels' || item.id === 'dial-knob') return <p>Change <code>ShaftAngle</code> to <code>90 deg</code> for a quarter turn.{item.id === 'single-crank' && <> The grip center moves on a circle with radius <code>Radius</code>.</>}</p>
+  if (item.family === 'stepper') return <p>Play <b>One shaft turn</b> or enter <code>ShaftAngle = 1.8 deg</code> for one step. Measure <code>ShaftLength</code> from the mounting face, including the pilot.</p>
+  if (item.id === 'kp-pillow-block' || item.id === 'kfl-flange-unit') return <p>Set <code>ShaftAngle</code> to <code>90 deg</code> to rotate the inner ring. Hide the seals to see the balls move along the race. The initial angle is 5°.</p>
+  if (item.id === 'panel-push-button') return <p>Set <code>Press</code> between zero and <code>{variant.specs.Travel}</code>. Hide the case to inspect the spring and contact bridge. At full travel, the bridge touches both terminals.</p>
   if (item.group === 'motion/chain-drives' && variant.edit?.names.includes('LinkAdvance')) return <p>In SolidCraft, set <code>LinkAdvance</code> to <code>1</code> to advance one pitch or <code>-1</code> to reverse one pitch. Each step turns the input sprocket 30° and the output {360/Number(variant.specs['Output teeth'])}°. Values round to whole pitches. Use <code>0</code> to restore the starting position.</p>
   if (item.group === 'motion/reducers') return <p>Play <b>One input turn</b> in SolidCraft, or edit <code>InputAngle</code> to inspect a position. A full turn gives {item.id === 'inline-speed-reducer' ? '90° at the carrier' : '−180° at the output bevel gear'}.</p>
   if (item.family === 'kinematic' || item.family === 'friction-drive') return <p>Set <code>DriveAngle</code> to <code>0 deg</code>, then try <code>45 deg</code> and <code>90 deg</code>. The driven parts follow the input. {item.id === 'disc-variator' && <>Move <code>ContactRadius</code> to change the speed ratio.</>}</p>
@@ -47,6 +53,11 @@ export default function ParameterGuide({item, variant, edit}: {item:Part, varian
         <>Select <b>Include pilot tool</b> to adjust the hole diameter and depth in the same file.</>}</p>}
     </> : <>
       <p>Adjust <Dimensions names={names}/>. {edit.example && <>This size starts with <code>{edit.example}</code>. Keep the units shown in the field.</>}</p>
+      {item.group === 'enclosures/sections' && <p>Set <code>Length</code> to the required cut length.
+        {item.id === 'din-rail' ? <> The slots stay centered. Keep <code>SlotLength</code> below <code>Pitch</code> and allow at least two pitches.</> :
+          names.includes('Wall') && <> The outside dimensions stay fixed when you change <code>Wall</code>.</>}
+      </p>}
+      {item.group === 'enclosures/panel-parts' && names.includes('PanelHole') && <p>Use <code>PanelHole</code> for the opening diameter and <code>PanelThickness</code> for the sheet. Check the space behind the panel before placing adjacent parts.</p>}
       {variant.mount && <p><b>{variant.mountLabel}</b> is already applied to the selected hub. Change <code>{variant.shafts?.find(s => s.port === variant.mount?.split('-')[0])?.bore}</code> for the {variant.mount.includes('-hex-') ? 'distance across opposite flats' : 'shaft diameter'}.
         {names.includes('ShaftFlatDepth') && <> <code>ShaftFlatDepth</code> sets the flat depth from the round surface. Match it to the shaft flat.</>}
         {names.includes('ShaftKeyDepth') && <> Use <code>ShaftKeyWidth</code> and <code>ShaftKeyDepth</code> for the {variant.mount.includes('-external-') ? 'width and projection of the built-in key. Keep the projection shallower than the shaft slot.' : 'hub slot. The separate shaft has its own groove depth.'}</>}

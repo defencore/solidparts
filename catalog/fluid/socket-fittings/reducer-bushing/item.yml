@@ -1,0 +1,11 @@
+name: "Socket reducer bushing"
+standard: "Metric"
+source: "Purchased"
+description: "An external spigot with a locating lip and a recessed internal stop."
+application: "Fit a smaller tube into a larger socket without a long external adapter."
+principle: "Tube is the mating outside diameter. Depth sets the insertion length. Sockets show the nominal fit without installation clearance or bond film. TubeWall sets the thickness of the smaller mating tube."
+keywords: ["spigot", "перехідна втулка", "pipe", "socket", "труба", "фітинг"]
+variants:
+  - {"id": "s16-15-2p5-1p5-12", "options": {"Tube OD": "16 mm", "Small tube OD": "12 mm"}, "specs": {"Material": "Polypropylene", "Wall": "2.5 mm"}, "seat": {"Insertion depth": "15 mm"}}
+  - {"id": "s20-18-3-2-16", "options": {"Tube OD": "20 mm", "Small tube OD": "16 mm"}, "specs": {"Material": "Polypropylene", "Wall": "3 mm"}, "seat": {"Insertion depth": "18 mm"}}
+  - {"id": "s25-21-3p5-2-20", "options": {"Tube OD": "25 mm", "Small tube OD": "20 mm"}, "specs": {"Material": "Polypropylene", "Wall": "3.5 mm"}, "seat": {"Insertion depth": "21 mm"}}

@@ -1,0 +1,13 @@
+name: "Cross-drilling jig"
+standard: "Metric"
+source: "Custom"
+description: "Guide block with a longitudinal stock bore, perpendicular drill hole and relieved exit."
+application: "Locate a transverse hole through the center of a round rod."
+principle: "The stock runs along X. Bore is the guide hole diameter. Both axes intersect at the middle of the block. Dimensions are nominal. Set fits for the mating hardware."
+keywords: ["shaft jig", "cross hole guide", "кондуктор для вала", "поперечне свердління"]
+variants:
+  - {"id": "s6-2-28-16-18", "options": {"Stock": "6 mm"}, "specs": {"Bore": "2 mm", "Length": "28 mm", "Width": "16 mm", "Height": "18 mm"}, "seat": {}}
+  - {"id": "s8-3-36-20-24", "options": {"Stock": "8 mm"}, "specs": {"Bore": "3 mm", "Length": "36 mm", "Width": "20 mm", "Height": "24 mm"}, "seat": {}}
+  - {"id": "s10-4-40-24-28", "options": {"Stock": "10 mm"}, "specs": {"Bore": "4 mm", "Length": "40 mm", "Width": "24 mm", "Height": "28 mm"}, "seat": {}}
+  - {"id": "s12-5-48-28-32", "options": {"Stock": "12 mm"}, "specs": {"Bore": "5 mm", "Length": "48 mm", "Width": "28 mm", "Height": "32 mm"}, "seat": {}}
+  - {"id": "s16-6-56-34-40", "options": {"Stock": "16 mm"}, "specs": {"Bore": "6 mm", "Length": "56 mm", "Width": "34 mm", "Height": "40 mm"}, "seat": {}}

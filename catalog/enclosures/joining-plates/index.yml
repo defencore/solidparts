@@ -1,0 +1,11 @@
+name: Joining plates
+description: Flat splice plates, corner ties and gantry connectors on a profile grid.
+items:
+  - straight-splice-plate/item.yml
+  - double-splice-plate/item.yml
+  - elbow-joining-plate/item.yml
+  - tee-joining-plate/item.yml
+  - cross-joining-plate/item.yml
+  - triangular-joining-plate/item.yml
+  - slotted-splice-plate/item.yml
+  - gantry-end-plate/item.yml

@@ -1,0 +1,11 @@
+name: "Pin crimp terminal"
+standard: "Metric"
+source: "Purchased"
+description: "Round insertion pin on an insulated barrel."
+application: "Locate the end of a flexible lead in a recessed clamp."
+principle: "Keep PinDiameter below Barrel. Reach measures the exposed pin. Bore sets the conductor passage."
+keywords: ["pin lug", "round pin", "штирьовий наконечник", "штирьова клема"]
+variants:
+  - {"id": "s1p9-12-2p3-3p6-9", "options": {"Pin diameter": "1.9 mm", "Reach": "12 mm"}, "specs": {"Bore": "2.3 mm", "Barrel": "3.6 mm", "Grip": "9 mm"}, "seat": {}}
+  - {"id": "s1p5-10-1p7-3-8", "options": {"Pin diameter": "1.5 mm", "Reach": "10 mm"}, "specs": {"Bore": "1.7 mm", "Barrel": "3 mm", "Grip": "8 mm"}, "seat": {}}
+  - {"id": "s2p8-14-3p4-5-11", "options": {"Pin diameter": "2.8 mm", "Reach": "14 mm"}, "specs": {"Bore": "3.4 mm", "Barrel": "5 mm", "Grip": "11 mm"}, "seat": {}}

@@ -1,0 +1,13 @@
+name: "Round sleeve cap"
+standard: "Metric"
+source: "Custom"
+description: "A closed round sleeve fits over the outside of the tube."
+application: "Cover a cut end when a fastener or insert occupies the tube interior."
+principle: "Width sets the clear socket size. Add twice the Skirt thickness for the outside size."
+keywords: ["push-on cap", "external round cap", "зовнішня заглушка", "ковпачок на трубу"]
+variants:
+  - {"id": "s20-14-2-1p5", "options": {"Tube diameter": "20 mm"}, "specs": {"Material": "Polyethylene"}, "seat": {"Overlap": "14 mm", "End thickness": "2 mm", "Side wall": "1.5 mm"}}
+  - {"id": "s12-8p4-2-1p5", "options": {"Tube diameter": "12 mm"}, "specs": {"Material": "Polyethylene"}, "seat": {"Overlap": "8.4 mm", "End thickness": "2 mm", "Side wall": "1.5 mm"}}
+  - {"id": "s16-11p2-2-1p5", "options": {"Tube diameter": "16 mm"}, "specs": {"Material": "Polyethylene"}, "seat": {"Overlap": "11.2 mm", "End thickness": "2 mm", "Side wall": "1.5 mm"}}
+  - {"id": "s25-17p5-2-1p5", "options": {"Tube diameter": "25 mm"}, "specs": {"Material": "Polyethylene"}, "seat": {"Overlap": "17.5 mm", "End thickness": "2 mm", "Side wall": "1.5 mm"}}
+  - {"id": "s30-21-2-1p5", "options": {"Tube diameter": "30 mm"}, "specs": {"Material": "Polyethylene"}, "seat": {"Overlap": "21 mm", "End thickness": "2 mm", "Side wall": "1.5 mm"}}

@@ -1,0 +1,12 @@
+name: "Fixture step block"
+standard: "Metric"
+source: "Custom"
+description: "Stepped support with eight flat seats on a rising face."
+application: "Set the heel height of a matching stepped strap clamp."
+principle: "The first seat sits at Base. Each seat adds one Rise and advances one Run. Match both values to the clamp heel. Dimensions are nominal. Set fits for the mating hardware."
+keywords: ["stair block", "clamp support", "ступінчаста опора", "підкладка прихвата"]
+variants:
+  - {"id": "s16-8-2-3", "options": {"Width": "16 mm"}, "specs": {"Base": "8 mm", "Rise": "2 mm", "Run": "3 mm"}, "seat": {}}
+  - {"id": "s20-10-3-4", "options": {"Width": "20 mm"}, "specs": {"Base": "10 mm", "Rise": "3 mm", "Run": "4 mm"}, "seat": {}}
+  - {"id": "s25-14-4-5", "options": {"Width": "25 mm"}, "specs": {"Base": "14 mm", "Rise": "4 mm", "Run": "5 mm"}, "seat": {}}
+  - {"id": "s32-16-5-6", "options": {"Width": "32 mm"}, "specs": {"Base": "16 mm", "Rise": "5 mm", "Run": "6 mm"}, "seat": {}}

@@ -1,0 +1,12 @@
+name: "Cable marker sleeve"
+standard: "Metric"
+source: "Purchased"
+description: "Slip-on sleeve with a raised flat legend strip."
+application: "Reserve space for a printed wire identifier."
+principle: "Bore is the cable passage. Length and Width define the available label area."
+keywords: ["wire label", "identification sleeve", "маркер проводу", "маркувальна трубка"]
+variants:
+  - {"id": "s4-18-8-0p7", "options": {"Bore": "4 mm", "Length": "18 mm"}, "specs": {"Width": "8 mm", "Wall": "0.7 mm", "Material": "PVC"}, "seat": {}}
+  - {"id": "s2p5-12-6-0p5", "options": {"Bore": "2.5 mm", "Length": "12 mm"}, "specs": {"Width": "6 mm", "Wall": "0.5 mm", "Material": "PVC"}, "seat": {}}
+  - {"id": "s6-22-10-0p8", "options": {"Bore": "6 mm", "Length": "22 mm"}, "specs": {"Width": "10 mm", "Wall": "0.8 mm", "Material": "PVC"}, "seat": {}}
+  - {"id": "s8-25-12-1", "options": {"Bore": "8 mm", "Length": "25 mm"}, "specs": {"Width": "12 mm", "Wall": "1 mm", "Material": "PVC"}, "seat": {}}

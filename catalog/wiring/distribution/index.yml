@@ -1,0 +1,9 @@
+name: Distribution hardware
+description: Place connection bars, bridges and insulated supports.
+items:
+  - tapped-busbar/item.yml
+  - earth-terminal-bar/item.yml
+  - busbar-insulator/item.yml
+  - busbar-link/item.yml
+  - feedthrough-stud/item.yml
+  - terminal-jumper/item.yml

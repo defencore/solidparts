@@ -1,0 +1,13 @@
+name: "Box film capacitor"
+standard: "Metric"
+source: "Purchased"
+description: "Rectangular encapsulated capacitor with two radial wire leads."
+application: "Plan row spacing and vertical clearance in a densely populated board."
+principle: "Pitch is measured between wire centers. Keep both wires inside the case outline."
+keywords: ["box capacitor", "film", "плівковий конденсатор"]
+variants:
+  - {"id": "s13-5-10-10-0p6-6", "options": {"Lead pitch": "10 mm"}, "specs": {"Length": "13 mm", "Width": "5 mm", "Height": "10 mm"}, "seat": {"Lead spacing": "10 mm", "Wire diameter": "0.6 mm", "Lead length": "6 mm"}}
+  - {"id": "s7p2-3p5-6p5-5-0p5-5", "options": {"Lead pitch": "5 mm"}, "specs": {"Length": "7.2 mm", "Width": "3.5 mm", "Height": "6.5 mm"}, "seat": {"Lead spacing": "5 mm", "Wire diameter": "0.5 mm", "Lead length": "5 mm"}}
+  - {"id": "s10-4-8-7p5-0p6-6", "options": {"Lead pitch": "7.5 mm"}, "specs": {"Length": "10 mm", "Width": "4 mm", "Height": "8 mm"}, "seat": {"Lead spacing": "7.5 mm", "Wire diameter": "0.6 mm", "Lead length": "6 mm"}}
+  - {"id": "s18-7-12-15-0p8-7", "options": {"Lead pitch": "15 mm"}, "specs": {"Length": "18 mm", "Width": "7 mm", "Height": "12 mm"}, "seat": {"Lead spacing": "15 mm", "Wire diameter": "0.8 mm", "Lead length": "7 mm"}}
+  - {"id": "s26-10-18-22p5-0p8-8", "options": {"Lead pitch": "22.5 mm"}, "specs": {"Length": "26 mm", "Width": "10 mm", "Height": "18 mm"}, "seat": {"Lead spacing": "22.5 mm", "Wire diameter": "0.8 mm", "Lead length": "8 mm"}}

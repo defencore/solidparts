@@ -1,0 +1,12 @@
+name: "Parallel plate heat sink"
+standard: "Metric"
+source: "Purchased"
+description: "Flat mounting base with seven straight fins and six open airflow channels."
+application: "Allow space over a power module and along the direction of airflow."
+principle: "Length spans the fin array. Width runs along the channels. Height includes the base."
+keywords: ["охолодження", "thermal management", "extruded heatsink", "heat sink", "ребристий радіатор"]
+variants:
+  - {"id": "s25-25-10-2-1p5", "options": {"Length": "25 mm", "Width": "25 mm", "Height": "10 mm"}, "specs": {"Base thickness": "2 mm", "Material": "Aluminum"}, "seat": {"Fin thickness": "1.5 mm", "Fin pitch": "3.91667 mm"}}
+  - {"id": "s14-14-6-1p5-0p9", "options": {"Length": "14 mm", "Width": "14 mm", "Height": "6 mm"}, "specs": {"Base thickness": "1.5 mm", "Material": "Aluminum"}, "seat": {"Fin thickness": "0.9 mm", "Fin pitch": "2.18333 mm"}}
+  - {"id": "s40-40-20-3-2", "options": {"Length": "40 mm", "Width": "40 mm", "Height": "20 mm"}, "specs": {"Base thickness": "3 mm", "Material": "Aluminum"}, "seat": {"Fin thickness": "2 mm", "Fin pitch": "6.33333 mm"}}
+  - {"id": "s60-40-25-4-3", "options": {"Length": "60 mm", "Width": "40 mm", "Height": "25 mm"}, "specs": {"Base thickness": "4 mm", "Material": "Aluminum"}, "seat": {"Fin thickness": "3 mm", "Fin pitch": "9.5 mm"}}

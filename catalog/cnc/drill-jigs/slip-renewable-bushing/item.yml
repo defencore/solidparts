@@ -1,0 +1,12 @@
+name: "Slip renewable drill bushing"
+standard: "Metric"
+source: "Custom"
+description: "Removable guide with a screw-head pass notch and a recessed locking ledge."
+application: "Swap a drill guide for a reaming guide in the same liner."
+principle: "Match Outside to the liner. The open notch passes the retainer and the ledge rotates below its head. The screw and liner are separate. Dimensions are nominal. Set fits for the mating hardware."
+keywords: ["renewable jig bush", "quick change guide", "швидкозмінна втулка", "змінна кондукторна втулка"]
+variants:
+  - {"id": "s3-8-10-18-5-6", "options": {"Bore": "3 mm"}, "specs": {"Outside": "8 mm", "Length": "10 mm", "Head": "18 mm", "Lip": "5 mm", "Notch": "6 mm"}, "seat": {}}
+  - {"id": "s5-10-12-20-5-6", "options": {"Bore": "5 mm"}, "specs": {"Outside": "10 mm", "Length": "12 mm", "Head": "20 mm", "Lip": "5 mm", "Notch": "6 mm"}, "seat": {}}
+  - {"id": "s6-12-16-22-5-6", "options": {"Bore": "6 mm"}, "specs": {"Outside": "12 mm", "Length": "16 mm", "Head": "22 mm", "Lip": "5 mm", "Notch": "6 mm"}, "seat": {}}
+  - {"id": "s8-16-20-28-6-8", "options": {"Bore": "8 mm"}, "specs": {"Outside": "16 mm", "Length": "20 mm", "Head": "28 mm", "Lip": "6 mm", "Notch": "8 mm"}, "seat": {}}

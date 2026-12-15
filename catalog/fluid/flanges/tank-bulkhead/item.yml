@@ -1,0 +1,11 @@
+name: "Tank wall socket"
+standard: "Metric"
+source: "Purchased"
+description: "A stepped socket with a hex shoulder and threaded through-wall stem."
+application: "Place a tube connection through a reservoir wall. Add a retaining nut and gasket separately."
+principle: "Grip sets the shank length. The thread is cosmetic."
+keywords: ["tank drain fitting", "прохідний штуцер бака", "fluid port", "фланець", "патрубок"]
+variants:
+  - {"id": "s12-1p5-12-16-22-16-5", "options": {"Tube OD": "12 mm", "Nut thread": "M16"}, "specs": {"Thickness": "5 mm", "Material": "Brass"}, "seat": {"Panel hole": "16.5 mm", "Wrench flats": "22 mm", "Shank length": "16 mm", "Insertion depth": "12 mm"}}
+  - {"id": "s16-2-15-20-27-20-6", "options": {"Tube OD": "16 mm", "Nut thread": "M20"}, "specs": {"Thickness": "6 mm", "Material": "Brass"}, "seat": {"Panel hole": "20.5 mm", "Wrench flats": "27 mm", "Shank length": "20 mm", "Insertion depth": "15 mm"}}
+  - {"id": "s20-2-18-24-32-25-7", "options": {"Tube OD": "20 mm", "Nut thread": "M24"}, "specs": {"Thickness": "7 mm", "Material": "Brass"}, "seat": {"Panel hole": "24.5 mm", "Wrench flats": "32 mm", "Shank length": "25 mm", "Insertion depth": "18 mm"}}

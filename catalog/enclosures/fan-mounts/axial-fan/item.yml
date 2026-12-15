@@ -1,0 +1,20 @@
+name: "Square axial fan"
+standard: "Metric"
+source: "Assembly"
+description: "Square housing with four motor supports, a shaft and a seven-blade rotor."
+application: "Lay out a ventilation opening and check the four fixing holes against a fan grille."
+principle: "Play One impeller turn or edit ShaftAngle to rotate the impeller on its axle. Motor windings, bearings and wiring are omitted. This model is for mounting clearance."
+keywords: ["cooler", "axial cooling fan", "кулер", "осьовий вентилятор", "вентилятор охолодження"]
+variants:
+  - {"id": "s80-71p5-4p5-74-25-1p85-3p7-0", "options": {"Fan size": "80 mm", "Depth": "25 mm"}, "specs": {"Blades": "7", "Material": "Polymer"}, "seat": {"Hole pitch": "71.5 mm", "Hole diameter": "4.5 mm", "Clear opening": "74 mm"}}
+  - {"id": "s80-71p5-4p5-74-15-1p11-3p7-0", "options": {"Fan size": "80 mm", "Depth": "15 mm"}, "specs": {"Blades": "7", "Material": "Polymer"}, "seat": {"Hole pitch": "71.5 mm", "Hole diameter": "4.5 mm", "Clear opening": "74 mm"}}
+  - {"id": "s40-32-3p4-36-10-0p74-1p8-0", "options": {"Fan size": "40 mm", "Depth": "10 mm"}, "specs": {"Blades": "7", "Material": "Polymer"}, "seat": {"Hole pitch": "32 mm", "Hole diameter": "3.4 mm", "Clear opening": "36 mm"}}
+  - {"id": "s40-32-3p4-36-20-1p48-1p8-0", "options": {"Fan size": "40 mm", "Depth": "20 mm"}, "specs": {"Blades": "7", "Material": "Polymer"}, "seat": {"Hole pitch": "32 mm", "Hole diameter": "3.4 mm", "Clear opening": "36 mm"}}
+  - {"id": "s120-105-4p5-112-25-1p85-5p6-0", "options": {"Fan size": "120 mm", "Depth": "25 mm"}, "specs": {"Blades": "7", "Material": "Polymer"}, "seat": {"Hole pitch": "105 mm", "Hole diameter": "4.5 mm", "Clear opening": "112 mm"}}
+  - {"id": "s120-105-4p5-112-38-2p81-5p6-0", "options": {"Fan size": "120 mm", "Depth": "38 mm"}, "specs": {"Blades": "7", "Material": "Polymer"}, "seat": {"Hole pitch": "105 mm", "Hole diameter": "4.5 mm", "Clear opening": "112 mm"}}
+  - {"id": "s60-50-4p5-55-15-1p11-2p75-0", "options": {"Fan size": "60 mm", "Depth": "15 mm"}, "specs": {"Blades": "7", "Material": "Polymer"}, "seat": {"Hole pitch": "50 mm", "Hole diameter": "4.5 mm", "Clear opening": "55 mm"}}
+  - {"id": "s60-50-4p5-55-25-1p85-2p75-0", "options": {"Fan size": "60 mm", "Depth": "25 mm"}, "specs": {"Blades": "7", "Material": "Polymer"}, "seat": {"Hole pitch": "50 mm", "Hole diameter": "4.5 mm", "Clear opening": "55 mm"}}
+  - {"id": "s92-82p5-4p5-85-25-1p85-4p25-0", "options": {"Fan size": "92 mm", "Depth": "25 mm"}, "specs": {"Blades": "7", "Material": "Polymer"}, "seat": {"Hole pitch": "82.5 mm", "Hole diameter": "4.5 mm", "Clear opening": "85 mm"}}
+  - {"id": "s50-40-4p3-45-10-0p74-2p25-0", "options": {"Fan size": "50 mm", "Depth": "10 mm"}, "specs": {"Blades": "7", "Material": "Polymer"}, "seat": {"Hole pitch": "40 mm", "Hole diameter": "4.3 mm", "Clear opening": "45 mm"}}
+  - {"id": "s50-40-4p3-45-15-1p11-2p25-0", "options": {"Fan size": "50 mm", "Depth": "15 mm"}, "specs": {"Blades": "7", "Material": "Polymer"}, "seat": {"Hole pitch": "40 mm", "Hole diameter": "4.3 mm", "Clear opening": "45 mm"}}
+  - {"id": "s30-24-3p2-26-10-0p74-1p3-0", "options": {"Fan size": "30 mm", "Depth": "10 mm"}, "specs": {"Blades": "7", "Material": "Polymer"}, "seat": {"Hole pitch": "24 mm", "Hole diameter": "3.2 mm", "Clear opening": "26 mm"}}

@@ -1,0 +1,10 @@
+name: Specialty washers
+description: Seat fasteners on inclined surfaces, spread loads or resist rotation.
+items:
+  - square-plate-washer/item.yml
+  - wedge-washer/item.yml
+  - tab-washer/item.yml
+  - spherical-washer/item.yml
+  - conical-seat-washer/item.yml
+  - external-tooth-washer/item.yml
+  - internal-tooth-washer/item.yml

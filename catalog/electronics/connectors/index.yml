@@ -1,0 +1,10 @@
+name: Board connectors
+description: Check pin spacing, socket cavities and clearance between circuit boards.
+items:
+  - pin-header/item.yml
+  - angled-pin-header/item.yml
+  - box-header/item.yml
+  - socket-header/item.yml
+  - stacking-header/item.yml
+  - dip-8-socket/item.yml
+  - jumper-shunt/item.yml

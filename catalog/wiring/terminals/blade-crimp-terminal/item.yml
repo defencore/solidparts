@@ -1,0 +1,11 @@
+name: "Blade crimp terminal"
+standard: "Metric"
+source: "Purchased"
+description: "Flat tongue and insulated crimp barrel."
+application: "Check blade engagement in a terminal clamp."
+principle: "Set Width and Thickness to fit the contact slot. Reach is the exposed blade length."
+keywords: ["blade terminal", "flat pin", "плаский наконечник", "ножовий наконечник"]
+variants:
+  - {"id": "s2p8-0p8-12-2p3-3p6-9", "options": {"Width": "2.8 mm", "Thickness": "0.8 mm"}, "specs": {"Reach": "12 mm", "Bore": "2.3 mm", "Barrel": "3.6 mm", "Grip": "9 mm"}, "seat": {}}
+  - {"id": "s2p3-0p6-10-1p7-3-8", "options": {"Width": "2.3 mm", "Thickness": "0.6 mm"}, "specs": {"Reach": "10 mm", "Bore": "1.7 mm", "Barrel": "3 mm", "Grip": "8 mm"}, "seat": {}}
+  - {"id": "s4p5-1-14-3p4-5-11", "options": {"Width": "4.5 mm", "Thickness": "1 mm"}, "specs": {"Reach": "14 mm", "Bore": "3.4 mm", "Barrel": "5 mm", "Grip": "11 mm"}, "seat": {}}

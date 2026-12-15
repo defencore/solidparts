@@ -1,0 +1,11 @@
+name: "Concentric reducing socket"
+standard: "Metric"
+source: "Purchased"
+description: "A tapered neck joins two different socket diameters."
+application: "Reduce the tube size along a common centerline."
+principle: "Tube is the mating outside diameter. Depth sets the insertion length. Sockets show the nominal fit without installation clearance or bond film. TubeWall sets the thickness of the smaller mating tube."
+keywords: ["transition", "перехідна муфта", "pipe", "socket", "труба", "фітинг"]
+variants:
+  - {"id": "s16-15-2p5-1p5-12-7-12", "options": {"Tube OD": "16 mm", "Small tube OD": "12 mm"}, "specs": {"Material": "Polypropylene", "Wall": "2.5 mm"}, "seat": {"Insertion depth": "15 mm", "Small insertion depth": "12 mm"}}
+  - {"id": "s20-18-3-2-16-8-15", "options": {"Tube OD": "20 mm", "Small tube OD": "16 mm"}, "specs": {"Material": "Polypropylene", "Wall": "3 mm"}, "seat": {"Insertion depth": "18 mm", "Small insertion depth": "15 mm"}}
+  - {"id": "s25-21-3p5-2-20-10-18", "options": {"Tube OD": "25 mm", "Small tube OD": "20 mm"}, "specs": {"Material": "Polypropylene", "Wall": "3.5 mm"}, "seat": {"Insertion depth": "21 mm", "Small insertion depth": "18 mm"}}

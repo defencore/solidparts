@@ -1,0 +1,26 @@
+name: "Round aluminum tube"
+standard: "Metric"
+source: "Purchased"
+description: "Lightweight hollow tube with a concentric through bore."
+application: "Fit a spacer, protective sleeve or crossbar by its inside and outside diameters."
+principle: "Length is the cut length along Z. Dimensions refer to the outside section with sharp corners."
+keywords: ["round tube", "tubing", "кругла труба", "трубка", "aluminium", "алюміній", "алюмінієвий профіль", "алюмінієва"]
+variants:
+  - {"id": "s16-1-100", "options": {"Diameter": "16 mm", "Wall": "1 mm", "Length": "100 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Bore": "14 mm"}}
+  - {"id": "s16-1-300", "options": {"Diameter": "16 mm", "Wall": "1 mm", "Length": "300 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Bore": "14 mm"}}
+  - {"id": "s8-1-100", "options": {"Diameter": "8 mm", "Wall": "1 mm", "Length": "100 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Bore": "6 mm"}}
+  - {"id": "s8-1-300", "options": {"Diameter": "8 mm", "Wall": "1 mm", "Length": "300 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Bore": "6 mm"}}
+  - {"id": "s10-1-100", "options": {"Diameter": "10 mm", "Wall": "1 mm", "Length": "100 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Bore": "8 mm"}}
+  - {"id": "s10-1-300", "options": {"Diameter": "10 mm", "Wall": "1 mm", "Length": "300 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Bore": "8 mm"}}
+  - {"id": "s12-1-100", "options": {"Diameter": "12 mm", "Wall": "1 mm", "Length": "100 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Bore": "10 mm"}}
+  - {"id": "s12-1-300", "options": {"Diameter": "12 mm", "Wall": "1 mm", "Length": "300 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Bore": "10 mm"}}
+  - {"id": "s14-1-100", "options": {"Diameter": "14 mm", "Wall": "1 mm", "Length": "100 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Bore": "12 mm"}}
+  - {"id": "s14-1-300", "options": {"Diameter": "14 mm", "Wall": "1 mm", "Length": "300 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Bore": "12 mm"}}
+  - {"id": "s18-1p5-100", "options": {"Diameter": "18 mm", "Wall": "1.5 mm", "Length": "100 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Bore": "15 mm"}}
+  - {"id": "s18-1p5-300", "options": {"Diameter": "18 mm", "Wall": "1.5 mm", "Length": "300 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Bore": "15 mm"}}
+  - {"id": "s20-2-100", "options": {"Diameter": "20 mm", "Wall": "2 mm", "Length": "100 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Bore": "16 mm"}}
+  - {"id": "s20-2-300", "options": {"Diameter": "20 mm", "Wall": "2 mm", "Length": "300 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Bore": "16 mm"}}
+  - {"id": "s25-2-100", "options": {"Diameter": "25 mm", "Wall": "2 mm", "Length": "100 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Bore": "21 mm"}}
+  - {"id": "s25-2-300", "options": {"Diameter": "25 mm", "Wall": "2 mm", "Length": "300 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Bore": "21 mm"}}
+  - {"id": "s30-2-100", "options": {"Diameter": "30 mm", "Wall": "2 mm", "Length": "100 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Bore": "26 mm"}}
+  - {"id": "s30-2-300", "options": {"Diameter": "30 mm", "Wall": "2 mm", "Length": "300 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Bore": "26 mm"}}

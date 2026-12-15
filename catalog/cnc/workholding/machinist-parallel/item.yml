@@ -1,0 +1,13 @@
+name: "Machinist’s parallel"
+standard: "Metric"
+source: "Custom"
+description: "Thin rectangular parallel with two handling holes between the reference faces."
+application: "Raise a part in a vise while keeping the bottom clear of the jaws."
+principle: "Height controls the supported plane. Use two instances with the same height for a matched pair. Dimensions are nominal. Set fits for the mating hardware."
+keywords: ["parallel bar", "vise parallel", "мірна підкладка", "паралельки", "паралельна підкладка"]
+variants:
+  - {"id": "s12-75-4-6", "options": {"Height": "12 mm"}, "specs": {"Length": "75 mm", "Width": "4 mm", "Hole": "6 mm"}, "seat": {}}
+  - {"id": "s16-100-4-8", "options": {"Height": "16 mm"}, "specs": {"Length": "100 mm", "Width": "4 mm", "Hole": "8 mm"}, "seat": {}}
+  - {"id": "s20-125-5-10", "options": {"Height": "20 mm"}, "specs": {"Length": "125 mm", "Width": "5 mm", "Hole": "10 mm"}, "seat": {}}
+  - {"id": "s25-150-6-12", "options": {"Height": "25 mm"}, "specs": {"Length": "150 mm", "Width": "6 mm", "Hole": "12 mm"}, "seat": {}}
+  - {"id": "s32-150-8-16", "options": {"Height": "32 mm"}, "specs": {"Length": "150 mm", "Width": "8 mm", "Hole": "16 mm"}, "seat": {}}

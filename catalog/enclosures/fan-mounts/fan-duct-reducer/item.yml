@@ -1,0 +1,13 @@
+name: "Tapered fan duct reducer"
+standard: "Metric"
+source: "Purchased"
+description: "Open cone between a square mounting flange and a smaller cylindrical outlet."
+application: "Transition from a fan cutout to a smaller round extraction duct."
+principle: "Outlet measures the inside diameter. Adjust Rise for the taper and Neck for the straight connection."
+keywords: ["fan funnel", "duct transition", "перехідник вентилятора", "повітропровід"]
+variants:
+  - {"id": "s80-71p5-4p5-74-3-2-50-32-15", "options": {"Fan size": "80 mm", "Outlet": "50 mm"}, "specs": {"Cone length": "32 mm", "Neck length": "15 mm", "Wall": "2 mm", "Material": "Aluminum"}, "seat": {"Hole pitch": "71.5 mm", "Hole diameter": "4.5 mm", "Clear opening": "74 mm"}}
+  - {"id": "s40-32-3p4-36-2-1p5-25-20-10", "options": {"Fan size": "40 mm", "Outlet": "25 mm"}, "specs": {"Cone length": "20 mm", "Neck length": "10 mm", "Wall": "1.5 mm", "Material": "Aluminum"}, "seat": {"Hole pitch": "32 mm", "Hole diameter": "3.4 mm", "Clear opening": "36 mm"}}
+  - {"id": "s120-105-4p5-112-4-2-80-48-22", "options": {"Fan size": "120 mm", "Outlet": "80 mm"}, "specs": {"Cone length": "48 mm", "Neck length": "22 mm", "Wall": "2 mm", "Material": "Aluminum"}, "seat": {"Hole pitch": "105 mm", "Hole diameter": "4.5 mm", "Clear opening": "112 mm"}}
+  - {"id": "s60-50-4p5-55-2-1p5-40-28-12", "options": {"Fan size": "60 mm", "Outlet": "40 mm"}, "specs": {"Cone length": "28 mm", "Neck length": "12 mm", "Wall": "1.5 mm", "Material": "Aluminum"}, "seat": {"Hole pitch": "50 mm", "Hole diameter": "4.5 mm", "Clear opening": "55 mm"}}
+  - {"id": "s92-82p5-4p5-85-3-2-60-36-17", "options": {"Fan size": "92 mm", "Outlet": "60 mm"}, "specs": {"Cone length": "36 mm", "Neck length": "17 mm", "Wall": "2 mm", "Material": "Aluminum"}, "seat": {"Hole pitch": "82.5 mm", "Hole diameter": "4.5 mm", "Clear opening": "85 mm"}}

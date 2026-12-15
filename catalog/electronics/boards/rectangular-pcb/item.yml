@@ -1,0 +1,13 @@
+name: "Four-post rectangular PCB"
+standard: "Metric"
+source: "Custom"
+description: "Rectangular board blank with four through holes and a configurable left margin."
+application: "Place a board on standoffs in a controller box."
+principle: "PitchX and PitchY are center distances. InsetX locates the first column from the left edge. Its default matches the top margin, leaving extra room on the right of the 85 × 56 mm board."
+keywords: ["PCB", "плата", "друкована плата", "controller board", "прямокутна плата"]
+variants:
+  - {"id": "s85-56-58-49-2p7-1p6", "options": {"Length": "85 mm", "Width": "56 mm"}, "specs": {"Thickness": "1.6 mm", "Material": "FR-4"}, "seat": {"Hole diameter": "2.7 mm", "Spacing X": "58 mm", "Spacing Y": "49 mm", "Left margin": "3.5 mm"}}
+  - {"id": "s65-30-58-23-2p7-1p6", "options": {"Length": "65 mm", "Width": "30 mm"}, "specs": {"Thickness": "1.6 mm", "Material": "FR-4"}, "seat": {"Hole diameter": "2.7 mm", "Spacing X": "58 mm", "Spacing Y": "23 mm", "Left margin": "3.5 mm"}}
+  - {"id": "s40-30-33-23-3p2-1p6", "options": {"Length": "40 mm", "Width": "30 mm"}, "specs": {"Thickness": "1.6 mm", "Material": "FR-4"}, "seat": {"Hole diameter": "3.2 mm", "Spacing X": "33 mm", "Spacing Y": "23 mm", "Left margin": "3.5 mm"}}
+  - {"id": "s100-80-90-70-3p2-1p6", "options": {"Length": "100 mm", "Width": "80 mm"}, "specs": {"Thickness": "1.6 mm", "Material": "FR-4"}, "seat": {"Hole diameter": "3.2 mm", "Spacing X": "90 mm", "Spacing Y": "70 mm", "Left margin": "5 mm"}}
+  - {"id": "s160-100-150-90-3p2-1p6", "options": {"Length": "160 mm", "Width": "100 mm"}, "specs": {"Thickness": "1.6 mm", "Material": "FR-4"}, "seat": {"Hole diameter": "3.2 mm", "Spacing X": "150 mm", "Spacing Y": "90 mm", "Left margin": "5 mm"}}

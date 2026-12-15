@@ -1,0 +1,13 @@
+name: "Adhesive cable tie mount"
+standard: "Metric"
+source: "Purchased"
+description: "Square nylon tie base with a separate foam pad and two crossing strap passages."
+application: "Anchor a cable bundle on a flat enclosure wall without a mounting hole."
+principle: "Height includes Pad. Choose either slot direction for a single strap. Keep the strap narrower and thinner than SlotWidth and SlotHeight. Tie width lists the widest matching strap in the library."
+keywords: ["zip tie base", "four way cable tie mount", "self adhesive", "стяжка", "майданчик для стяжки", "самоклейний майданчик", "площадка для хомута", "основа для стяжки"]
+variants:
+  - {"id": "s25-7p8-5p5-2p1-1", "options": {"Side": "25 mm", "Slot width": "5.5 mm"}, "specs": {"Material": "Nylon 66", "Height": "7.8 mm", "Pad thickness": "1 mm"}, "seat": {"Slot height": "2.1 mm", "Tie width": "4.8 mm"}}
+  - {"id": "s19-4p8-4p5-1p6-0p6", "options": {"Side": "19 mm", "Slot width": "4.5 mm"}, "specs": {"Material": "Nylon 66", "Height": "4.8 mm", "Pad thickness": "0.6 mm"}, "seat": {"Slot height": "1.6 mm", "Tie width": "3.6 mm"}}
+  - {"id": "s20-6p7-5p1-1p8-0p8", "options": {"Side": "20 mm", "Slot width": "5.1 mm"}, "specs": {"Material": "Nylon 66", "Height": "6.7 mm", "Pad thickness": "0.8 mm"}, "seat": {"Slot height": "1.8 mm", "Tie width": "4.8 mm"}}
+  - {"id": "s30-8p2-8-2p4-1", "options": {"Side": "30 mm", "Slot width": "8 mm"}, "specs": {"Material": "Nylon 66", "Height": "8.2 mm", "Pad thickness": "1 mm"}, "seat": {"Slot height": "2.4 mm", "Tie width": "7.6 mm"}}
+  - {"id": "s40-8p1-8p5-2p5-1", "options": {"Side": "40 mm", "Slot width": "8.5 mm"}, "specs": {"Material": "Nylon 66", "Height": "8.1 mm", "Pad thickness": "1 mm"}, "seat": {"Slot height": "2.5 mm", "Tie width": "7.6 mm"}}

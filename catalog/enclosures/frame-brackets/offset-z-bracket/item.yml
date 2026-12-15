@@ -1,0 +1,11 @@
+name: "Z offset bracket"
+standard: "Metric"
+source: "Custom"
+description: "Two outward mounting tabs sit at different heights."
+application: "Attach a recessed cover or raise a panel above a crossbar."
+principle: "Rise measures the offset between corresponding faces. Flange excludes the vertical web."
+keywords: ["Z bracket", "standoff", "Z-подібний кронштейн", "зміщена опора"]
+variants:
+  - {"id": "s10-20-20-3-5p5", "options": {"Offset": "10 mm", "Flange": "20 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Hole diameter": "5.5 mm", "Stock thickness": "3 mm", "Width": "20 mm"}}
+  - {"id": "s15-30-30-4-6p6", "options": {"Offset": "15 mm", "Flange": "30 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Hole diameter": "6.6 mm", "Stock thickness": "4 mm", "Width": "30 mm"}}
+  - {"id": "s20-40-40-5-9", "options": {"Offset": "20 mm", "Flange": "40 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Hole diameter": "9 mm", "Stock thickness": "5 mm", "Width": "40 mm"}}

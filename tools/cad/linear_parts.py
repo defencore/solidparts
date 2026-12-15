@@ -232,7 +232,8 @@ def generate(slug):
         screw_set(slug, TR, 30, 'Tr')
     elif slug == 'linear-shaft':
         rows = [dict(Diameter=d, Length=l, PilotDiameter=hole, PilotDepth=depth)
-                for d, hole, depth in [(10, 4.2, 10), (6, 2.5, 7), (8, 3.3, 8), (12, 5, 12), (16, 6.8, 16)]
+                for d, hole, depth in [(10, 4.2, 10), (6, 2.5, 7), (8, 3.3, 8), (12, 5, 12),
+                                       (16, 6.8, 16), (20, 8.5, 20)]
                 for l in (100, 200)]
         build(group, slug, 'End-drilled linear shaft', linear_shaft, rows,
               description='Round steel guide with chamfered ends and a blind axial pilot at each end.',
@@ -247,7 +248,7 @@ def generate(slug):
         rows = [dict(Bore=b, Length=l, Width=w, Height=h, SleeveDiameter=s, MountHole=hole)
                 for b, l, w, h, s, hole in [(10, 36, 40, 24, 16, 4.5), (6, 24, 26, 16, 10, 3.4),
                                             (8, 30, 32, 20, 13, 3.4), (12, 40, 46, 27, 18, 5.5),
-                                            (16, 48, 56, 34, 24, 6.6)]]
+                                            (16, 48, 56, 34, 24, 6.6), (20, 52, 60, 40, 30, 6.6)]]
         build(group, slug, 'Linear bearing block', bearing_block, rows, bodies=2,
               description='Aluminum carriage with a replaceable bronze sleeve and four mounting holes.',
               application='Fit the block on a round guide shaft. Use a second parallel rail to resist rotation.',

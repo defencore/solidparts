@@ -18,6 +18,8 @@ const positions = {
   Bore: ['hub','Hub','Shaft diameter'],
 }
 const singles = {
+  'dial-knob': ['hub','Dial','Bore'],
+  'encoder-disc': ['hub','Disk','Bore'],
   'tread-wheel': ['hub','Hub','Bore'],
   'flange-hub-adapter': ['hub','Hub','Bore'],
   'shaft-extension-adapter': ['hub','Socket','Bore'],
@@ -29,7 +31,9 @@ const singles = {
 
 export function shaftPorts(id, variant, sizes) {
   return Object.keys(positions).filter(bore => variant.edit.names.includes(bore)).map(bore => {
-    const [port,label,field] = singles[id] || positions[bore]
+    const [port,label,field] = singles[id] ||
+      (bore === 'Bore' && variant.options.Bore && !variant.seat['Shaft diameter'] ?
+        ['hub','Hub','Bore'] : positions[bore])
     const nominal = parseFloat(variant.seat[field] || variant.options[field])
     if (!(nominal > 0)) throw new Error('Missing bore for ' + id + '/' + variant.id)
     // Stay within the original bore envelope and keep the static site small.
@@ -102,13 +106,20 @@ export function* mountChoices(variant) {
 export function addMountJobs(items, output, jobs, root) {
   const shaft = items.find(p => p.id === 'round-shaft')
   if (!shaft) return
-  const sizes = [...new Set(shaft.variants.map(v => parseFloat(v.options.Diameter)))].sort((a,b)=>a-b)
   const keys = new Map(items.find(p => p.id === 'keyed-shaft').variants.map(v => [parseFloat(v.options.Diameter),v.specs]))
+  // A plain bearing journal may have no matching hex, D or keyed stock.
+  // Every diameter in the mounting selector must support its full set of profiles.
+  const profiles = items.filter(p => p.family === 'shaft' && p.id !== 'keyed-shaft')
+  const sizes = [...new Set(shaft.variants.map(v => parseFloat(v.options.Diameter)))]
+    .filter(d => (!available('keyed',d) || keys.has(d)) &&
+      profiles.every(p => p.variants.some(v => parseFloat(v.options.Diameter) === d)))
+    .sort((a,b)=>a-b)
   for (const {id, group, variants} of items) {
-    if (!['motion/gears','motion/gear-drives','motion/belt-drives','motion/chain-drives','motion/differentials'].includes(group) &&
+    if (!['motion/gears','motion/gear-drives','motion/belt-drives','motion/chain-drives','motion/differentials',
+          'mechanisms/handwheels'].includes(group) &&
         !['flange-hub-adapter','shaft-extension-adapter','oldham-coupling','universal-joint',
           'jaw-coupling','disc-clutch','v-groove-pulley','round-belt-pulley','flat-belt-pulley',
-          'roller-chain-sprocket','tread-wheel'].includes(id)) continue
+          'roller-chain-sprocket','tread-wheel','dial-knob','encoder-disc'].includes(id)) continue
     for (const variant of variants) {
       const seats = shaftPorts(id,variant,sizes)
       if (!seats.length) continue

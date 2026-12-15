@@ -1,0 +1,11 @@
+name: "Three-way corner cube"
+standard: "Metric"
+source: "Custom"
+description: "Three perpendicular stepped bores meet inside a cube."
+application: "Connect three tapped extrusion ends at the corner of a frame."
+principle: "Seat leaves a shoulder against each profile. Use low heads shorter than half the side minus Seat and half the head diameter so adjacent heads clear one another."
+keywords: ["cube connector", "2020", "3030", "4040", "кутовий куб", "тристоронній з’єднувач"]
+variants:
+  - {"id": "s20-5p5-10-2p5", "options": {"Side": "20 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Clearance": "5.5 mm", "Head recess": "10 mm", "Seat thickness": "2.5 mm"}}
+  - {"id": "s30-9-15-3p5", "options": {"Side": "30 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Clearance": "9 mm", "Head recess": "15 mm", "Seat thickness": "3.5 mm"}}
+  - {"id": "s40-9-15-5", "options": {"Side": "40 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Clearance": "9 mm", "Head recess": "15 mm", "Seat thickness": "5 mm"}}

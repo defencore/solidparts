@@ -1,0 +1,12 @@
+name: "Twin wire ferrule"
+standard: "Metric"
+source: "Purchased"
+description: "Two-wire rectangular funnel feeding a common tube."
+application: "Route two leads into a shared terminal."
+principle: "Bore and Barrel are the inner and outer tube diameters before crimping. Length measures the metal tube. Collar sets the insulation extension at each covered end."
+keywords: ["double ferrule", "twin ferrule", "НШВІ-2", "подвійний наконечник"]
+variants:
+  - {"id": "s2p3-8-2p6-8-6p6", "options": {"Bore": "2.3 mm", "Length": "8 mm"}, "specs": {"Barrel": "2.6 mm", "Collar": "8 mm", "Outside": "6.6 mm", "Material": "Tinned copper and PVC"}, "seat": {}}
+  - {"id": "s1p7-8-2-7-5", "options": {"Bore": "1.7 mm", "Length": "8 mm"}, "specs": {"Barrel": "2 mm", "Collar": "7 mm", "Outside": "5 mm", "Material": "Tinned copper and PVC"}, "seat": {}}
+  - {"id": "s2-8-2p3-7-5p8", "options": {"Bore": "2 mm", "Length": "8 mm"}, "specs": {"Barrel": "2.3 mm", "Collar": "7 mm", "Outside": "5.8 mm", "Material": "Tinned copper and PVC"}, "seat": {}}
+  - {"id": "s2p9-10-3p3-8-8", "options": {"Bore": "2.9 mm", "Length": "10 mm"}, "specs": {"Barrel": "3.3 mm", "Collar": "8 mm", "Outside": "8 mm", "Material": "Tinned copper and PVC"}, "seat": {}}

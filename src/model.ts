@@ -73,6 +73,8 @@ export function mountedField(v: Variant) {
 export function describe(v: Variant) {
   if (v.options['Bearing number']) return v.options['Bearing number'] + ' · ' + bearingEnvelope(v)
   const o = v.options
+  if (o.Model && o.Bore) return o.Model + ' · Ø' + o.Bore + ' bore'
+  if (o.Motor && o['Body length']) return o['Body length'] + ' body · Ø' + o['Shaft diameter'] + ' shaft'
   if (o['Ring size']) return 'E' + parseFloat(o['Ring size']) + ' · Groove Ø' + v.seat['Groove diameter']
   if (o['Wire diameter'] && o.Turns) {
     const diameter = o['Mean diameter'] || [o['Large diameter'],o['Small diameter']].join(' → ')
@@ -96,24 +98,76 @@ export function typeChoices(items: Part[], item: Part) {
   return items.filter(p => p.group === item.group && p.family === item.family && !isDrive(p))
 }
 
-// Match interfaces whose names differ between the two component drawings.
-const pairings: [string,string,string,string][] = [
-  ['t8-two-hole-nut','Thread','t8-two-hole-drive','Thread'],
-  ['t8-flange-nut','Thread','t8-screw-drive','Thread'],
-  ['grooved-pin','Diameter','crescent-ring','Shaft diameter'],
-  ['linear-shaft','Diameter','linear-bearing-block','Bore'],
-  ['flat-belt','Pitch diameter','flat-belt-pulley','Pitch diameter'],
-  ['v-belt','Pitch diameter','v-groove-pulley','Pitch diameter'],
-  ['round-belt','Pitch diameter','round-belt-pulley','Pitch diameter'],
+// Both the configurator and related cards use these mating dimensions.
+// A field can be a configuration choice on one part and a seat dimension on the other.
+type Interface = [string, string, ...(string | [string,string])[]]
+const pairings: Interface[] = [
+  ['linear-shaft','linear-bearing-block',['Diameter','Bore']],
+  ['sk-shaft-support','linear-shaft',['Bore','Diameter']],
+  ['shf-shaft-support','linear-shaft',['Bore','Diameter']],
+  ['kp-pillow-block','round-shaft',['Bore','Diameter']],
+  ['kfl-flange-unit','round-shaft',['Bore','Diameter']],
+  ['t8-two-hole-nut','t8-two-hole-drive','Thread'],
+  ['t8-flange-nut','t8-screw-drive','Thread'],
+  ['grooved-pin','crescent-ring',['Diameter','Shaft diameter']],
+  ['flat-belt','flat-belt-pulley','Pitch diameter'],
+  ['v-belt','v-groove-pulley','Pitch diameter'],
+  ['round-belt','round-belt-pulley','Pitch diameter'],
+  ['metric-cable-gland','gland-locknut','Nominal'],
+  ['slotted-wiring-duct','duct-cover','Width'],
+  ['slotted-wiring-duct','duct-end-cap','Width','Height'],
+  ['inductive-sensor','sensor-angle-bracket','Panel hole'],
+  ['rectangular-reservoir','reservoir-lid','Length','Width','Length pitch','Width pitch','Mounting hole'],
+  ['pin-header','socket-header','Pitch'],
+  ['angled-pin-header','socket-header','Pitch'],
+  ['round-tube','round-tube-plug',['Diameter','Tube diameter'],['Wall','Tube wall']],
+  ['square-tube','square-tube-plug',['Width','Tube width'],['Wall','Tube wall']],
+  ['rectangular-tube','rectangular-tube-plug',['Width','Tube width'],['Height','Tube height'],['Wall','Tube wall']],
+  ['round-tube','round-sleeve-cap',['Diameter','Tube diameter']],
+  ['square-tube','square-sleeve-cap',['Width','Tube width']],
+  ...['fan-ring-grille','fan-angle-mount','fan-gasket','fan-spacer','fan-duct-flange','fan-slat-grille',
+      'fan-duct-reducer','fan-adapter-plate'].map((accessory): Interface =>
+    ['axial-fan',accessory,'Fan size','Hole pitch','Hole diameter']),
 ]
-export function matingPart(items: Part[], item: Part, variant: Variant): Result | undefined {
-  for (const [a,x,b,y] of pairings) {
-    if (item.id !== a && item.id !== b) continue
-    const other = items.find(p => p.id === (item.id === a ? b : a))
-    const size = variant.options[item.id === a ? x : y]
-    const match = other?.variants.find(v => size && v.options[item.id === a ? y : x] === size)
-    if (other && match) return {item:other,variant:match}
+const dimension = (v:Variant,key:string) => v.options[key] || v.seat[key]
+function clipFits(led: Variant, clip: Variant) {
+  // The cathode is 1 mm shorter than the nominal lead length.
+  return led.options.Diameter === clip.options.Diameter &&
+    led.seat['Flange diameter'] === clip.seat['LED flange'] &&
+    parseFloat(led.options['Lead length']) - 1 > parseFloat(clip.specs['Overall length'])
+}
+
+export function matingParts(items: Part[], item: Part, variant: Variant): Result[] {
+  const matches: Result[] = []
+  if (item.id === 'through-hole-led' || item.id === 'led-panel-clip') {
+    const led = item.id === 'through-hole-led'
+    const other = getItem(items,led ? 'led-panel-clip' : 'through-hole-led')
+    const match = other?.variants.find(v => led ? clipFits(variant,v) : clipFits(v,variant))
+    if (other && match) matches.push({item:other,variant:match})
   }
+  if (item.family === 'stepper' || item.id === 'stepper-bracket') {
+    const mate = items.find(p => (item.family === 'stepper' ? p.id === 'stepper-bracket' : p.family === 'stepper') &&
+      p.variants.some(v => v.options.Motor === variant.options.Motor))
+    if (mate) matches.push({item:mate, variant:matchingVariant(mate,{Motor:variant.options.Motor})})
+  }
+  if (variant.seat['Tie width']) {
+    const tie = getItem(items,'cable-tie')
+    const fit = tie?.variants.find(v => v.options.Width === variant.seat['Tie width'] &&
+      parseFloat(v.options.Width) < parseFloat(variant.options['Slot width']) &&
+      parseFloat(v.options.Thickness) < parseFloat(variant.seat['Slot height']))
+    if (tie && fit) matches.push({item:tie,variant:fit})
+  }
+  for (const [a,b,...fields] of pairings) {
+    if (item.id !== a && item.id !== b) continue
+    const other = getItem(items,item.id === a ? b : a)
+    const match = other?.variants.find(v => fields.every(field => {
+      const [left,right] = typeof field === 'string' ? [field,field] : field
+      const size = dimension(variant,item.id === a ? left : right)
+      return size && dimension(v,item.id === a ? right : left) === size
+    }))
+    if (other && match) matches.push({item:other,variant:match})
+  }
+  return matches
 }
 
 // Resolve only choices emitted by the static catalog. Never use raw URL
@@ -218,16 +272,25 @@ export function matchingVariant(item: Part, preferred: Values, changed?: string)
 }
 
 export const bearingFilters = ['bore','outside','width']
-export const filterNames = ['source', 'standard', 'thread', 'diameter', 'length', ...bearingFilters, 'groove', 'wire', 'material', 'module', 'ratio', 'pitch']
+export const filterNames = ['source', 'standard', 'thread', 'diameter', 'length', ...bearingFilters, 'groove', 'wire', 'material', 'module', 'ratio', 'pitch', 'motor', 'cutout', 'wall', 'fan', 'hose', 'tube', 'package']
 export const filterValue = (p: Part, v: Variant, key: string) => {
   if (key === 'source') return p.source
   if (key === 'standard') return p.standard
+  if (key === 'motor') return v.options.Motor
+  if (key === 'cutout') return v.options['Panel hole'] || v.seat['Panel hole']
+  if (key === 'fan') return v.options['Fan size'] || (p.id === 'radial-blower' ? v.options.Width : undefined)
+  if (key === 'hose') return v.options['Hose ID']
+  if (key === 'tube') return v.options['Tube OD']
+  if (key === 'package') return v.options.Package
+  if (key === 'wall') return v.options.Wall || v.options['Tube wall']
+  if (key === 'bore' && v.options.Bore) return v.options.Bore
   if (key === 'thread') return v.options.Thread || v.options['Screw size']
+  if (key === 'diameter' && p.family === 'stepper') return v.options['Shaft diameter']
   if (key === 'diameter') return v.options.Diameter || v.specs['Shoulder diameter'] ||
     (p.family === 'retaining-ring' ? v.options['Shaft diameter'] || v.options['Bore diameter'] : undefined)
   if (key === 'groove') return p.family === 'retaining-ring' ? v.seat['Groove diameter'] : undefined
   if (key === 'wire') return p.family === 'spring' ? v.options['Wire diameter'] : undefined
-  if (key === 'length') return v.options.Length || v.options['Shoulder length'] || v.options['Free length']
+  if (key === 'length') return v.options.Length || v.options['Shoulder length'] || v.options['Free length'] || v.options['Body length']
   if (bearingFilters.includes(key)) return p.family === 'bearing' ? v.specs[bearingKeys[bearingFilters.indexOf(key)]] : undefined
   if (key === 'module') return v.options.Module
   if (key === 'pitch') return v.options.Pitch || v.specs['Lead per turn']
@@ -236,6 +299,9 @@ export const filterValue = (p: Part, v: Variant, key: string) => {
 }
 
 const foldUnits = (s: string) => s.normalize('NFC').toLowerCase().replace(/['’ʼ]/g, '')
+  .replace(/(?<!\p{L})(?:nema|нема)[\s-]*(?=\d)/gu,'nema')
+  .replace(/\bdin\s*35(?=\s*[×xх]\s*7[.,]5)/g,'din rail 35')
+  .replace(/\b(sk|shf|kp|kfl)[\s-]+(?=\d)/g,'$1')
   .replace(/(?<![\p{L}\d])[тt]\s*8\s*(?:lead|хід|x|х|×)\s*([248])\b(?:\s*(?:ø|⌀|d)\s*8\b)?(?:\s*l\s*(?=\d))?/gu,'t8 $1 ')
   .replace(/(?<![\p{L}\d])[тt]\s*8\b/gu,'t8')
   .replace(/\b(nu|hk|axk|lmf?|ge|ucfl|f)\s*[-‐‑–]?\s*(\d+)\s*(uu|es|e|zz|2z|2rs)?\b/g, '$1$2$3 ')
@@ -279,7 +345,41 @@ function gearTerms(v: Variant) {
   return [...size, ...teeth, v.specs.Ratio].join(' ')
 }
 
+const fanSide = (v: Variant) => parseFloat(v.options['Fan size'] || v.options.Width)
+const fanModel = (id: string) => id === 'axial-fan' || id === 'radial-blower'
+
 const groupTerms: Record<string,string> = {
+  'cnc/sensors':'датчики чпу чпк автоматизація',
+  'cnc/locating':'базування фіксатори верстат оснащення',
+  'cnc/tooling':'оснастка оснащення верстата чпу чпк',
+  'cnc/drill-jigs':'кондуктори свердління втулки',
+  'cnc/workholding':'притиски затискачі заготовок',
+  'fastening/rivets':'заклепки заклепок клепання',
+  'fastening/board-hardware':'стійки кріплення плат',
+  'enclosures/ventilation':'вентиляція решітки охолодження',
+  'enclosures/fan-mounts':'вентилятори кулери обдув охолодження',
+  'enclosures/frame-brackets':'кронштейни профіль каркас',
+  'enclosures/joining-plates':'пластини для профілю каркас',
+  'enclosures/end-caps':'заглушки труби профілі',
+  'mechanisms/controls':'ручки руків’я фіксація',
+  'mechanisms/handwheels':'маховики обертання ручний привід',
+  'electronics/boards':'друковані плати електроніка макетування',
+  'electronics/packages':'компоненти електроніка радіодеталі',
+  'electronics/connectors':'роз’єми для плат гребінки конектори',
+  'electronics/cooling':'радіатори охолодження електроніки',
+  'wiring/terminals':'кабельні наконечники клеми обтиск',
+  'wiring/cable-entry':'кабельні вводи гермовводи',
+  'wiring/wire-routing':'кабельні канали укладання проводів',
+  'wiring/distribution':'розподіл живлення електромонтаж',
+  'fluid/hose-barbs':'штуцери фітинги для шлангів',
+  'fluid/socket-fittings':'фітинги для труб трубопровід',
+  'fluid/flanges':'фланці трубопровід',
+  'fluid/tanks':'ємності баки рідина',
+  'cnc/steppers':'крокові двигуни кроковики 3d принтер чпу чпк',
+  'motion/shaft-supports':'опори валів кріплення вала',
+  'enclosures/sections':'профілі для рами профіль конструкційний',
+  'enclosures/panel-parts':'панельні компоненти електроніка корпус приладу',
+  'enclosures/feet':'ніжки опори для корпусу віброізоляція',
   'cnc/rails':'cnc чпу чпк напрямна 3d printer верстатні профілі',
   'cnc/fittings':'cnc чпу чпк фрезер кріплення профілю',
   'cnc/printing':'3d printer 3д принтер принтери хотенд',
@@ -311,7 +411,7 @@ export function createIndex({items, groups}: Catalog) {
         (item.id.endsWith('e-clip') ? ' eclip е подібні е кільця е образное' : '') :
       item.family === 'spring' ? 'spring springs пружина пружини пружин пружины' :
       item.family === 'shaft' ? 'вал вали валів shaft shafts' :
-      item.family === 'nut' ? 'гайка гайки гайок' + (item.id === 't-slot-nut' ? '' : ' шестигранна') :
+      item.family === 'nut' ? 'гайка гайки гайок' + (item.group !== 'fastening/nuts' || item.id === 't-slot-nut' ? '' : ' шестигранна') :
       item.family === 'washer' ? 'шайба шайби шайб' :
       item.family === 'pin' ? 'штифт штифти штифтів' :
       item.family === 'set-screw' ? 'установний гвинт установчий гвинт установчі гвинти стопорні гвинти гужон без головки' :
@@ -326,10 +426,14 @@ export function createIndex({items, groups}: Catalog) {
       item.group === 'motion/belt-drives' ? 'пасова передача пасові передачі ремінна передача пас ремінь' :
       item.group === 'motion/chain-drives' ? 'ланцюгова передача ланцюгові передачі ланцюг зірочки' : ''
     const common = normalize([title, item.source, ...names, aliases, groupTerms[item.group],
-      item.id === 'linear-bearing-block' ? 'лінійні підшипники підшипників' : ''].join(' '))
+      item.id === 'linear-bearing-block' ? 'лінійні підшипники підшипників' : '',
+      item.id === 'kfl-flange-unit' ? 'flanged bearings фланцеві підшипники фланцевих підшипників' : ''].join(' '))
     const variants = item.variants.map(variant => ({
       variant,
       dimensions: normalize([gearTerms(variant), ...Object.values(variant.options),
+        fanModel(item.id) ? String(fanSide(variant)) + parseFloat(variant.options.Depth) : '',
+        item.id === 'inductive-sensor' ? 'm' + parseFloat(variant.options.Diameter) : '',
+        item.group === 'wiring/cable-entry' && variant.options.Nominal ? 'm' + parseFloat(variant.options.Nominal) : '',
         item.family === 'bearing' ? bearingEnvelope(variant) : '', variant.specs['Shoulder diameter'],
         variant.options['Ring size'] && 'E' + variant.options['Ring size'],
         variant.specs.Drive, variant.specs.Material].join(' ')),
@@ -347,18 +451,28 @@ export function search(index: ReturnType<typeof createIndex>, params: Params): R
   const filters = filterNames.filter(key => params[key])
   const flangeBearing = tokens.some(t => t === 'flange' || t === 'flanged') &&
     tokens.some(t => t === 'bearing' || t === 'bearings') && !tokens.includes('plain')
-  const hits = (where: string, token: string) => /^([mмzp]?\d+(\.\d+)?(:\d+(\.\d+)?)?)$/.test(token) ?
+  const hits = (where: string, token: string) => token === 'led' || token === 'dc' || /^([mмzp]?\d+(\.\d+)?(:\d+(\.\d+)?)?)$/.test(token) ?
     where.split(' ').includes(token) : where.includes(token)
   const list = []
   for (const {item, name, title, common, variants} of index) {
     if (!inGroup(item, params.group)) continue
-    if (flangeBearing && item.family !== 'bearing') continue
+    if (flangeBearing && item.family !== 'bearing' && item.id !== 'kfl-flange-unit') continue
     const terms = tokens.filter(term => !hits(common, term))
     // An ordered three-dimensional query must not match a two-dimensional
     // part just because the first and last numbers happen to be identical.
-    const checkSize = item.family === 'bearing' && envelope ?
+    const indicator = item.id === 'through-hole-led' || item.id === 'led-panel-clip'
+    const ledSize = indicator && terms.length === 1 && item.variants.some(v => normalize(v.options.Diameter) === terms[0])
+    const checkSize = ledSize ? (v: Variant) => normalize(v.options.Diameter) === terms[0] :
+      fanModel(item.id) && envelope ? (v: Variant) =>
+        Number(envelope[1]) === fanSide(v) &&
+        (envelope[3] ? fanSide(v) === Number(envelope[2]) && Number(envelope[3]) === parseFloat(v.options.Depth)
+          : fanSide(v) === Number(envelope[2]) || Number(envelope[2]) === parseFloat(v.options.Depth)) :
+      item.id === 'square-tube' && envelope && envelope[3] ?
+      (v: Variant) => Number(envelope[1]) === Number(envelope[2]) &&
+        parseFloat(v.options.Width) === Number(envelope[1]) && parseFloat(v.options.Wall) === Number(envelope[3]) :
+      item.family === 'bearing' && envelope ?
       (v: Variant) => bearingKeys.every((key,i) => !envelope[i+1] || parseFloat(v.specs[key]) === Number(envelope[i+1])) :
-      envelope && (envelope[3] || item.group === 'fastening/magnets' || item.group === 'fastening/shims') ?
+      envelope && (envelope[3] || item.group === 'fastening/magnets' || item.group === 'fastening/shims' || item.id === 'panel-dc-jack') ?
         (v: Variant) => envelope.slice(1).every((n,i) => !n || parseFloat(Object.values(v.options)[i]) === Number(n)) :
       inGroup(item, 'fastening') ? size : undefined
     const candidates = filters.length || checkSize ? variants.filter(({variant}) =>

@@ -1,0 +1,13 @@
+name: "Wedge washer"
+standard: "Metric"
+source: "Purchased"
+description: "Tapered square washer with a straight through hole and an inclined face."
+application: "Level a bolt head on a sloping channel flange."
+principle: "Thickness is the thin edge. Rise adds height across Width. Rotate the thick edge toward the low side."
+keywords: ["washer", "шайба", "bevel washer", "taper", "клинова шайба"]
+family: "washer"
+variants:
+  - {"id": "s9-22-2-1p76", "options": {"Bore": "9 mm", "Thickness": "2 mm"}, "specs": {"Material": "Steel"}, "seat": {"Width": "22 mm", "Rise": "1.76 mm"}}
+  - {"id": "s6p6-18-1p6-1p44", "options": {"Bore": "6.6 mm", "Thickness": "1.6 mm"}, "specs": {"Material": "Steel"}, "seat": {"Width": "18 mm", "Rise": "1.44 mm"}}
+  - {"id": "s11-26-2p5-2p08", "options": {"Bore": "11 mm", "Thickness": "2.5 mm"}, "specs": {"Material": "Steel"}, "seat": {"Width": "26 mm", "Rise": "2.08 mm"}}
+  - {"id": "s13p5-30-3-2p4", "options": {"Bore": "13.5 mm", "Thickness": "3 mm"}, "specs": {"Material": "Steel"}, "seat": {"Width": "30 mm", "Rise": "2.4 mm"}}

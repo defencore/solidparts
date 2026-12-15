@@ -6,7 +6,14 @@ const chain = {InputBore: ['Input sprocket'], OutputBore: ['Output sprocket']}
 const bevel = {DriverBore: ['Driver'], DrivenBore: ['Driven']}
 const hubs = {InputBore: ['Input hub'], OutputBore: ['Output hub']}
 const pulley = {Bore: ['Pulley']}
+const handwheel = {Bore: ['Handwheel']}
 const ports = {
+  'spoke-handwheel': handwheel,
+  'dish-handwheel': handwheel,
+  'perforated-handwheel': handwheel,
+  'single-crank': handwheel,
+  'dial-knob': {Bore: ['Dial']},
+  'encoder-disc': {Bore: ['Disk']},
   'tread-wheel': {Bore: ['Hub']},
   'two-pinion-differential': {SideBore: ['Side']},
   'four-pinion-differential': {SideBore: ['Side']},
@@ -63,7 +70,8 @@ export function shaftTargets(id, doc, port) {
       // The radial locking screw must end at the finished shaft profile.
       target.index = features.findIndex((f,i) => f.type === 'hole' && i > features.indexOf(source))
       if (target.index < 0) throw new Error('Missing radial locking screw in ' + id)
-    } else if (ports[id] === bevel || id === 'miter-gear-pair' || id.endsWith('-differential')) {
+    } else if (ports[id] === bevel || ports[id] === handwheel || id === 'dial-knob' || id === 'encoder-disc' ||
+               id === 'miter-gear-pair' || id.endsWith('-differential')) {
       // Cut before the first offset/rotation. In a miter pair or differential a move
       // copies the driver, so a single cut configures both gears.
       target.index = features.findIndex(f => f.type === 'move' && f.bodies.includes(body))

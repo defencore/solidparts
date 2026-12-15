@@ -1,0 +1,11 @@
+name: "Annular PCB"
+standard: "Metric"
+source: "Custom"
+description: "Ring board with an open center and four mounting holes."
+application: "Leave a free passage for a spindle or lens."
+principle: "BoltCircle is the diameter through the hole centers. Keep clear of both edges."
+keywords: ["PCB", "плата", "друкована плата", "ring board", "кільцева плата"]
+variants:
+  - {"id": "s60-48-3p2-1p6-32", "options": {"Diameter": "60 mm"}, "specs": {"Thickness": "1.6 mm", "Material": "FR-4"}, "seat": {"Hole diameter": "3.2 mm", "Bolt circle": "48 mm", "Clear aperture": "32 mm"}}
+  - {"id": "s40-32-2p7-1p2-20", "options": {"Diameter": "40 mm"}, "specs": {"Thickness": "1.2 mm", "Material": "FR-4"}, "seat": {"Hole diameter": "2.7 mm", "Bolt circle": "32 mm", "Clear aperture": "20 mm"}}
+  - {"id": "s90-76-3p2-1p6-55", "options": {"Diameter": "90 mm"}, "specs": {"Thickness": "1.6 mm", "Material": "FR-4"}, "seat": {"Hole diameter": "3.2 mm", "Bolt circle": "76 mm", "Clear aperture": "55 mm"}}

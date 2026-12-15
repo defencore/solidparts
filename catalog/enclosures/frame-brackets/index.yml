@@ -1,0 +1,9 @@
+name: Frame brackets
+description: Support rails and panels with slotted angles, stepped brackets, corner cubes and post bases.
+items:
+  - slotted-angle-bracket/item.yml
+  - offset-z-bracket/item.yml
+  - hat-saddle-bracket/item.yml
+  - three-way-corner-cube/item.yml
+  - square-post-base/item.yml
+  - round-post-base/item.yml

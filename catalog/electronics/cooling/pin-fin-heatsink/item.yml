@@ -1,0 +1,12 @@
+name: "Pin-fin heat sink"
+standard: "Metric"
+source: "Purchased"
+description: "Five rows of five cylindrical fins on a continuous base."
+application: "Check clearance where air can enter from several sides."
+principle: "Pin sets the post diameter. Keep it below one fifth of both base dimensions."
+keywords: ["охолодження", "thermal management", "pin cooler", "heatsink", "голчастий радіатор"]
+variants:
+  - {"id": "s20-20-10-2-2p4", "options": {"Length": "20 mm", "Width": "20 mm", "Height": "10 mm"}, "specs": {"Base thickness": "2 mm", "Material": "Aluminum"}, "seat": {"Pin diameter": "2.4 mm", "Pin spacing": "4 mm"}}
+  - {"id": "s12-12-6-1p5-1p5", "options": {"Length": "12 mm", "Width": "12 mm", "Height": "6 mm"}, "specs": {"Base thickness": "1.5 mm", "Material": "Aluminum"}, "seat": {"Pin diameter": "1.5 mm", "Pin spacing": "2.4 mm"}}
+  - {"id": "s30-30-15-3-3", "options": {"Length": "30 mm", "Width": "30 mm", "Height": "15 mm"}, "specs": {"Base thickness": "3 mm", "Material": "Aluminum"}, "seat": {"Pin diameter": "3 mm", "Pin spacing": "6 mm"}}
+  - {"id": "s40-40-20-4-4", "options": {"Length": "40 mm", "Width": "40 mm", "Height": "20 mm"}, "specs": {"Base thickness": "4 mm", "Material": "Aluminum"}, "seat": {"Pin diameter": "4 mm", "Pin spacing": "8 mm"}}

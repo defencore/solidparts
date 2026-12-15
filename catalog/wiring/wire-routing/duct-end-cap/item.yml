@@ -1,0 +1,12 @@
+name: "Wiring duct end cap"
+standard: "Metric"
+source: "Purchased"
+description: "Flush end plate with a hollow internal locating rim."
+application: "Finish the cut end of a straight wireway."
+principle: "Match Width, Height and Wall to the duct. Insertion is the depth of the locating rim."
+keywords: ["trunking end cap", "duct stop", "торцева заглушка", "заглушка кабельного каналу"]
+variants:
+  - {"id": "s40-60-2-5", "options": {"Width": "40 mm", "Height": "60 mm"}, "specs": {"Wall": "2 mm", "Insertion": "5 mm", "Material": "PVC"}, "seat": {}}
+  - {"id": "s25-40-1p5-5", "options": {"Width": "25 mm", "Height": "40 mm"}, "specs": {"Wall": "1.5 mm", "Insertion": "5 mm", "Material": "PVC"}, "seat": {}}
+  - {"id": "s60-80-2p5-5", "options": {"Width": "60 mm", "Height": "80 mm"}, "specs": {"Wall": "2.5 mm", "Insertion": "5 mm", "Material": "PVC"}, "seat": {}}
+  - {"id": "s80-80-2p5-5", "options": {"Width": "80 mm", "Height": "80 mm"}, "specs": {"Wall": "2.5 mm", "Insertion": "5 mm", "Material": "PVC"}, "seat": {}}

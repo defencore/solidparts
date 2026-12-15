@@ -5,12 +5,33 @@ import { Save, Select } from './Browse'
 import ParameterGuide from './ParameterGuide'
 import ShaftSelector from './ShaftSelector'
 import type { Shared } from './App'
-import { bearingKeys, describe, driveChoices, driveGroups, driveSizes, driveSpeed, getItem, href, inGroup, isDrive, lineSpeed, matchingVariant, matingPart, mountedField, ref, route, sizes, solidcraft, typeChoices } from './model'
+import { bearingKeys, describe, driveChoices, driveGroups, driveSizes, driveSpeed, getItem, href, inGroup, isDrive, lineSpeed, matchingVariant, matingParts, mountedField, ref, route, sizes, solidcraft, typeChoices } from './model'
 import type { Catalog, EditControls, Part, Result, Values } from './model'
 
 const Viewer = lazy(() => import('./Viewer'))
 
 const typeLabels: Record<string, string> = {
+  'axial-fan':'Axial fan', 'radial-blower':'Blower', 'fan-angle-mount':'Bracket',
+  'fan-duct-reducer':'Reducer', 'fan-adapter-plate':'Adapter', 'fan-ring-grille':'Ring guard',
+  'fan-slat-grille':'Slat guard', 'fan-spacer':'Spacer', 'fan-duct-flange':'Flange', 'fan-gasket':'Gasket',
+  'star-knob':'Star', 'ball-knob':'Ball', 'tee-knob':'T-bar', 'wing-knob':'Wing',
+  'tapered-grip':'Tapered', 'locking-lever':'Lever', 'dial-knob':'Dial',
+  'spoke-handwheel':'Spoked', 'dish-handwheel':'Dished', 'perforated-handwheel':'Perforated', 'single-crank':'Crank',
+  'inductive-sensor':'Inductive', 'sensor-angle-bracket':'Bracket', 'block-proximity-sensor':'Block',
+  'optical-fork':'Optical fork', 'optical-endstop':'Endstop', 'temperature-cartridge':'Probe',
+  'bar-load-cell':'Load cell', 'encoder-disc':'Encoder',
+  'rectangular-pcb':'Rectangle', 'circular-pcb':'Round', 'annular-pcb':'Ring', 'corner-pcb':'Corner',
+  'slotted-pcb':'Slotted', 'radial-capacitor':'Radial cap', 'film-capacitor':'Film cap', 'smd-chip':'SMD chip',
+  'countersunk-rivet':'Flush', 'castellated-nut':'Castle', 'machinist-parallel':'Parallel',
+  'rectangular-tube-plug':'Box plug', 'rectangular-reservoir':'Reservoir', 'cylindrical-reservoir':'Drain tank',
+  'feedthrough-stud':'Panel stud',
+  'nema11-stepper':'NEMA 11', 'nema14-stepper':'NEMA 14', 'nema17-stepper':'NEMA 17', 'nema23-stepper':'NEMA 23',
+  'sk-shaft-support':'SK', 'shf-shaft-support':'SHF', 'kp-pillow-block':'KP', 'kfl-flange-unit':'KFL',
+  'round-tube':'Round', 'square-tube':'Square', 'rectangular-tube':'Rectangular', 'aluminum-angle':'Angle',
+  'u-channel':'Channel', 'flat-bar':'Flat bar', 'din-rail':'DIN rail',
+  'rubber-foot':'Screw-on', 'adhesive-foot':'Adhesive', 'stud-vibration-mount':'Stud–stud', 'socket-vibration-mount':'Stud–socket',
+  'through-hole-led':'LED', 'led-panel-clip':'LED clip', 'panel-dc-jack':'DC jack', 'panel-push-button':'Push button',
+  'panel-grommet':'Grommet', 'cable-p-clip':'P-clip', 'adhesive-tie-mount':'Stick-on', 'saddle-tie-mount':'Tie saddle',
   'opposed-heat-set-insert':'Opposed', 'short-heat-set-insert':'Short',
   'stepped-heat-set-insert':'Stepped', 'flanged-heat-set-insert':'Heat-set flange',
   't8-lead-screw':'T8 screw', 't8-flange-nut':'4-hole nut', 't8-screw-drive':'4-hole drive',
@@ -156,15 +177,15 @@ function Tree({item,items,dimensions}: {item: Part,items: Part[],dimensions: Val
   })}</ul>
 }
 
-function Related({data, item, variant, mate}: Result & {data: Catalog, mate?: Result}) {
+function Related({data, item, variant, mates}: Result & {data: Catalog, mates: Result[]}) {
   const thread = variant.options.Thread || variant.options['Screw size']
   const parts = data.items.filter(p => p.id !== item.id && (thread ?
     p.variants.some(v => (v.options.Thread || v.options['Screw size']) === thread)
-    : p === mate?.item || p.group === item.group || p.bom?.some(row => row.item === item.id)))
+    : mates.some(m => m.item === p) || p.group === item.group || p.bom?.some(row => row.item === item.id)))
   if (!parts.length) return null
   return <section className="related"><h2>{thread ? 'More parts for ' + thread : 'Related parts'}</h2>
     <div className="subgroups">{parts.map(p => {
-      const choice = p === mate?.item ? mate.variant :
+      const choice = mates.find(m => m.item === p)?.variant ??
         matchingVariant(p, {...variant.options, Thread:thread, 'Screw size':thread})
       return <a key={p.id} href={href(route(p,choice))}><img src={p.image} alt=""/>{p.name}</a>
     })}</div>
@@ -183,7 +204,7 @@ export default function Details({data, item, variant, kit, change, saved, toggle
   const plastic = item.family === 'plastic-screw'
   const coupon = plastic && getItem(data.items,'pilot-test-strip')
   const family = typeChoices(data.items, item)
-  const mate = custom ? undefined : matingPart(data.items, item, variant)
+  const mates = custom ? [] : matingParts(data.items, item, variant)
   const bearing = item.family === 'bearing'
   const spring = item.family === 'spring'
   const bearingSize = bearing ? Object.fromEntries(bearingKeys.map(key => [key,variant.specs[key]])) : {}
@@ -292,8 +313,11 @@ export default function Details({data, item, variant, kit, change, saved, toggle
           build={(part,size)=>change({part,size,kit:item.family==='screw' && params.kit==='yes'?'yes':''},true)}/> :
         <div className="dimension-fields">
           {Object.entries(settings).map(([key,value],i) => {
+            if (item.family === 'stepper' && key === 'Motor') return null
             const choices = drive ? driveSizes(item, variant, key) :
-              spring ? sizes(item.variants.map(v => v.options[key])) :
+              spring || item.family === 'stepper' || item.group === 'motion/shaft-supports' ||
+                item.group === 'mechanisms/handwheels' || item.group === 'cnc/sensors' || item.id === 'dial-knob' ?
+                sizes(item.variants.map(v => v.options[key])) :
               sizes(item.variants.filter(v => Object.keys(variant.options).slice(0,i)
                 .every(k => v.options[k] === variant.options[k])).map(v => v.options[key]))
             const label = key === mountedField(variant) ? 'Catalog ' + key.toLowerCase() :
@@ -303,9 +327,16 @@ export default function Details({data, item, variant, kit, change, saved, toggle
             })}/>
           })}
         </div>}
-        {mate && <a className="text-action" href={href(route(mate.item,mate.variant))}>
-          Matching {mate.item.name.toLowerCase()} <ArrowUpRight/>
-        </a>}
+        {item.id === 'through-hole-led' && !mates.length &&
+          <p className="hint">Choose 25 mm leads to reach beyond the panel clip.</p>}
+        {mates.length > 3 ? <details className="matches">
+          <summary>Matching parts ({mates.length})</summary>
+          {mates.map(({item:other,variant:size}) => <a key={other.id} className="text-action" href={href(route(other,size))}>
+            <img src={other.image} alt=""/>{other.name}<ArrowUpRight/>
+          </a>)}
+        </details> : mates.map(({item:other,variant:size}) => <a key={other.id} className="text-action" href={href(route(other,size))}>
+          Matching {other.name.replace(/^[A-Z](?=[a-z])/, c => c.toLowerCase())} <ArrowUpRight/>
+        </a>)}
         {!custom && variant.shafts && <>
           <ShaftSelector item={item} items={data.items} variant={variant} value={variant.mount || ''}
             onChange={mount => change({...route(item,variant), mount},true)}/>
@@ -374,6 +405,6 @@ export default function Details({data, item, variant, kit, change, saved, toggle
         <p className="hint">Nominal geometry for CAD layouts. Verify tolerances and fit before manufacture.</p>
       </section>
     </div>}
-    <Related item={item} variant={variant} data={data} mate={mate}/>
+    <Related item={item} variant={variant} data={data} mates={mates}/>
   </div>
 }

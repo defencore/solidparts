@@ -1,0 +1,12 @@
+name: "Boring bar holder"
+standard: "Metric"
+source: "Custom"
+description: "Side-mount toolpost holder with a round through socket and two radial set screw locations."
+application: "Check a round boring bar in a square toolpost slot."
+principle: "The bore follows X at mid-height. Shank sets the square section alongside it. Locking threads are cosmetic and screws are separate. Dimensions are nominal. Set fits for the mating hardware."
+keywords: ["toolpost holder", "lathe boring block", "тримач різця", "тримач розточувальної оправки"]
+variants:
+  - {"id": "s6-32-16-16-8-4", "options": {"Bore": "6 mm"}, "specs": {"Length": "32 mm", "Width": "16 mm", "Height": "16 mm", "Shank": "8 mm", "Screw": "4 mm"}, "seat": {}}
+  - {"id": "s8-40-20-20-10-5", "options": {"Bore": "8 mm"}, "specs": {"Length": "40 mm", "Width": "20 mm", "Height": "20 mm", "Shank": "10 mm", "Screw": "5 mm"}, "seat": {}}
+  - {"id": "s10-50-24-24-12-6", "options": {"Bore": "10 mm"}, "specs": {"Length": "50 mm", "Width": "24 mm", "Height": "24 mm", "Shank": "12 mm", "Screw": "6 mm"}, "seat": {}}
+  - {"id": "s12-60-28-28-16-6", "options": {"Bore": "12 mm"}, "specs": {"Length": "60 mm", "Width": "28 mm", "Height": "28 mm", "Shank": "16 mm", "Screw": "6 mm"}, "seat": {}}

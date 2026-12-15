@@ -1,0 +1,10 @@
+name: PCB supports & standoffs
+description: Space circuit boards or mount them to a panel, chassis or second board.
+items:
+  - swage-standoff/item.yml
+  - broaching-standoff/item.yml
+  - male-male-standoff/item.yml
+  - hex-spacer/item.yml
+  - round-standoff/item.yml
+  - snap-pcb-support/item.yml
+  - pcb-edge-support/item.yml

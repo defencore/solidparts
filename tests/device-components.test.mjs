@@ -3,12 +3,88 @@ import {readFile} from 'node:fs/promises'
 import {test} from 'node:test'
 import {strFromU8, unzipSync} from 'fflate'
 import {collect} from '../tools/catalog.mjs'
-import {createIndex, matchingVariant, matingPart, search, typeChoices} from '../src/model.ts'
+import {createIndex, matchingVariant, matingParts, search, typeChoices} from '../src/model.ts'
 import {driveMotion} from '../src/drive.ts'
 
 const {catalog} = await collect()
 const {items} = catalog
 const part = id => items.find(p => p.id === id)
+
+test('the equipment catalog counts distinct designs and keeps each selected size editable', async () => {
+  assert.ok(new Set(items.map(p => p.name)).size >= 500)
+  const groups = new Set([
+    'cnc/sensors','cnc/locating','cnc/drill-jigs','cnc/workholding','cnc/tooling',
+    'enclosures/joining-plates','enclosures/ventilation','enclosures/end-caps','enclosures/frame-brackets','enclosures/fan-mounts',
+    'mechanisms/controls','mechanisms/handwheels','fastening/rivets','fastening/board-hardware',
+    'fastening/specialty-washers','fastening/specialty-nuts',
+  ])
+  const equipment = items.filter(p => groups.has(p.group) || /^(electronics|fluid|wiring)\//.test(p.group))
+  assert.ok(equipment.length >= 192)
+  for (const p of equipment) {
+    assert.ok(p.principle && p.application && p.variants.length >= 3, p.id)
+    for (const v of p.variants) {
+      const path = 'catalog/'+p.group+'/'+v.model.slice(5)
+      const {configs,assembly} = JSON.parse(strFromU8(unzipSync(await readFile(path))['document.json']))
+      assert.ok(v.edit.names.length >= 2,path)
+      assert.equal(configs.rows.length,p.variants.length,path)
+      assert.equal(configs.active,Object.values(v.options).join(' × '),path)
+      if (p.id === 'axial-fan' || p.id === 'radial-blower') {
+        const study = assembly.studies.find(s => s.name === 'One impeller turn')
+        assert.equal(study.keys[0].points.at(-1)[1],2*Math.PI)
+        assert.ok(assembly.joints.some(j => j.id === study.keys[0].joint))
+        assert.ok(v.edit.names.includes('ShaftAngle'))
+      }
+    }
+  }
+})
+
+test('equipment queries select the right configuration, including leading zeros in package codes', () => {
+  const index = createIndex(catalog)
+  for (const [q,id,options] of [
+    ['вентилятор 80×80×15','axial-fan',{'Fan size':'80 mm',Depth:'15 mm'}],
+    ['blower 5015','radial-blower',{Width:'50 mm',Depth:'15 mm'}],
+    ['fan 4010','axial-fan',{'Fan size':'40 mm',Depth:'10 mm'}],
+    ['PCB 85x56','rectangular-pcb',{Length:'85 mm',Width:'56 mm'}],
+    ['індуктивний датчик M18','inductive-sensor',{Diameter:'18 mm'}],
+    ['кабельний ввід М16','metric-cable-gland',{Nominal:'16 mm'}],
+    ...part('smd-chip').variants.map(v => ['SMD '+v.options.Package,'smd-chip',v.options]),
+  ]) {
+    const [result] = search(index,{q})
+    assert.equal(result?.item.id,id,q)
+    for (const [key,value] of Object.entries(options)) assert.equal(result.variant.options[key],value,q)
+  }
+  assert.equal(search(index,{q:'вентилятор 80×60×25'}).length,0)
+  for (const [key,value,id] of [['fan','92 mm','axial-fan'],['tube','16 mm','socket-tee'],
+    ['hose','8 mm','barbed-tee'],['package','0603','smd-chip']]) {
+    assert.ok(search(index,{[key]:value}).some(r=>r.item.id===id),key)
+  }
+})
+
+test('equipment links require a complete matching interface', () => {
+  for (const [source,target,fields] of [
+    ...['fan-ring-grille','fan-angle-mount','fan-gasket','fan-spacer','fan-duct-flange',
+      'fan-slat-grille','fan-duct-reducer','fan-adapter-plate'].map(id => [id,'axial-fan',['Fan size','Hole pitch','Hole diameter']]),
+    ['reservoir-lid','rectangular-reservoir',['Length','Width','Length pitch','Width pitch','Mounting hole']],
+    ['sensor-angle-bracket','inductive-sensor',['Panel hole']],
+    ['gland-locknut','metric-cable-gland',['Nominal']],
+    ['duct-end-cap','slotted-wiring-duct',['Width','Height']],
+    ['pin-header','socket-header',['Pitch']],
+    ['angled-pin-header','socket-header',['Pitch']],
+  ]) {
+    for (const v of part(source).variants) {
+      const match = matingParts(items,part(source),v).find(m=>m.item.id===target)
+      assert.ok(match,source+'/'+v.id)
+      for (const key of fields) {
+        const size = v.options[key] || v.seat[key]
+        assert.ok(size,key)
+        assert.equal(match.variant.options[key] || match.variant.seat[key],size,source+'/'+key)
+      }
+      assert.ok(matingParts(items,match.item,match.variant).some(m=>m.item.id===source))
+    }
+  }
+  const fan = part('axial-fan'), v = fan.variants[0]
+  assert.equal(matingParts(items,fan,{...v,seat:{...v.seat,'Hole pitch':'70 mm'}}).length,0)
+})
 
 test('matching component links preserve mating dimensions in both directions', () => {
   for (const [source, target, fields] of [
@@ -19,9 +95,9 @@ test('matching component links preserve mating dimensions in both directions', (
     ['v-belt','v-groove-pulley', {'Pitch diameter':'Pitch diameter','Belt width':'Belt width','Belt height':'Belt height'}],
   ]) {
     for (const v of part(source).variants) {
-      const match = matingPart(items,part(source),v)
+      const [match] = matingParts(items,part(source),v)
       assert.equal(match?.item.id,target,source+'/'+v.id)
-      const back = matingPart(items,match.item,match.variant)
+      const [back] = matingParts(items,match.item,match.variant)
       assert.equal(back?.item.id,source)
       for (const [x,y] of Object.entries(fields)) {
         assert.ok(v.options[x])
@@ -33,6 +109,62 @@ test('matching component links preserve mating dimensions in both directions', (
         assert.equal(match.variant.seat[key],v.seat[key])
       }
     }
+  }
+})
+
+test('each stepper fits its bracket and has a full shaft revolution in its motion study', async () => {
+  const bracket = part('stepper-bracket')
+  for (const frame of bracket.variants) {
+    const [motor] = matingParts(items,bracket,frame)
+    assert.equal(motor.item.family,'stepper')
+    assert.equal(motor.variant.options.Motor,frame.options.Motor)
+    for (const v of motor.item.variants) {
+      const [match] = matingParts(items,motor.item,v)
+      assert.equal(match.variant,frame)
+      assert.equal(v.seat['Hole pitch'],frame.options['Hole pitch'])
+      assert.ok(parseFloat(v.seat['Pilot diameter']) < parseFloat(frame.seat['Pilot clearance']))
+      assert.ok(parseFloat(v.specs['Frame width'])/2 < parseFloat(frame.seat['Axis height']))
+      const path = 'catalog/'+motor.item.group+'/'+v.model.slice(5)
+      const {assembly} = JSON.parse(strFromU8(unzipSync(await readFile(path))['document.json']))
+      const study = assembly.studies.find(s => s.name === 'One shaft turn')
+      assert.equal(study.keys[0].points.at(-1)[1],2*Math.PI)
+      assert.ok(assembly.joints.some(j => j.id === study.keys[0].joint))
+    }
+  }
+})
+
+test('supports link to a stock shaft with the correct bore and back to the selected support', () => {
+  for (const p of items.filter(p=>p.group==='motion/shaft-supports')) {
+    for (const v of p.variants) {
+      const [shaft] = matingParts(items,p,v)
+      assert.equal(shaft.item.id,v.options.Model.startsWith('K') ? 'round-shaft' : 'linear-shaft')
+      assert.equal(shaft.variant.options.Diameter,v.options.Bore)
+      const back = matingParts(items,shaft.item,shaft.variant).find(m=>m.item===p)
+      assert.equal(back.variant,v)
+    }
+  }
+})
+
+test('panel clips clear the LED leads and tie anchors clear both strap dimensions', () => {
+  const clip = part('led-panel-clip')
+  const diode = part('through-hole-led')
+  for (const v of diode.variants) {
+    const tooShort = parseFloat(v.options.Diameter) >= 8 && v.options['Lead length'] === '8 mm'
+    assert.equal(matingParts(items,diode,v).length,tooShort ? 0 : 1)
+  }
+  for (const v of clip.variants) {
+    const [led] = matingParts(items,clip,v)
+    assert.equal(led.variant.options.Diameter,v.options.Diameter)
+    assert.equal(led.variant.seat['Flange diameter'],v.seat['LED flange'])
+    assert.ok(parseFloat(led.variant.options['Lead length']) > parseFloat(v.specs['Overall length']))
+    assert.equal(matingParts(items,led.item,led.variant)[0].variant,v)
+  }
+  for (const id of ['adhesive-tie-mount','saddle-tie-mount']) for (const v of part(id).variants) {
+    const [strap] = matingParts(items,part(id),v)
+    assert.equal(strap.item.id,'cable-tie')
+    assert.equal(strap.variant.options.Width,v.seat['Tie width'])
+    assert.ok(parseFloat(strap.variant.options.Width) < parseFloat(v.options['Slot width']))
+    assert.ok(parseFloat(strap.variant.options.Thickness) < parseFloat(v.seat['Slot height']))
   }
 })
 
@@ -52,6 +184,18 @@ test('Acme and metric trapezoidal screws share their profile and travel with the
 test('component searches distinguish size, thread notation and Ukrainian terms', () => {
   const index = createIndex(catalog)
   const find = q => search(index,{q}).map(r => r.item.id)
+  assert.equal(find('кроковий двигун NEMA-17')[0],'nema17-stepper')
+  assert.equal(find('DIN 35×7,5')[0],'din-rail')
+  assert.equal(find('квадратна труба 20×20×2')[0],'square-tube')
+  assert.equal(find('труба 40х20х2')[0],'rectangular-tube')
+  assert.equal(find('DC 5.5×2.1')[0],'panel-dc-jack')
+  assert.ok(!find('DC 2.1×5.5').length)
+  assert.deepEqual(find('LED 8').sort(),['led-panel-clip','through-hole-led'])
+  for (const {variant} of search(index,{q:'LED 8'})) assert.equal(variant.options.Diameter,'8 mm')
+  assert.equal(search(index,{q:'KP 003'})[0].variant.options.Bore,'17 mm')
+  assert.equal(search(index,{q:'SHF-20'})[0].variant.options.Bore,'20 mm')
+  assert.equal(search(index,{motor:'NEMA 23',diameter:'10 mm'})[0].variant.options['Body length'],'113 mm')
+  assert.equal(search(index,{cutout:'12 mm',q:'кнопка'})[0].variant.specs.Travel,'0.75 mm')
   assert.equal(find('M3 x 5,7')[0],'heat-set-insert')
   assert.equal(find('Т-паз')[0],'t-slot-nut')
   assert.equal(find('карданний шарнір')[0],'universal-joint')
@@ -77,9 +221,9 @@ test('component searches distinguish size, thread notation and Ukrainian terms',
 test('the narrow TR8×2 flange and the assembled nut have the same mounting dimensions', async () => {
   const nut = part('t8-two-hole-nut')
   assert.ok(typeChoices(items,part('t8-flange-nut')).includes(nut))
-  const drive = matingPart(items,nut,nut.variants[0])
+  const [drive] = matingParts(items,nut,nut.variants[0])
   assert.equal(drive.item.id,'t8-two-hole-drive')
-  assert.equal(matingPart(items,drive.item,drive.variant).item,nut)
+  assert.equal(matingParts(items,drive.item,drive.variant)[0].item,nut)
   const screw = matchingVariant(part('t8-lead-screw'),drive.variant.options)
   assert.equal(screw.options.Thread,'T8×2')
   assert.equal(screw.options.Length,'100 mm')
@@ -168,6 +312,13 @@ test('native component files open at the chosen preset with their editable dimen
     't8-screw-drive':['Position','DriveAngle'],'v-slot-carriage':'Position',
     'disc-variator':['DriveAngle','ContactRadius'],'friction-wheel-pair':'DriveAngle',
     'mal-air-cylinder':'Extension','sc-air-cylinder':'Extension',
+    'nema11-stepper':'ShaftAngle','nema14-stepper':'ShaftAngle','nema17-stepper':'ShaftAngle','nema23-stepper':'ShaftAngle',
+    'kp-pillow-block':'ShaftAngle','kfl-flange-unit':'ShaftAngle','sk-shaft-support':'Bore','shf-shaft-support':'Bore',
+    'panel-push-button':['Press','Travel'],'through-hole-led':'LeadLength','led-panel-clip':'PanelHole','panel-dc-jack':'Pin',
+    'adhesive-tie-mount':'SlotWidth','saddle-tie-mount':'SlotHeight','cable-p-clip':'Bundle','panel-grommet':'PanelThickness',
+    'din-rail':['Pitch','Length'],'flat-bar':'Thickness','round-tube':'Wall','square-tube':'Wall',
+    'rectangular-tube':'Wall','aluminum-angle':'Wall','u-channel':'Wall',
+    'rubber-foot':'Hole','adhesive-foot':'Adhesive','stud-vibration-mount':'StudLength','socket-vibration-mount':'TapDepth',
   })) {
     const item = part(id)
     const rows = new Set()

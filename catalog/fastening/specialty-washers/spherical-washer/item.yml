@@ -1,0 +1,13 @@
+name: "Spherical washer"
+standard: "Metric"
+source: "Purchased"
+description: "Convex steel washer with a flat bearing face and spherical underside."
+application: "Pair with a conical seat of the same outer diameter for angular adjustment."
+principle: "Turn the convex face toward the cone. Radius sets the contact sphere and Thickness is measured at the bore."
+keywords: ["washer", "шайба", "convex", "self aligning", "сферична шайба"]
+family: "washer"
+variants:
+  - {"id": "s8p4-17-3p2-12", "options": {"Bore": "8.4 mm", "Thickness": "3.2 mm"}, "specs": {"Material": "Steel"}, "seat": {"Outer": "17 mm", "Radius": "12 mm"}}
+  - {"id": "s6p4-12-2p3-9", "options": {"Bore": "6.4 mm", "Thickness": "2.3 mm"}, "specs": {"Material": "Steel"}, "seat": {"Outer": "12 mm", "Radius": "9 mm"}}
+  - {"id": "s10p5-21-4-15", "options": {"Bore": "10.5 mm", "Thickness": "4 mm"}, "specs": {"Material": "Steel"}, "seat": {"Outer": "21 mm", "Radius": "15 mm"}}
+  - {"id": "s13-24-4p6-17", "options": {"Bore": "13 mm", "Thickness": "4.6 mm"}, "specs": {"Material": "Steel"}, "seat": {"Outer": "24 mm", "Radius": "17 mm"}}

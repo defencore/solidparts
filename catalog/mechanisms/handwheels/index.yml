@@ -1,0 +1,7 @@
+name: Handwheels & cranks
+description: Turn a feed spindle with a rimmed wheel or a crank with a free sleeve. Check the sweep around the shaft.
+items:
+  - spoke-handwheel/item.yml
+  - dish-handwheel/item.yml
+  - perforated-handwheel/item.yml
+  - single-crank/item.yml

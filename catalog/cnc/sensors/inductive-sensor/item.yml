@@ -1,0 +1,12 @@
+name: "Barrel proximity sensor"
+standard: "Metric"
+source: "Purchased"
+description: "Cylindrical inductive sensor with a separate sensing face and rear cable outlet."
+application: "Reserve a limit sensor position in a carriage bracket. Leave room behind the cable outlet."
+principle: "Diameter is the nominal barrel thread envelope. Height excludes the front face and tail. The layout omits threads and locknuts. Set the actual sensing gap from the selected device."
+keywords: ["inductive proximity switch", "індуктивний датчик", "кінцевик", "датчик наближення"]
+variants:
+  - {"id": "s12-50-4-18-4", "options": {"Diameter": "12 mm", "Body length": "50 mm"}, "specs": {"Material": "Nickel-plated steel / polymer"}, "seat": {"Panel hole": "12.5 mm", "Face length": "4 mm", "Cable diameter": "4 mm"}}
+  - {"id": "s8-38-3-15-3", "options": {"Diameter": "8 mm", "Body length": "38 mm"}, "specs": {"Material": "Nickel-plated steel / polymer"}, "seat": {"Panel hole": "8.5 mm", "Face length": "3 mm", "Cable diameter": "3 mm"}}
+  - {"id": "s18-60-6-22-5", "options": {"Diameter": "18 mm", "Body length": "60 mm"}, "specs": {"Material": "Nickel-plated steel / polymer"}, "seat": {"Panel hole": "18.5 mm", "Face length": "6 mm", "Cable diameter": "5 mm"}}
+  - {"id": "s30-68-8-24-6", "options": {"Diameter": "30 mm", "Body length": "68 mm"}, "specs": {"Material": "Nickel-plated steel / polymer"}, "seat": {"Panel hole": "30.5 mm", "Face length": "8 mm", "Cable diameter": "6 mm"}}

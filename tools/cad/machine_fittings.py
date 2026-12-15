@@ -211,8 +211,11 @@ if __name__ == '__main__':
     fitting('stepper-bracket', 'Stepper motor bracket', motor,
             'Width Depth AxisHeight Wall Pilot Pitch MotorHole FootPitch SlotLength SlotWidth',
             [(46, 46, 28, 3, 22.3, 31, 3.5, 30, 25, 5.5),
-             (62, 60, 36, 4, 38.5, 47.14, 5.5, 44, 32, 6.6)],
-            options={'Motor': lambda d: 'NEMA 17' if d['Pitch'] == 31 else 'NEMA 23', 'Hole pitch': 'Pitch'},
+             (62, 60, 36, 4, 38.5, 47.14, 5.5, 44, 32, 6.6),
+             (32, 32, 19, 2, 22.3, 23, 2.9, 20, 16, 4.5),
+             (38, 38, 23, 2.5, 22.3, 26, 3.5, 24, 20, 4.5)],
+            options={'Motor': lambda d: 'NEMA ' + str({23:11, 26:14, 31:17, 47.14:23}[d['Pitch']]),
+                     'Hole pitch': 'Pitch'},
             specs={'Material': 'Steel', 'Width': 'Width', 'Depth': 'Depth', 'Thickness': 'Wall'},
             seat={'Pilot clearance': 'Pilot', 'Motor fixing hole': 'MotorHole', 'Axis height': 'AxisHeight',
                   'Base hole spacing': 'FootPitch', 'Slot width': 'SlotWidth', 'Slot length': 'SlotLength'},
@@ -222,4 +225,4 @@ if __name__ == '__main__':
             description='A motor angle with a central register opening, four mounting holes and two rounded adjustment slots.',
             application='Position a belt or screw drive on a printer, small mill or positioning stage.',
             principle='The motor mounts outside the upright. Move the base along its slots to adjust the drive position.',
-            keywords=['stepper mount', 'NEMA17', 'NEMA23', '3D printer', 'CNC', 'кронштейн', 'кроковий двигун'])
+            keywords=['stepper mount', 'NEMA', '3D printer', 'CNC', 'кронштейн', 'кроковий двигун'])

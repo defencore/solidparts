@@ -1,0 +1,11 @@
+name: "QFN-16 exposed pad package"
+standard: "Metric"
+source: "Purchased"
+description: "Leadless package with four pads per side, a central exposed pad and a top index dot."
+application: "Inspect the underside footprint and package clearance on a dense PCB."
+principle: "Side is the square outline. Keep the center pad narrower than Side minus twice End to clear the outer pads."
+keywords: ["QFN16", "SMD IC", "безвивідний корпус", "мікросхема QFN"]
+variants:
+  - {"id": "s3-0p9-0p5-0p25-0p4-1p7-0p06", "options": {"Body size": "3 mm", "Pitch": "0.5 mm"}, "specs": {"Height": "0.9 mm", "Terminal width": "0.25 mm"}, "seat": {"Center pad": "1.7 mm", "Terminal length": "0.4 mm"}}
+  - {"id": "s4-1-0p65-0p32-0p5-2p4-0p07", "options": {"Body size": "4 mm", "Pitch": "0.65 mm"}, "specs": {"Height": "1 mm", "Terminal width": "0.32 mm"}, "seat": {"Center pad": "2.4 mm", "Terminal length": "0.5 mm"}}
+  - {"id": "s5-1-0p8-0p38-0p55-3p2-0p08", "options": {"Body size": "5 mm", "Pitch": "0.8 mm"}, "specs": {"Height": "1 mm", "Terminal width": "0.38 mm"}, "seat": {"Center pad": "3.2 mm", "Terminal length": "0.55 mm"}}

@@ -1,0 +1,13 @@
+name: "Hand tapping guide"
+standard: "Metric"
+source: "Custom"
+description: "Freestanding tap guide with a bell mouth, chip cavity and side viewing ports."
+application: "Lay out a perpendicular tap entry on the face of a flat workpiece."
+principle: "Bore follows the guided diameter of the tap. Relief opens the underside for chips. Check the actual tap profile. Dimensions are nominal. Set fits for the mating hardware."
+keywords: ["tap guide", "threading jig", "кондуктор мітчика", "напрямна мітчика"]
+variants:
+  - {"id": "s3-20-12-7", "options": {"Bore": "3 mm"}, "specs": {"Diameter": "20 mm", "Height": "12 mm", "Relief": "7 mm"}, "seat": {}}
+  - {"id": "s4-22-14-8", "options": {"Bore": "4 mm"}, "specs": {"Diameter": "22 mm", "Height": "14 mm", "Relief": "8 mm"}, "seat": {}}
+  - {"id": "s5-24-16-10", "options": {"Bore": "5 mm"}, "specs": {"Diameter": "24 mm", "Height": "16 mm", "Relief": "10 mm"}, "seat": {}}
+  - {"id": "s6-26-18-12", "options": {"Bore": "6 mm"}, "specs": {"Diameter": "26 mm", "Height": "18 mm", "Relief": "12 mm"}, "seat": {}}
+  - {"id": "s8-32-22-15", "options": {"Bore": "8 mm"}, "specs": {"Diameter": "32 mm", "Height": "22 mm", "Relief": "15 mm"}, "seat": {}}

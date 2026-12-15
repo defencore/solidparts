@@ -1,0 +1,14 @@
+name: "Headed drill bushing"
+standard: "Metric"
+source: "Custom"
+description: "Shouldered drill guide with a wide stop flange and a tapered bore entry."
+application: "Seat the guide against the top face of a drill jig to control insertion depth."
+principle: "Length runs below the head. Head sets flange diameter and Lip adds to the overall height. Dimensions are nominal. Set fits for the mating hardware."
+keywords: ["flanged drill guide", "drill jig", "кондукторна втулка з буртиком", "напрямна свердла"]
+variants:
+  - {"id": "s3-6-8-12-3", "options": {"Bore": "3 mm"}, "specs": {"Outside": "6 mm", "Length": "8 mm", "Head": "12 mm", "Lip": "3 mm"}, "seat": {}}
+  - {"id": "s4-8-10-14-3", "options": {"Bore": "4 mm"}, "specs": {"Outside": "8 mm", "Length": "10 mm", "Head": "14 mm", "Lip": "3 mm"}, "seat": {}}
+  - {"id": "s5-10-12-16-3", "options": {"Bore": "5 mm"}, "specs": {"Outside": "10 mm", "Length": "12 mm", "Head": "16 mm", "Lip": "3 mm"}, "seat": {}}
+  - {"id": "s6-10-12-16-3", "options": {"Bore": "6 mm"}, "specs": {"Outside": "10 mm", "Length": "12 mm", "Head": "16 mm", "Lip": "3 mm"}, "seat": {}}
+  - {"id": "s8-12-16-18-3", "options": {"Bore": "8 mm"}, "specs": {"Outside": "12 mm", "Length": "16 mm", "Head": "18 mm", "Lip": "3 mm"}, "seat": {}}
+  - {"id": "s10-16-20-22-3", "options": {"Bore": "10 mm"}, "specs": {"Outside": "16 mm", "Length": "20 mm", "Head": "22 mm", "Lip": "3 mm"}, "seat": {}}

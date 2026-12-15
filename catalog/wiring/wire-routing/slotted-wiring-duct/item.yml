@@ -1,0 +1,12 @@
+name: "Slotted wiring duct"
+standard: "Metric"
+source: "Purchased"
+description: "Open raceway with eight opposed exit pairs, lid beads and two mounting holes."
+application: "Lay out a straight section of control cabinet wiring."
+principle: "Width excludes the lid beads. Height measures the open duct. Length sets eight equal pitches. Keep Slot below Length divided by eight."
+keywords: ["finger duct", "wireway", "перфорований кабельний канал", "кабель-канал"]
+variants:
+  - {"id": "s40-60-2-100-6-4p5", "options": {"Width": "40 mm", "Height": "60 mm"}, "specs": {"Wall": "2 mm", "Length": "100 mm", "Slot": "6 mm", "Hole": "4.5 mm", "Material": "PVC"}, "seat": {}}
+  - {"id": "s25-40-1p5-100-6-4p5", "options": {"Width": "25 mm", "Height": "40 mm"}, "specs": {"Wall": "1.5 mm", "Length": "100 mm", "Slot": "6 mm", "Hole": "4.5 mm", "Material": "PVC"}, "seat": {}}
+  - {"id": "s60-80-2p5-100-6-4p5", "options": {"Width": "60 mm", "Height": "80 mm"}, "specs": {"Wall": "2.5 mm", "Length": "100 mm", "Slot": "6 mm", "Hole": "4.5 mm", "Material": "PVC"}, "seat": {}}
+  - {"id": "s80-80-2p5-100-6-4p5", "options": {"Width": "80 mm", "Height": "80 mm"}, "specs": {"Wall": "2.5 mm", "Length": "100 mm", "Slot": "6 mm", "Hole": "4.5 mm", "Material": "PVC"}, "seat": {}}

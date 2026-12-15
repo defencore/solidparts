@@ -1,0 +1,14 @@
+name: "Drill depth stop collar"
+standard: "Metric"
+source: "Custom"
+description: "Short drill stop with a recessed contact boss and a radial tapped hole."
+application: "Check the available drill projection above a jig face."
+principle: "Height includes the narrow lower contact face. Screw sets the nominal radial thread. The thread is cosmetic and the set screw is omitted. Dimensions are nominal. Set fits for the mating hardware."
+keywords: ["stop ring", "depth collar", "обмежувач глибини", "стопор свердла"]
+variants:
+  - {"id": "s3-10-7-3", "options": {"Bore": "3 mm"}, "specs": {"Diameter": "10 mm", "Height": "7 mm", "Screw": "3 mm"}, "seat": {}}
+  - {"id": "s4-12-8-3", "options": {"Bore": "4 mm"}, "specs": {"Diameter": "12 mm", "Height": "8 mm", "Screw": "3 mm"}, "seat": {}}
+  - {"id": "s5-14-9-4", "options": {"Bore": "5 mm"}, "specs": {"Diameter": "14 mm", "Height": "9 mm", "Screw": "4 mm"}, "seat": {}}
+  - {"id": "s6-16-10-4", "options": {"Bore": "6 mm"}, "specs": {"Diameter": "16 mm", "Height": "10 mm", "Screw": "4 mm"}, "seat": {}}
+  - {"id": "s8-18-12-5", "options": {"Bore": "8 mm"}, "specs": {"Diameter": "18 mm", "Height": "12 mm", "Screw": "5 mm"}, "seat": {}}
+  - {"id": "s10-20-12-5", "options": {"Bore": "10 mm"}, "specs": {"Diameter": "20 mm", "Height": "12 mm", "Screw": "5 mm"}, "seat": {}}

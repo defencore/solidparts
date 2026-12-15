@@ -1,0 +1,10 @@
+name: Tube & profile end caps
+description: Close open ends with ribbed plugs, protective sleeves and split-pin extrusion caps.
+items:
+  - round-tube-plug/item.yml
+  - round-sleeve-cap/item.yml
+  - square-tube-plug/item.yml
+  - square-sleeve-cap/item.yml
+  - rectangular-tube-plug/item.yml
+  - profile-end-cap/item.yml
+  - twin-profile-end-cap/item.yml

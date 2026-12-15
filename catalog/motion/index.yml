@@ -14,6 +14,7 @@ groups:
   - chain-drives/index.yml
   - chain-components/index.yml
   - shaft-hardware/index.yml
+  - shaft-supports/index.yml
   - couplings/index.yml
   - adapters/index.yml
   - linear-motion/index.yml

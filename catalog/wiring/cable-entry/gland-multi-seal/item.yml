@@ -1,0 +1,12 @@
+name: "Twin cable gland insert"
+standard: "Metric"
+source: "Purchased"
+description: "Elastomer insert with two parallel cable passages."
+application: "Check two separate leads against the gland seal pocket."
+principle: "Match Outside and Length to the pocket. Keep Pitch above Bore and their sum below Outside. Check that both leads also clear the gland opening."
+keywords: ["double seal", "multi hole gland", "ущільнювач гермовводу", "подвійний ввід"]
+variants:
+  - {"id": "s17-5-7-8", "options": {"Outside": "17 mm", "Bore": "5 mm"}, "specs": {"Pitch": "7 mm", "Length": "8 mm", "Material": "EPDM"}, "seat": {}}
+  - {"id": "s11-3-4p5-6", "options": {"Outside": "11 mm", "Bore": "3 mm"}, "specs": {"Pitch": "4.5 mm", "Length": "6 mm", "Material": "EPDM"}, "seat": {}}
+  - {"id": "s14-4-6-7", "options": {"Outside": "14 mm", "Bore": "4 mm"}, "specs": {"Pitch": "6 mm", "Length": "7 mm", "Material": "EPDM"}, "seat": {}}
+  - {"id": "s22-7-10-10", "options": {"Outside": "22 mm", "Bore": "7 mm"}, "specs": {"Pitch": "10 mm", "Length": "10 mm", "Material": "EPDM"}, "seat": {}}

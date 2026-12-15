@@ -1,0 +1,13 @@
+name: "Conical seat washer"
+standard: "Metric"
+source: "Purchased"
+description: "Annular seat with a 120° internal cone and a flat back."
+application: "Support a spherical washer of the same outer diameter."
+principle: "The cone spans Bore to Mouth. Keep its depth below Thickness to retain a cylindrical clearance hole."
+keywords: ["washer", "шайба", "concave", "self aligning", "конічна опорна шайба"]
+family: "washer"
+variants:
+  - {"id": "s9p6-17-3p5-14p5", "options": {"Bore": "9.6 mm", "Thickness": "3.5 mm"}, "specs": {"Material": "Steel"}, "seat": {"Outer": "17 mm", "Mouth": "14.5 mm"}}
+  - {"id": "s7p1-12-2p8-11", "options": {"Bore": "7.1 mm", "Thickness": "2.8 mm"}, "specs": {"Material": "Steel"}, "seat": {"Outer": "12 mm", "Mouth": "11 mm"}}
+  - {"id": "s12-21-4p2-18p5", "options": {"Bore": "12 mm", "Thickness": "4.2 mm"}, "specs": {"Material": "Steel"}, "seat": {"Outer": "21 mm", "Mouth": "18.5 mm"}}
+  - {"id": "s14p2-24-5-20", "options": {"Bore": "14.2 mm", "Thickness": "5 mm"}, "specs": {"Material": "Steel"}, "seat": {"Outer": "24 mm", "Mouth": "20 mm"}}

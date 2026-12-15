@@ -1,0 +1,10 @@
+name: Reservoirs & distribution
+description: Lay out a coolant reservoir, fill opening, pickup and return circuit.
+items:
+  - rectangular-reservoir/item.yml
+  - reservoir-lid/item.yml
+  - cylindrical-reservoir/item.yml
+  - filling-funnel/item.yml
+  - suction-strainer/item.yml
+  - distribution-block/item.yml
+  - spray-bar/item.yml

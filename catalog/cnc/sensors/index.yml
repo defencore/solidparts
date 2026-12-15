@@ -1,0 +1,11 @@
+name: Sensors & encoder disks
+description: Plan travel limits, shaft feedback, weighing and temperature measurement. Choose a housing and check mounting clearance.
+items:
+  - inductive-sensor/item.yml
+  - sensor-angle-bracket/item.yml
+  - block-proximity-sensor/item.yml
+  - optical-fork/item.yml
+  - optical-endstop/item.yml
+  - temperature-cartridge/item.yml
+  - bar-load-cell/item.yml
+  - encoder-disc/item.yml

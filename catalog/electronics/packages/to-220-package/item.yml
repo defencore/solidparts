@@ -1,0 +1,12 @@
+name: "TO-220 three-lead package"
+standard: "Metric"
+source: "Purchased"
+description: "Upright power semiconductor package with an exposed drilled tab and three stepped leads."
+application: "Position a regulator or transistor against a heat sink."
+principle: "The rear tab face is at Y zero. HoleHeight starts at the bottom of the molded case. Tail is the full exposed lead."
+keywords: ["TO220", "power transistor", "MOSFET", "транзистор", "стабілізатор"]
+variants:
+  - {"id": "s10-4p5-15p6-9p5-1p3-3p7-12p8-2p54-0p8-13p5", "options": {"Lead length": "13.5 mm"}, "specs": {"Case width": "10 mm", "Depth": "4.5 mm", "Height": "15.6 mm"}, "seat": {"Hole diameter": "3.7 mm", "Hole height": "12.8 mm", "Lead pitch": "2.54 mm", "Tab thickness": "1.3 mm"}}
+  - {"id": "s10-4p5-15p6-9p5-1p3-3p7-12p8-2p54-0p8-6", "options": {"Lead length": "6 mm"}, "specs": {"Case width": "10 mm", "Depth": "4.5 mm", "Height": "15.6 mm"}, "seat": {"Hole diameter": "3.7 mm", "Hole height": "12.8 mm", "Lead pitch": "2.54 mm", "Tab thickness": "1.3 mm"}}
+  - {"id": "s10-4p5-15p6-9p5-1p3-3p7-12p8-2p54-0p8-10", "options": {"Lead length": "10 mm"}, "specs": {"Case width": "10 mm", "Depth": "4.5 mm", "Height": "15.6 mm"}, "seat": {"Hole diameter": "3.7 mm", "Hole height": "12.8 mm", "Lead pitch": "2.54 mm", "Tab thickness": "1.3 mm"}}
+  - {"id": "s10-4p5-15p6-9p5-1p3-3p7-12p8-2p54-0p8-15", "options": {"Lead length": "15 mm"}, "specs": {"Case width": "10 mm", "Depth": "4.5 mm", "Height": "15.6 mm"}, "seat": {"Hole diameter": "3.7 mm", "Hole height": "12.8 mm", "Lead pitch": "2.54 mm", "Tab thickness": "1.3 mm"}}

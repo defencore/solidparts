@@ -1,0 +1,11 @@
+name: "U-channel transistor heat sink"
+standard: "Metric"
+source: "Purchased"
+description: "Vertical mounting plate with a transistor fixing hole and two rear fins."
+application: "Plan the mounting height of a bolt-on power device and its clearance from nearby components."
+principle: "HoleHeight is measured from the lower edge. Flange includes the wall. Bends have square corners."
+keywords: ["охолодження", "thermal management", "TO-220 heatsink", "радіатор транзистора"]
+variants:
+  - {"id": "s19-25-13-1p5-3p5-13", "options": {"Width": "19 mm", "Height": "25 mm"}, "specs": {"Depth": "13 mm", "Wall thickness": "1.5 mm", "Material": "Aluminum"}, "seat": {"Tab hole": "3.5 mm", "Hole height": "13 mm"}}
+  - {"id": "s16-20-10-1p2-3p5-12", "options": {"Width": "16 mm", "Height": "20 mm"}, "specs": {"Depth": "10 mm", "Wall thickness": "1.2 mm", "Material": "Aluminum"}, "seat": {"Tab hole": "3.5 mm", "Hole height": "12 mm"}}
+  - {"id": "s25-38-20-2-3p5-20", "options": {"Width": "25 mm", "Height": "38 mm"}, "specs": {"Depth": "20 mm", "Wall thickness": "2 mm", "Material": "Aluminum"}, "seat": {"Tab hole": "3.5 mm", "Hole height": "20 mm"}}

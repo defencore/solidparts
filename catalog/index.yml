@@ -7,6 +7,9 @@ groups:
   - sealing/index.yml
   - mechanisms/index.yml
   - enclosures/index.yml
+  - electronics/index.yml
+  - wiring/index.yml
+  - fluid/index.yml
 featured:
   - spur-gear
   - ball-bearing
@@ -23,9 +26,28 @@ order:
   - plastic-pan-head
   - cross-pan-head
   - heat-set-insert
+  - nema17-stepper
+  - sk-shaft-support
   - geneva-drive
   - v-slot-carriage
   - t8-screw-drive
+  - panel-push-button
+  - axial-fan
+  - rectangular-pcb
+  - inductive-sensor
+  - star-knob
+  - square-tube
+  - rubber-foot
+  - panel-grommet
+  - metric-cable-gland
+  - spoke-handwheel
+  - fixture-grid-plate
+  - barbed-tee
+  - fan-ring-grille
+  - blind-rivet
+  - pin-header
+  - slotted-angle-bracket
+  - plate-fin-heatsink
   - inline-speed-reducer
   - universal-joint
   - flanged-ball-bearing

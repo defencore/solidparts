@@ -1,0 +1,12 @@
+name: "Serrated broaching standoff"
+standard: "Metric"
+source: "Purchased"
+description: "Threaded post with sixteen axial grooves around a wider press band."
+application: "Lay out the serrated end of a captive post in a board or insulating sheet."
+principle: "Length excludes Band. Knurl is the crest diameter. Verify the press fit on a sample. The metric thread is cosmetic. Select the thread size in Config Table."
+keywords: ["PCB", "standoff", "друкована плата", "стійка", "broach", "serrated", "запресовувана стійка"]
+family: "standoff"
+variants:
+  - {"id": "s3-8-5-6p4-1p5-0p85", "options": {"Thread": "M3", "Length": "8 mm"}, "specs": {"Material": "Brass", "Thread pitch": "0.5 mm", "Thread geometry": "Cosmetic"}, "seat": {"Outer": "5 mm", "Knurl": "6.4 mm", "Band": "1.5 mm", "Groove": "0.85 mm"}}
+  - {"id": "s3-12-5-6p4-1p5-0p85", "options": {"Thread": "M3", "Length": "12 mm"}, "specs": {"Material": "Brass", "Thread pitch": "0.5 mm", "Thread geometry": "Cosmetic"}, "seat": {"Outer": "5 mm", "Knurl": "6.4 mm", "Band": "1.5 mm", "Groove": "0.85 mm"}}
+  - {"id": "s4-10-6p4-8p7-2-1p1", "options": {"Thread": "M4", "Length": "10 mm"}, "specs": {"Material": "Brass", "Thread pitch": "0.7 mm", "Thread geometry": "Cosmetic"}, "seat": {"Outer": "6.4 mm", "Knurl": "8.7 mm", "Band": "2 mm", "Groove": "1.1 mm"}}

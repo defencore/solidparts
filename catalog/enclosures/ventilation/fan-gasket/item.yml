@@ -1,0 +1,11 @@
+name: "Square fan gasket"
+standard: "Metric"
+source: "Custom"
+description: "A thin silicone gasket fits between a fan frame and an enclosure wall."
+application: "Plan a compliant joint around a round panel opening."
+principle: "Match Pitch to the center spacing of the four fan holes. Thickness describes the uncompressed sheet."
+keywords: ["axial fan", "вентилятор", "охолодження", "вентиляція", "прокладка вентилятора", "fan seal"]
+variants:
+  - {"id": "s80-71p5-4p5-74-2", "options": {"Fan size": "80 mm", "Thickness": "2 mm"}, "specs": {"Material": "Silicone rubber"}, "seat": {"Hole pitch": "71.5 mm", "Hole diameter": "4.5 mm", "Clear opening": "74 mm"}}
+  - {"id": "s40-32-3p4-36-2", "options": {"Fan size": "40 mm", "Thickness": "2 mm"}, "specs": {"Material": "Silicone rubber"}, "seat": {"Hole pitch": "32 mm", "Hole diameter": "3.4 mm", "Clear opening": "36 mm"}}
+  - {"id": "s120-105-4p5-112-2", "options": {"Fan size": "120 mm", "Thickness": "2 mm"}, "specs": {"Material": "Silicone rubber"}, "seat": {"Hole pitch": "105 mm", "Hole diameter": "4.5 mm", "Clear opening": "112 mm"}}

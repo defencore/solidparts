@@ -1,0 +1,14 @@
+name: "Headless drill bushing"
+standard: "Metric"
+source: "Custom"
+description: "Flush drill guide with an entry funnel and a chamfer on the insertion end."
+application: "Place a replaceable wear surface in a shallow drill plate without a projecting head."
+principle: "Bore is the nominal drill diameter. Adjust Outside to the fixture seat and choose the actual running clearance. Dimensions are nominal. Set fits for the mating hardware."
+keywords: ["press fit drill bush", "drill jig", "кондукторна втулка", "свердлильна втулка"]
+variants:
+  - {"id": "s3-6-8", "options": {"Bore": "3 mm"}, "specs": {"Outside": "6 mm", "Length": "8 mm"}, "seat": {}}
+  - {"id": "s4-8-10", "options": {"Bore": "4 mm"}, "specs": {"Outside": "8 mm", "Length": "10 mm"}, "seat": {}}
+  - {"id": "s5-10-12", "options": {"Bore": "5 mm"}, "specs": {"Outside": "10 mm", "Length": "12 mm"}, "seat": {}}
+  - {"id": "s6-10-12", "options": {"Bore": "6 mm"}, "specs": {"Outside": "10 mm", "Length": "12 mm"}, "seat": {}}
+  - {"id": "s8-12-16", "options": {"Bore": "8 mm"}, "specs": {"Outside": "12 mm", "Length": "16 mm"}, "seat": {}}
+  - {"id": "s10-16-20", "options": {"Bore": "10 mm"}, "specs": {"Outside": "16 mm", "Length": "20 mm"}, "seat": {}}

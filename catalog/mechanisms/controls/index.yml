@@ -1,0 +1,10 @@
+name: Knobs & clamping handles
+description: Choose a threaded grip for a fixture, a lever or a slide. Fit a dial to an instrument shaft.
+items:
+  - star-knob/item.yml
+  - ball-knob/item.yml
+  - wing-knob/item.yml
+  - tee-knob/item.yml
+  - tapered-grip/item.yml
+  - locking-lever/item.yml
+  - dial-knob/item.yml

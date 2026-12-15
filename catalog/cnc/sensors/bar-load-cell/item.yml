@@ -1,0 +1,12 @@
+name: "Beam load cell"
+standard: "Metric"
+source: "Purchased"
+description: "Twin overlapping transverse bores form a compliant web between two mounting pads."
+application: "Reserve the beam and hole patterns between the scale base and weighing platform."
+principle: "Keep WindowPitch below Window and leave material above and below the opening. Holes are clearance envelopes. Gauges, wiring, load ratings and deflection are outside this layout."
+keywords: ["weight sensor", "weighing beam", "ваги", "тензодатчик", "датчик ваги"]
+variants:
+  - {"id": "s80-12p7-12p7-10-9-5-10-4p2", "options": {"Length": "80 mm", "Height": "12.7 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"End distance": "5 mm", "Hole pitch": "10 mm", "Hole diameter": "4.2 mm", "Width": "12.7 mm"}}
+  - {"id": "s55-12p7-12p7-9-8-4-8-3p2", "options": {"Length": "55 mm", "Height": "12.7 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"End distance": "4 mm", "Hole pitch": "8 mm", "Hole diameter": "3.2 mm", "Width": "12.7 mm"}}
+  - {"id": "s100-16-16-13-12-6-14-5p2", "options": {"Length": "100 mm", "Height": "16 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"End distance": "6 mm", "Hole pitch": "14 mm", "Hole diameter": "5.2 mm", "Width": "16 mm"}}
+  - {"id": "s130-20-20-16-14-8-18-6p2", "options": {"Length": "130 mm", "Height": "20 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"End distance": "8 mm", "Hole pitch": "18 mm", "Hole diameter": "6.2 mm", "Width": "20 mm"}}

@@ -1,0 +1,12 @@
+name: "Lathe dead center"
+standard: "Metric"
+source: "Custom"
+description: "Solid lathe center with a 60 degree included point, extraction shoulder and tapered shank."
+application: "Check clearance at a tailstock support or lay out a between-centers setup."
+principle: "Diameter sets the point base. Shank and Small define a custom taper over Length. Match these to the actual socket before use. Dimensions are nominal. Set fits for the mating hardware."
+keywords: ["tailstock center", "turning center", "нерухомий центр", "токарний центр"]
+variants:
+  - {"id": "s12-10-8-40", "options": {"Diameter": "12 mm"}, "specs": {"Shank": "10 mm", "Small": "8 mm", "Length": "40 mm"}, "seat": {}}
+  - {"id": "s16-14-11p5-50", "options": {"Diameter": "16 mm"}, "specs": {"Shank": "14 mm", "Small": "11.5 mm", "Length": "50 mm"}, "seat": {}}
+  - {"id": "s20-18-15-60", "options": {"Diameter": "20 mm"}, "specs": {"Shank": "18 mm", "Small": "15 mm", "Length": "60 mm"}, "seat": {}}
+  - {"id": "s25-22-18-80", "options": {"Diameter": "25 mm"}, "specs": {"Shank": "22 mm", "Small": "18 mm", "Length": "80 mm"}, "seat": {}}

@@ -1,0 +1,14 @@
+name: "Thermal interface pad"
+standard: "Metric"
+source: "Purchased"
+description: "Rectangular gap filler with flat contact faces."
+application: "Reserve interface space between a component and a heat spreader."
+principle: "Thickness sets the modeled gap. Use the installed thickness to represent compression in a stack."
+keywords: ["охолодження", "thermal management", "gap filler", "термопрокладка"]
+variants:
+  - {"id": "s20-20-1", "options": {"Length": "20 mm", "Width": "20 mm", "Thickness": "1 mm"}, "specs": {"Material": "Silicone rubber"}, "seat": {"Contact area": "400 mm²"}}
+  - {"id": "s10-10-0p5", "options": {"Length": "10 mm", "Width": "10 mm", "Thickness": "0.5 mm"}, "specs": {"Material": "Silicone rubber"}, "seat": {"Contact area": "100 mm²"}}
+  - {"id": "s15-15-1", "options": {"Length": "15 mm", "Width": "15 mm", "Thickness": "1 mm"}, "specs": {"Material": "Silicone rubber"}, "seat": {"Contact area": "225 mm²"}}
+  - {"id": "s20-20-1p5", "options": {"Length": "20 mm", "Width": "20 mm", "Thickness": "1.5 mm"}, "specs": {"Material": "Silicone rubber"}, "seat": {"Contact area": "400 mm²"}}
+  - {"id": "s30-30-2", "options": {"Length": "30 mm", "Width": "30 mm", "Thickness": "2 mm"}, "specs": {"Material": "Silicone rubber"}, "seat": {"Contact area": "900 mm²"}}
+  - {"id": "s100-100-1", "options": {"Length": "100 mm", "Width": "100 mm", "Thickness": "1 mm"}, "specs": {"Material": "Silicone rubber"}, "seat": {"Contact area": "10000 mm²"}}

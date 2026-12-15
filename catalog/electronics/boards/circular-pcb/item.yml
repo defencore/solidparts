@@ -1,0 +1,12 @@
+name: "Circular PCB"
+standard: "Metric"
+source: "Custom"
+description: "Round board with three through holes spaced at 120 degrees."
+application: "Fit a board inside a cylindrical case."
+principle: "The first hole lies on the positive X axis. BoltCircle sets the diameter of the mounting pattern."
+keywords: ["PCB", "плата", "друкована плата", "round board", "кругла плата"]
+variants:
+  - {"id": "s40-32-2p7-1p6", "options": {"Diameter": "40 mm"}, "specs": {"Thickness": "1.6 mm", "Material": "FR-4"}, "seat": {"Hole diameter": "2.7 mm", "Bolt circle": "32 mm"}}
+  - {"id": "s25-19-2p2-1p2", "options": {"Diameter": "25 mm"}, "specs": {"Thickness": "1.2 mm", "Material": "FR-4"}, "seat": {"Hole diameter": "2.2 mm", "Bolt circle": "19 mm"}}
+  - {"id": "s60-50-3p2-1p6", "options": {"Diameter": "60 mm"}, "specs": {"Thickness": "1.6 mm", "Material": "FR-4"}, "seat": {"Hole diameter": "3.2 mm", "Bolt circle": "50 mm"}}
+  - {"id": "s80-68-3p2-1p6", "options": {"Diameter": "80 mm"}, "specs": {"Thickness": "1.6 mm", "Material": "FR-4"}, "seat": {"Hole diameter": "3.2 mm", "Bolt circle": "68 mm"}}

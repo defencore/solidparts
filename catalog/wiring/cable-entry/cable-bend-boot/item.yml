@@ -1,0 +1,12 @@
+name: "Ribbed strain relief boot"
+standard: "Metric"
+source: "Purchased"
+description: "Flexible cable tail with five graduated ribs and a recessed socket."
+application: "Reserve space for strain relief behind a connector."
+principle: "Length covers the straight ribbed section. Grip adds the socket length. Set Bore to the cable diameter."
+keywords: ["strain relief", "bend restrictor", "захист від перегину", "кабельний хвостовик"]
+variants:
+  - {"id": "s6-25-13-10-1p3", "options": {"Bore": "6 mm", "Length": "25 mm"}, "specs": {"Outside": "13 mm", "Grip": "10 mm", "Wall": "1.3 mm", "Material": "EPDM"}, "seat": {}}
+  - {"id": "s4-20-10-8-1", "options": {"Bore": "4 mm", "Length": "20 mm"}, "specs": {"Outside": "10 mm", "Grip": "8 mm", "Wall": "1 mm", "Material": "EPDM"}, "seat": {}}
+  - {"id": "s8-32-16-12-1p5", "options": {"Bore": "8 mm", "Length": "32 mm"}, "specs": {"Outside": "16 mm", "Grip": "12 mm", "Wall": "1.5 mm", "Material": "EPDM"}, "seat": {}}
+  - {"id": "s10-40-20-16-2", "options": {"Bore": "10 mm", "Length": "40 mm"}, "specs": {"Outside": "20 mm", "Grip": "16 mm", "Wall": "2 mm", "Material": "EPDM"}, "seat": {}}

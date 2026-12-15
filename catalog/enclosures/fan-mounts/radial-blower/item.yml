@@ -1,0 +1,12 @@
+name: "Centrifugal blower"
+standard: "Metric"
+source: "Assembly"
+description: "Sixteen-vane radial impeller with a circular inlet and a rectangular side outlet."
+application: "Reserve space for a compact side-discharge blower and its outlet duct."
+principle: "Play One impeller turn or edit ShaftAngle to rotate the impeller on its axle. Motor windings, bearings and wiring are omitted. This model is for mounting clearance."
+keywords: ["blower fan", "radial fan", "відцентровий вентилятор", "равлик", "турбіна"]
+variants:
+  - {"id": "s50-42-3p4-45-15-30-16-1-0", "options": {"Width": "50 mm", "Depth": "15 mm"}, "specs": {"Blades": "16", "Material": "Polymer"}, "seat": {"Hole pitch": "42 mm", "Hole diameter": "3.4 mm", "Inlet diameter": "30 mm", "Outlet width": "16 mm"}}
+  - {"id": "s40-32-3p4-36-10-24-12-0p8-0", "options": {"Width": "40 mm", "Depth": "10 mm"}, "specs": {"Blades": "16", "Material": "Polymer"}, "seat": {"Hole pitch": "32 mm", "Hole diameter": "3.4 mm", "Inlet diameter": "24 mm", "Outlet width": "12 mm"}}
+  - {"id": "s60-50-4p5-55-20-36-19-1p2-0", "options": {"Width": "60 mm", "Depth": "20 mm"}, "specs": {"Blades": "16", "Material": "Polymer"}, "seat": {"Hole pitch": "50 mm", "Hole diameter": "4.5 mm", "Inlet diameter": "36 mm", "Outlet width": "19 mm"}}
+  - {"id": "s75-64-4p5-68-25-45-23-1p5-0", "options": {"Width": "75 mm", "Depth": "25 mm"}, "specs": {"Blades": "16", "Material": "Polymer"}, "seat": {"Hole pitch": "64 mm", "Hole diameter": "4.5 mm", "Inlet diameter": "45 mm", "Outlet width": "23 mm"}}

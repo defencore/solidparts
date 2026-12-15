@@ -1,0 +1,20 @@
+name: "Slotted DIN rail"
+standard: "TH 35-7.5"
+source: "Purchased"
+description: "35 × 7.5 mm top-hat rail with round-ended slots at 25 mm pitch."
+application: "Plan the mounting row for terminal blocks, relays and controller modules."
+principle: "The slot pattern stays centered. Keep Length at least two pitches and SlotLength below Pitch. The section uses sharp bends for layout."
+keywords: ["DIN rail", "TH35", "TS35", "35x7.5", "дин рейка", "дін рейка", "DIN рейка", "монтажна рейка"]
+variants:
+  - {"id": "s35-27-7p5-1-6p2-18-25-100", "options": {"Slot width": "6.2 mm", "Length": "100 mm"}, "specs": {"Material": "Steel"}, "seat": {"Rail width": "35 mm", "Rail height": "7.5 mm", "Slot length": "18 mm", "Slot pitch": "25 mm", "Slots": "4"}}
+  - {"id": "s35-27-7p5-1-6p2-18-25-150", "options": {"Slot width": "6.2 mm", "Length": "150 mm"}, "specs": {"Material": "Steel"}, "seat": {"Rail width": "35 mm", "Rail height": "7.5 mm", "Slot length": "18 mm", "Slot pitch": "25 mm", "Slots": "6"}}
+  - {"id": "s35-27-7p5-1-6p2-18-25-200", "options": {"Slot width": "6.2 mm", "Length": "200 mm"}, "specs": {"Material": "Steel"}, "seat": {"Rail width": "35 mm", "Rail height": "7.5 mm", "Slot length": "18 mm", "Slot pitch": "25 mm", "Slots": "8"}}
+  - {"id": "s35-27-7p5-1-6p2-18-25-250", "options": {"Slot width": "6.2 mm", "Length": "250 mm"}, "specs": {"Material": "Steel"}, "seat": {"Rail width": "35 mm", "Rail height": "7.5 mm", "Slot length": "18 mm", "Slot pitch": "25 mm", "Slots": "10"}}
+  - {"id": "s35-27-7p5-1-6p2-18-25-300", "options": {"Slot width": "6.2 mm", "Length": "300 mm"}, "specs": {"Material": "Steel"}, "seat": {"Rail width": "35 mm", "Rail height": "7.5 mm", "Slot length": "18 mm", "Slot pitch": "25 mm", "Slots": "12"}}
+  - {"id": "s35-27-7p5-1-6p2-18-25-500", "options": {"Slot width": "6.2 mm", "Length": "500 mm"}, "specs": {"Material": "Steel"}, "seat": {"Rail width": "35 mm", "Rail height": "7.5 mm", "Slot length": "18 mm", "Slot pitch": "25 mm", "Slots": "20"}}
+  - {"id": "s35-27-7p5-1-5p2-18-25-100", "options": {"Slot width": "5.2 mm", "Length": "100 mm"}, "specs": {"Material": "Steel"}, "seat": {"Rail width": "35 mm", "Rail height": "7.5 mm", "Slot length": "18 mm", "Slot pitch": "25 mm", "Slots": "4"}}
+  - {"id": "s35-27-7p5-1-5p2-18-25-150", "options": {"Slot width": "5.2 mm", "Length": "150 mm"}, "specs": {"Material": "Steel"}, "seat": {"Rail width": "35 mm", "Rail height": "7.5 mm", "Slot length": "18 mm", "Slot pitch": "25 mm", "Slots": "6"}}
+  - {"id": "s35-27-7p5-1-5p2-18-25-200", "options": {"Slot width": "5.2 mm", "Length": "200 mm"}, "specs": {"Material": "Steel"}, "seat": {"Rail width": "35 mm", "Rail height": "7.5 mm", "Slot length": "18 mm", "Slot pitch": "25 mm", "Slots": "8"}}
+  - {"id": "s35-27-7p5-1-5p2-18-25-250", "options": {"Slot width": "5.2 mm", "Length": "250 mm"}, "specs": {"Material": "Steel"}, "seat": {"Rail width": "35 mm", "Rail height": "7.5 mm", "Slot length": "18 mm", "Slot pitch": "25 mm", "Slots": "10"}}
+  - {"id": "s35-27-7p5-1-5p2-18-25-300", "options": {"Slot width": "5.2 mm", "Length": "300 mm"}, "specs": {"Material": "Steel"}, "seat": {"Rail width": "35 mm", "Rail height": "7.5 mm", "Slot length": "18 mm", "Slot pitch": "25 mm", "Slots": "12"}}
+  - {"id": "s35-27-7p5-1-5p2-18-25-500", "options": {"Slot width": "5.2 mm", "Length": "500 mm"}, "specs": {"Material": "Steel"}, "seat": {"Rail width": "35 mm", "Rail height": "7.5 mm", "Slot length": "18 mm", "Slot pitch": "25 mm", "Slots": "20"}}

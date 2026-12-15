@@ -1,0 +1,11 @@
+name: "Earth terminal bar"
+standard: "Metric"
+source: "Purchased"
+description: "Brass strip with six transverse wire ports, intersecting taps and two mounting holes."
+application: "Allow access to conductors from the side and clamping screws from above."
+principle: "Wire sets the port bore. Keep Nominal below Wire. Screws are excluded. Threads are cosmetic. The model is for layout and carries no electrical rating."
+keywords: ["grounding bar", "PE bar", "шина заземлення", "нульова шина"]
+variants:
+  - {"id": "s5-8-8-10-4-4p5-5", "options": {"Wire": "5 mm", "Pitch": "8 mm"}, "specs": {"Width": "8 mm", "Height": "10 mm", "Nominal": "4 mm", "Hole": "4.5 mm", "Margin": "5 mm", "Material": "Brass"}, "seat": {}}
+  - {"id": "s4-7-7-9-3-3p5-4p5", "options": {"Wire": "4 mm", "Pitch": "7 mm"}, "specs": {"Width": "7 mm", "Height": "9 mm", "Nominal": "3 mm", "Hole": "3.5 mm", "Margin": "4.5 mm", "Material": "Brass"}, "seat": {}}
+  - {"id": "s6-10-10-12-5-5p5-6", "options": {"Wire": "6 mm", "Pitch": "10 mm"}, "specs": {"Width": "10 mm", "Height": "12 mm", "Nominal": "5 mm", "Hole": "5.5 mm", "Margin": "6 mm", "Material": "Brass"}, "seat": {}}

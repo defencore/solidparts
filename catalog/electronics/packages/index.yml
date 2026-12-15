@@ -1,0 +1,13 @@
+name: Electronic packages
+description: Through-hole and surface-mount component bodies with leads or contact pads.
+items:
+  - axial-resistor/item.yml
+  - radial-capacitor/item.yml
+  - film-capacitor/item.yml
+  - quartz-crystal/item.yml
+  - dip-8-package/item.yml
+  - soic-8-package/item.yml
+  - to-220-package/item.yml
+  - smd-chip/item.yml
+  - power-inductor/item.yml
+  - qfn-16-package/item.yml

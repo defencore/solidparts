@@ -1,0 +1,12 @@
+name: "Screw-on cable tie saddle"
+standard: "Metric"
+source: "Purchased"
+description: "Single-screw anchor with a curved cable seat, recessed fixing and transverse strap passage."
+application: "Secure cable ties to a tapped frame or mounting plate using a low-profile screw."
+principle: "Match Hole to the fixing and Recess to the head. Keep the head below the strap passage. Floor is the material below the head. Tie width lists the widest matching strap in the library."
+keywords: ["screw mount", "saddle tie base", "zip tie holder", "cable tie holder", "сідло для стяжки", "майданчик під гвинт", "майданчик для стяжки", "тримач стяжки", "хомут"]
+variants:
+  - {"id": "s15p8-10p3-7-5p1-1p7-4p5-8p3-1p2", "options": {"Length": "15.8 mm", "Slot width": "5.1 mm"}, "specs": {"Material": "Nylon 66", "Width": "10.3 mm", "Height": "7 mm"}, "seat": {"Mounting hole": "4.5 mm", "Head recess": "8.3 mm", "Head clearance": "2.65 mm", "Slot height": "1.7 mm", "Tie width": "4.8 mm"}}
+  - {"id": "s14p9-9p5-6p9-5p1-1p7-4p5-8p3-1p2", "options": {"Length": "14.9 mm", "Slot width": "5.1 mm"}, "specs": {"Material": "Nylon 66", "Width": "9.5 mm", "Height": "6.9 mm"}, "seat": {"Mounting hole": "4.5 mm", "Head recess": "8.3 mm", "Head clearance": "2.595 mm", "Slot height": "1.7 mm", "Tie width": "4.8 mm"}}
+  - {"id": "s22p2-15p9-9p7-8-2p2-6p6-12p5-1p6", "options": {"Length": "22.2 mm", "Slot width": "8 mm"}, "specs": {"Material": "Nylon 66", "Width": "15.9 mm", "Height": "9.7 mm"}, "seat": {"Mounting hole": "6.6 mm", "Head recess": "12.5 mm", "Head clearance": "3.735 mm", "Slot height": "2.2 mm", "Tie width": "7.6 mm"}}
+  - {"id": "s23p4-15p7-9p5-9p4-2p2-6p6-12p5-1p6", "options": {"Length": "23.4 mm", "Slot width": "9.4 mm"}, "specs": {"Material": "Nylon 66", "Width": "15.7 mm", "Height": "9.5 mm"}, "seat": {"Mounting hole": "6.6 mm", "Head recess": "12.5 mm", "Head clearance": "3.625 mm", "Slot height": "2.2 mm", "Tie width": "7.6 mm"}}

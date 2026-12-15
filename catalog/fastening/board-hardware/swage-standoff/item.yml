@@ -1,0 +1,12 @@
+name: "Swage standoff"
+standard: "Metric"
+source: "Purchased"
+description: "Tapped brass post with a thin tubular extension at the panel end."
+application: "Locate the extension in the panel opening before flaring the end."
+principle: "Length excludes the unformed tenon. Keep Mouth between Nominal and Neck. The metric thread is cosmetic. Select the thread size in Config Table."
+keywords: ["PCB", "standoff", "друкована плата", "стійка", "flared spacer", "стійка під розвальцювання"]
+family: "standoff"
+variants:
+  - {"id": "s3-10-6-4p8-2p5-3p8-0p5", "options": {"Thread": "M3", "Length": "10 mm"}, "specs": {"Material": "Brass", "Thread pitch": "0.5 mm", "Thread geometry": "Cosmetic"}, "seat": {"Outer": "6 mm", "Neck": "4.8 mm", "Tenon": "2.5 mm", "Mouth": "3.8 mm", "Relief": "0.5 mm"}}
+  - {"id": "s3-6-6-4p8-2p5-3p8-0p5", "options": {"Thread": "M3", "Length": "6 mm"}, "specs": {"Material": "Brass", "Thread pitch": "0.5 mm", "Thread geometry": "Cosmetic"}, "seat": {"Outer": "6 mm", "Neck": "4.8 mm", "Tenon": "2.5 mm", "Mouth": "3.8 mm", "Relief": "0.5 mm"}}
+  - {"id": "s4-12-8-6p4-3-5-0p7", "options": {"Thread": "M4", "Length": "12 mm"}, "specs": {"Material": "Brass", "Thread pitch": "0.7 mm", "Thread geometry": "Cosmetic"}, "seat": {"Outer": "8 mm", "Neck": "6.4 mm", "Tenon": "3 mm", "Mouth": "5 mm", "Relief": "0.7 mm"}}

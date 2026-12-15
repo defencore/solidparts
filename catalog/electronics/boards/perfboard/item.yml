@@ -1,0 +1,11 @@
+name: "Perforated prototype board"
+standard: "Metric"
+source: "Custom"
+description: "Prototype board with a centered rectangular grid of drilled lead holes."
+application: "Check header alignment and room for prototype circuits."
+principle: "Use whole numbers for Columns and Rows. Keep the span plus one hole diameter within each edge. Copper is omitted."
+keywords: ["PCB", "плата", "друкована плата", "perf board", "prototyping", "макетна плата"]
+variants:
+  - {"id": "s30-20-2p54-10-6-1-1p6", "options": {"Length": "30 mm", "Width": "20 mm"}, "specs": {"Thickness": "1.6 mm", "Material": "FR-4"}, "seat": {"Lead grid": "2.54 mm", "Hole diameter": "1 mm", "Holes": "10 × 6"}}
+  - {"id": "s20-15-2p54-6-4-1-1p6", "options": {"Length": "20 mm", "Width": "15 mm"}, "specs": {"Thickness": "1.6 mm", "Material": "FR-4"}, "seat": {"Lead grid": "2.54 mm", "Hole diameter": "1 mm", "Holes": "6 × 4"}}
+  - {"id": "s40-25-2p54-14-8-1-1p6", "options": {"Length": "40 mm", "Width": "25 mm"}, "specs": {"Thickness": "1.6 mm", "Material": "FR-4"}, "seat": {"Lead grid": "2.54 mm", "Hole diameter": "1 mm", "Holes": "14 × 8"}}

@@ -1,0 +1,11 @@
+name: "Slotted suction strainer"
+standard: "Metric"
+source: "Purchased"
+description: "Closed-bottom basket with twelve longitudinal inlet windows and a hose tail."
+application: "Check pickup clearance in a small liquid reservoir."
+principle: "Length excludes the roof and tail. Slot controls each inlet width. The layout has no filter mesh."
+keywords: ["pickup", "strainer basket", "фільтр", "забірник", "штуцер", "сітчастий фільтр"]
+variants:
+  - {"id": "s24-32-2-2-8-16", "options": {"Hose ID": "8 mm", "Diameter": "24 mm"}, "specs": {"Material": "Polypropylene", "Slot width": "2 mm", "Basket length": "32 mm"}, "seat": {"Tail length": "16 mm", "Suction bore": "5.76 mm"}}
+  - {"id": "s18-25-1p5-1p5-6-13", "options": {"Hose ID": "6 mm", "Diameter": "18 mm"}, "specs": {"Material": "Polypropylene", "Slot width": "1.5 mm", "Basket length": "25 mm"}, "seat": {"Tail length": "13 mm", "Suction bore": "4.32 mm"}}
+  - {"id": "s30-42-2p5-2p5-10-20", "options": {"Hose ID": "10 mm", "Diameter": "30 mm"}, "specs": {"Material": "Polypropylene", "Slot width": "2.5 mm", "Basket length": "42 mm"}, "seat": {"Tail length": "20 mm", "Suction bore": "7.2 mm"}}

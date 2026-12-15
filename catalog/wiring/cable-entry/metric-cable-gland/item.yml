@@ -1,0 +1,12 @@
+name: "Metric cable gland"
+standard: "Metric"
+source: "Purchased"
+description: "Panel gland with separate base, compression cap and cylindrical sealing insert."
+application: "Check panel penetration, wrench clearance and the free cable passage."
+principle: "Set Nominal to the entry size and Bore to the free seal opening. Insert and SealLength fit the seal pocket. The assembly shows the installed position without seal deformation. Threaded seats use nominal cylinders without helix."
+keywords: ["cord grip", "compression gland", "кабельний ввід", "гермоввід", "сальник"]
+variants:
+  - {"id": "s20-12-22-8-17-8", "options": {"Nominal": "20 mm", "Bore": "12 mm"}, "specs": {"Flats": "22 mm", "Projection": "8 mm", "Insert": "17 mm", "Seal length": "8 mm", "Material": "Nylon and EPDM"}, "seat": {}}
+  - {"id": "s12-6-15-7-11-6", "options": {"Nominal": "12 mm", "Bore": "6 mm"}, "specs": {"Flats": "15 mm", "Projection": "7 mm", "Insert": "11 mm", "Seal length": "6 mm", "Material": "Nylon and EPDM"}, "seat": {}}
+  - {"id": "s16-10-20-7-14-7", "options": {"Nominal": "16 mm", "Bore": "10 mm"}, "specs": {"Flats": "20 mm", "Projection": "7 mm", "Insert": "14 mm", "Seal length": "7 mm", "Material": "Nylon and EPDM"}, "seat": {}}
+  - {"id": "s25-16-27-9-22-10", "options": {"Nominal": "25 mm", "Bore": "16 mm"}, "specs": {"Flats": "27 mm", "Projection": "9 mm", "Insert": "22 mm", "Seal length": "10 mm", "Material": "Nylon and EPDM"}, "seat": {}}

@@ -1,0 +1,12 @@
+name: "Open end blind rivet"
+standard: "Metric"
+source: "Purchased"
+description: "Aluminum sleeve with a separate steel pull mandrel and enlarged tail."
+application: "Lay out a single-sided sheet joint and check tool access above the head."
+principle: "Projection measures the exposed mandrel. Both bodies show the unpulled state."
+keywords: ["rivet", "заклепка", "pop rivet", "витяжна заклепка"]
+family: "rivet"
+variants:
+  - {"id": "s4-10-8-1p3-2p4-27", "options": {"Diameter": "4 mm", "Length": "10 mm"}, "specs": {"Material": "Aluminum / steel"}, "seat": {"Head diameter": "8 mm", "Head height": "1.3 mm", "Stem": "2.4 mm", "Projection": "27 mm"}}
+  - {"id": "s3p2-8-6p4-1-1p8-25", "options": {"Diameter": "3.2 mm", "Length": "8 mm"}, "specs": {"Material": "Aluminum / steel"}, "seat": {"Head diameter": "6.4 mm", "Head height": "1 mm", "Stem": "1.8 mm", "Projection": "25 mm"}}
+  - {"id": "s4p8-12-9p5-1p5-2p8-30", "options": {"Diameter": "4.8 mm", "Length": "12 mm"}, "specs": {"Material": "Aluminum / steel"}, "seat": {"Head diameter": "9.5 mm", "Head height": "1.5 mm", "Stem": "2.8 mm", "Projection": "30 mm"}}

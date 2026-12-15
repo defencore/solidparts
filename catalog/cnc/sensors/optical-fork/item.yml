@@ -1,0 +1,12 @@
+name: "Fork photoelectric sensor"
+standard: "Metric"
+source: "Purchased"
+description: "Slotted optical switch housing with opposing light apertures and two fixing holes."
+application: "Pass a flag between the arms to define a home position."
+principle: "Gap is the clear distance between arms. The beam center lies 40 percent of SlotDepth below the tips."
+keywords: ["photo interrupter", "fork sensor", "вилковий датчик", "оптичний датчик", "оптопара"]
+variants:
+  - {"id": "s10-30-30-10-18-19-3p4-2", "options": {"Gap": "10 mm", "Slot depth": "18 mm"}, "specs": {"Material": "Polymer"}, "seat": {"Hole pitch": "19 mm", "Hole diameter": "3.4 mm", "Light aperture": "2 mm"}}
+  - {"id": "s5-20-20-8-12-12-2p7-1p4", "options": {"Gap": "5 mm", "Slot depth": "12 mm"}, "specs": {"Material": "Polymer"}, "seat": {"Hole pitch": "12 mm", "Hole diameter": "2.7 mm", "Light aperture": "1.4 mm"}}
+  - {"id": "s20-45-50-12-34-30-4p5-2p5", "options": {"Gap": "20 mm", "Slot depth": "34 mm"}, "specs": {"Material": "Polymer"}, "seat": {"Hole pitch": "30 mm", "Hole diameter": "4.5 mm", "Light aperture": "2.5 mm"}}
+  - {"id": "s30-60-68-15-48-42-5p5-3", "options": {"Gap": "30 mm", "Slot depth": "48 mm"}, "specs": {"Material": "Polymer"}, "seat": {"Hole pitch": "42 mm", "Hole diameter": "5.5 mm", "Light aperture": "3 mm"}}

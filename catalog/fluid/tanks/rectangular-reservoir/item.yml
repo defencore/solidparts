@@ -1,0 +1,11 @@
+name: "Rectangular coolant reservoir"
+standard: "Metric"
+source: "Purchased"
+description: "Open tank with an overhanging mounting rim and a bored side outlet."
+application: "Fit the matching reservoir lid over the tank and align all four mounting holes."
+principle: "Length and Width refer to the outer rim. Corner fasteners sit half a rim width from each edge. Keep both hole pitches identical on the tank and lid."
+keywords: ["coolant", "tank", "резервуар", "бачок", "охолодження", "бак"]
+variants:
+  - {"id": "s140-90-10-4p5-4-85-3-12", "options": {"Length": "140 mm", "Width": "90 mm", "Height": "85 mm"}, "specs": {"Material": "Polypropylene", "Rim width": "10 mm"}, "seat": {"Length pitch": "130 mm", "Width pitch": "80 mm", "Mounting hole": "4.5 mm", "Drain bore": "12 mm"}}
+  - {"id": "s100-75-8-3p5-3-65-2p5-10", "options": {"Length": "100 mm", "Width": "75 mm", "Height": "65 mm"}, "specs": {"Material": "Polypropylene", "Rim width": "8 mm"}, "seat": {"Length pitch": "92 mm", "Width pitch": "67 mm", "Mounting hole": "3.5 mm", "Drain bore": "10 mm"}}
+  - {"id": "s210-140-12-5p5-5-125-4-16", "options": {"Length": "210 mm", "Width": "140 mm", "Height": "125 mm"}, "specs": {"Material": "Polypropylene", "Rim width": "12 mm"}, "seat": {"Length pitch": "198 mm", "Width pitch": "128 mm", "Mounting hole": "5.5 mm", "Drain bore": "16 mm"}}

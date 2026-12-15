@@ -1,0 +1,12 @@
+name: "Cable entry reducer"
+standard: "Metric"
+source: "Purchased"
+description: "Hex adapter with a reduced axial socket through the mounting spigot."
+application: "Place a smaller cable gland in an existing panel opening."
+principle: "Nominal sets the male end. Socket sets the female end. Keep Socket smaller than Nominal. Threaded seats use nominal cylinders without helix."
+keywords: ["gland adapter", "thread reducer", "перехідник гермовводу", "редукція вводу"]
+variants:
+  - {"id": "s20-16-24-7-8", "options": {"Nominal": "20 mm", "Socket": "16 mm"}, "specs": {"Flats": "24 mm", "Height": "7 mm", "Projection": "8 mm", "Material": "Brass"}, "seat": {}}
+  - {"id": "s16-12-20-7-7", "options": {"Nominal": "16 mm", "Socket": "12 mm"}, "specs": {"Flats": "20 mm", "Height": "7 mm", "Projection": "7 mm", "Material": "Brass"}, "seat": {}}
+  - {"id": "s25-20-30-8-9", "options": {"Nominal": "25 mm", "Socket": "20 mm"}, "specs": {"Flats": "30 mm", "Height": "8 mm", "Projection": "9 mm", "Material": "Brass"}, "seat": {}}
+  - {"id": "s32-25-36-9-10", "options": {"Nominal": "32 mm", "Socket": "25 mm"}, "specs": {"Flats": "36 mm", "Height": "9 mm", "Projection": "10 mm", "Material": "Brass"}, "seat": {}}

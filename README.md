@@ -187,6 +187,41 @@ The [TR8×2 two-hole nut](catalog/motion/lead-screws/t8-two-hole-nut/README.md) 
 
 Run `python3 tools/cad/differentials.py`, `python3 tools/cad/couplings.py` or `python3 tools/cad/linear_guides.py` to regenerate the corresponding families. The original rigid coupling remains in `tools/cad/motion.py`.
 
+## Motors, supports and enclosure parts
+
+Select a NEMA 11, 14, 17 or 23 stepper by frame, body length and shaft diameter. **Matching stepper motor bracket** follows the frame. In SolidCraft, play **One shaft turn** or set `ShaftAngle` to 1.8° for one step. The shaft projection starts at the mounting face. The motors omit wiring and windings.
+
+Use SK or SHF clamps for stationary round guides. Choose KP pillow blocks or KFL flange bearings for rotating shafts. The matching links preserve the bore in either direction. Set `ShaftAngle` to move the inner ring and orbit the balls. The compact bearings omit insert tilt, individual ball spin, set screws and the cage.
+
+Under **Enclosures & frames**, set `Length` on tubes, angles, channels, flat bars and slotted DIN rails. The rail centers the slot pattern after a length change. Filter panel components by hole diameter. Use the clip cutout for a retained LED and check that the leads extend beyond its sleeve. For the momentary switch, vary `Press` from zero to `Travel` to seat the contact bridge.
+
+Choose a grommet by cable diameter, panel hole and thickness. Tie mounts link to a strap that clears the slot in both directions. Feet, isolators and clips show their unloaded shape. Check the nominal dimensions against the specific part before machining a panel or frame.
+
+## Fixture, cooling and equipment layouts
+
+Start with the nearest size in **Config Table**. Edit the independent dimensions under **Parameters → Named**. Switching to a different row restores that row's inputs. Each part page lists the relevant controls and dimensions.
+
+- Try `fan 80x80x25` or `blower 5015`. Axial fan accessories match the frame width, hole spacing and hole diameter. Play **One impeller turn** in SolidCraft to rotate the wheel on its joint.
+- Choose an encoder disk by bore or slot count. For one slot interval set `ShaftAngle` to `360 deg / Slots`. Handwheels, cranks, dial knobs and encoder disks also support **Shaft mounting**.
+- Search for `SMD 0603`, `PCB 85x56` or `індуктивний датчик M18` to open a specific size. Match headers by pitch and check the socket depth. Use the sensor bracket's panel hole to locate the sensor.
+- Use **Hose ID** for barbed ends and **Tube OD** for socket fittings. The tank and its cover share a fixing pattern. Check actual tolerances and seals separately.
+
+These are nominal mechanical layouts. Electronics represent physical envelopes and contact locations. Fluid and cooling parts provide geometry without pressure, flow or thermal ratings.
+
+The generators in `tools/cad/` use `component.py` to write each selected size with its editable table. Run a generator from the project root with Python 3. For example, `python3 tools/cad/cooling_parts.py axial-fan` regenerates the axial fans and checks the motion study.
+
+| Parts | Generator |
+| --- | --- |
+| Locators, jigs, tooling and clamps | `fixture_parts.py` |
+| Sensors and encoder disks | `sensor_parts.py` |
+| Knobs, levers, handwheels and cranks | `operator_parts.py` |
+| Fans, brackets and duct adapters | `cooling_parts.py` |
+| Frame plates, corners, caps and ventilation | `frame_hardware.py` |
+| Rivets, nuts, washers and board supports | `shop_fasteners.py` |
+| Boards, packages, connectors and heat sinks | `electronic_parts.py` |
+| Cable entry, terminals, ducts and busbars | `wiring_parts.py` |
+| Hose ends, pipe sockets, flanges and tanks | `fluid_parts.py` |
+
 ## Shafts and hub profiles
 
 In **Shaft mounting** choose a position and one of up to three stock sizes at or below the nominal bore. Both key options start at 6 mm.

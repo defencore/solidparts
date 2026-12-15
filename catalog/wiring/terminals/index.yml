@@ -1,0 +1,11 @@
+name: Crimp terminals & splices
+description: Prepare conductor ends, terminate leads and splice wires.
+items:
+  - ring-crimp-lug/item.yml
+  - fork-crimp-lug/item.yml
+  - blade-crimp-terminal/item.yml
+  - pin-crimp-terminal/item.yml
+  - wire-end-ferrule/item.yml
+  - twin-wire-ferrule/item.yml
+  - butt-splice/item.yml
+  - closed-end-splice/item.yml

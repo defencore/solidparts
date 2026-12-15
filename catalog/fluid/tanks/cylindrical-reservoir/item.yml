@@ -1,0 +1,11 @@
+name: "Cylindrical drain tank"
+standard: "Metric"
+source: "Purchased"
+description: "An open vessel with an enlarged top lip and a four-hole mounting foot."
+application: "Collect return liquid above a matching drain cutout in the base."
+principle: "Height starts at the top of the foot. Drain cuts through the floor and the foot."
+keywords: ["reservoir", "coolant", "резервуар", "циліндричний бак", "зливний бачок"]
+variants:
+  - {"id": "s60-90-3-12-12-5-5p5", "options": {"Diameter": "60 mm", "Height": "90 mm"}, "specs": {"Material": "Polypropylene", "Wall": "3 mm", "Foot height": "5 mm"}, "seat": {"Drain bore": "12 mm", "Bolt circle": "72 mm", "Mounting hole": "5.5 mm"}}
+  - {"id": "s40-75-2-8-9-4-4p5", "options": {"Diameter": "40 mm", "Height": "75 mm"}, "specs": {"Material": "Polypropylene", "Wall": "2 mm", "Foot height": "4 mm"}, "seat": {"Drain bore": "8 mm", "Bolt circle": "49 mm", "Mounting hole": "4.5 mm"}}
+  - {"id": "s85-120-4-16-14-6-6p6", "options": {"Diameter": "85 mm", "Height": "120 mm"}, "specs": {"Material": "Polypropylene", "Wall": "4 mm", "Foot height": "6 mm"}, "seat": {"Drain bore": "16 mm", "Bolt circle": "99 mm", "Mounting hole": "6.6 mm"}}

@@ -1,0 +1,12 @@
+name: "Diamond locating pin"
+standard: "Metric"
+source: "Custom"
+description: "Secondary locator relieved on opposite sides to accommodate variation in hole spacing."
+application: "Pair with a round locator on a two-hole fixture."
+principle: "The full locating diameter spans Y. Put the line between hole centers along X. Land sets the width left between flats. Dimensions are nominal. Set fits for the mating hardware."
+keywords: ["relieved locator", "diamond pin", "зрізаний палець", "ромбічний палець"]
+variants:
+  - {"id": "s6-8-8-12-3-1p8", "options": {"Diameter": "6 mm"}, "specs": {"Pilot": "8 mm", "Projection": "8 mm", "Shank": "12 mm", "Shoulder": "3 mm", "Land": "1.8 mm"}, "seat": {}}
+  - {"id": "s8-10-10-15-4-2p4", "options": {"Diameter": "8 mm"}, "specs": {"Pilot": "10 mm", "Projection": "10 mm", "Shank": "15 mm", "Shoulder": "4 mm", "Land": "2.4 mm"}, "seat": {}}
+  - {"id": "s10-12-12-18-5-3", "options": {"Diameter": "10 mm"}, "specs": {"Pilot": "12 mm", "Projection": "12 mm", "Shank": "18 mm", "Shoulder": "5 mm", "Land": "3 mm"}, "seat": {}}
+  - {"id": "s12-16-15-22-6-3p6", "options": {"Diameter": "12 mm"}, "specs": {"Pilot": "16 mm", "Projection": "15 mm", "Shank": "22 mm", "Shoulder": "6 mm", "Land": "3.6 mm"}, "seat": {}}

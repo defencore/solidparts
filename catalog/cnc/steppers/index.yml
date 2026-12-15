@@ -1,0 +1,7 @@
+name: Stepper motors
+description: Fit a bipolar motor to a carriage, pulley or coupling. Compare face patterns, case lengths and D shafts.
+items:
+  - nema17-stepper/item.yml
+  - nema23-stepper/item.yml
+  - nema14-stepper/item.yml
+  - nema11-stepper/item.yml

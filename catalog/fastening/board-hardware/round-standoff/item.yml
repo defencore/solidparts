@@ -1,0 +1,14 @@
+name: "Round threaded standoff"
+standard: "Metric"
+source: "Purchased"
+description: "Round brass pillar with a continuous female thread and two beveled edges."
+application: "Mount stacked boards in a circular recess with screws from either end."
+principle: "Length sets the shoulder spacing. Allow room for the combined screw engagement. The metric thread is cosmetic. Select the thread size in Config Table."
+keywords: ["PCB", "standoff", "друкована плата", "стійка", "female female", "кругла різьбова стійка"]
+family: "standoff"
+variants:
+  - {"id": "s3-10-6", "options": {"Thread": "M3", "Length": "10 mm"}, "specs": {"Material": "Brass", "Thread pitch": "0.5 mm", "Thread geometry": "Cosmetic"}, "seat": {"Outer": "6 mm"}}
+  - {"id": "s3-6-6", "options": {"Thread": "M3", "Length": "6 mm"}, "specs": {"Material": "Brass", "Thread pitch": "0.5 mm", "Thread geometry": "Cosmetic"}, "seat": {"Outer": "6 mm"}}
+  - {"id": "s3-15-6", "options": {"Thread": "M3", "Length": "15 mm"}, "specs": {"Material": "Brass", "Thread pitch": "0.5 mm", "Thread geometry": "Cosmetic"}, "seat": {"Outer": "6 mm"}}
+  - {"id": "s4-12-8", "options": {"Thread": "M4", "Length": "12 mm"}, "specs": {"Material": "Brass", "Thread pitch": "0.7 mm", "Thread geometry": "Cosmetic"}, "seat": {"Outer": "8 mm"}}
+  - {"id": "s5-20-10", "options": {"Thread": "M5", "Length": "20 mm"}, "specs": {"Material": "Brass", "Thread pitch": "0.8 mm", "Thread geometry": "Cosmetic"}, "seat": {"Outer": "10 mm"}}

@@ -1,0 +1,14 @@
+name: "Radial electrolytic capacitor"
+standard: "Metric"
+source: "Purchased"
+description: "Cylindrical can with a crimped base, scored lid and two radial wires."
+application: "Check clearance to covers and nearby parts around a tall capacitor."
+principle: "Height includes the vented lid. LeadLength starts at the base. Both leads are trimmed equally."
+keywords: ["electrolytic", "capacitor", "електролітичний конденсатор", "конденсатор"]
+variants:
+  - {"id": "s8-12-3p5-0p6-7", "options": {"Diameter": "8 mm", "Height": "12 mm"}, "specs": {"Can": "Aluminum"}, "seat": {"Lead spacing": "3.5 mm", "Wire diameter": "0.6 mm", "Lead length": "7 mm"}}
+  - {"id": "s5-11-2-0p5-7", "options": {"Diameter": "5 mm", "Height": "11 mm"}, "specs": {"Can": "Aluminum"}, "seat": {"Lead spacing": "2 mm", "Wire diameter": "0.5 mm", "Lead length": "7 mm"}}
+  - {"id": "s6p3-11-2p5-0p5-7", "options": {"Diameter": "6.3 mm", "Height": "11 mm"}, "specs": {"Can": "Aluminum"}, "seat": {"Lead spacing": "2.5 mm", "Wire diameter": "0.5 mm", "Lead length": "7 mm"}}
+  - {"id": "s10-16-5-0p6-8", "options": {"Diameter": "10 mm", "Height": "16 mm"}, "specs": {"Can": "Aluminum"}, "seat": {"Lead spacing": "5 mm", "Wire diameter": "0.6 mm", "Lead length": "8 mm"}}
+  - {"id": "s12p5-20-5-0p8-8", "options": {"Diameter": "12.5 mm", "Height": "20 mm"}, "specs": {"Can": "Aluminum"}, "seat": {"Lead spacing": "5 mm", "Wire diameter": "0.8 mm", "Lead length": "8 mm"}}
+  - {"id": "s16-25-7p5-0p8-10", "options": {"Diameter": "16 mm", "Height": "25 mm"}, "specs": {"Can": "Aluminum"}, "seat": {"Lead spacing": "7.5 mm", "Wire diameter": "0.8 mm", "Lead length": "10 mm"}}

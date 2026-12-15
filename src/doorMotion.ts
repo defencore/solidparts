@@ -11,7 +11,7 @@ export function initialPedalAngle(variant: Variant) {
 // The CAD coil has four turns. Unwrap the centerline angle at each vertex
 // using its axial coordinate to select the turn. Moving an entire radial
 // section together changes pitch without flattening the round wire.
-function springMotion(mesh: THREE.Mesh, axis: 'x'|'z', center: number, start: number, end: number) {
+export function springMotion(mesh: THREE.Mesh, axis: 'x'|'z', center: number, start: number, end: number) {
   const g = mesh.geometry
   const {position, normal} = g.attributes
   const shift = new THREE.BufferAttribute(new Float32Array(position.count*3),3)

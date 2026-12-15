@@ -1,0 +1,11 @@
+name: "Conical centering button"
+standard: "Metric"
+source: "Custom"
+description: "Bolt-down center with a 90 degree included cone and a recessed fixing."
+application: "Center an annular blank on its internal edge while laying out a fixture."
+principle: "Choose a blank bore between Tip and Diameter. Changing the diameters shifts the start of the cone. Dimensions are nominal. Set fits for the mating hardware."
+keywords: ["centering cone", "tapered locator", "центрувальний конус", "конічна опора"]
+variants:
+  - {"id": "s16-10-8-3p4-6-3p3", "options": {"Diameter": "16 mm"}, "specs": {"Tip": "10 mm", "Height": "8 mm", "Hole": "3.4 mm", "Seat": "6 mm", "Seat depth": "3.3 mm"}, "seat": {}}
+  - {"id": "s24-14-12-4p5-8-4p5", "options": {"Diameter": "24 mm"}, "specs": {"Tip": "14 mm", "Height": "12 mm", "Hole": "4.5 mm", "Seat": "8 mm", "Seat depth": "4.5 mm"}, "seat": {}}
+  - {"id": "s32-18-16-6p6-11-6p5", "options": {"Diameter": "32 mm"}, "specs": {"Tip": "18 mm", "Height": "16 mm", "Hole": "6.6 mm", "Seat": "11 mm", "Seat depth": "6.5 mm"}, "seat": {}}

@@ -1,0 +1,11 @@
+name: "Square rail saddle"
+standard: "Metric"
+source: "Custom"
+description: "An open-bottom bridge with one mounting tab on each side."
+application: "Retain a square rail against a flat machine panel."
+principle: "Opening and Rise define the clear envelope under the bridge. Check both against the rail."
+keywords: ["hat bracket", "square clamp", "скоба для профілю", "П-подібна скоба"]
+variants:
+  - {"id": "s20p5-20p25-20-20-3-5p5", "options": {"Opening": "20.5 mm", "Clear height": "20.25 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Hole diameter": "5.5 mm", "Stock thickness": "3 mm", "Width": "20 mm", "Tab length": "20 mm"}}
+  - {"id": "s30p5-30p25-30-30-4-6p6", "options": {"Opening": "30.5 mm", "Clear height": "30.25 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Hole diameter": "6.6 mm", "Stock thickness": "4 mm", "Width": "30 mm", "Tab length": "30 mm"}}
+  - {"id": "s40p5-40p25-40-40-5-9", "options": {"Opening": "40.5 mm", "Clear height": "40.25 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Hole diameter": "9 mm", "Stock thickness": "5 mm", "Width": "40 mm", "Tab length": "40 mm"}}

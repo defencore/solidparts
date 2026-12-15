@@ -1,0 +1,12 @@
+name: "Six-way cable comb"
+standard: "Metric"
+source: "Purchased"
+description: "Six open channels with round seats and an end fixing on each side."
+application: "Maintain conductor spacing before a terminal row."
+principle: "Diameter sets each channel. Keep Pitch above Diameter for a solid wall between wires."
+keywords: ["harness comb", "wire guide", "кабельний гребінець", "гребінка проводів"]
+variants:
+  - {"id": "s5-8-3-3p4-10", "options": {"Diameter": "5 mm", "Pitch": "8 mm"}, "specs": {"Floor": "3 mm", "Hole": "3.4 mm", "Depth": "10 mm", "Material": "Nylon"}, "seat": {}}
+  - {"id": "s3-5-2p5-3p4-8", "options": {"Diameter": "3 mm", "Pitch": "5 mm"}, "specs": {"Floor": "2.5 mm", "Hole": "3.4 mm", "Depth": "8 mm", "Material": "Nylon"}, "seat": {}}
+  - {"id": "s8-12-4-4p5-14", "options": {"Diameter": "8 mm", "Pitch": "12 mm"}, "specs": {"Floor": "4 mm", "Hole": "4.5 mm", "Depth": "14 mm", "Material": "Nylon"}, "seat": {}}
+  - {"id": "s10-16-5-5p5-16", "options": {"Diameter": "10 mm", "Pitch": "16 mm"}, "specs": {"Floor": "5 mm", "Hole": "5.5 mm", "Depth": "16 mm", "Material": "Nylon"}, "seat": {}}

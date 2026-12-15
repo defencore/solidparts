@@ -7,11 +7,15 @@ groups:
   - threaded-rods/index.yml
   - eye-bolts/index.yml
   - nuts/index.yml
+  - specialty-nuts/index.yml
   - inserts/index.yml
   - washers/index.yml
+  - specialty-washers/index.yml
   - shims/index.yml
   - retaining-rings/index.yml
   - pins/index.yml
   - spacers/index.yml
   - anchors/index.yml
+  - rivets/index.yml
+  - board-hardware/index.yml
   - magnets/index.yml

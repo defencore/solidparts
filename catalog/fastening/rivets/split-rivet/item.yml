@@ -1,0 +1,12 @@
+name: "Split leg rivet"
+standard: "Metric"
+source: "Purchased"
+description: "Wide head with two parallel legs split from a common shank."
+application: "Attach a soft strip or protective liner to a backing plate."
+principle: "Fork sets the free length of the straight legs before spreading. Slot sets their separation."
+keywords: ["rivet", "заклепка", "bifurcated", "розрізна заклепка"]
+family: "rivet"
+variants:
+  - {"id": "s4-12-9-1p5-0p6-9", "options": {"Diameter": "4 mm", "Length": "12 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Head diameter": "9 mm", "Head height": "1.5 mm", "Slot": "0.6 mm", "Fork": "9 mm"}}
+  - {"id": "s3-9-7-1p2-0p5-6", "options": {"Diameter": "3 mm", "Length": "9 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Head diameter": "7 mm", "Head height": "1.2 mm", "Slot": "0.5 mm", "Fork": "6 mm"}}
+  - {"id": "s5-16-11-2-0p8-12", "options": {"Diameter": "5 mm", "Length": "16 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Head diameter": "11 mm", "Head height": "2 mm", "Slot": "0.8 mm", "Fork": "12 mm"}}

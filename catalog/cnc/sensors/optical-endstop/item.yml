@@ -1,0 +1,11 @@
+name: "Optical endstop board"
+standard: "Metric"
+source: "Purchased"
+description: "Slotted optical interrupter and a three-pin header on a two-hole board."
+application: "Check a printer homing flag, mounting post positions and connector clearance."
+principle: "Height sets the board thickness. Rise measures the switch above it. The layout omits traces and passives."
+keywords: ["optical limit switch", "3d printer", "оптичний кінцевик", "кінцевий вимикач"]
+variants:
+  - {"id": "s33-10-1p6-12-10-3-25-3p2-2p54", "options": {"Length": "33 mm", "Gap": "3 mm"}, "specs": {"Material": "FR4 / polymer / brass"}, "seat": {"Hole pitch": "25 mm", "Mounting hole": "3.2 mm", "Board width": "10 mm", "Pin pitch": "2.54 mm"}}
+  - {"id": "s24-10-1p6-10-8-3-18-2p5-2p54", "options": {"Length": "24 mm", "Gap": "3 mm"}, "specs": {"Material": "FR4 / polymer / brass"}, "seat": {"Hole pitch": "18 mm", "Mounting hole": "2.5 mm", "Board width": "10 mm", "Pin pitch": "2.54 mm"}}
+  - {"id": "s40-15-1p6-16-12-5-32-3p2-2p54", "options": {"Length": "40 mm", "Gap": "5 mm"}, "specs": {"Material": "FR4 / polymer / brass"}, "seat": {"Hole pitch": "32 mm", "Mounting hole": "3.2 mm", "Board width": "15 mm", "Pin pitch": "2.54 mm"}}

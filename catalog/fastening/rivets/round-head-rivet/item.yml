@@ -1,0 +1,13 @@
+name: "Round head solid rivet"
+standard: "Metric"
+source: "Purchased"
+description: "Solid shank and spherical head with a short cylindrical land."
+application: "Join sheet brackets where there is room above the head."
+principle: "Length runs from the underside of the head to the unformed tail. Keep Crown below HeadHeight."
+keywords: ["rivet", "заклепка", "dome head", "напівкругла головка"]
+family: "rivet"
+variants:
+  - {"id": "s4-12-7-2p4-2p2", "options": {"Diameter": "4 mm", "Length": "12 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Head diameter": "7 mm", "Head height": "2.4 mm", "Crown": "2.2 mm"}}
+  - {"id": "s3-8-5p2-1p8-1p6", "options": {"Diameter": "3 mm", "Length": "8 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Head diameter": "5.2 mm", "Head height": "1.8 mm", "Crown": "1.6 mm"}}
+  - {"id": "s5-16-8p8-3-2p8", "options": {"Diameter": "5 mm", "Length": "16 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Head diameter": "8.8 mm", "Head height": "3 mm", "Crown": "2.8 mm"}}
+  - {"id": "s6-20-10p5-3p6-3p3", "options": {"Diameter": "6 mm", "Length": "20 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Head diameter": "10.5 mm", "Head height": "3.6 mm", "Crown": "3.3 mm"}}

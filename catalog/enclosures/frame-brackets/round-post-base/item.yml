@@ -1,0 +1,11 @@
+name: "Round post base"
+standard: "Metric"
+source: "Custom"
+description: "A four-hole base with a blind round socket and a transverse bolt hole."
+application: "Locate and retain a tubular upright on a machine base."
+principle: "Tube is the outside diameter. Clearance adds to the full socket size. Drill the post halfway down the socket."
+keywords: ["post socket", "base flange", "опора стійки", "фланець круглої труби"]
+variants:
+  - {"id": "s20-0p4-20-3-5-60-40-5p5-5p5", "options": {"Tube size": "20 mm", "Socket depth": "20 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Hole diameter": "5.5 mm", "Stock thickness": "5 mm", "Base width": "60 mm", "Bolt pitch": "40 mm", "Through bolt": "5.5 mm", "Socket clearance": "0.4 mm", "Socket wall": "3 mm"}}
+  - {"id": "s30-0p4-30-4-6-80-60-6p6-6p6", "options": {"Tube size": "30 mm", "Socket depth": "30 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Hole diameter": "6.6 mm", "Stock thickness": "6 mm", "Base width": "80 mm", "Bolt pitch": "60 mm", "Through bolt": "6.6 mm", "Socket clearance": "0.4 mm", "Socket wall": "4 mm"}}
+  - {"id": "s40-0p4-40-5-7-100-80-9-9", "options": {"Tube size": "40 mm", "Socket depth": "40 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Hole diameter": "9 mm", "Stock thickness": "7 mm", "Base width": "100 mm", "Bolt pitch": "80 mm", "Through bolt": "9 mm", "Socket clearance": "0.4 mm", "Socket wall": "5 mm"}}

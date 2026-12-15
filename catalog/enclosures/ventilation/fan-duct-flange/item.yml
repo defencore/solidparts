@@ -1,0 +1,11 @@
+name: "Fan to round duct flange"
+standard: "Metric"
+source: "Custom"
+description: "A cylindrical spigot rises from a square fan mounting flange."
+application: "Connect an enclosure vent to a round hose."
+principle: "Match Pitch to the center spacing of the four fan holes. Duct is the spigot outside diameter. Length excludes the flange."
+keywords: ["axial fan", "вентилятор", "охолодження", "вентиляція", "фланець повітроводу", "hose adapter"]
+variants:
+  - {"id": "s80-71p5-4p5-71-3-75-40", "options": {"Fan size": "80 mm", "Thickness": "3 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Hole pitch": "71.5 mm", "Hole diameter": "4.5 mm", "Clear opening": "71 mm", "Spigot diameter": "75 mm", "Spigot length": "40 mm"}}
+  - {"id": "s40-32-3p4-34-3-38-20", "options": {"Fan size": "40 mm", "Thickness": "3 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Hole pitch": "32 mm", "Hole diameter": "3.4 mm", "Clear opening": "34 mm", "Spigot diameter": "38 mm", "Spigot length": "20 mm"}}
+  - {"id": "s120-105-4p5-106-3-110-40", "options": {"Fan size": "120 mm", "Thickness": "3 mm"}, "specs": {"Material": "Aluminum"}, "seat": {"Hole pitch": "105 mm", "Hole diameter": "4.5 mm", "Clear opening": "106 mm", "Spigot diameter": "110 mm", "Spigot length": "40 mm"}}

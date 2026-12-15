@@ -1,0 +1,12 @@
+name: "Insulated feedthrough stud"
+standard: "Metric"
+source: "Purchased"
+description: "A double-ended stud and an insulating sleeve shown in the installed position."
+application: "Place connections on opposite sides of a panel."
+principle: "Match Panel to the wall thickness. Projection includes the upper contact flange. The sleeve represents the installed insulation envelope. Threads are cosmetic. The model is for layout and carries no electrical rating."
+keywords: ["bulkhead terminal", "power post", "прохідна клема", "прохідний ізолятор"]
+variants:
+  - {"id": "s6-14-3-22-16", "options": {"Nominal": "6 mm", "Panel hole": "14 mm"}, "specs": {"Panel": "3 mm", "Flange": "22 mm", "Projection": "16 mm", "Material": "Polyester and brass"}, "seat": {}}
+  - {"id": "s5-12-2-18-14", "options": {"Nominal": "5 mm", "Panel hole": "12 mm"}, "specs": {"Panel": "2 mm", "Flange": "18 mm", "Projection": "14 mm", "Material": "Polyester and brass"}, "seat": {}}
+  - {"id": "s8-18-4-28-20", "options": {"Nominal": "8 mm", "Panel hole": "18 mm"}, "specs": {"Panel": "4 mm", "Flange": "28 mm", "Projection": "20 mm", "Material": "Polyester and brass"}, "seat": {}}
+  - {"id": "s10-22-5-32-25", "options": {"Nominal": "10 mm", "Panel hole": "22 mm"}, "specs": {"Panel": "5 mm", "Flange": "32 mm", "Projection": "25 mm", "Material": "Polyester and brass"}, "seat": {}}

@@ -1,0 +1,12 @@
+name: "Grooved V-block"
+standard: "Metric"
+source: "Custom"
+description: "Prismatic support with a 90 degree V, root relief and clamp channels."
+application: "Center round stock on a flat table for inspection or cross drilling."
+principle: "Groove sets the depth to the theoretical apex. Width follows the bar axis. Dimensions are nominal. Set fits for the mating hardware."
+keywords: ["v block", "v-block", "vee locator", "призма", "установча призма"]
+variants:
+  - {"id": "s32-40-25-10", "options": {"Length": "32 mm"}, "specs": {"Width": "40 mm", "Height": "25 mm", "Groove": "10 mm"}, "seat": {}}
+  - {"id": "s50-63-40-16", "options": {"Length": "50 mm"}, "specs": {"Width": "63 mm", "Height": "40 mm", "Groove": "16 mm"}, "seat": {}}
+  - {"id": "s63-80-50-22", "options": {"Length": "63 mm"}, "specs": {"Width": "80 mm", "Height": "50 mm", "Groove": "22 mm"}, "seat": {}}
+  - {"id": "s80-100-63-28", "options": {"Length": "80 mm"}, "specs": {"Width": "100 mm", "Height": "63 mm", "Groove": "28 mm"}, "seat": {}}

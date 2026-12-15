@@ -1,0 +1,10 @@
+name: Specialty nuts
+description: Captive, weldable, cross-drilled and closed-end nuts for mechanical joints.
+items:
+  - square-nut/item.yml
+  - square-weld-nut/item.yml
+  - cap-nut/item.yml
+  - barrel-nut/item.yml
+  - pronged-tee-nut/item.yml
+  - anchor-nut-plate/item.yml
+  - castellated-nut/item.yml

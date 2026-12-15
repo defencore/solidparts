@@ -1,0 +1,11 @@
+name: "Stepped fixture key"
+standard: "Metric"
+source: "Custom"
+description: "Stepped alignment key with a recessed center fixing."
+application: "Register a vise base or fixture against a machine table slot."
+principle: "Slot is the width entering the table. Tongue fits the keyway under the vise. The screw enters from the table side. Dimensions are nominal. Set fits for the mating hardware."
+keywords: ["vise key", "tenon", "напрямна шпонка", "шпонка лещат"]
+variants:
+  - {"id": "s10-8-20-10-4p5-8-4p5", "options": {"Slot": "10 mm"}, "specs": {"Tongue": "8 mm", "Length": "20 mm", "Height": "10 mm", "Hole": "4.5 mm", "Seat": "8 mm", "Seat depth": "4.5 mm"}, "seat": {}}
+  - {"id": "s14-12-28-14-5p5-9p5-5p5", "options": {"Slot": "14 mm"}, "specs": {"Tongue": "12 mm", "Length": "28 mm", "Height": "14 mm", "Hole": "5.5 mm", "Seat": "9.5 mm", "Seat depth": "5.5 mm"}, "seat": {}}
+  - {"id": "s18-14-36-18-6p6-11-6p5", "options": {"Slot": "18 mm"}, "specs": {"Tongue": "14 mm", "Length": "36 mm", "Height": "18 mm", "Hole": "6.6 mm", "Seat": "11 mm", "Seat depth": "6.5 mm"}, "seat": {}}

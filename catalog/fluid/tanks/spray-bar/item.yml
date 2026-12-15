@@ -1,0 +1,11 @@
+name: "Perforated return bar"
+standard: "Metric"
+source: "Purchased"
+description: "A blind return tube with an enlarged inlet socket and a row of radial holes."
+application: "Arrange a distributed return above a coolant sump or wash tray."
+principle: "Length includes the feed socket. Keep room for at least two pitches between the socket and closed tip. The outlet row stays centered as Length changes."
+keywords: ["spray bar", "return pipe", "зрошувач", "розпилювальна трубка", "зворотна труба"]
+variants:
+  - {"id": "s140-12-1p5-12-15-2p5", "options": {"Tube OD": "12 mm", "Length": "140 mm"}, "specs": {"Material": "Polypropylene", "Wall": "1.5 mm", "Jet diameter": "2.5 mm", "Outlet count": "8"}, "seat": {"Feed socket depth": "12 mm", "Outlet pitch": "15 mm"}}
+  - {"id": "s100-10-1-10-12-2", "options": {"Tube OD": "10 mm", "Length": "100 mm"}, "specs": {"Material": "Polypropylene", "Wall": "1 mm", "Jet diameter": "2 mm", "Outlet count": "7"}, "seat": {"Feed socket depth": "10 mm", "Outlet pitch": "12 mm"}}
+  - {"id": "s200-16-2-15-18-3", "options": {"Tube OD": "16 mm", "Length": "200 mm"}, "specs": {"Material": "Polypropylene", "Wall": "2 mm", "Jet diameter": "3 mm", "Outlet count": "10"}, "seat": {"Feed socket depth": "15 mm", "Outlet pitch": "18 mm"}}

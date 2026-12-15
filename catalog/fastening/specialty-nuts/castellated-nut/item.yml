@@ -1,0 +1,13 @@
+name: "Castellated nut"
+standard: "Metric"
+source: "Purchased"
+description: "Hexagonal base and round turret with six radial pin slots."
+application: "Align a pair of opposite slots with the cross hole of a spindle."
+principle: "Castle sets the height of the slotted crown. Slot sets pin clearance. The metric thread is cosmetic. Select the thread size in Config Table."
+keywords: ["nut", "гайка", "castle nut", "slotted nut", "корончаста гайка"]
+family: "nut"
+variants:
+  - {"id": "s8-13-9p5-3p5-2p5", "options": {"Thread": "M8", "Height": "9.5 mm"}, "specs": {"Material": "Steel", "Thread pitch": "1.25 mm", "Thread geometry": "Cosmetic"}, "seat": {"Width": "13 mm", "Castle": "3.5 mm", "Slot": "2.5 mm"}}
+  - {"id": "s6-10-7p5-2p5-2", "options": {"Thread": "M6", "Height": "7.5 mm"}, "specs": {"Material": "Steel", "Thread pitch": "1 mm", "Thread geometry": "Cosmetic"}, "seat": {"Width": "10 mm", "Castle": "2.5 mm", "Slot": "2 mm"}}
+  - {"id": "s10-17-12-4-3p2", "options": {"Thread": "M10", "Height": "12 mm"}, "specs": {"Material": "Steel", "Thread pitch": "1.5 mm", "Thread geometry": "Cosmetic"}, "seat": {"Width": "17 mm", "Castle": "4 mm", "Slot": "3.2 mm"}}
+  - {"id": "s12-19-15-5-4", "options": {"Thread": "M12", "Height": "15 mm"}, "specs": {"Material": "Steel", "Thread pitch": "1.75 mm", "Thread geometry": "Cosmetic"}, "seat": {"Width": "19 mm", "Castle": "5 mm", "Slot": "4 mm"}}

@@ -1,0 +1,11 @@
+name: "SOIC-8 gull-wing package"
+standard: "Metric"
+source: "Purchased"
+description: "Small outline package with eight gull-wing leads and a pin-one index."
+application: "Check clearance around the outward-facing solder feet of a surface-mount IC."
+principle: "Rows sets the spacing between drops. Foot extends from the outer edge of each drop. Bend radii are simplified."
+keywords: ["SO8", "SOIC8", "SMD", "мікросхема SOIC"]
+variants:
+  - {"id": "s4p9-3p9-1p5-1p27-5-0p42-0p2-0p15-0p4", "options": {"Length": "4.9 mm", "Width": "3.9 mm", "Height": "1.5 mm"}, "specs": {"Pin width": "0.42 mm", "Foot length": "0.4 mm"}, "seat": {"Lead pitch": "1.27 mm", "Overall span": "6 mm", "Standoff": "0.15 mm"}}
+  - {"id": "s5p3-5p3-1p85-1p27-6p8-0p42-0p2-0p15-0p4", "options": {"Length": "5.3 mm", "Width": "5.3 mm", "Height": "1.85 mm"}, "specs": {"Pin width": "0.42 mm", "Foot length": "0.4 mm"}, "seat": {"Lead pitch": "1.27 mm", "Overall span": "7.8 mm", "Standoff": "0.15 mm"}}
+  - {"id": "s5p85-7p5-2p35-1p27-8p8-0p45-0p24-0p15-0p63", "options": {"Length": "5.85 mm", "Width": "7.5 mm", "Height": "2.35 mm"}, "specs": {"Pin width": "0.45 mm", "Foot length": "0.63 mm"}, "seat": {"Lead pitch": "1.27 mm", "Overall span": "10.3 mm", "Standoff": "0.15 mm"}}

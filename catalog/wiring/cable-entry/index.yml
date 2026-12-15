@@ -1,0 +1,10 @@
+name: Cable entry
+description: Route and seal cables through enclosure walls.
+items:
+  - metric-cable-gland/item.yml
+  - gland-locknut/item.yml
+  - gland-reducer/item.yml
+  - gland-blanking-plug/item.yml
+  - split-entry-bushing/item.yml
+  - cable-bend-boot/item.yml
+  - gland-multi-seal/item.yml

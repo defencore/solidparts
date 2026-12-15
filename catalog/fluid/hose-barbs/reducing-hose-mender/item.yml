@@ -1,0 +1,11 @@
+name: "Reducing hose mender"
+standard: "Metric"
+source: "Purchased"
+description: "Three tapered ridges on each tail and a straight clamping land at the root."
+application: "Adapt a larger supply line to a smaller tube."
+principle: "Hose is the relaxed inside diameter. Reach runs from the stop to the tip. Each ridge is 12% larger than the selected hose bore. Check the fit with the actual tubing."
+keywords: ["hose reducer", "перехідник для шланга", "barb", "hose", "шланг", "штуцер", "ялинка"]
+variants:
+  - {"id": "s10-8-20-16-4-5p6", "options": {"Hose ID": "10 mm", "Small hose ID": "8 mm"}, "specs": {"Tail length": "20 mm", "Material": "Brass", "Small tail length": "16 mm", "Axial bore": "5.6 mm"}, "seat": {"Crest diameter": "11.2 mm"}}
+  - {"id": "s8-6-16-13-3-4p2", "options": {"Hose ID": "8 mm", "Small hose ID": "6 mm"}, "specs": {"Tail length": "16 mm", "Material": "Brass", "Small tail length": "13 mm", "Axial bore": "4.2 mm"}, "seat": {"Crest diameter": "8.96 mm"}}
+  - {"id": "s12-10-23-20-5-7", "options": {"Hose ID": "12 mm", "Small hose ID": "10 mm"}, "specs": {"Tail length": "23 mm", "Material": "Brass", "Small tail length": "20 mm", "Axial bore": "7 mm"}, "seat": {"Crest diameter": "13.44 mm"}}

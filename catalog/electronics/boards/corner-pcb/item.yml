@@ -1,0 +1,11 @@
+name: "L-shaped corner PCB"
+standard: "Metric"
+source: "Custom"
+description: "An L-shaped board with a fixing hole at the elbow and at each free end."
+application: "Route electronics around an enclosure recess or a display."
+principle: "Leg changes both arm widths and moves the mounting centers along the arm centerlines."
+keywords: ["PCB", "плата", "друкована плата", "L board", "кутова плата"]
+variants:
+  - {"id": "s60-40-15-3p2-1p6", "options": {"Length": "60 mm", "Width": "40 mm"}, "specs": {"Thickness": "1.6 mm", "Material": "FR-4"}, "seat": {"Arm width": "15 mm", "Hole diameter": "3.2 mm"}}
+  - {"id": "s40-35-12-2p7-1p2", "options": {"Length": "40 mm", "Width": "35 mm"}, "specs": {"Thickness": "1.2 mm", "Material": "FR-4"}, "seat": {"Arm width": "12 mm", "Hole diameter": "2.7 mm"}}
+  - {"id": "s90-60-20-3p2-1p6", "options": {"Length": "90 mm", "Width": "60 mm"}, "specs": {"Thickness": "1.6 mm", "Material": "FR-4"}, "seat": {"Arm width": "20 mm", "Hole diameter": "3.2 mm"}}

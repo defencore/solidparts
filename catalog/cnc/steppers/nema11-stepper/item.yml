@@ -1,0 +1,11 @@
+name: "NEMA 11 stepper motor"
+standard: "NEMA 11"
+source: "Assembly"
+description: "Bipolar stepper with a rotating D shaft, square mounting face and round pilot."
+application: "Check the motor mount, shaft reach and pulley or coupling clearance. Four blind M2.5 holes have 2.5 mm thread depth. The taps use cosmetic threads."
+principle: "The mounting face is at Z = 0. ShaftLength includes the pilot height. Play One shaft turn or set ShaftAngle to 1.8 deg for one full step. The connector and internal parts are simplified. The layout omits wiring and windings."
+keywords: ["NEMA11", "bipolar stepper motor", "CNC", "3D printer", "step motor", "кроковий двигун", "кроковий мотор", "крокові двигуни", "біполярний", "ЧПК", "3д принтер"]
+family: "stepper"
+variants:
+  - {"id": "s28p2-45-23-22-2-2p5-5-20-15-0p5-0", "options": {"Motor": "NEMA 11", "Body length": "45 mm", "Shaft diameter": "5 mm"}, "specs": {"Frame width": "28.2 mm", "Shaft type": "D shaft", "Step angle": "1.8°", "Steps per turn": "200", "Winding": "Bipolar", "Material": "Aluminum / steel"}, "seat": {"Hole pitch": "23 mm", "Pilot diameter": "22 mm", "Pilot height": "2 mm", "Mounting holes": "4 × M2.5", "Tap depth": "2.5 mm", "Shaft projection": "20 mm", "Flat length": "15 mm", "Flat depth": "0.5 mm"}}
+  - {"id": "s28p2-51-23-22-2-2p5-5-20-15-0p5-0", "options": {"Motor": "NEMA 11", "Body length": "51 mm", "Shaft diameter": "5 mm"}, "specs": {"Frame width": "28.2 mm", "Shaft type": "D shaft", "Step angle": "1.8°", "Steps per turn": "200", "Winding": "Bipolar", "Material": "Aluminum / steel"}, "seat": {"Hole pitch": "23 mm", "Pilot diameter": "22 mm", "Pilot height": "2 mm", "Mounting holes": "4 × M2.5", "Tap depth": "2.5 mm", "Shaft projection": "20 mm", "Flat length": "15 mm", "Flat depth": "0.5 mm"}}

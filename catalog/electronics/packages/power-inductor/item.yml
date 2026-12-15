@@ -1,0 +1,12 @@
+name: "Shielded power inductor"
+standard: "Metric"
+source: "Purchased"
+description: "Square shield with a circular center face and two underside contact strips."
+application: "Reserve board area and cover height for a surface-mount inductor."
+principle: "Coil sets the visible center face diameter. The internal winding is omitted. Height includes both pads."
+keywords: ["SMD inductor", "choke", "дросель", "котушка індуктивності"]
+variants:
+  - {"id": "s6-6-3-0p95-0p2-4p8", "options": {"Length": "6 mm", "Width": "6 mm", "Height": "3 mm"}, "specs": {"Drum diameter": "4.8 mm"}, "seat": {"Termination length": "0.95 mm"}}
+  - {"id": "s4-4-2-0p8-0p15-3", "options": {"Length": "4 mm", "Width": "4 mm", "Height": "2 mm"}, "specs": {"Drum diameter": "3 mm"}, "seat": {"Termination length": "0.8 mm"}}
+  - {"id": "s8-8-4-1p4-0p25-6p3", "options": {"Length": "8 mm", "Width": "8 mm", "Height": "4 mm"}, "specs": {"Drum diameter": "6.3 mm"}, "seat": {"Termination length": "1.4 mm"}}
+  - {"id": "s10-10-5-1p8-0p3-8", "options": {"Length": "10 mm", "Width": "10 mm", "Height": "5 mm"}, "specs": {"Drum diameter": "8 mm"}, "seat": {"Termination length": "1.8 mm"}}

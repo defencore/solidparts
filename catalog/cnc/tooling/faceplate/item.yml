@@ -1,0 +1,12 @@
+name: "Slotted lathe faceplate"
+standard: "Metric"
+source: "Custom"
+description: "Round workholding plate with four radial clamping slots, a rear register and four mounting holes."
+application: "Plan clamp positions for an irregular blank on a turning fixture."
+principle: "Register sets the rear pilot diameter. The four holes sit on a bolt circle of 0.6 times Diameter. Check the spindle interface separately. Dimensions are nominal. Set fits for the mating hardware."
+keywords: ["slotted disk", "lathe mounting plate", "планшайба", "токарна планшайба"]
+variants:
+  - {"id": "s80-10-16-32-6p6-5p5", "options": {"Diameter": "80 mm"}, "specs": {"Thickness": "10 mm", "Bore": "16 mm", "Register": "32 mm", "Slot": "6.6 mm", "Hole": "5.5 mm"}, "seat": {}}
+  - {"id": "s100-12-20-40-9-6p6", "options": {"Diameter": "100 mm"}, "specs": {"Thickness": "12 mm", "Bore": "20 mm", "Register": "40 mm", "Slot": "9 mm", "Hole": "6.6 mm"}, "seat": {}}
+  - {"id": "s125-16-25-50-11-9", "options": {"Diameter": "125 mm"}, "specs": {"Thickness": "16 mm", "Bore": "25 mm", "Register": "50 mm", "Slot": "11 mm", "Hole": "9 mm"}, "seat": {}}
+  - {"id": "s160-20-32-64-13p5-11", "options": {"Diameter": "160 mm"}, "specs": {"Thickness": "20 mm", "Bore": "32 mm", "Register": "64 mm", "Slot": "13.5 mm", "Hole": "11 mm"}, "seat": {}}

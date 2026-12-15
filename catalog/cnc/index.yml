@@ -1,7 +1,13 @@
 name: CNC & 3D printing
 description: Build a gantry, mount a motor or set up the print head of a desktop machine.
 groups:
+  - steppers/index.yml
   - rails/index.yml
   - fittings/index.yml
   - pneumatics/index.yml
   - printing/index.yml
+  - sensors/index.yml
+  - locating/index.yml
+  - drill-jigs/index.yml
+  - workholding/index.yml
+  - tooling/index.yml

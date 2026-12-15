@@ -80,9 +80,9 @@ export default function Viewer({item, variant}: Result) {
     {motion ? <div className="motion">
       <button className="icon" aria-label={playing ? 'Pause motion' : 'Play motion'} title="Preview motion at reduced speed"
         onClick={() => { if (angle >= limit) setAngle(start); setPlaying(!playing) }}>{playing ? <Pause/> : <Play/>}</button>
-      <input type="range" aria-label={label || (item.family === 'differential' ? 'Carrier angle · one output fixed' : 'Input angle')} min={start} max={limit} step="0.1" value={angle}
+      <input type="range" aria-label={label || (item.family === 'differential' ? 'Carrier angle · one output fixed' : 'Input angle')} min={start} max={limit} step={unit === 'mm' ? .01 : .1} value={angle}
         onChange={e => { setPlaying(false); setAngle(e.target.valueAsNumber) }}/>
-      <span>{Math.round(angle)}{unit || '°'}</span>
+      <span>{Number(angle.toFixed(unit === 'mm' ? 2 : 1))}{unit || '°'}</span>
     </div> :
       <div className="viewer-tip">{status === 'error' ? '3D preview unavailable. Open the selected size in SolidCraft.' : 'Drag to rotate · Scroll to zoom'}</div>}
   </section>

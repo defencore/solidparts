@@ -1,0 +1,13 @@
+name: "Two lug anchor nut"
+standard: "Metric"
+source: "Purchased"
+description: "Threaded boss with two rounded mounting ears."
+application: "Hold an accessible screw thread behind a removable panel."
+principle: "Pitch measures the distance between the two fixing holes. Height includes the backing strip. The metric thread is cosmetic. Select the thread size in Config Table."
+keywords: ["nut", "гайка", "nut plate", "анкерна гайка", "гайка-пластина"]
+family: "nut"
+variants:
+  - {"id": "s5-10-6-1p5-18-3p2", "options": {"Thread": "M5", "Height": "6 mm"}, "specs": {"Material": "Steel", "Thread pitch": "0.8 mm", "Thread geometry": "Cosmetic"}, "seat": {"Width": "10 mm", "Flange": "1.5 mm", "Pitch": "18 mm", "Hole": "3.2 mm"}}
+  - {"id": "s3-7-4-1-14-2p5", "options": {"Thread": "M3", "Height": "4 mm"}, "specs": {"Material": "Steel", "Thread pitch": "0.5 mm", "Thread geometry": "Cosmetic"}, "seat": {"Width": "7 mm", "Flange": "1 mm", "Pitch": "14 mm", "Hole": "2.5 mm"}}
+  - {"id": "s4-8-5-1p2-16-2p5", "options": {"Thread": "M4", "Height": "5 mm"}, "specs": {"Material": "Steel", "Thread pitch": "0.7 mm", "Thread geometry": "Cosmetic"}, "seat": {"Width": "8 mm", "Flange": "1.2 mm", "Pitch": "16 mm", "Hole": "2.5 mm"}}
+  - {"id": "s6-12-7-1p8-22-3p2", "options": {"Thread": "M6", "Height": "7 mm"}, "specs": {"Material": "Steel", "Thread pitch": "1 mm", "Thread geometry": "Cosmetic"}, "seat": {"Width": "12 mm", "Flange": "1.8 mm", "Pitch": "22 mm", "Hole": "3.2 mm"}}

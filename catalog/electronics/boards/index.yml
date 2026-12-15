@@ -1,0 +1,9 @@
+name: Circuit boards
+description: Drilled PCB outlines for checking standoff patterns, clearances and openings.
+items:
+  - rectangular-pcb/item.yml
+  - circular-pcb/item.yml
+  - annular-pcb/item.yml
+  - corner-pcb/item.yml
+  - perfboard/item.yml
+  - slotted-pcb/item.yml

@@ -1,0 +1,12 @@
+name: "Four-way terminal jumper"
+standard: "Metric"
+source: "Purchased"
+description: "Four flat contacts with a common bridge and separate insulated grip."
+application: "Check bridge pitch and insertion room over a terminal strip."
+principle: "Pitch sets the contact centers. Match Blade and Thickness to the slots and Reach to the insertion depth."
+keywords: ["comb jumper", "plug bridge", "перемичка клемника", "гребінчаста перемичка"]
+variants:
+  - {"id": "s5p2-2-9-0p8-4-1", "options": {"Pitch": "5.2 mm", "Blade": "2 mm"}, "specs": {"Reach": "9 mm", "Thickness": "0.8 mm", "Height": "4 mm", "Wall": "1 mm", "Material": "Tinned copper and nylon"}, "seat": {}}
+  - {"id": "s3p5-1p4-7-0p6-3-0p8", "options": {"Pitch": "3.5 mm", "Blade": "1.4 mm"}, "specs": {"Reach": "7 mm", "Thickness": "0.6 mm", "Height": "3 mm", "Wall": "0.8 mm", "Material": "Tinned copper and nylon"}, "seat": {}}
+  - {"id": "s6p2-2p5-10-1-5-1", "options": {"Pitch": "6.2 mm", "Blade": "2.5 mm"}, "specs": {"Reach": "10 mm", "Thickness": "1 mm", "Height": "5 mm", "Wall": "1 mm", "Material": "Tinned copper and nylon"}, "seat": {}}
+  - {"id": "s8p2-3-12-1p2-6-1p2", "options": {"Pitch": "8.2 mm", "Blade": "3 mm"}, "specs": {"Reach": "12 mm", "Thickness": "1.2 mm", "Height": "6 mm", "Wall": "1.2 mm", "Material": "Tinned copper and nylon"}, "seat": {}}

@@ -1,0 +1,11 @@
+name: "Self-adhesive foot"
+standard: "Metric"
+source: "Purchased"
+description: "Flat round polyurethane pad with a pressure-sensitive backing layer."
+application: "Space an instrument enclosure above a desk or cushion the travel of a small lid."
+principle: "Place the adhesive face at Z = 0 against the enclosure. Height includes the bond layer. Changing Adhesive keeps the overall installed height fixed."
+keywords: ["stick-on feet", "bumper pad", "самоклейна ніжка", "самоклейні ніжки", "відбійник"]
+variants:
+  - {"id": "s12p7-3p5-0p15", "options": {"Diameter": "12.7 mm", "Height": "3.5 mm"}, "specs": {"Material": "Polyurethane"}, "seat": {"Adhesive thickness": "0.15 mm"}}
+  - {"id": "s8-2p8-0p15", "options": {"Diameter": "8 mm", "Height": "2.8 mm"}, "specs": {"Material": "Polyurethane"}, "seat": {"Adhesive thickness": "0.15 mm"}}
+  - {"id": "s19p1-4p1-0p15", "options": {"Diameter": "19.1 mm", "Height": "4.1 mm"}, "specs": {"Material": "Polyurethane"}, "seat": {"Adhesive thickness": "0.15 mm"}}

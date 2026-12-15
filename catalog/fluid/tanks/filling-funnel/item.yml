@@ -1,0 +1,11 @@
+name: "Filling funnel"
+standard: "Metric"
+source: "Purchased"
+description: "Open conical funnel with a stiffened rim and an integral straight spout."
+application: "Allow space for refilling a reservoir under a removable service cover."
+principle: "Mouth sets the clear inlet diameter. Keep Neck shorter than Height and Spout greater than twice Wall."
+keywords: ["fill cone", "лійка", "воронка", "заливна горловина"]
+variants:
+  - {"id": "s60-80-12-32-1p5", "options": {"Mouth ID": "60 mm", "Spout OD": "12 mm"}, "specs": {"Material": "Polypropylene", "Height": "80 mm", "Spout length": "32 mm"}, "seat": {"Outlet bore": "9 mm"}}
+  - {"id": "s40-55-8-24-1", "options": {"Mouth ID": "40 mm", "Spout OD": "8 mm"}, "specs": {"Material": "Polypropylene", "Height": "55 mm", "Spout length": "24 mm"}, "seat": {"Outlet bore": "6 mm"}}
+  - {"id": "s90-105-16-42-2", "options": {"Mouth ID": "90 mm", "Spout OD": "16 mm"}, "specs": {"Material": "Polypropylene", "Height": "105 mm", "Spout length": "42 mm"}, "seat": {"Outlet bore": "12 mm"}}
