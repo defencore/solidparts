@@ -3,7 +3,7 @@ standard: "Metric"
 source: "Assembly"
 description: "Two opposing eye rods in an open adjustment barrel."
 application: "Set the distance between pinned ends of a tension link or brace."
-principle: "Adjustment changes eye spacing from the closed position up to Travel. The rods move equally. The layout omits thread flanks and carries no load rating."
+principle: "Set Adjustment from zero to Travel. The barrel rotates while both rods move equally in opposite directions. One turn changes eye spacing by twice ThreadPitch. Thread flanks are omitted. No load rating is implied."
 keywords: ["tensioner", "rigging screw", "талреп", "стяжка", "натягувач троса"]
 variants:
   - {"id": "s5-10-60-20-10", "options": {"Rod diameter": "5 mm", "Eye opening": "10 mm", "Body length": "60 mm"}, "specs": {"Material": "Steel", "Adjustment range": "20 mm"}, "seat": {"Eye spacing": "105 mm"}}

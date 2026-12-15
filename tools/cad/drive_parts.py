@@ -3,8 +3,8 @@ from math import pi, radians, sin, tan
 
 from belt_drives import BELT, belt_path
 from component import build
-from hardware import mm
-from motion import Part, STEEL
+from hardware import mm, obround_profile
+from motion import ROOT, Part, STEEL, run
 from special_bearings import polymer
 
 
@@ -157,17 +157,14 @@ def sprocket(d):
 
 
 def obround(p, name, first, last, width, start, thickness, **kwargs):
-    p.add('sketch.create', name=name + ' plan', plane='XY')
-    p.add('sketch.slot.overall', p0=[first, 0], p1=[last, 0], width=width)
-    p.add('sketch.solve')
-    p.add('sketch.finish')
+    p.steps.extend(obround_profile(name + ' plan', first, last, width))
     p.add('solid.extrude', name=name, start_offset=start, distance=thickness, **kwargs)
 
 
 def link(d):
     p = Part(**d, Eye='Pitch*0.8', PinLength='InsideGap + 2*PlateThickness + 0.12*Pitch')
     for name, z in [('Pin plate', 0), ('Cover', 'InsideGap + PlateThickness')]:
-        obround(p, name, '-Eye/2', 'Pitch + Eye/2', 'Eye', z, 'PlateThickness', body_name=name)
+        obround(p, name, 0, 'Pitch', 'Eye', z, 'PlateThickness', body_name=name)
     for index, x in enumerate([0, 'Pitch'], 1):
         p.add('solid.cylinder', name=f'Clearance {index}', operation='cut', targets=['Cover'],
               diameter='PinDiameter + 0.01*Pitch', height='PinLength', base=[x, 0, 0])
@@ -183,10 +180,10 @@ def link(d):
 def tensioner(d):
     p = Part(**d, AxleDiameter='RollerDiameter*0.3', PlateWidth='SlotWidth*3',
              PlateThickness='SlotWidth*0.65', Near='RollerDiameter/2 + SlotWidth',
-             Reach='Near + Travel + PlateWidth/2')
-    obround(p, 'Sliding arm', '-PlateWidth/2', 'Reach', 'PlateWidth', 0, 'PlateThickness',
+             Far='Near + Travel')
+    obround(p, 'Sliding arm', 0, 'Far', 'PlateWidth', 0, 'PlateThickness',
             body_name='Arm')
-    obround(p, 'Adjusting slot', 'Near - SlotWidth/2', 'Near + Travel + SlotWidth/2',
+    obround(p, 'Adjusting slot', 'Near', 'Far',
             'SlotWidth', -1, 'PlateThickness + 2 mm', operation='cut', targets=['Arm'])
     p.cylinder('Shoulder pin', 'AxleDiameter', 'RollerWidth + 0.4 mm', 'PlateThickness', 'join')
     p.cylinder('Pin head', 'AxleDiameter*1.6', 'AxleDiameter*0.3', 'PlateThickness + RollerWidth + 0.4 mm', 'join')
@@ -213,6 +210,31 @@ def chain_gauge(d):
           operation='cut', base=[0, 'Pitch', -1])
     p.finish('Pitch gauge', STEEL)
     return p
+
+
+def verify_plates(slug):
+    """Check the plate and slot radii against their own active dimensions."""
+    link = slug == 'chain-connecting-link'
+    for path in (ROOT / 'chain-components' / slug).rglob('*.sc'):
+        p = Part()
+        p.add('config.table')
+        p.add('inspect.interference')
+        for name in (['Pin plate', 'Cover'] if link else ['Arm']):
+            p.add('model.faces', body=name)
+        table, _, *reports = run(p.steps, '--in', path)
+        active = next(r for r in table['rows'] if r['name'] == table['active'])
+        d = {k.removeprefix('param:'):float(v.split()[0]) for k,v in active['values'].items()}
+        for report in reports:
+            def centers(radius):
+                return sorted({round(c['origin'][0], 4) for f in report['faces']
+                               if (c := f.get('cylinder')) and abs(c['radius']-radius) < .0001})
+            if link:
+                assert centers(.4*d['Pitch']) == [0, d['Pitch']], path
+            else:
+                w = d['SlotWidth']
+                near = d['RollerDiameter']/2 + w
+                far = near + d['Travel']
+                assert centers(.5*w) == [near, far] and centers(1.5*w) == [0, far], path
 
 
 def belts():
@@ -364,3 +386,5 @@ if __name__ == '__main__':
     belts()
     cord_and_gauge()
     chains()
+    verify_plates('chain-connecting-link')
+    verify_plates('chain-tensioner')

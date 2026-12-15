@@ -1,10 +1,10 @@
 # Pedal floor lock
 
-Cart stabilizer with a square mounting plate, foot pedal and extending rubber pad.
+Pedal-operated stabilizer with a guided plunger, return spring, locking pin and rubber foot.
 
 Match the foot position to caster height and check room to reach the pedal.
 
-Extension moves the pad down by up to Stroke. The pedal stays fixed in this layout. The internal locking mechanism is omitted.
+Set PedalAngle from 0 deg to 40 deg to lower the foot. The slotted lever drives the cross pin and compresses the spring. The locking pin engages at full travel. The initial angle follows Extension until you replace the PedalAngle expression.
 
 ## Edit in SolidCraft
 

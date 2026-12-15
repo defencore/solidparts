@@ -1,0 +1,12 @@
+name: "Geneva drive"
+standard: "4 slots"
+source: "Assembly"
+description: "A four-slot Maltese cross with a drive peg, locking disc and two shafts in a mounting plate."
+application: "Index a dial or small turntable one station per input revolution."
+principle: "Set DriveAngle to −45°, 0° and 45° to follow a clockwise quarter turn. The wheel then stays locked through 315°. The small hole marks the indexed position."
+keywords: ["Maltese cross", "intermittent motion", "indexing wheel", "мальтійський хрест", "мальтійський механізм", "переривчастий рух"]
+family: "kinematic"
+variants:
+  - {"id": "s40-4-6", "options": {"Center distance": "40 mm", "Pin diameter": "4 mm", "Wheel thickness": "6 mm"}, "specs": {"Index step": "90°", "Dwell": "270°", "Slots": "4", "Input": "DriveAngle"}, "seat": {"Shaft diameter": "6 mm"}}
+  - {"id": "s24-2p5-4", "options": {"Center distance": "24 mm", "Pin diameter": "2.5 mm", "Wheel thickness": "4 mm"}, "specs": {"Index step": "90°", "Dwell": "270°", "Slots": "4", "Input": "DriveAngle"}, "seat": {"Shaft diameter": "3.6 mm"}}
+  - {"id": "s60-6-9", "options": {"Center distance": "60 mm", "Pin diameter": "6 mm", "Wheel thickness": "9 mm"}, "specs": {"Index step": "90°", "Dwell": "270°", "Slots": "4", "Input": "DriveAngle"}, "seat": {"Shaft diameter": "9 mm"}}

@@ -1,10 +1,10 @@
 # Right-angle speed reducer
 
-Foot-mounted gearbox envelope with a horizontal input and a vertical output shaft.
+Open 2:1 straight bevel reducer with keyed shafts, a bearing bridge and four mounting holes.
 
-Check the input center height, output reach and four mounting holes in a right-angle drive.
+Use the foot holes to locate the frame and align the motor with the side register. Play the One input turn motion study to rotate the pinion and output wheel. Change InputAngle under Parameters to set the starting angle.
 
-The keyed shafts lie on intersecting axes. Height includes the base plate and excludes the output boss. The internal transmission is omitted.
+A 16-tooth pinion on X meshes with a 32-tooth gear on Z. Every positive input revolution turns the output through minus 180 degrees. Width sets the tooth module. Height includes the base plate and excludes the output boss.
 
 ## Edit in SolidCraft
 

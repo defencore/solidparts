@@ -1,0 +1,17 @@
+name: "SC-style tie-rod air cylinder"
+standard: "SC style"
+source: "Assembly"
+description: "Square end caps with four tie rods, a sealed sliding piston and a guided rod."
+application: "Check travel, rod-end clearance and tube routing for a pneumatic slide or clamp. Dimensions describe a generic series layout. Confirm mounting details against the selected component."
+principle: "Edit Extension between 0 and Stroke. The rear port feeds the chamber behind the piston to extend the rod. The front port feeds the annular chamber to retract it. The translucent barrel shows the piston in SolidCraft. Threads are cosmetic. The model does not calculate pressure or force."
+keywords: ["SC", "air piston", "double acting cylinder", "pneumatic actuator", "пневмоциліндр", "пневматичний циліндр", "пневмоциліндри", "двосторонньої дії", "на шпильках"]
+family: "pneumatic-cylinder"
+variants:
+  - {"id": "s40-100-16-12-8-40", "options": {"Bore": "40 mm", "Stroke": "100 mm"}, "specs": {"Rod diameter": "16 mm", "Rod thread": "M12", "Extension": "40 mm", "Operation": "Double acting"}, "seat": {"Air ports": "M8", "Port depth": "6.4 mm", "Rod thread length": "18 mm", "Tie spacing": "44.8 mm"}}
+  - {"id": "s40-150-16-12-8-60", "options": {"Bore": "40 mm", "Stroke": "150 mm"}, "specs": {"Rod diameter": "16 mm", "Rod thread": "M12", "Extension": "60 mm", "Operation": "Double acting"}, "seat": {"Air ports": "M8", "Port depth": "6.4 mm", "Rod thread length": "18 mm", "Tie spacing": "44.8 mm"}}
+  - {"id": "s32-50-12-10-8-20", "options": {"Bore": "32 mm", "Stroke": "50 mm"}, "specs": {"Rod diameter": "12 mm", "Rod thread": "M10", "Extension": "20 mm", "Operation": "Double acting"}, "seat": {"Air ports": "M8", "Port depth": "6.4 mm", "Rod thread length": "15 mm", "Tie spacing": "35.84 mm"}}
+  - {"id": "s32-100-12-10-8-40", "options": {"Bore": "32 mm", "Stroke": "100 mm"}, "specs": {"Rod diameter": "12 mm", "Rod thread": "M10", "Extension": "40 mm", "Operation": "Double acting"}, "seat": {"Air ports": "M8", "Port depth": "6.4 mm", "Rod thread length": "15 mm", "Tie spacing": "35.84 mm"}}
+  - {"id": "s50-100-20-16-10-40", "options": {"Bore": "50 mm", "Stroke": "100 mm"}, "specs": {"Rod diameter": "20 mm", "Rod thread": "M16", "Extension": "40 mm", "Operation": "Double acting"}, "seat": {"Air ports": "M10", "Port depth": "8 mm", "Rod thread length": "24 mm", "Tie spacing": "56 mm"}}
+  - {"id": "s50-200-20-16-10-80", "options": {"Bore": "50 mm", "Stroke": "200 mm"}, "specs": {"Rod diameter": "20 mm", "Rod thread": "M16", "Extension": "80 mm", "Operation": "Double acting"}, "seat": {"Air ports": "M10", "Port depth": "8 mm", "Rod thread length": "24 mm", "Tie spacing": "56 mm"}}
+  - {"id": "s63-150-20-16-10-60", "options": {"Bore": "63 mm", "Stroke": "150 mm"}, "specs": {"Rod diameter": "20 mm", "Rod thread": "M16", "Extension": "60 mm", "Operation": "Double acting"}, "seat": {"Air ports": "M10", "Port depth": "8 mm", "Rod thread length": "24 mm", "Tie spacing": "70.56 mm"}}
+  - {"id": "s63-250-20-16-10-100", "options": {"Bore": "63 mm", "Stroke": "250 mm"}, "specs": {"Rod diameter": "20 mm", "Rod thread": "M16", "Extension": "100 mm", "Operation": "Double acting"}, "seat": {"Air ports": "M10", "Port depth": "8 mm", "Rod thread length": "24 mm", "Tie spacing": "70.56 mm"}}

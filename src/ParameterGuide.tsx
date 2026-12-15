@@ -4,6 +4,19 @@ function Dimensions({names}: Pick<EditControls, 'names'>) {
   return <>{names.map((name,i) => <span key={name}>{i > 0 && ', '}<code>{name}</code></span>)}</>
 }
 
+function MotionGuide({item,variant}: {item:Part,variant:Variant}) {
+  if (item.group === 'motion/reducers') return <p>Play <b>One input turn</b> in SolidCraft, or edit <code>InputAngle</code> to inspect a position. A full turn gives {item.id === 'inline-speed-reducer' ? '90° at the carrier' : '−180° at the output bevel gear'}.</p>
+  if (item.family === 'kinematic' || item.family === 'friction-drive') return <p>Set <code>DriveAngle</code> to <code>0 deg</code>, then try <code>45 deg</code> and <code>90 deg</code>. The driven parts follow the input. {item.id === 'disc-variator' && <>Move <code>ContactRadius</code> to change the speed ratio.</>}</p>
+  if (item.id === 'tool-balancer') return <p>Vary <code>Extension</code> from zero to {variant.seat['Maximum extension']}. The line, hook, drum and spring follow together. Set <code>HookSwivel</code> independently.</p>
+  if (item.id === 'link-chain') return <p>Set <code>FirstSwing</code> and <code>LastSwing</code> independently between −60° and 60°. Try <code>30 deg</code> and <code>-30 deg</code> to fold both ends toward one side.</p>
+  if (item.id === 'floor-lock') return <p>Set <code>PedalAngle</code> to <code>0 deg</code> to retract the foot or <code>40 deg</code> to engage the locking pin. Reapply the size row to return to the initial extension.</p>
+  if (item.id === 'hydraulic-door-closer') return <p>Change <code>DoorAngle</code> between <code>0 deg</code> and <code>90 deg</code>. Inspect the piston through the open side of the housing.</p>
+  if (item.id === 'v-slot-carriage') return <p>Set <code>Position</code> between zero and {variant.specs.Travel}. The wheels rotate as the tool plate travels along the profile.</p>
+  if (item.id.endsWith('air-cylinder')) return <p>Set <code>Extension</code> between zero and {variant.options.Stroke}. Hide the barrel to inspect the piston and seals.</p>
+  if (['jaw-coupling','universal-joint','disc-clutch'].includes(item.id)) return <p>Rotate the input with <code>InputAngle</code>. {item.id === 'disc-clutch' && <>Set <code>Gap = 0 mm</code> for the driven plate to follow.</>}</p>
+  return null
+}
+
 export default function ParameterGuide({item, variant, edit}: {item:Part, variant:Variant, edit:EditControls}) {
   const {names, rows, thread} = edit
   if (!names.length) return null
@@ -17,6 +30,7 @@ export default function ParameterGuide({item, variant, edit}: {item:Part, varian
     <h3>How to edit parameters</h3>
     <p>{rows > 1 && <>Choose a size in <b>Config Table</b> first. Switching rows resets the listed dimensions. </>}
       In SolidCraft, open <b>Parameters → Named{thread && ' → Key Parameters'}</b> and edit the <b>Expression</b> column.</p>
+    <MotionGuide item={item} variant={variant}/>
     {thread ? <>
       <p>This file starts at <code>Length = {variant.options.Length}</code>, measured from the {datum} to the tip, with {thread.full ? 'a full thread' : <strong>{thread.length} of thread</strong>}.</p>
       <dl>
@@ -79,7 +93,10 @@ export default function ParameterGuide({item, variant, edit}: {item:Part, varian
       {item.group === 'motion/couplings' && names.includes('InputBore') && <p>Set <code>InputBore</code> and <code>OutputBore</code> independently. Check the remaining wall thickness and insertion depth at each end.</p>}
       {item.id === 'universal-joint' && <p>Set <code>JointAngle = 0 deg</code> to align the shafts. Try <code>15 deg</code> to tilt the output fork.</p>}
       {item.id === 'cross-pin-pinion' && <p><code>HubLength</code> sets the axial projection. Keep <code>PinDiameter</code> below both <code>Bore</code> and <code>HubLength</code>.</p>}
-      {item.group === 'motion/lead-screws' && <p>Use the same <code>Major</code> and <code>Pitch</code> on the screw and its nut. Enter both in millimeters, even for Acme sizes. These single-start profiles advance one pitch per turn.</p>}
+      {item.group === 'motion/lead-screws' && <p>Use the same <code>Major</code> and <code>Pitch</code> on the screw and its nut. {item.id.startsWith('t8-') ?
+        <>Match <code>Starts</code> as well. The {variant.specs['Axial pitch']} pitch and {variant.specs.Starts} {variant.specs.Starts === '1' ? 'start give' : 'starts give'} {variant.specs['Lead per turn']} per revolution.
+          {item.id === 't8-screw-drive' && <> Play <b>One turn and return</b>, or change <code>DriveAngle</code> with <code>Position = 0 mm</code> to start from the middle.</>}</> :
+        <>Enter both in millimeters, even for Acme sizes. These single-start profiles advance one pitch per turn.</>}</p>}
       {item.group === 'fastening/inserts' && <p>Choose the thread before editing the insert envelope. Check the actual mounting hole and depth against the selected insert and base material.</p>}
       {names.includes('Stroke') && names.includes('Extension') && <p>Set <code>Stroke</code> first. Use <code>Extension = 0 mm</code> for the retracted position and <code>Extension = Stroke</code> for full travel.</p>}
       {item.group === 'motion/adapters' && <p>Set <code>Bore</code> for the shaft seat and <code>Outside</code> for the main body.{names.includes('Journal') && <> Use <code>Journal</code> and <code>JournalLength</code> for the projecting end.</>}</p>}

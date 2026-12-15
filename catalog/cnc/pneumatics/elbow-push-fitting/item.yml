@@ -1,0 +1,14 @@
+name: "Swivel elbow push-in fitting"
+standard: "Metric"
+source: "Assembly"
+description: "Right-angle coupling with a captive rotating outlet, O-ring and slotted release collar."
+application: "Connect a tube to a matching metric port on a pneumatic cylinder. Choose the tube by outside diameter."
+principle: "Release moves the collar inward by up to 1.2 mm. Swivel turns the elbow around its hollow journal. Insertion depth is measured from the unpressed collar. The male thread is cosmetic. The model omits tooth flex and seal compression."
+keywords: ["pneumatic fitting", "push to connect", "push fit", "пневмофітинг", "штуцер", "фітинг", "кутовий фітинг"]
+family: "push-fitting"
+variants:
+  - {"id": "s6-4-8-12-0", "options": {"Tube OD": "6 mm", "Thread": "M8"}, "specs": {"Across flats": "12 mm", "Tube ID": "4 mm", "Collar travel": "1.2 mm"}, "seat": {"Stem length": "5.76 mm", "Insertion depth": "14.4 mm"}}
+  - {"id": "s4-2p5-5-10-0", "options": {"Tube OD": "4 mm", "Thread": "M5"}, "specs": {"Across flats": "10 mm", "Tube ID": "2.5 mm", "Collar travel": "1.2 mm"}, "seat": {"Stem length": "3.6 mm", "Insertion depth": "12.4 mm"}}
+  - {"id": "s6-4-5-12-0", "options": {"Tube OD": "6 mm", "Thread": "M5"}, "specs": {"Across flats": "12 mm", "Tube ID": "4 mm", "Collar travel": "1.2 mm"}, "seat": {"Stem length": "3.6 mm", "Insertion depth": "14.4 mm"}}
+  - {"id": "s8-5-8-14-0", "options": {"Tube OD": "8 mm", "Thread": "M8"}, "specs": {"Across flats": "14 mm", "Tube ID": "5 mm", "Collar travel": "1.2 mm"}, "seat": {"Stem length": "5.76 mm", "Insertion depth": "16.4 mm"}}
+  - {"id": "s8-5-10-14-0", "options": {"Tube OD": "8 mm", "Thread": "M10"}, "specs": {"Across flats": "14 mm", "Tube ID": "5 mm", "Collar travel": "1.2 mm"}, "seat": {"Stem length": "7.2 mm", "Insertion depth": "16.4 mm"}}

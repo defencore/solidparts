@@ -1,7 +1,7 @@
 name: "Panel push bar"
 standard: "Metric"
 source: "Assembly"
-description: "Recessing push rail with fixed end blocks and a backing plate."
+description: "Recessing push rail with sliding tongues in two fixed end blocks and a backing plate."
 application: "Check the panel fixing pattern and travel of a wide mechanical control."
 principle: "Press moves the rail inward up to Stroke. The return spring and latch linkage are omitted."
 keywords: ["push bars", "push plate", "натискна планка", "натискна ручка"]

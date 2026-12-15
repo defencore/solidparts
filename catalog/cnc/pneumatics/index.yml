@@ -1,0 +1,9 @@
+name: Pneumatics
+description: Double-acting cylinders, pneumatic tubing and push-in fittings for air circuits and tube routing.
+items:
+  - mal-air-cylinder/item.yml
+  - sc-air-cylinder/item.yml
+  - pneumatic-tube/item.yml
+  - straight-push-fitting/item.yml
+  - elbow-push-fitting/item.yml
+  - bowden-push-fitting/item.yml

@@ -1,0 +1,11 @@
+name: "PC4-style through fitting"
+standard: "PC4 style"
+source: "Assembly"
+description: "Straight pass-through fitting for a 4 mm Bowden tube."
+application: "Route PTFE tubing through an extruder mount or feeder block. Verify thread form and pitch on the actual mating part."
+principle: "The full tube diameter clears the male stem. Set Release from 0 to 1.2 mm to press the collar. These metric layouts use cosmetic threads and omit tooth flex."
+keywords: ["PC4-M6", "PC4-M10", "PTFE", "Bowden", "боуден", "фітинг", "екструдер", "3D printer"]
+family: "push-fitting"
+variants:
+  - {"id": "s4-2-6-10-0", "options": {"Tube OD": "4 mm", "Thread": "M6"}, "specs": {"Across flats": "10 mm", "Tube ID": "2 mm", "Collar travel": "1.2 mm"}, "seat": {"Stem length": "4.32 mm", "Through bore": "4.14 mm"}}
+  - {"id": "s4-2-10-14-0", "options": {"Tube OD": "4 mm", "Thread": "M10"}, "specs": {"Across flats": "14 mm", "Tube ID": "2 mm", "Collar travel": "1.2 mm"}, "seat": {"Stem length": "7.2 mm", "Through bore": "4.14 mm"}}

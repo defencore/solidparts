@@ -1,0 +1,12 @@
+name: "Disc and roller variator"
+standard: "Metric"
+source: "Assembly"
+description: "A sliding fork carries a rubber-tired roller on the face of a rotating disc."
+application: "Explore speed adjustment by changing the running radius of a friction wheel."
+principle: "Change ContactRadius to slide the wheel radially. DriveAngle rotates the disc and roller together under the no-slip assumption. Track stays between Width and the outside radius minus half the wheel width."
+keywords: ["friction drive", "фрикційна передача", "фрикційні передачі", "варіатор"]
+family: "friction-drive"
+variants:
+  - {"id": "s80-30-25-10-6", "options": {"Disc diameter": "80 mm", "Roller diameter": "30 mm", "Contact radius": "25 mm"}, "specs": {"Ratio": "0.6:1", "Shaft diameter": "6 mm"}, "seat": {}}
+  - {"id": "s60-24-12-8-5", "options": {"Disc diameter": "60 mm", "Roller diameter": "24 mm", "Contact radius": "12 mm"}, "specs": {"Ratio": "1:1", "Shaft diameter": "5 mm"}, "seat": {}}
+  - {"id": "s120-40-40-14-8", "options": {"Disc diameter": "120 mm", "Roller diameter": "40 mm", "Contact radius": "40 mm"}, "specs": {"Ratio": "0.5:1", "Shaft diameter": "8 mm"}, "seat": {}}

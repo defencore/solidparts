@@ -4,7 +4,7 @@ Twin flanged rollers on a steel hanger with a drilled attachment foot.
 
 Plan an overhead guide for a sliding door or a removable equipment shield.
 
-Run the roller treads along the top of a matching track. Drop measures from axle height to the mounting face.
+Set Travel in millimeters along X. Both rollers turn with the travel of the bracket. Drop measures from axle height to the mounting face.
 
 ## Edit in SolidCraft
 

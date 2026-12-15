@@ -1,5 +1,5 @@
 name: Speed reducers
-description: Reserve space for inline and right-angle gearboxes. Match the shaft and mounting dimensions to the device.
+description: Run the input shaft of a planetary or bevel gearbox and inspect the drive train, supports and output motion.
 items:
   - inline-speed-reducer/item.yml
   - right-angle-reducer/item.yml

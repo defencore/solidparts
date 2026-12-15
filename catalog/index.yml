@@ -3,6 +3,7 @@ description: Editable metric components and assemblies for SolidCraft.
 groups:
   - fastening/index.yml
   - motion/index.yml
+  - cnc/index.yml
   - sealing/index.yml
   - mechanisms/index.yml
   - enclosures/index.yml
@@ -22,6 +23,10 @@ order:
   - plastic-pan-head
   - cross-pan-head
   - heat-set-insert
+  - geneva-drive
+  - v-slot-carriage
+  - t8-screw-drive
+  - inline-speed-reducer
   - universal-joint
   - flanged-ball-bearing
   - spur-gear-pair

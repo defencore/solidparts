@@ -5,6 +5,7 @@ export type Motion = {
   spin: number
   orbit?: number
   slide?: number
+  axial?: number
   axis?: 'x' | 'y'
   origin?: [number, number, number]
 }
@@ -26,6 +27,21 @@ export function driveMotion(id: string, {options, specs, seat}: Variant): Record
   const teeth = Number(specs['Input teeth']) / Number(specs['Output teeth'])
   const distance = parseFloat(options['Center distance'] || specs['Center distance'] || seat['Center distance'])
   switch (id) {
+    case 'inline-speed-reducer':
+      return {Frame:{spin:0}, Ring:{spin:0}, Sun:input, Carrier:{...input,spin:.25}, Planet:{orbit:.25,spin:-.5}}
+    case 'right-angle-reducer':
+      return {Frame:{spin:0}, Driver:{...input,axis:'x'}, Driven:{...input,spin:-.5}}
+    case 'friction-wheel-pair': {
+      const a = parseFloat(options['Input diameter']), b = parseFloat(options['Output diameter'])
+      return {Bridge:{spin:0},Input:input,Tire:input,Output:{spin:-a/b,origin:[(a+b)/2,0,0]}}
+    }
+    case 'disc-variator': {
+      const r = parseFloat(options['Roller diameter'])/2
+      const wheel: Motion = {axis:'x',origin:[0,0,r],spin:parseFloat(options['Contact radius'])/r}
+      return {Disc:input,Fork:{spin:0},Follower:wheel,Tire:wheel}
+    }
+    case 't8-screw-drive':
+      return {'Lead screw':{...input,spin:-1}, 'Travel nut':{spin:0,axial:parseFloat(specs['Lead per turn'])/(2*Math.PI)}}
     case 'two-pinion-differential':
     case 'four-pinion-differential': {
       // SplitAngle = CarrierAngle holds the -Z output still. The other side

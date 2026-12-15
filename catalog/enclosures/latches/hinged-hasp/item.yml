@@ -3,7 +3,7 @@ standard: "Metric"
 source: "Purchased"
 description: "Slotted hinged flap, pivot pin and a raised staple on a drilled base."
 application: "Check the fit of a hasp across a seam on a service box or a removable cover."
-principle: "The model shows the flap closed over the eye. Allow clearance for the eye when rotating the flap."
+principle: "Change FlapAngle from 0 deg to 90 deg to swing the flap clear of the eye. Use flush fixings beneath the flap."
 keywords: ["door hasp", "staple plate", "проушина", "накладка", "вушко", "завіса під замок"]
 variants:
   - {"id": "s72-24-2-8-4p5", "options": {"Flap length": "72 mm", "Width": "24 mm", "Eye diameter": "8 mm"}, "specs": {"Thickness": "2 mm", "Pivot diameter": "3.4 mm"}, "seat": {"Pivot to staple": "52.56 mm", "Mounting hole": "4.5 mm"}}

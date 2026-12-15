@@ -59,6 +59,23 @@ def profile(name, points, plane="XZ", offset=0):
     ]
 
 
+def obround_profile(name, first, last, width):
+    """Horizontal slot specified by its two arc centers and full width."""
+    # Pin the arc centers directly. An overall-length slot can switch tangent
+    # solutions when a saved configuration shrinks by more than a radius.
+    radius = width + '/2'
+    return [
+        command('sketch.create', name=name, plane='XY'),
+        command('sketch.arc.center_point', center=[last, 0],
+                start=[last, '-' + radius], end=[last, radius]),
+        command('sketch.line', points=['a1.end', [first, radius]], infer=False),
+        command('sketch.arc.center_point', center=[first, 0], start='l1.end', end=[first, '-' + radius]),
+        command('sketch.line', points=['a2.end', 'a1.start'], infer=False),
+        command('sketch.solve'),
+        command('sketch.finish'),
+    ]
+
+
 def hexagon(name, width, offset=0):
     r = f"{width}/sqrt(3)"
     h = f"{width}/2"

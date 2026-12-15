@@ -1,0 +1,16 @@
+name: "M6 brass nozzle"
+standard: "Metric"
+source: "Purchased"
+description: "A brass nozzle with a 7 mm hex, an M6 × 1 stem and a tapered melt channel."
+application: "Check tool clearance and nozzle projection on a 1.75 mm filament print head."
+principle: "Orifice controls the outlet. Feed sets the inlet diameter. The taper connects both bores inside the conical tip."
+keywords: ["3D printer", "filament", "FDM", "hotend", "3д принтер", "хотенд", "філамент", "nozzle tip", "сопло", "латунне сопло"]
+variants:
+  - {"id": "s0p4-6-7p5-2-0p45-1p6-2p5-3-7", "options": {"Orifice": "0.4 mm", "Thread": "M6"}, "specs": {"Material": "Brass", "Pitch": "1 mm", "Across flats": "7 mm", "Filament": "1.75 mm"}, "seat": {"Thread length": "7.5 mm", "Feed bore": "2 mm", "Outlet land": "0.45 mm"}}
+  - {"id": "s0p2-6-7p5-2-0p45-1p6-2p5-3-7", "options": {"Orifice": "0.2 mm", "Thread": "M6"}, "specs": {"Material": "Brass", "Pitch": "1 mm", "Across flats": "7 mm", "Filament": "1.75 mm"}, "seat": {"Thread length": "7.5 mm", "Feed bore": "2 mm", "Outlet land": "0.45 mm"}}
+  - {"id": "s0p25-6-7p5-2-0p45-1p6-2p5-3-7", "options": {"Orifice": "0.25 mm", "Thread": "M6"}, "specs": {"Material": "Brass", "Pitch": "1 mm", "Across flats": "7 mm", "Filament": "1.75 mm"}, "seat": {"Thread length": "7.5 mm", "Feed bore": "2 mm", "Outlet land": "0.45 mm"}}
+  - {"id": "s0p3-6-7p5-2-0p45-1p6-2p5-3-7", "options": {"Orifice": "0.3 mm", "Thread": "M6"}, "specs": {"Material": "Brass", "Pitch": "1 mm", "Across flats": "7 mm", "Filament": "1.75 mm"}, "seat": {"Thread length": "7.5 mm", "Feed bore": "2 mm", "Outlet land": "0.45 mm"}}
+  - {"id": "s0p5-6-7p5-2-0p45-1p6-2p5-3-7", "options": {"Orifice": "0.5 mm", "Thread": "M6"}, "specs": {"Material": "Brass", "Pitch": "1 mm", "Across flats": "7 mm", "Filament": "1.75 mm"}, "seat": {"Thread length": "7.5 mm", "Feed bore": "2 mm", "Outlet land": "0.45 mm"}}
+  - {"id": "s0p6-6-7p5-2-0p45-1p6-2p5-3-7", "options": {"Orifice": "0.6 mm", "Thread": "M6"}, "specs": {"Material": "Brass", "Pitch": "1 mm", "Across flats": "7 mm", "Filament": "1.75 mm"}, "seat": {"Thread length": "7.5 mm", "Feed bore": "2 mm", "Outlet land": "0.45 mm"}}
+  - {"id": "s0p8-6-7p5-2-0p45-1p6-2p5-3-7", "options": {"Orifice": "0.8 mm", "Thread": "M6"}, "specs": {"Material": "Brass", "Pitch": "1 mm", "Across flats": "7 mm", "Filament": "1.75 mm"}, "seat": {"Thread length": "7.5 mm", "Feed bore": "2 mm", "Outlet land": "0.45 mm"}}
+  - {"id": "s1-6-7p5-2-0p45-1p6-2p5-3-7", "options": {"Orifice": "1 mm", "Thread": "M6"}, "specs": {"Material": "Brass", "Pitch": "1 mm", "Across flats": "7 mm", "Filament": "1.75 mm"}, "seat": {"Thread length": "7.5 mm", "Feed bore": "2 mm", "Outlet land": "0.45 mm"}}

@@ -1,0 +1,11 @@
+name: Extrusions & V-slot guides
+description: Select a frame section and cut length, or move the four-wheel carriage along the matching rail in SolidCraft.
+items:
+  - profile-2020/item.yml
+  - profile-2040/item.yml
+  - profile-2060/item.yml
+  - profile-2080/item.yml
+  - profile-3030/item.yml
+  - profile-4040/item.yml
+  - v-slot-wheel/item.yml
+  - v-slot-carriage/item.yml

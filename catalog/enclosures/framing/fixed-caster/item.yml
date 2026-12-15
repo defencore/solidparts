@@ -3,7 +3,7 @@ standard: "Metric"
 source: "Purchased"
 description: "Rigid mounting fork and headed axle with a separate hub and rubber tire."
 application: "Check ground clearance and wheel packaging for a mobile equipment frame."
-principle: "The wheel rolls along Y and contacts the floor at Z = 0. The plate stays aligned with the wheel."
+principle: "Change Travel in millimeters to move the fork along Y. The hub and tire rotate about the axle according to the distance rolled on the floor at Z = 0."
 keywords: ["caster wheel", "fixed wheel", "plate castor", "колесо", "неповоротне колесо", "коліщатко"]
 variants:
   - {"id": "s50-20-6-60-46-32-44-6p6", "options": {"Wheel diameter": "50 mm", "Tread width": "20 mm"}, "specs": {"Axle diameter": "6 mm", "Overall height": "58.7 mm", "Plate length": "60 mm", "Plate width": "46 mm"}, "seat": {"Across axle": "32 mm", "Along travel": "44 mm", "Fixing hole": "6.6 mm"}}

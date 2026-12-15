@@ -1,0 +1,19 @@
+name: "MAL-style round air cylinder"
+standard: "MAL style"
+source: "Assembly"
+description: "Round barrel with a rear pivot eye, a sealed sliding piston and a guided rod."
+application: "Check travel, rod-end clearance and tube routing for a pneumatic slide or clamp. Dimensions describe a generic series layout. Confirm mounting details against the selected component."
+principle: "Edit Extension between 0 and Stroke. The rear port feeds the chamber behind the piston to extend the rod. The front port feeds the annular chamber to retract it. The translucent barrel shows the piston in SolidCraft. Threads are cosmetic. The model does not calculate pressure or force."
+keywords: ["MAL", "air piston", "double acting cylinder", "pneumatic actuator", "пневмоциліндр", "пневматичний циліндр", "пневмоциліндри", "двосторонньої дії", "круглий пневмоциліндр"]
+family: "pneumatic-cylinder"
+variants:
+  - {"id": "s25-50-10-8-5-20", "options": {"Bore": "25 mm", "Stroke": "50 mm"}, "specs": {"Rod diameter": "10 mm", "Rod thread": "M8", "Extension": "20 mm", "Operation": "Double acting"}, "seat": {"Air ports": "M5", "Port depth": "4 mm", "Rod thread length": "12 mm", "Clevis pin": "9 mm"}}
+  - {"id": "s25-100-10-8-5-40", "options": {"Bore": "25 mm", "Stroke": "100 mm"}, "specs": {"Rod diameter": "10 mm", "Rod thread": "M8", "Extension": "40 mm", "Operation": "Double acting"}, "seat": {"Air ports": "M5", "Port depth": "4 mm", "Rod thread length": "12 mm", "Clevis pin": "9 mm"}}
+  - {"id": "s16-25-6-4-5-10", "options": {"Bore": "16 mm", "Stroke": "25 mm"}, "specs": {"Rod diameter": "6 mm", "Rod thread": "M4", "Extension": "10 mm", "Operation": "Double acting"}, "seat": {"Air ports": "M5", "Port depth": "4 mm", "Rod thread length": "6 mm", "Clevis pin": "5.76 mm"}}
+  - {"id": "s16-50-6-4-5-20", "options": {"Bore": "16 mm", "Stroke": "50 mm"}, "specs": {"Rod diameter": "6 mm", "Rod thread": "M4", "Extension": "20 mm", "Operation": "Double acting"}, "seat": {"Air ports": "M5", "Port depth": "4 mm", "Rod thread length": "6 mm", "Clevis pin": "5.76 mm"}}
+  - {"id": "s20-50-8-6-5-20", "options": {"Bore": "20 mm", "Stroke": "50 mm"}, "specs": {"Rod diameter": "8 mm", "Rod thread": "M6", "Extension": "20 mm", "Operation": "Double acting"}, "seat": {"Air ports": "M5", "Port depth": "4 mm", "Rod thread length": "9 mm", "Clevis pin": "7.2 mm"}}
+  - {"id": "s20-100-8-6-5-40", "options": {"Bore": "20 mm", "Stroke": "100 mm"}, "specs": {"Rod diameter": "8 mm", "Rod thread": "M6", "Extension": "40 mm", "Operation": "Double acting"}, "seat": {"Air ports": "M5", "Port depth": "4 mm", "Rod thread length": "9 mm", "Clevis pin": "7.2 mm"}}
+  - {"id": "s32-75-12-10-8-30", "options": {"Bore": "32 mm", "Stroke": "75 mm"}, "specs": {"Rod diameter": "12 mm", "Rod thread": "M10", "Extension": "30 mm", "Operation": "Double acting"}, "seat": {"Air ports": "M8", "Port depth": "6.4 mm", "Rod thread length": "15 mm", "Clevis pin": "11.52 mm"}}
+  - {"id": "s32-150-12-10-8-60", "options": {"Bore": "32 mm", "Stroke": "150 mm"}, "specs": {"Rod diameter": "12 mm", "Rod thread": "M10", "Extension": "60 mm", "Operation": "Double acting"}, "seat": {"Air ports": "M8", "Port depth": "6.4 mm", "Rod thread length": "15 mm", "Clevis pin": "11.52 mm"}}
+  - {"id": "s40-100-16-12-8-40", "options": {"Bore": "40 mm", "Stroke": "100 mm"}, "specs": {"Rod diameter": "16 mm", "Rod thread": "M12", "Extension": "40 mm", "Operation": "Double acting"}, "seat": {"Air ports": "M8", "Port depth": "6.4 mm", "Rod thread length": "18 mm", "Clevis pin": "14.4 mm"}}
+  - {"id": "s40-200-16-12-8-80", "options": {"Bore": "40 mm", "Stroke": "200 mm"}, "specs": {"Rod diameter": "16 mm", "Rod thread": "M12", "Extension": "80 mm", "Operation": "Double acting"}, "seat": {"Air ports": "M8", "Port depth": "6.4 mm", "Rod thread length": "18 mm", "Clevis pin": "14.4 mm"}}

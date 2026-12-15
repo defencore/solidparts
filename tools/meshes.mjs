@@ -9,7 +9,7 @@ import { promisify } from 'node:util'
 import { pathToFileURL } from 'node:url'
 import { gzip, gunzipSync } from 'node:zlib'
 import { unzipSync, strFromU8 } from 'fflate'
-import { decodeDeltas, encodeDeltas, packMesh, unpackMesh } from '../src/mesh-deltas.mjs'
+import { decodeDeltas, encodeDeltas, joinDeltas, splitDeltas, packMesh, unpackMesh } from '../src/mesh-deltas.mjs'
 import { compactChain } from './chain-mesh.mjs'
 
 const run = promisify(execFile)
@@ -17,7 +17,7 @@ const compress = promisify(gzip)
 const mac = '/Applications/SolidCraft.app/Contents/MacOS/solidcraft-cli'
 const cli = process.env.SOLIDCRAFT_CLI || (existsSync(mac) ? mac : 'solidcraft-cli')
 const cache = resolve('.cache/geometry')
-export const hash = (bytes, revision = 'obj-v4') => createHash('sha256').update(revision).update(bytes).digest('hex').slice(0, 20)
+export const hash = (bytes, revision = 'obj-v5') => createHash('sha256').update(revision).update(bytes).digest('hex').slice(0, 20)
 
 async function solidcraft(args) {
   try {
@@ -49,13 +49,13 @@ export async function exportMesh(file, key, folder = cache, chain = file.include
   const work = await mkdtemp(join(folder, '.export-'))
   try {
     const result = join(work, key + '.bin')
-    // Repack cached v3 exports without re-running the CAD kernel. An older
+    // Repack cached v4 exports without re-running the CAD kernel. An older
     // mesh is reused only for the exact same source file.
-    const prior = folder === cache && join(cache, hash(await readFile(file), 'obj-v3') + '.bin')
+    const prior = folder === cache && join(cache, hash(await readFile(file), 'obj-v4') + '.bin')
     if (prior && existsSync(prior)) {
-      const raw = gunzipSync(await readFile(prior)).toString()
-      const split = raw.indexOf('\n') + 1
-      await savePreview(result, raw.slice(0,split), raw.slice(split))
+      const raw = gunzipSync(await readFile(prior))
+      const split = raw.indexOf(10) + 1
+      await savePreview(result, raw.subarray(0,split), raw.subarray(split))
     } else {
       await writeMesh(file, join(work, key + '.obj'), join(work, key + '.mtl'), result, chain, folder === cache)
     }
@@ -66,26 +66,34 @@ export async function exportMesh(file, key, folder = cache, chain = file.include
   return out
 }
 
-async function savePreview(out, metadata, text) {
-  const bytes = encodeDeltas(text)
-  if (decodeDeltas(bytes) !== text) throw new Error('Preview encoding mismatch')
-  await writeFile(out, await compress(Buffer.concat([Buffer.from(metadata), bytes])))
+async function savePreview(out, metadata, bytes) {
+  const columns = splitDeltas(bytes)
+  if (Buffer.compare(joinDeltas(columns),bytes)) throw new Error('Preview columns mismatch')
+  await writeFile(out, await compress(Buffer.concat([Buffer.from(metadata), columns])))
 }
 
 async function saveMesh(out, metadata, obj, compact) {
   const packed = compact ? packMesh(obj) : obj
   // Fall back to plain OBJ if an export ever exceeds our decimal precision.
   const text = compact && unpackMesh(packed) !== obj ? obj : packed
-  await savePreview(out, metadata, text)
+  const bytes = encodeDeltas(text)
+  if (decodeDeltas(bytes) !== text) throw new Error('Preview encoding mismatch')
+  await savePreview(out, metadata, bytes)
 }
 
 async function writeMesh(file, obj, mtl, out, chain, compact) {
   let chord = .018
-  if (file.includes('/twisted-cord/')) {
-    // Scale the chord with the strand size for a long, three-start helix.
+  if (file.includes('/cnc/rails/profile-') || file.includes('/cnc/pneumatics/')) {
+    // Long journals otherwise accumulate hundreds of redundant axial rings.
+    // Cap the display chord in mm. This does not change the native profile.
+    if (file.includes('/rails/profile-')) chord = .09
+    else if (file.includes('-air-cylinder/')) chord = .07
+    else if (file.includes('/pneumatic-tube/')) chord = .04
+  } else if (file.includes('/twisted-cord/')) {
+    // Keep the transverse section round even on a long three-strand helix.
     const archive = unzipSync(await readFile(file), {filter: entry => entry.name === 'document.json'})
     const doc = JSON.parse(strFromU8(archive['document.json']))
-    chord = parseFloat(doc.params.find(p => p.name === 'Diameter').expr) * .018
+    chord = parseFloat(doc.params.find(p => p.name === 'Diameter').expr) * .0045
   } else if (file.includes('/retaining-rings/') || file.includes('/springs/')) {
     const archive = unzipSync(await readFile(file), {filter: entry => entry.name === 'document.json'})
     const doc = JSON.parse(strFromU8(archive['document.json']))

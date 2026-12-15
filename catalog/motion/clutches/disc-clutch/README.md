@@ -2,7 +2,7 @@
 
 Opposed steel hubs with an annular friction lining and an adjustable release gap.
 
-Reserve space for a disengaging shaft connection. Set Gap to 0 mm for face contact or increase it to show the axial release travel.
+Set Gap to 0 mm to rotate both hubs with InputAngle. With the faces separated, ReleasedAngle independently positions the output shaft.
 
 The lining sits against the input plate. The output plate moves along the axis as Gap changes. The actuator, preload hardware and set screws are separate.
 

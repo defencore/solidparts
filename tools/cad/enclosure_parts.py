@@ -7,7 +7,7 @@ import sys
 
 from component import build
 from hardware import mm
-from motion import CHROME, STEEL, Part
+from motion import CHROME, ROOT, STEEL, Part, run
 from special_bearings import polymer
 
 
@@ -31,6 +31,21 @@ def drill(p, body, base, diameter, length, name, axis='Z'):
     round_bar(p, body, base, diameter, length, name, axis, 'cut')
 
 
+def angle(p, name, expression):
+    p.add('parameters.add', name=name, expression=expression, unit='deg')
+
+
+def lengths(p, **values):
+    for name, expr in values.items():
+        p.add('parameters.add', name=name, expression=expr)
+
+
+def pivot_y(p, body, z, expr):
+    p.add('solid.move', name=body+' origin', bodies=[body], translate=[0,0,'-'+z])
+    p.add('solid.move', name=body+' swing', bodies=[body], axis=[0,1,0],
+          angle=expr, translate=[0,0,z])
+
+
 def pair(p, body, y, pitch, depth, diameter='HoleDiameter', z='-1 mm', prefix=''):
     for sign, side in [('-', 'Left'), ('', 'Right')]:
         drill(p, body, [sign + pitch + '/2', y, z], diameter, depth, prefix + side + ' fixing')
@@ -39,6 +54,7 @@ def pair(p, body, y, pitch, depth, diameter='HoleDiameter', z='-1 mm', prefix=''
 def hinge(d):
     # Flat mounting surfaces share Z=0. Knuckles alternate along the Y axis.
     p = Part(**d, Gap=.2, Inside='BarrelDiameter/2 + Gap', Third='Length/3')
+    angle(p, 'FoldAngle', '0 deg')
     for body, left in [('Frame leaf', True), ('Lid leaf', False)]:
         x = '-Width/2' if left else 'Inside'
         box(p, body, [x, '-Length/2', 0], 'Width/2-Inside', 'Length', 'Thickness')
@@ -58,6 +74,7 @@ def hinge(d):
     round_bar(p, 'Pin', [0, '-Length/2', 'BarrelDiameter/2'], 'PinDiameter', 'Length', axis='Y')
     round_bar(p, 'Pin', [0, 'Length/2', 'BarrelDiameter/2'], 'BarrelDiameter*0.85',
               'Thickness', 'Pin head', 'Y')
+    pivot_y(p, 'Lid leaf', 'BarrelDiameter/2', '-max(0 deg,min(180 deg,FoldAngle))')
     p.finish(['Frame leaf', 'Lid leaf'], STEEL)
     p.finish('Pin', CHROME)
     return p
@@ -123,6 +140,7 @@ def bolt(d):
 
 def latch(d):
     p = Part(**d, Stem='BarrelDiameter*0.55', Lip='BarrelDiameter*0.16', Gap=.15)
+    angle(p, 'CamAngle', '0 deg')
     p.cylinder('Latch barrel', 'BarrelDiameter', 'Grip-Gap', 'Gap-Grip', body_name='Barrel')
     p.cylinder('Bezel', 'BarrelDiameter*1.32', 'Lip', 0, 'join')
     p.cylinder('Rotor seat', 'Stem+Gap', 'Grip+Lip+1 mm', '-Grip', 'cut')
@@ -134,6 +152,8 @@ def latch(d):
         'CamWidth', 'Thickness', 'Latch arm')
     for i, x in enumerate([0, 'Reach-CamWidth/2']):
         round_bar(p, 'Rotor', [x, 0, '-Grip-Thickness'], 'CamWidth', 'Thickness', f'Cam end {i+1}')
+    p.add('solid.move', name='Turn cam', bodies=['Rotor'], axis=[0,0,1],
+          angle='max(0 deg,min(90 deg,CamAngle))')
     p.finish('Barrel', '#586572')
     p.finish('Rotor', CHROME)
     return p
@@ -148,9 +168,10 @@ def contact(d):
         pair(p, label, y, 'Pitch', 'Height', prefix=label + ' ')
         box(p, label, ['-Pitch/2+HoleDiameter', y+'-Width/2', 'Height*0.52'], 'Pitch-2*HoleDiameter',
             'Width', 'Height*0.48', label + ' case')
-    for i, y in enumerate(['Side-Width/6', 'Side+Width/6']):
-        round_bar(p, 'Sensor', ['-Length/2-Width', y, 'Height*0.75'], 'Height/6', 'Width*2',
-                  f'Lead {i+1}', 'X')
+    # Exit through the long outside wall, away from the fixing holes and the mating magnet.
+    for i, x in enumerate(['-Pitch/2+HoleDiameter+Width/3', '-Pitch/2+HoleDiameter+Width*2/3']):
+        round_bar(p, 'Sensor', [x, 'Side+Width/2', 'Height*0.75'], 'Height/6', 'Width',
+                  f'Lead {i+1}', 'Y')
     polymer(p, ['Sensor'], 'Switch shell', '#384451', 1.15)
     polymer(p, ['Magnet'], 'Magnet shell', '#b4bbc3', 1.15)
     return p
@@ -191,11 +212,47 @@ def hardware(group, slug, name, make, keys, sizes, **fields):
         return
     rows = [dict(zip(keys.split(), row, strict=True)) for row in sizes]
     build('enclosures/' + group, slug, name, make, rows, **fields)
+    if make in (contact, push_bar, hasp, hinge, latch, window_handle, draw_latch, caster, hanger, closer, floor_lock):
+        for path in (ROOT.parent / 'enclosures' / group / slug).rglob('*.sc'):
+            verify_fit(path, make)
+
+
+def verify_fit(path, make):
+    """Check the installed geometry in memory, leaving each file at its catalog pose."""
+    p = Part()
+    if make == contact:
+        # Reserve room for a screw head and driver above each mounting ear.
+        for i, x in enumerate(['-Pitch/2', 'Pitch/2']):
+            for j, y in enumerate(['-Side', 'Side']):
+                round_bar(p, f'Driver {i}.{j}', [x, y, 'Height*0.52+0.05 mm'],
+                          'HoleDiameter*1.85', 'Height')
+    elif make == hasp:
+        # The tightest pose places the crown center on the flap midplane.
+        p.add('parameters.change', changes={'FlapAngle': 'atan((Crown-Stand)/Distance)'})
+    elif make == push_bar:
+        p.add('inspect.interference')
+        p.add('parameters.change', changes={'Press': 'Stroke'})
+    else:
+        key, values = {
+            hinge: ('FoldAngle', (0,90,180)), latch: ('CamAngle', (0,45,90)),
+            window_handle: ('HandleAngle', (0,45,90)), draw_latch: ('LeverAngle', (0,45,65,75,85)),
+            caster: ('Travel', (-50,0,75)), hanger: ('Travel', (-50,0,75)),
+            floor_lock: ('PedalAngle', (0,10,20,30,40)), closer: ('DoorAngle', (0,30,60,90)),
+        }[make]
+        for i, v in enumerate(values):
+            if i:
+                p.add('inspect.interference')
+            unit = 'mm' if key == 'Travel' else 'deg'
+            p.add('parameters.change', changes={key: f'{v} {unit}'})
+    p.add('inspect.interference')
+    results = run(p.steps, '--in', path)
+    assert all(not r.get('errors') for r in results), path
 
 
 def push_bar(d):
     p = Part(**d, EndWidth='Height*0.6', Travel='max(0 mm,min(Stroke,Press))',
-             Pad='Height*0.35', Rail='Length-2*EndWidth')
+             Pad='Height*0.35', Rail='Length-2*EndWidth', Tongue='Height/5',
+             GuideLength='EndWidth*0.42+1 mm', GuideTop='Depth-(Pad-Tongue)/2')
     for name,x in [('Left','-Length/2'), ('Right','Length/2-EndWidth')]:
         box(p, name, [x,'-Height/2',0], 'EndWidth','Height','Depth')
         for i,y in enumerate(['Height*0.28','-Height*0.28']):
@@ -203,6 +260,12 @@ def push_bar(d):
     box(p, 'Backplate', ['-Rail/2','-Height/2',0], 'Rail','Height','Depth-Pad-Stroke')
     box(p, 'Push rail', ['-Rail/2+1 mm','-Height*0.4','Depth-Pad-Travel'],
         'Rail-2 mm','Height*0.8','Pad')
+    # Captive end guides keep the rail supported throughout the stroke.
+    for name, x in [('Left', '-Rail/2+1 mm-GuideLength'), ('Right', 'Rail/2-1 mm')]:
+        box(p, name, [x+'-0.2 mm','-Tongue/2-0.2 mm','GuideTop-Tongue-Stroke-0.2 mm'],
+            'GuideLength+0.4 mm','Tongue+0.4 mm','Tongue+Stroke+0.4 mm', name+' slot','cut')
+        box(p, 'Push rail', [x,'-Tongue/2','GuideTop-Tongue-Travel'],
+            'GuideLength','Tongue','Tongue', name+' tongue')
     p.finish(['Left','Right','Backplate'], '#454c54', material='Aluminum')
     p.finish('Push rail', CHROME, material='Aluminum')
     return p
@@ -216,7 +279,7 @@ def panels():
              specs={'Stroke':'Stroke','Material':'Aluminum'},
              seat={'Mounting hole':'Hole','Horizontal pitch':lambda d:mm(d['Length']-.6*d['Height']),
                    'Vertical pitch':lambda d:mm(.56*d['Height'])},
-             description='Recessing push rail with fixed end blocks and a backing plate.',
+             description='Recessing push rail with sliding tongues in two fixed end blocks and a backing plate.',
              application='Check the panel fixing pattern and travel of a wide mechanical control.',
              principle='Press moves the rail inward up to Stroke. The return spring and latch linkage are omitted.',
              keywords=['push bars','push plate','натискна планка','натискна ручка'], bodies=4, source='Assembly')
@@ -230,8 +293,9 @@ def panels():
              seat={'Hole diameter': 'HoleDiameter', 'Across hinge': 'ColumnPitch', 'Along hinge': 'RowPitch'},
              description='Two flat leaves with alternating knuckles and a separate headed pin.',
              application='Lay out a hinged access cover or machine guard with both leaves fully open.',
-             principle='The pivot runs along Y. Center the four mounting holes on the selected rows and '
-                       'columns.',
+             principle='Set FoldAngle from 0 deg for two flat leaves to 180 deg for a folded hinge. '
+                       'The lid leaf rotates about the headed pin along Y.',
+             notes={'FoldAngle':'Rotate the lid leaf from flat (0 deg) to folded (180 deg).'},
              keywords=['door hinge', 'lid hinge', 'петля', 'завіса', 'шарнір', 'петлі'], bodies=3)
     hardware('hinges', 'door-bumper', 'Recessed rubber stop', bumper,
              'Diameter Height HoleDiameter RecessDiameter',
@@ -294,21 +358,22 @@ def closures():
              seat={'Bezel diameter': lambda d: mm(1.32*d['BarrelDiameter']), 'Panel to cam': 'Grip'},
              description='Slotted panel latch with a circular bezel, spindle and straight round-ended cam.',
              application='Place the bezel on a cabinet panel and check the swing radius behind the opening.',
-             principle='Grip measures from the panel face to the cam contact face. Reach sets the swept '
-                       'radius. '
-                       'The model shows one position and omits the retaining nut and detent.',
+             principle='Change CamAngle from 0 deg to 90 deg to turn the spindle and cam together. Grip is '
+                       'the panel-to-cam distance. Reach sets the swept radius.',
+             notes={'CamAngle':'Turn the cam from 0 deg to 90 deg around the spindle axis.'},
              keywords=['rotary latch', 'panel lock', 'cam lock', 'поворотна засувка', 'замок',
                        'замок шафи'], bodies=2)
     hardware('latches', 'magnetic-contact', 'Magnetic door contact', contact,
              'Length Width Height HoleDiameter Gap',
              [(36, 10, 10, 3.4, 4), (24, 7, 7, 2.4, 2), (42, 12, 12, 3.4, 5), (56, 14, 14, 4.5, 6)],
              options={'Case length': 'Length', 'Case width': 'Width', 'Gap': 'Gap'},
-             specs={'Height': 'Height', 'Pair width': lambda d: mm(2*d['Width']+d['Gap'])},
+             specs={'Height': 'Height', 'Pair width': lambda d: mm(2*d['Width']+d['Gap']),
+                    'Width with leads': lambda d: mm(3*d['Width']+d['Gap'])},
              seat={'Fixing pitch': lambda d: mm(d['Length']-d['Width']), 'Mounting hole': 'HoleDiameter'},
              description='Separate switch and magnet housings with mounting ears and two short lead exits.',
              application='Reserve space for a panel position sensor and its mating magnet.',
-             principle='Gap controls the physical separation of the housings. Confirm the sensing distance '
-                       'for the chosen switch.',
+             principle='Gap controls the physical separation of the housings. The leads exit the outer side '
+                       'of the switch. Confirm the sensing distance for the chosen switch.',
              keywords=['reed switch', 'magnetic switch', 'position sensor', 'геркон',
                        'магнітний контакт', 'датчик дверей'],
              bodies=2)
@@ -366,7 +431,8 @@ def channel(d):
 def caster(d):
     p = Part(**d, Radius='WheelDiameter/2', Fork='TreadWidth/2+1 mm', Plate='AxleDiameter*0.45',
              Top='WheelDiameter+AxleDiameter', Span='Fork*2+Plate*2', Core='WheelDiameter*0.68',
-             EarWidth='WheelDiameter*0.52')
+             EarWidth='WheelDiameter*0.52', Travel=0)
+    angle(p, 'WheelAngle', '-360 deg*Travel/(pi*WheelDiameter)')
     box(p, 'Fork', ['-PlateWidth/2', '-PlateLength/2', 'Top'], 'PlateWidth', 'PlateLength', 'Plate')
     for i, y in enumerate(['-PitchY/2', 'PitchY/2']):
         pair(p, 'Fork', y, 'PitchX', 'Plate+2 mm', z='Top-1 mm', prefix=f'Row {i+1} ')
@@ -380,6 +446,14 @@ def caster(d):
     for body, outside, inside in [('Hub', 'Core', 'AxleDiameter+0.2 mm'), ('Tire', 'WheelDiameter', 'Core')]:
         round_bar(p, body, ['-TreadWidth/2', 0, 'Radius'], outside, 'TreadWidth', axis='X')
         drill(p, body, ['-TreadWidth/2-1 mm', 0, 'Radius'], inside, 'TreadWidth+2 mm', body+' bore', 'X')
+    for i in range(6):
+        drill(p, 'Hub', ['-TreadWidth/2-1 mm',f'WheelDiameter*0.23*cos({i*60} deg)',
+                         f'Radius+WheelDiameter*0.23*sin({i*60} deg)'],
+              'WheelDiameter*0.125','TreadWidth+2 mm',f'Hub port {i+1}','X')
+    p.add('solid.move', name='Wheel origin', bodies=['Hub','Tire'], translate=[0,0,'-Radius'])
+    p.add('solid.move', name='Wheel rotation', bodies=['Hub','Tire'], axis=[1,0,0],
+          angle='WheelAngle', translate=[0,'Travel','Radius'])
+    p.add('solid.move', name='Plate motion', bodies=['Fork','Axle'], translate=[0,'Travel',0])
     p.finish('Fork', STEEL)
     p.finish('Axle', CHROME)
     polymer(p, ['Hub'], 'Wheel core', '#387ba8', 1.35)
@@ -459,8 +533,9 @@ def fixtures():
              seat={'Across axle': 'PitchX', 'Along travel': 'PitchY', 'Fixing hole': 'HoleDiameter'},
              description='Rigid mounting fork and headed axle with a separate hub and rubber tire.',
              application='Check ground clearance and wheel packaging for a mobile equipment frame.',
-             principle='The wheel rolls along Y and contacts the floor at Z = 0. The plate stays aligned '
-                       'with the wheel.',
+             principle='Change Travel in millimeters to move the fork along Y. The hub and tire rotate '
+                       'about the axle according to the distance rolled on the floor at Z = 0.',
+             notes={'Travel':'Signed travel along Y. The wheel rolls one revolution per circumference.'},
              keywords=['caster wheel', 'fixed wheel', 'plate castor', 'колесо', 'неповоротне колесо',
                        'коліщатко'],
              bodies=4)
@@ -514,7 +589,8 @@ def stay(d):
 def hanger(d):
     p = Part(**d, Web='WheelDiameter/8', Top='WheelDiameter*0.24', Rim='WheelDiameter*1.18',
              Length='AxlePitch+WheelDiameter*0.8', Near='WheelWidth/2+0.5 mm',
-             Back='-Near-Web', Foot='WheelWidth*2.5', Pin='WheelDiameter*0.27')
+             Back='-Near-Web', Foot='WheelWidth*2.5', Pin='WheelDiameter*0.27', Travel=0)
+    angle(p, 'WheelAngle', '360 deg*Travel/(pi*WheelDiameter)')
     box(p, 'Bracket', ['-Length/2', 'Back', '-Drop'], 'Length', 'Web', 'Top+Drop')
     box(p, 'Bracket', ['-Length/2', 'Back', '-Drop'], 'Length', 'Foot', 'Web', 'Foot plate')
     pair(p, 'Bracket', 'Back+Foot*0.65', 'AxlePitch', 'Web+2 mm', z='-Drop-1 mm')
@@ -528,50 +604,103 @@ def hanger(d):
         for j, y in enumerate(['-WheelWidth/2', 'WheelWidth*0.34']):
             round_bar(p, label, [x, y, 0], 'Rim', 'WheelWidth*0.16', f'Flange {i+1}.{j+1}', 'Y')
         drill(p, label, [x, '-Near', 0], 'Pin+0.2 mm', '2*Near', label+' bore', 'Y')
+        for j in range(4):
+            drill(p, label, [x+f'+WheelDiameter*0.32*cos({j*90} deg)', '-Near',
+                             f'WheelDiameter*0.32*sin({j*90} deg)'],
+                  'WheelDiameter*0.12','2*Near',f'Web hole {i+1}.{j+1}','Y')
+        p.add('solid.move', name=label+' origin', bodies=[label], translate=['-('+x+')',0,0])
+        p.add('solid.move', name=label+' rolling', bodies=[label], axis=[0,1,0],
+              angle='WheelAngle', translate=[x+'+Travel',0,0])
+    p.add('solid.move', name='Bracket motion', bodies=['Bracket'], translate=['Travel',0,0])
     p.finish('Bracket', STEEL)
     polymer(p, wheels, 'Guide acetal', '#445466', 1.41)
     return p
 
 
 def closer(d):
-    p = Part(**d, BodyHeight='Width*0.85', Reach='Length*0.2', ArmWidth='Width*0.46',
-             Plate='ArmWidth*0.32', Axis='BodyHeight+Plate', Elbow='Axis+Plate+0.4 mm',
-             Foot='ReturnArm-Reach', Boss='ArmWidth*0.54')
-    box(p, 'Case', ['-Length/2', '-Width/2', 0], 'Length', 'Width', 'Plate')
-    box(p, 'Case', ['-Length*0.35', '-Width/2', 'Plate'], 'Length*0.7', 'Width',
-        'BodyHeight-Plate', 'Closer housing')
+    # The door turns about the world origin. The shoe is fixed to the frame.
+    p = Part(**d, HingeOffset='Length*0.4', ShoeOffset='Length*1.32',
+             ArmWidth='Width*0.46', Plate='Width*0.10', Pin='ArmWidth*0.5',
+             Shaft='Width*0.20', Crank='Width*0.22', Wire='Width*0.036',
+             Axis='Width*0.475', Above='Width*0.98', Elbow='Above+Plate+0.4 mm',
+             Cap='Length*0.54-Plate')
+    angle(p, 'DoorAngle', '0 deg')
+    angle(p, 'Swing', 'max(0 deg,min(90 deg,DoorAngle))')
+    lengths(p, AX='HingeOffset*cos(Swing)', AY='HingeOffset*sin(Swing)',
+            GapX='ShoeOffset-AX', Span='sqrt(GapX^2+AY^2)')
+    angle(p, 'Bearing', '-atan(AY/GapX)')
+    angle(p, 'MainPhase', 'Bearing+acos((Projection^2+Span^2-ReturnArm^2)/(2*Projection*Span))')
+    angle(p, 'LinkPhase', 'Bearing-acos((ReturnArm^2+Span^2-Projection^2)/(2*ReturnArm*Span))')
+    lengths(p, EX='AX+Projection*cos(MainPhase)', EY='AY+Projection*sin(MainPhase)',
+            PistonX='-Crank*sin(MainPhase-Swing)', SpringStart='PistonX+Width*1.3')
+
+    # A longitudinal cutaway exposes the piston, rod and return spring.
+    box(p, 'Case', ['-Length*0.3','-Width/2',0], 'Length','Width','Plate')
     for i, y in enumerate(['-Width/4', 'Width/4']):
-        pair(p, 'Case', y, '(Length*0.85)', 'Plate+2 mm', prefix=f'Row {i+1} ')
-    round_bar(p, 'Case', ['-Reach', 0, 'BodyHeight'], 'ArmWidth*1.5', 'Plate*0.9', 'Pivot boss')
-    box(p, 'Arm', ['-Reach-ArmWidth/2', 0, 'Axis'], 'ArmWidth', 'Projection', 'Plate')
-    box(p, 'Link', ['-Reach', 'Projection-ArmWidth/2', 'Elbow'], 'ReturnArm', 'ArmWidth', 'Plate')
-    box(p, 'Shoe', ['Foot-ArmWidth*1.5', 'Projection-ArmWidth/2', 0], 'ArmWidth*3', 'ArmWidth', 'Plate')
-    for i, x in enumerate(['Foot-ArmWidth', 'Foot+ArmWidth']):
-        drill(p, 'Shoe', [x, 'Projection', -1], 'HoleDiameter', 'Plate+2 mm', f'Shoe fixing {i+1}')
-    round_bar(p, 'Shoe', ['Foot', 'Projection', 'Plate'], 'ArmWidth*0.9', 'Elbow-Plate-0.2 mm', 'Shoe post')
-    for i, (body, x, y, z) in enumerate([('Arm', '-Reach', 0, 'Axis'), ('Arm', '-Reach', 'Projection', 'Axis'),
-                                         ('Link', '-Reach', 'Projection', 'Elbow'), ('Link', 'Foot', 'Projection', 'Elbow')]):
-        round_bar(p, body, [x, y, z], 'ArmWidth', 'Plate', f'Joint {i+1}')
-        drill(p, body, [x, y, z+'-1 mm'], 'Boss+0.2 mm', 'Plate+2 mm', f'Joint bore {i+1}')
-    for i, (body, x, y, start, stop) in enumerate([
-            ('Case', '-Reach', 0, 'BodyHeight+Plate*0.9', 'Axis+Plate'),
-            ('Arm', '-Reach', 'Projection', 'Axis', 'Elbow+Plate'),
-            ('Shoe', 'Foot', 'Projection', 'Elbow-0.2 mm', 'Elbow+Plate')]):
-        if body == 'Arm':
-            # The elbow pin runs through both links, separately from the case and shoe.
-            round_bar(p, 'Elbow pin', [x, y, start], 'Boss', stop+'-('+start+')')
-        else:
-            round_bar(p, body, [x, y, start], 'Boss', stop+'-('+start+')', f'Post {i+1}')
+        for j, x in enumerate(['-Length*0.225','Length*0.625']):
+            drill(p, 'Case', [x,y,-1],'HoleDiameter','Plate+2 mm',f'Case fixing {i+1}.{j+1}')
+    round_bar(p, 'Case', ['Width/2',0,'Axis'], 'Width*0.76','Cap+Plate-Width/2','Cylinder','X')
+    drill(p, 'Case', [0,0,'Axis'], 'Width*0.14+0.2 mm','Width','Rod gland','X')
+    drill(p, 'Case', ['Width/2+Plate',0,'Axis'], 'Width*0.58','Cap-Width/2-Plate','Chamber','X')
+    box(p, 'Case', ['Width/2+Plate','-Width/2','Plate'], 'Cap-Width/2-Plate','Width/2','Width',
+        'Longitudinal section','cut')
+    box(p, 'Case', ['-Width*0.4','Width*0.4','Plate'], 'Width*0.8','Plate','Width*0.84','Spindle bracket')
+    box(p, 'Case', ['-Width*0.4','-Width*0.4','Width*0.80'], 'Width*0.8','Width*0.82',
+        'Width*0.14','Bearing bridge')
+    drill(p, 'Case', [0,0,'Width*0.74'],'Shaft+0.2 mm','Width*0.3','Spindle bore')
+
+    # The eccentric pin moves across the slot as its X component pushes the piston.
+    box(p, 'Piston', ['-Plate','-Width*0.35','Axis-Plate*0.8'], 'Plate*2','Width*0.7','Plate*1.6')
+    box(p, 'Piston', ['-Plate/2-0.1 mm','-Width*0.28',0], 'Plate+0.2 mm','Width*0.56','Width',
+        'Yoke slot','cut')
+    round_bar(p, 'Piston', ['Plate',0,'Axis'], 'Width*0.14','Width*1.1','Piston rod','X')
+    round_bar(p, 'Piston', ['Width*1.2',0,'Axis'], 'Width*0.57','Plate','Piston head','X')
+    p.add('solid.move', name='Piston displacement', bodies=['Piston'], translate=['PistonX',0,0])
+    p.add('solid.coil', name='Return winding', body_name='Return spring', diameter='Width*0.41',
+          section_size='Wire', axis='Z', turns=4, pitch='(Cap-SpringStart-Wire-0.1 mm)/4')
+    p.add('solid.move', name='Spring seat', bodies=['Return spring'], axis=[0,1,0], angle='90 deg',
+          translate=['SpringStart+Wire/2+0.05 mm',0,'Axis'])
+    p.add('solid.move', name='Door hinge', bodies=['Case','Piston','Return spring'],
+          axis=[0,0,1], angle='Swing', translate=['AX','AY',0])
+
+    # The input arm, shaft, crank disk and eccentric are one rigid part.
+    box(p, 'Arm', [0,'-ArmWidth/2','Above'], 'Projection','ArmWidth','Plate')
+    for i,x in enumerate([0,'Projection']):
+        round_bar(p, 'Arm', [x,0,'Above'], 'ArmWidth','Plate',f'Arm end {i+1}')
+    round_bar(p, 'Arm', [0,0,'Width*0.74'],'Shaft','Above-Width*0.74','Spindle')
+    round_bar(p, 'Arm', [0,0,'Width*0.64'],'Width*0.64','Plate','Eccentric disk')
+    round_bar(p, 'Arm', [0,'Crank','Width*0.36'],'Plate','Width*0.28','Eccentric pin')
+    drill(p, 'Arm', ['Projection',0,'Above-1 mm'],'Pin+0.2 mm','Plate+2 mm','Elbow bore')
+    p.add('solid.move', name='Spindle rotation', bodies=['Arm'], axis=[0,0,1],
+          angle='MainPhase', translate=['AX','AY',0])
+    box(p, 'Link', [0,'-ArmWidth/2','Elbow'], 'ReturnArm','ArmWidth','Plate')
+    for i,x in enumerate([0,'ReturnArm']):
+        round_bar(p, 'Link', [x,0,'Elbow'], 'ArmWidth','Plate',f'Link end {i+1}')
+        drill(p, 'Link', [x,0,'Elbow-1 mm'],'Pin+0.2 mm','Plate+2 mm',f'Link journal {i+1}')
+    p.add('solid.move', name='Link rotation', bodies=['Link'], axis=[0,0,1],
+          angle='LinkPhase', translate=['EX','EY',0])
+    round_bar(p, 'Elbow pin', ['EX','EY','Above-0.2 mm'],'Pin','Elbow+Plate-Above+0.4 mm')
+    round_bar(p, 'Elbow pin', ['EX','EY','Elbow+Plate+0.2 mm'],'Pin*1.46','Plate*0.35','Pin head')
+    round_bar(p, 'Elbow pin', ['EX','EY','Above-0.2 mm-Plate*0.35'],'Pin*1.46','Plate*0.35','Pin tail')
+    box(p, 'Shoe', ['ShoeOffset-ArmWidth*1.5','-ArmWidth/2',0], 'ArmWidth*3','ArmWidth','Plate')
+    for i,x in enumerate(['ShoeOffset-ArmWidth','ShoeOffset+ArmWidth']):
+        drill(p, 'Shoe', [x,0,-1],'HoleDiameter','Plate+2 mm',f'Shoe fixing {i+1}')
+    round_bar(p, 'Shoe', ['ShoeOffset',0,'Plate'],'ArmWidth*0.9','Elbow-Plate-0.2 mm','Shoe post')
+    round_bar(p, 'Shoe', ['ShoeOffset',0,'Elbow-0.2 mm'],'Pin','Plate+0.4 mm','Link pin')
+    round_bar(p, 'Shoe', ['ShoeOffset',0,'Elbow+Plate+0.2 mm'],'Pin*1.46','Plate*0.35','Pin head')
     p.finish('Case', '#727c8a', material='Aluminum')
-    p.finish(['Arm', 'Shoe'], STEEL)
-    p.finish(['Link', 'Elbow pin'], CHROME)
+    p.finish(['Arm','Shoe'], STEEL)
+    p.finish(['Link','Elbow pin','Return spring'], CHROME)
+    p.finish('Piston', '#d49842', material='Brass')
     return p
 
 
 def hasp(d):
     p = Part(**d, Barrel='Thickness*4', Stand='Thickness*2+0.5 mm', Leaf='Stand-Thickness/2',
              Distance='Length*0.73', Loop='EyeDiameter+Thickness*2', Crown='Stand+Thickness+Loop/2',
-             Pin='Thickness*1.7', Inside='Width*0.24')
+             Pin='Thickness*1.7', Inside='Width*0.24',
+             CrownRadius='sqrt(Distance^2 + (Crown-Stand)^2)')
+    angle(p, 'FlapAngle', '0 deg')
     box(p, 'Foot', ['-Length*0.4', '-Width/2', 0], 'Length*0.4-Barrel/2-0.3 mm', 'Width', 'Thickness')
     for i, y in enumerate(['-Width/2', 'Inside+0.2 mm']):
         span = 'Width/2-Inside-0.2 mm'
@@ -586,7 +715,9 @@ def hasp(d):
     box(p, 'Flap', [0, '-Inside', 'Leaf'], 'Barrel', '2*Inside', 'Thickness', 'Central web')
     round_bar(p, 'Flap', [0, '-Inside', 'Stand'], 'Barrel', '2*Inside', 'Central knuckle', 'Y')
     drill(p, 'Flap', [0, '-Width/2-1 mm', 'Stand'], 'Pin+0.2 mm', 'Width+2 mm', 'Flap journal', 'Y')
-    box(p, 'Flap', ['Distance-Loop/2-0.5 mm', '-Thickness-0.5 mm', 'Leaf-1 mm'], 'Loop+1 mm',
+    # The crown sweeps farther than the vertical web as the flap opens.
+    box(p, 'Flap', ['Distance-Loop/2-0.5 mm', '-Thickness-0.5 mm', 'Leaf-1 mm'],
+        'CrownRadius-Distance+Loop+1 mm',
         '2*Thickness+1 mm', 'Thickness+2 mm', 'Staple slot', 'cut')
     box(p, 'Staple', ['Distance-Loop', '-Width/2', 0], 'Loop*2', 'Width', 'Thickness')
     box(p, 'Staple', ['Distance-Loop/2', '-Thickness', 'Thickness'], 'Loop', 'Thickness*2',
@@ -595,6 +726,7 @@ def hasp(d):
     drill(p, 'Staple', ['Distance', '-Thickness-1 mm', 'Crown'], 'EyeDiameter', 'Thickness*2+2 mm', 'Eye', 'Y')
     for i, y in enumerate(['-Width*0.3', 'Width*0.3']):
         drill(p, 'Staple', ['Distance', y, -1], 'HoleDiameter', 'Thickness+2 mm', f'Staple fixing {i+1}')
+    pivot_y(p, 'Flap', 'Stand', '-max(0 deg,min(90 deg,FlapAngle))')
     p.finish(['Foot', 'Flap'], STEEL)
     p.finish(['Staple', 'Pivot'], '#687482')
     return p
@@ -603,6 +735,11 @@ def hasp(d):
 def draw_latch(d):
     p = Part(**d, Gauge='Width*0.08', Rise='Width*0.42', Bar='Width*0.12', Half='Width*0.36',
              Grip='Length*0.31', Keeper='Length*0.53', Journal='Width*0.16')
+    angle(p, 'LeverAngle', '0 deg')
+    angle(p, 'Lift', 'max(0 deg,min(85 deg,LeverAngle))')
+    lengths(p, Throw='Grip*0.42', BailLength='Throw+Keeper')
+    # Keep the crossbar level under the lip, then swing it upward after release.
+    angle(p, 'BailTilt', 'asin(Throw*sin(Lift)/BailLength)-max(0 deg,Lift-65 deg)')
     box(p, 'Mount', ['-Length*0.36', '-Width/2', 0], 'Length*0.48', 'Width', 'Gauge')
     box(p, 'Catch', ['Keeper-Width*0.36', '-Width/2', 0], 'Width*0.72', 'Width', 'Gauge')
     for i, (sign, y) in enumerate([('-', '-Width*0.24'), ('', 'Width*0.24-Gauge')]):
@@ -622,6 +759,10 @@ def draw_latch(d):
     round_bar(p, 'Bail', ['Keeper', '-Half-Gauge', 'Rise'], 'Bar', 'Half*2+Gauge*2', 'Bail end', 'Y')
     box(p, 'Catch', ['Keeper-Bar*1.6', '-Width*0.2', 'Gauge'], 'Bar', 'Width*0.4', 'Rise+Bar-Gauge', 'Hook')
     box(p, 'Catch', ['Keeper-Bar*1.6', '-Width*0.2', 'Rise+Bar'], 'Bar*2.5', 'Width*0.4', 'Gauge', 'Lip')
+    pivot_y(p, 'Lever', 'Rise', 'Lift')
+    p.add('solid.move',name='Bail origin',bodies=['Bail'],translate=['Throw',0,'-Rise'])
+    p.add('solid.move',name='Bail release',bodies=['Bail'],axis=[0,1,0], angle='BailTilt',
+          translate=['-Throw*cos(Lift)',0,'Rise+Throw*sin(Lift)'])
     p.finish(['Mount', 'Catch'], STEEL)
     p.finish('Bail', CHROME)
     p.finish('Lever', '#425b73')
@@ -631,6 +772,7 @@ def draw_latch(d):
 def window_handle(d):
     p = Part(**d, Plate='GripDiameter*0.32', Root='Height-GripDiameter',
              Flange='GripDiameter*1.48', Arm='Length-GripDiameter/2')
+    angle(p, 'HandleAngle', '0 deg')
     box(p, 'Rose', ['-Flange/2', '-Pitch/2', 0], 'Flange', 'Pitch', 'Plate')
     for i, y in enumerate(['-Pitch/2', 'Pitch/2']):
         round_bar(p, 'Rose', [0, y, 0], 'Flange', 'Plate', f'Rose end {i+1}')
@@ -642,6 +784,8 @@ def window_handle(d):
     box(p, 'Lever', ['-GripDiameter/2', 0, 'Root'], 'GripDiameter', 'Arm', 'GripDiameter', 'Hand lever')
     for i, y in enumerate([0, 'Arm']):
         round_bar(p, 'Lever', [0, y, 'Root'], 'GripDiameter', 'GripDiameter', f'Grip cap {i+1}')
+    p.add('solid.move', name='Handle rotation', bodies=['Lever'], axis=[0,0,1],
+          angle='-max(0 deg,min(90 deg,HandleAngle))')
     p.finish('Rose', STEEL)
     p.finish('Lever', '#596b79', material='Aluminum')
     return p
@@ -674,8 +818,9 @@ def articulated():
              seat={'Drop to foot': 'Drop', 'Mounting hole': 'HoleDiameter', 'Hole pitch': 'AxlePitch'},
              description='Twin flanged rollers on a steel hanger with a drilled attachment foot.',
              application='Plan an overhead guide for a sliding door or a removable equipment shield.',
-             principle='Run the roller treads along the top of a matching track. Drop measures from axle '
-                       'height to the mounting face.',
+             principle='Set Travel in millimeters along X. Both rollers turn with the travel of the bracket. '
+                       'Drop measures from axle height to the mounting face.',
+             notes={'Travel':'Signed travel along X. Both wheels roll on their tread diameters.'},
              keywords=['sliding door', 'door hanger', 'trolley', 'підвіс дверей', 'каретка',
                        'ролики для дверей'], bodies=3)
     hardware('hinges', 'hydraulic-door-closer', 'Articulated door closer', closer,
@@ -683,14 +828,17 @@ def articulated():
              [(150, 34, 126, 116, 5.5), (110, 28, 95, 86, 4.5), (185, 40, 155, 140, 6.6), (220, 46, 180, 170, 8.5)],
              options={'Case length': 'Length', 'Case width': 'Width', 'Main arm': 'Projection',
                       'Return arm': 'ReturnArm'},
-             specs={'Case height': lambda d: mm(.85*d['Width']), 'Link angle': '90°'},
+             specs={'Case height': lambda d: mm(.94*d['Width']), 'Door travel': '0–90°'},
              seat={'Mounting hole': 'HoleDiameter', 'Case pitch X': lambda d: mm(.85*d['Length']),
-                   'Case pitch Y': lambda d: mm(.5*d['Width']), 'Shoe pitch': lambda d: mm(.92*d['Width'])},
-             description='Surface closer with an articulated two-link arm and a separate mounting shoe.',
-             application='Reserve mounting space for the closer body and locate the shoe on the frame.',
-             principle='Projection and ReturnArm set pivot distances in a right-angle reference pose. '
-                       'Hydraulic internals are omitted.',
-             keywords=['hydraulic door closer', 'door return', 'доводчик', 'дотягувач дверей'], bodies=5)
+                   'Case pitch Y': lambda d: mm(.5*d['Width']), 'Shoe pitch': lambda d: mm(.92*d['Width']),
+                   'Hinge to spindle': lambda d: mm(.4*d['Length']), 'Hinge to shoe': lambda d: mm(1.32*d['Length'])},
+             description='Articulated closer with a fixed shoe, coupled arms and a cutaway spring-return cylinder.',
+             application='Place the hinge at the origin and check the door swing, elbow clearance and piston stroke.',
+             principle='Edit DoorAngle from 0 deg to 90 deg. The case swings about Z, the shoe stays on the frame '
+                       'and the crank drives the slotted piston against the spring. Keep the two arm lengths long '
+                       'enough to reach the shoe throughout the swing. The cutaway omits hydraulic flow and seals.',
+             notes={'DoorAngle':'Door opening from 0 deg to 90 deg about the origin. The shoe is fixed.'},
+             keywords=['hydraulic door closer', 'door return', 'доводчик', 'дотягувач дверей'], bodies=7, source='Assembly')
     hardware('latches', 'hinged-hasp', 'Hinged hasp and staple', hasp,
              'Length Width Thickness EyeDiameter HoleDiameter',
              [(72, 24, 2, 8, 4.5), (48, 18, 1.5, 6, 3.4), (90, 30, 2.5, 10, 5.5), (120, 36, 3, 12, 6.6)],
@@ -699,8 +847,9 @@ def articulated():
              seat={'Pivot to staple': lambda d: mm(.73*d['Length']), 'Mounting hole': 'HoleDiameter'},
              description='Slotted hinged flap, pivot pin and a raised staple on a drilled base.',
              application='Check the fit of a hasp across a seam on a service box or a removable cover.',
-             principle='The model shows the flap closed over the eye. Allow clearance for the eye when '
-                       'rotating the flap.',
+             principle='Change FlapAngle from 0 deg to 90 deg to swing the flap clear of the eye. '
+                       'Use flush fixings beneath the flap.',
+             notes={'FlapAngle':'0 deg closes the flap over the staple. 90 deg opens it.'},
              keywords=['door hasp', 'staple plate', 'проушина', 'накладка', 'вушко', 'завіса під замок'],
                        bodies=4)
     hardware('latches', 'draw-latch', 'Bail draw latch', draw_latch,
@@ -711,11 +860,12 @@ def articulated():
              seat={'Pivot to catch': lambda d: mm(.53*d['Length']), 'Mounting hole': 'HoleDiameter'},
              description='A lever, bail and hooked keeper on two flat mounting plates.',
              application='Lay out a quick-release closure between a machine cover and its frame.',
-             principle='Length scales the closed assembly about the lever pivot. The model shows nominal '
-                       'clearances without preload.',
+             principle='Set LeverAngle from 0 deg to 85 deg. The lever draws the bail along the keeper '
+                       'until 65 deg, then the bail lifts clear. This release path assumes no preload.',
              keywords=['toggle latch', 'draw catch', 'bail latch', 'важільна засувка', 'стяжна засувка',
                        'замок-жабка'],
-             bodies=4, notes={'Length': 'Reference length between the mounting regions, not the outside envelope.'})
+             bodies=4, notes={'Length': 'Reference length between the mounting regions.',
+                              'LeverAngle':'Lift the lever from 0 deg to 85 deg. Release begins at 65 deg.'})
     hardware('handles', 'window-handle', 'Square spindle window handle', window_handle,
              'Length Height GripDiameter Pitch Square SpindleLength HoleDiameter',
              [(115, 46, 17, 43, 7, 35, 5.5), (85, 35, 14, 38, 6, 25, 4.5),
@@ -725,8 +875,9 @@ def articulated():
              seat={'Fixing pitch': 'Pitch', 'Mounting hole': 'HoleDiameter'},
              description='Window lever with a square drive spindle and a two-hole oval mounting plate.',
              application='Lay out a rotating handle for a window, panel or enclosure latch mechanism.',
-             principle='The spindle projects below the plate. Check the square across flats and leave room '
-                       'for the lever sweep.',
+             principle='Set HandleAngle from 0 deg to 90 deg to turn the lever and square spindle '
+                       'together in the fixed mounting plate.',
+             notes={'HandleAngle':'Clockwise rotation from 0 deg to 90 deg.'},
              keywords=['window hardware', 'espagnolette', 'square drive handle', 'віконна ручка',
                        'віконна фурнітура'], bodies=2)
 
@@ -750,27 +901,66 @@ def wheel(d):
 
 
 def floor_lock(d):
-    p = Part(**d, Travel='max(0 mm,min(Extension,Stroke))', Barrel='FootDiameter*0.67',
-             Rod='FootDiameter*0.37', Plate='FootDiameter*0.08', Arm='FootDiameter*1.25',
-             PadTop='-BodyHeight-Travel-2 mm', Seat='PadTop-Plate', Axis='-BodyHeight*0.46',
-             Rubber='FootDiameter*0.15')
-    box(p, 'Frame', ['-PlateWidth/2', '-PlateWidth/2', 0], 'PlateWidth', 'PlateWidth', 'Plate')
+    p = Part(**d, Barrel='FootDiameter*0.67', Rod='FootDiameter*0.23', Plate='FootDiameter*0.08',
+             Pivot='Stroke/(2*tan(20 deg))', PivotZ='-BodyHeight*0.405-Stroke/2',
+             Rubber='FootDiameter*0.15', Pin='FootDiameter*0.115', Cheek='FootDiameter*0.07',
+             Side='FootDiameter*0.36', Peg='FootDiameter*0.06')
+    angle(p, 'PedalAngle', '20 deg + atan((Extension-Stroke/2)/Pivot)')
+    angle(p, 'Tilt', 'max(0 deg,min(40 deg,PedalAngle))-20 deg')
+    lengths(p, Travel='Stroke/2+Pivot*tan(Tilt)', AxisZ='PivotZ-Pivot*tan(Tilt)',
+            PadTop='-BodyHeight-Travel-2 mm', Seat='PadTop-Plate',
+            Eye='FootDiameter*0.105', Wire='FootDiameter*0.023',
+            LockX='-Pivot-FootDiameter*0.21*cos(20 deg)', LockZ='PivotZ+FootDiameter*0.21*sin(20 deg)',
+            Slide='FootDiameter*(0.45-0.1*max(0,1-(20 deg-Tilt)/(0.05 deg)))')
+
+    box(p, 'Frame', ['-PlateWidth/2','-PlateWidth/2',0], 'PlateWidth','PlateWidth','Plate')
     for i, y in enumerate(['-Pitch/2', 'Pitch/2']):
         pair(p, 'Frame', y, 'Pitch', 'Plate+2 mm', prefix=f'Row {i+1} ')
-    round_bar(p, 'Frame', [0, 0, '-BodyHeight'], 'Barrel', 'BodyHeight', 'Guide sleeve')
-    drill(p, 'Frame', [0, 0, '-BodyHeight-1 mm'], 'Rod+0.4 mm', 'BodyHeight+1 mm', 'Guide bore')
-    box(p, 'Frame', ['Barrel*0.42', '-FootDiameter/8', 'Axis-Plate/2'], 'Arm-Barrel*0.42',
-        'FootDiameter/4', 'Plate', 'Pedal arm')
-    box(p, 'Frame', ['Arm-Plate', '-FootDiameter*0.45', 'Axis-Plate/2'], 'FootDiameter*0.44',
-        'FootDiameter*0.9', 'Plate', 'Pedal face')
+    round_bar(p, 'Frame', [0,0,'-BodyHeight'], 'Barrel','BodyHeight','Guide sleeve')
+    drill(p, 'Frame', [0,0,'-BodyHeight-1 mm'], 'Rod+0.4 mm','BodyHeight+1 mm','Rod guide')
+    drill(p, 'Frame', [0,0,'-BodyHeight+Plate'], 'FootDiameter*0.53','BodyHeight-Plate','Spring chamber')
+    box(p, 'Frame', ['-Pin*0.55','-Barrel','PivotZ-Stroke/2-Pin*0.6'], 'Pin*1.1','Barrel*2',
+        'Stroke+Pin*1.2','Follower windows','cut')
+    box(p, 'Frame', ['Barrel/4','-Pin','-BodyHeight+Plate'], 'Barrel','Pin*2',
+        'BodyHeight*0.65-Plate','Spring inspection window','cut')
+    box(p, 'Frame', ['-Pivot-FootDiameter*0.32','-Pin','PivotZ-Pin'], 'Pivot+FootDiameter*0.03',
+        'Pin*2','2*Pin','Pivot support')
+    round_bar(p, 'Frame', ['-Pivot','-FootDiameter*0.45','PivotZ'], 'Pin','FootDiameter','Pedal spindle','Y')
+    round_bar(p, 'Frame', ['-Pivot','-FootDiameter*0.48','PivotZ'], 'Pin*1.55','FootDiameter*0.03','Keeper','Y')
+    box(p, 'Frame', ['-Pivot-FootDiameter*0.32','FootDiameter*0.46','PivotZ-Pin'],
+        'FootDiameter*0.42','Cheek','Pin*2.35','Lock housing')
+    drill(p, 'Frame', ['LockX','FootDiameter*0.45','LockZ'], 'Peg+0.2 mm','Cheek*1.5','Lock bore','Y')
+    round_bar(p, 'Lock pin', ['LockX','Slide','LockZ'], 'Peg','FootDiameter*0.21',axis='Y')
+    round_bar(p, 'Lock pin', ['LockX','Slide+FootDiameter*0.21','LockZ'], 'Peg*2','Peg','Pull knob','Y')
+
+    round_bar(p, 'Foot', [0,0,'Seat'], 'FootDiameter','Plate')
+    round_bar(p, 'Foot', [0,0,'PadTop'], 'Rod','AxisZ-Eye-PadTop','Plunger')
+    round_bar(p, 'Foot', [0,0,'AxisZ-Eye'], 'FootDiameter*0.50','Eye*2','Follower')
+    round_bar(p, 'Foot', [0,'-FootDiameter*0.445','AxisZ'], 'Pin','FootDiameter*0.89','Cross pin','Y')
+    round_bar(p, 'Pad', [0,0,'Seat-Rubber'], 'FootDiameter','Rubber')
+    p.add('solid.coil', name='Return winding', body_name='Return spring', diameter='FootDiameter*0.38',
+          section_size='Wire', axis='Z', turns=4, pitch='(AxisZ-Eye+BodyHeight-Plate-Wire-0.1 mm)/4')
+    p.add('solid.move', name='Spring seat', bodies=['Return spring'],
+          translate=[0,0,'-BodyHeight+Plate+Wire/2+0.05 mm'])
+
+    # The cross pin slides radially in the two slots while the foot stays on the vertical axis.
+    box(p, 'Pedal', ['Pivot+FootDiameter*0.75','-FootDiameter/2','-Plate/2'],
+        'FootDiameter*0.38','FootDiameter','Plate')
     for i in range(4):
-        box(p, 'Frame', [f'Arm+FootDiameter*0.09*{i}', '-FootDiameter*0.41', 'Axis+Plate/2'],
-            'Plate*0.36', 'FootDiameter*0.82', 'Plate/3', f'Grip rib {i+1}')
-    round_bar(p, 'Foot', [0, 0, 'Seat'], 'FootDiameter', 'Plate')
-    round_bar(p, 'Foot', [0, 0, 'PadTop'], 'Rod', 'BodyHeight', 'Plunger')
-    round_bar(p, 'Pad', [0, 0, 'Seat-Rubber'], 'FootDiameter', 'Rubber')
+        box(p, 'Pedal', [f'Pivot+FootDiameter*{0.78+i*.09:g}','-FootDiameter*0.46','Plate/2'],
+            'Plate*0.36','FootDiameter*0.92','Plate/3',f'Grip rib {i+1}')
+    for i, y in enumerate(['Side','-Side-Cheek']):
+        box(p, 'Pedal', ['-FootDiameter*0.32',y,'-Pin*1.1'], 'Pivot+FootDiameter*1.12',
+            'Cheek','Pin*2.2',f'Lever {i+1}')
+    for label,x,diam in [('Pivot',0,'Pin+0.2 mm'),('Catch','-FootDiameter*0.21','Peg+0.3 mm')]:
+        drill(p, 'Pedal', [x,'-FootDiameter/2',0],diam,'FootDiameter',label+' hole','Y')
+    box(p, 'Pedal', ['Pivot-Pin*0.72','-FootDiameter/2','-Pin/2-0.1 mm'],
+        'Pivot/cos(20 deg)-Pivot+Pin*1.44','FootDiameter','Pin+0.2 mm','Pin tracks','cut')
+    p.add('solid.move', name='Pedal pivot', bodies=['Pedal'], axis=[0,1,0], angle='Tilt',
+          translate=['-Pivot',0,'PivotZ'])
     p.finish('Frame', STEEL)
-    p.finish('Foot', CHROME)
+    p.finish(['Foot','Lock pin','Return spring'], CHROME)
+    p.finish('Pedal','#416792')
     polymer(p, ['Pad'], 'Rubber foot', '#282e37', 1.15)
     return p
 
@@ -833,13 +1023,15 @@ def mobile_frames():
              specs={'Extension': 'Extension', 'Overall height': lambda d: mm(
                  d['BodyHeight']+d['Extension']+2+.31*d['FootDiameter'])},
              seat={'Square plate': 'PlateWidth', 'Square hole pitch': 'Pitch', 'Fixing hole': 'HoleDiameter'},
-             description='Cart stabilizer with a square mounting plate, foot pedal and extending rubber pad.',
+             description='Pedal-operated stabilizer with a guided plunger, return spring, locking pin and rubber foot.',
              application='Match the foot position to caster height and check room to reach the pedal.',
-             principle='Extension moves the pad down by up to Stroke. The pedal stays fixed in this layout. '
-                       'The internal locking mechanism is omitted.',
+             principle='Set PedalAngle from 0 deg to 40 deg to lower the foot. The slotted lever drives '
+                       'the cross pin and compresses the spring. The locking pin engages at full travel. '
+                       'The initial angle follows Extension until you replace the PedalAngle expression.',
              keywords=['cart stabilizer', 'floor brake', 'leveling foot', 'підлоговий стопор', 'опора візка'],
-             notes={'Extension': 'Downward pad movement relative to retracted position, limited to Stroke.'},
-             bodies=3)
+             notes={'PedalAngle': '0 deg retracts the foot. 40 deg lowers it and engages the pin.',
+                    'Extension': 'Initial foot position used by the default PedalAngle expression.'},
+             bodies=6, source='Assembly')
     hardware('framing', 'beam-clamp', 'Threaded rod beam clamp', beam_clamp,
              'RodDiameter ScrewDiameter Width Opening Reach FlangeThickness',
              [(8, 10, 24, 18, 17, 10), (6, 8, 20, 14, 12, 7), (10, 12, 30, 24, 21, 14), (12, 16, 36, 30, 28, 18)],

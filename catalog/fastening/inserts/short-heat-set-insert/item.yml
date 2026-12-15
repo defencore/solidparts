@@ -1,0 +1,14 @@
+name: "Short brass heat-set insert"
+standard: "Metric"
+source: "Purchased"
+description: "A low-profile sleeve with one sloping knurl and a smooth pilot for a shallow boss."
+application: "Fit a thin printed cover or a compact sensor carrier where a longer insert would protrude."
+principle: "Lead sets the smooth portion at the entry end. The single band fills the remaining length. Check screw penetration in blind holes."
+keywords: ["heat set insert", "threaded insert", "knurled", "3D printing", "printed parts", "термовставка", "термовтулка", "латунна вставка", "різьбова вставка", "вплавна гайка", "для 3д друку", "low profile", "single knurl", "shallow boss", "коротка", "низькопрофільна"]
+variants:
+  - {"id": "s3-3-4p5-3p9-0p6-20", "options": {"Thread": "M3", "Length": "3 mm"}, "specs": {"Pitch": "0.5 mm", "Material": "Brass", "Outside diameter": "4.5 mm", "Knurl angle": "20°"}, "seat": {"Lead diameter": "3.9 mm", "Lead length": "0.6 mm"}}
+  - {"id": "s2-2p5-3p2-2p8-0p5-20", "options": {"Thread": "M2", "Length": "2.5 mm"}, "specs": {"Pitch": "0.4 mm", "Material": "Brass", "Outside diameter": "3.2 mm", "Knurl angle": "20°"}, "seat": {"Lead diameter": "2.8 mm", "Lead length": "0.5 mm"}}
+  - {"id": "s2p5-3-3p8-3p2-0p6-20", "options": {"Thread": "M2.5", "Length": "3 mm"}, "specs": {"Pitch": "0.45 mm", "Material": "Brass", "Outside diameter": "3.8 mm", "Knurl angle": "20°"}, "seat": {"Lead diameter": "3.2 mm", "Lead length": "0.6 mm"}}
+  - {"id": "s4-4-6-5p2-0p8-20", "options": {"Thread": "M4", "Length": "4 mm"}, "specs": {"Pitch": "0.7 mm", "Material": "Brass", "Outside diameter": "6 mm", "Knurl angle": "20°"}, "seat": {"Lead diameter": "5.2 mm", "Lead length": "0.8 mm"}}
+  - {"id": "s5-5-7-6p2-1-20", "options": {"Thread": "M5", "Length": "5 mm"}, "specs": {"Pitch": "0.8 mm", "Material": "Brass", "Outside diameter": "7 mm", "Knurl angle": "20°"}, "seat": {"Lead diameter": "6.2 mm", "Lead length": "1 mm"}}
+  - {"id": "s6-6-8p5-7p5-1p2-20", "options": {"Thread": "M6", "Length": "6 mm"}, "specs": {"Pitch": "1 mm", "Material": "Brass", "Outside diameter": "8.5 mm", "Knurl angle": "20°"}, "seat": {"Lead diameter": "7.5 mm", "Lead length": "1.2 mm"}}

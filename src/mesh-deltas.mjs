@@ -40,7 +40,86 @@ export function encodeDeltas(text) {
   return out.subarray(0,pos)
 }
 
+// Split records before gzip. Coordinate deltas have much more in common with
+// other deltas on the same axis than with the digit that happens to follow.
+// Stream 0 keeps OBJ text and tags. Streams 1–6 store x/y/z for vertices and
+// normals, 7–8 the two interleaved index lists. Offsets are little endian.
+const streamStart = 1 + 8 * 4
+const streamFor = (tag, i) => tag === 33 ? 7 + i%2 : (tag === 36 ? 1 : 4) + i
+
+export function splitDeltas(bytes) {
+  if (bytes[0] !== 0) return bytes
+  const stream = new Uint8Array(bytes.length)
+  const offsets = new Uint32Array(9)
+  for (let pos=1; pos<bytes.length;) {
+    const tag = bytes[pos++]
+    offsets[0]++
+    if (tag !== 33 && tag !== 36 && tag !== 37) {
+      const end = bytes.indexOf(10,pos-1)
+      if (end < 0) throw new Error('Incomplete mesh record')
+      offsets[0] += end+1-pos
+      pos = end+1
+      continue
+    }
+    for (let i=0; i<(tag === 33 ? 6 : 3); i++) {
+      const column = streamFor(tag,i)
+      do {
+        if (pos >= bytes.length) throw new Error('Incomplete mesh delta')
+        stream[pos] = column
+        offsets[column]++
+      } while (bytes[pos++] & 128)
+    }
+  }
+  const result = new Uint8Array(bytes.length+streamStart-1)
+  result[0] = 1
+  const view = new DataView(result.buffer)
+  let next = streamStart
+  for (let i=0; i<9; i++) {
+    const size = offsets[i]
+    offsets[i] = next
+    if (i) view.setUint32(1+4*(i-1),next,true)
+    next += size
+  }
+  for (let i=1;i<bytes.length;i++) result[offsets[stream[i]]++] = bytes[i]
+  return result
+}
+
+export function joinDeltas(bytes) {
+  if (bytes[0] !== 1) return bytes
+  if (bytes.length < streamStart) throw new Error('Missing mesh delta offsets')
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.length)
+  const pos = [streamStart]
+  for (let i=0; i<8; i++) pos.push(view.getUint32(1+4*i,true))
+  const end = [...pos.slice(1),bytes.length]
+  if (end.some((limit,i) => limit < pos[i])) throw new Error('Invalid mesh delta offsets')
+  const out = new Uint8Array(bytes.length-streamStart+1)
+  let written = 1
+  while (pos[0]<end[0]) {
+    const tag = bytes[pos[0]]
+    if (tag !== 33 && tag !== 36 && tag !== 37) {
+      const nl = bytes.indexOf(10,pos[0])
+      if (nl < 0 || nl>=end[0]) throw new Error('Incomplete mesh record')
+      out.set(bytes.subarray(pos[0],nl+1),written)
+      written += nl+1-pos[0]
+      pos[0] = nl+1
+      continue
+    }
+    pos[0]++
+    out[written++] = tag
+    for (let i=0; i<(tag===33 ? 6 : 3); i++) {
+      const column = streamFor(tag,i)
+      do {
+        if (pos[column]>=end[column]) throw new Error('Incomplete mesh delta')
+        out[written++] = bytes[pos[column]++]
+      } while (out[written-1] & 128)
+    }
+  }
+  if (written !== out.length) throw new Error('Unexpected mesh delta data')
+  return out
+}
+
 export function decodeDeltas(bytes) {
+  bytes = joinDeltas(bytes)
   const decoder = new TextDecoder()
   if (bytes[0] !== 0) return decoder.decode(bytes)
   const lines = [header]

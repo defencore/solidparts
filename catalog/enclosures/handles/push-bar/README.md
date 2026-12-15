@@ -1,6 +1,6 @@
 # Panel push bar
 
-Recessing push rail with fixed end blocks and a backing plate.
+Recessing push rail with sliding tongues in two fixed end blocks and a backing plate.
 
 Check the panel fixing pattern and travel of a wide mechanical control.
 

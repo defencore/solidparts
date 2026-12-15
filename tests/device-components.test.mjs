@@ -3,7 +3,8 @@ import {readFile} from 'node:fs/promises'
 import {test} from 'node:test'
 import {strFromU8, unzipSync} from 'fflate'
 import {collect} from '../tools/catalog.mjs'
-import {createIndex, matchingVariant, matingPart, search} from '../src/model.ts'
+import {createIndex, matchingVariant, matingPart, search, typeChoices} from '../src/model.ts'
+import {driveMotion} from '../src/drive.ts'
 
 const {catalog} = await collect()
 const {items} = catalog
@@ -54,6 +55,12 @@ test('component searches distinguish size, thread notation and Ukrainian terms',
   assert.equal(find('M3 x 5,7')[0],'heat-set-insert')
   assert.equal(find('Т-паз')[0],'t-slot-nut')
   assert.equal(find('карданний шарнір')[0],'universal-joint')
+  assert.equal(find('роликова каретка')[0],'v-slot-carriage')
+  assert.ok(find('планетарний редуктор').includes('inline-speed-reducer'))
+  for (const q of ['T8 lead 8 Ø8 L300mm','T8 lead 2 Ø8 L100mm']) {
+    assert.deepEqual(find(q),['t8-screw-drive','t8-lead-screw'])
+  }
+  assert.ok(find('T8×4').includes('t8-flange-nut'))
   assert.equal(find('Disc magnet 10x3')[0],'disc-magnet')
   assert.equal(find('Ring shim 8,1×0,2')[0],'ring-shim')
   assert.equal(find('Slotted shim 7x0.25')[0],'slotted-shim')
@@ -64,19 +71,65 @@ test('component searches distinguish size, thread notation and Ukrainian terms',
   assert.deepEqual(find('Tr 8x2').sort(),['tr-flange-nut','tr-lead-screw'])
 })
 
+test('heat-set inserts share a selector and preserve the thread when switching designs', () => {
+  const designs = typeChoices(items,part('heat-set-insert')).filter(p=>p.id.endsWith('heat-set-insert'))
+  for (const style of ['opposed','flanged','short','stepped']) {
+    const item = designs.find(p=>p.id===style+'-heat-set-insert')
+    for (const Thread of ['M2','M2.5','M3','M4','M5','M6']) {
+      const v = matchingVariant(item,{Thread})
+      assert.equal(v.options.Thread, Thread)
+      assert.ok(v.edit.names.includes('PilotDiameter'))
+    }
+  }
+})
+
+test('the preview and native motion study agree on travel and reduction', async () => {
+  for (const id of ['inline-speed-reducer','right-angle-reducer','t8-screw-drive']) {
+    const item = part(id)
+    for (const v of item.variants) {
+      const path = 'catalog/'+item.group+'/'+v.model.slice(5)
+      const {assembly} = JSON.parse(strFromU8(unzipSync(await readFile(path))['document.json']))
+      const motion = driveMotion(id,v)
+      const [study] = assembly.studies
+      const [input] = study.keys
+      const link = assembly.links.find(l=>l.a===input.joint)
+      assert.ok(assembly.joints.some(j=>j.id===link.b),path)
+      assert.equal(input.points[1][1],2*Math.PI)
+      if (id==='t8-screw-drive') {
+        const lead = parseFloat(v.specs['Axial pitch'])*Number(v.specs.Starts)
+        assert.equal(lead,parseFloat(v.specs['Lead per turn']))
+        assert.equal(motion['Lead screw'].spin,-1)
+        assert.equal(motion['Travel nut'].axial,link.ratio)
+        assert.ok(Math.abs(link.ratio*2*Math.PI-lead)<1e-9)
+        assert.equal(input.points.at(-1)[1],0)
+      } else {
+        assert.equal(link.ratio,id==='inline-speed-reducer' ? motion.Carrier.spin : motion.Driven.spin)
+      }
+    }
+  }
+})
+
 test('native component files open at the chosen preset with their editable dimensions', async () => {
   for (const [id,control] of Object.entries({
     'heat-set-insert':'PilotDiameter','universal-joint':'JointAngle','linear-actuator':'Stroke',
     'butt-hinge':'PinDiameter','roller-chain-sprocket':'Teeth','tr-lead-screw':'Pitch',
     'mechanical-face-seal':'SeatLength','swivel-hoist-ring':'Swivel','cross-pin-pinion':'PinDiameter',
     'thumb-screw':'FullThread',
+    'link-chain':['FirstSwing','LastSwing'],'s-hook':'ReturnAngle','floor-lock':'PedalAngle',
+    'hydraulic-door-closer':'DoorAngle','tool-balancer':['Extension','HookSwivel'],
+    'inline-speed-reducer':'InputAngle','right-angle-reducer':'InputAngle',
+    't8-screw-drive':['Position','DriveAngle'],'v-slot-carriage':'Position',
+    'disc-variator':['DriveAngle','ContactRadius'],'friction-wheel-pair':'DriveAngle',
+    'mal-air-cylinder':'Extension','sc-air-cylinder':'Extension',
   })) {
     const item = part(id)
     const rows = new Set()
     for (const v of item.variants) {
       const path = 'catalog/'+item.group+'/'+v.model.slice(5)
       const doc = JSON.parse(strFromU8(unzipSync(await readFile(path))['document.json']))
-      assert.ok(v.edit.names.includes(control),path)
+      for (const name of [control].flat()) {
+        assert.ok(v.edit.names.includes(name) && doc.params.some(p=>p.name===name),path+' '+name)
+      }
       assert.equal(doc.configs.rows.length,item.variants.length,path)
       const row = doc.configs.rows.find(r => r.name === doc.configs.active)
       rows.add(row.name)

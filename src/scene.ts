@@ -8,6 +8,7 @@ import { driveMotion, setDriveRotation } from './drive'
 import { chainMotion, restoreChainLinks } from './chain'
 import { beltPath, timingMotion } from './beltPath'
 import { isDrive } from './model'
+import { machineMotion } from './machineMotion'
 import type { Result, Variant } from './model'
 
 function readModel(bytes: ArrayBuffer, circular: boolean) {
@@ -91,10 +92,11 @@ function movingBelt(mesh: THREE.Mesh, {options, specs}: Variant) {
   return update
 }
 
-const hasMotion = (item: Result['item']) => isDrive(item) || item.family === 'differential'
+const hasMotion = (item: Result['item']) => isDrive(item) || item.family === 'differential' ||
+  item.group === 'motion/reducers' || item.family === 'friction-drive' || item.id === 't8-screw-drive'
 
 function motionFor(model: THREE.Group, {item, variant}: Result) {
-  if (!hasMotion(item)) return
+  if (!hasMotion(item)) return machineMotion(model,{item,variant})
   const motions = driveMotion(item.id, variant)
   const axes = model.children.map(mesh => {
     // Repeated planets carry their occurrence number in parentheses.
@@ -117,7 +119,8 @@ function motionFor(model: THREE.Group, {item, variant}: Result) {
     else if (motion.orbit) {
       // An odd tooth count shifts a mesh's bounding-box center off its shaft.
       const index = Number(mesh.name.match(/:(\d+)\)$/)?.[1] || 1)
-      const theta = (index-1) * 2*Math.PI / Number(variant.specs.Planets)
+      const theta = (index-1) * 2*Math.PI / Number(variant.specs.Planets) +
+        THREE.MathUtils.degToRad(parseFloat(variant.seat['Carrier phase'] || '0'))
       const radius = parseFloat(variant.seat['Planet pin circle'])/2
       center.set(radius*Math.cos(theta),radius*Math.sin(theta),0)
     } else {
@@ -132,6 +135,7 @@ function motionFor(model: THREE.Group, {item, variant}: Result) {
       shift.copy(center).applyQuaternion(mesh.quaternion)
       mesh.position.copy(center).applyAxisAngle(z, (motion.orbit || 0) * angle).sub(shift)
       mesh.position.x += (motion.slide || 0) * angle
+      mesh.position.z += (motion.axial || 0) * angle
     }
   })
   if (axes.length && axes.every(Boolean)) return (angle: number) => axes.forEach(move => move!(angle))
@@ -195,6 +199,11 @@ export function createScene(canvas: HTMLCanvasElement) {
         // Look into the toothed faces of right-angle pairs, away from the hubs.
         const {id, group} = result.item
         if (id === 'hypoid-gear-pair') controls.position0.set(-4,5,-1.5)
+        else if (id === 'right-angle-reducer') controls.position0.set(2,-6,2.2)
+        else if (id === 'inline-speed-reducer') controls.position0.set(2,-4,6)
+        else if (id === 'hydraulic-door-closer') controls.position0.set(1,-5,6)
+        else if (id === 's-hook' || result.item.family === 'kinematic') controls.position0.set(1,-2,7)
+        else if (result.item.family === 'extrusion') controls.position0.set(2,-3,7)
         else if (['miter-gear-pair','bevel-gear-pair','spiral-bevel-gear-pair'].includes(id)) {
           controls.position0.set(-4,5,-4)
         } else if (group === 'motion/belt-drives' || group === 'motion/chain-drives') {

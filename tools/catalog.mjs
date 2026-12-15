@@ -35,7 +35,7 @@ export function editing(doc) {
   const favorites = new Set(doc.favorites || [])
   const inputs = new Set(doc.configs?.columns.map(c => c.param))
   const names = params.filter(p => (!favorites.size || favorites.has(p.name)) &&
-    (/^-?[\d.]+\s*(mm|deg|°)?$/.test(p.expr) || inputs.has(p.name) || p.name === 'FaceWidth'))
+    (/^-?[\d.]+\s*(mm|deg|°)?$/.test(p.expr) || inputs.has(p.name) || ['FaceWidth','PedalAngle'].includes(p.name)))
     .map(p => p.name)
   const rows = doc.configs?.rows || []
   const index = doc.configs?.columns.findIndex(c => c.param === 'Ratio') ?? -1

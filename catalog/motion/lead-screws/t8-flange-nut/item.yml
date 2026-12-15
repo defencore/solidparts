@@ -1,0 +1,11 @@
+name: "T8 flanged brass nut"
+standard: "T8"
+source: "Purchased"
+description: "Travel nut with a circular pilot, four fixing holes and a matching internal helix."
+application: "Locate a printer carriage on the pilot and attach it through the flange."
+principle: "Pitch is the spacing between adjacent crests. Lead equals Pitch times Starts. Use the same T8 designation on both parts. T8×8 advances 8 mm per turn with four starts. Match Hub to the carriage recess and check BoltCircle before drilling."
+keywords: ["T8", "T8 leadscrew", "3D printer", "Z axis", "CNC", "ЧПК", "Т8", "3д принтер", "трапецеїдальна різьба", "багатозахідна різьба", "хід за оберт", "lead screw nut", "travel nut", "гайка ходового гвинта", "трапецеїдальна гайка"]
+variants:
+  - {"id": "s8-2-4-15-10p2-22-3p5-16-3p5", "options": {"Thread": "T8×8"}, "specs": {"Major diameter": "8 mm", "Axial pitch": "2 mm", "Starts": "4", "Lead per turn": "8 mm", "Included angle": "30°", "Material": "Brass"}, "seat": {"Nut length": "15 mm", "Pilot diameter": "10.2 mm", "Flange diameter": "22 mm", "Flange thickness": "3.5 mm", "Bolt circle": "16 mm", "Hole diameter": "3.5 mm"}}
+  - {"id": "s8-2-2-15-10p2-22-3p5-16-3p5", "options": {"Thread": "T8×4"}, "specs": {"Major diameter": "8 mm", "Axial pitch": "2 mm", "Starts": "2", "Lead per turn": "4 mm", "Included angle": "30°", "Material": "Brass"}, "seat": {"Nut length": "15 mm", "Pilot diameter": "10.2 mm", "Flange diameter": "22 mm", "Flange thickness": "3.5 mm", "Bolt circle": "16 mm", "Hole diameter": "3.5 mm"}}
+  - {"id": "s8-2-1-15-10p2-22-3p5-16-3p5", "options": {"Thread": "T8×2"}, "specs": {"Major diameter": "8 mm", "Axial pitch": "2 mm", "Starts": "1", "Lead per turn": "2 mm", "Included angle": "30°", "Material": "Brass"}, "seat": {"Nut length": "15 mm", "Pilot diameter": "10.2 mm", "Flange diameter": "22 mm", "Flange thickness": "3.5 mm", "Bolt circle": "16 mm", "Hole diameter": "3.5 mm"}}

@@ -2,7 +2,7 @@ name: "Single-face disc clutch"
 standard: "Metric"
 source: "Assembly"
 description: "Opposed steel hubs with an annular friction lining and an adjustable release gap."
-application: "Reserve space for a disengaging shaft connection. Set Gap to 0 mm for face contact or increase it to show the axial release travel."
+application: "Set Gap to 0 mm to rotate both hubs with InputAngle. With the faces separated, ReleasedAngle independently positions the output shaft."
 principle: "The lining sits against the input plate. The output plate moves along the axis as Gap changes. The actuator, preload hardware and set screws are separate."
 keywords: ["disc clutch", "friction clutch", "disk clutch", "clutches", "зчеплення", "фрикційна муфта", "дискова муфта"]
 variants:

@@ -1,0 +1,14 @@
+name: "PTFE filament guide tube"
+standard: "Metric"
+source: "Purchased"
+description: "Straight 4 × 2 mm PTFE tubing for the filament path."
+application: "Route 1.75 mm filament into the cold end of an extruder."
+principle: "The 4 mm tube passes through the heat sink and seats in the heat break. Length is the straight cut length."
+keywords: ["3D printer", "filament", "FDM", "hotend", "3д принтер", "хотенд", "філамент", "Bowden tube", "трубка", "тефлонова трубка", "боуден"]
+variants:
+  - {"id": "s40-4-2", "options": {"Length": "40 mm", "Outside diameter": "4 mm"}, "specs": {"Material": "PTFE", "Bore": "2 mm", "Filament": "1.75 mm"}, "seat": {"Wall": "1 mm"}}
+  - {"id": "s25-4-2", "options": {"Length": "25 mm", "Outside diameter": "4 mm"}, "specs": {"Material": "PTFE", "Bore": "2 mm", "Filament": "1.75 mm"}, "seat": {"Wall": "1 mm"}}
+  - {"id": "s60-4-2", "options": {"Length": "60 mm", "Outside diameter": "4 mm"}, "specs": {"Material": "PTFE", "Bore": "2 mm", "Filament": "1.75 mm"}, "seat": {"Wall": "1 mm"}}
+  - {"id": "s100-4-2", "options": {"Length": "100 mm", "Outside diameter": "4 mm"}, "specs": {"Material": "PTFE", "Bore": "2 mm", "Filament": "1.75 mm"}, "seat": {"Wall": "1 mm"}}
+  - {"id": "s250-4-2", "options": {"Length": "250 mm", "Outside diameter": "4 mm"}, "specs": {"Material": "PTFE", "Bore": "2 mm", "Filament": "1.75 mm"}, "seat": {"Wall": "1 mm"}}
+  - {"id": "s500-4-2", "options": {"Length": "500 mm", "Outside diameter": "4 mm"}, "specs": {"Material": "PTFE", "Bore": "2 mm", "Filament": "1.75 mm"}, "seat": {"Wall": "1 mm"}}

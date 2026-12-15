@@ -3,7 +3,7 @@ standard: "Metric"
 source: "Purchased"
 description: "Open wire hook with opposed bends and short returns."
 application: "Connect a light return spring to an attachment point."
-principle: "Opening sets the inside diameter of both bends. Length controls the straight spine between the tangents."
+principle: "Opening sets the inside diameter of both bends. Length controls the straight spine between the tangents. ReturnAngle extends each half-circle by 0 to 60 degrees."
 keywords: ["rope hooks", "spring hook", "гачок", "гак", "гачки"]
 variants:
   - {"id": "s3-12-15", "options": {"Wire diameter": "3 mm", "Opening": "12 mm", "Straight length": "15 mm"}, "specs": {"Material": "Steel"}, "seat": {}}

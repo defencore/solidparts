@@ -1,0 +1,12 @@
+name: "Cam and spring follower"
+standard: "Eccentric disc"
+source: "Assembly"
+description: "An eccentric cam drives a flat shoe on a square stem. The return spring changes pitch between the shoe and the fixed guide."
+application: "Check periodic lift and guide travel in a pusher or reciprocating fixture."
+principle: "Set DriveAngle to 90° for maximum lift or 270° for the return position. At 0° and 180° the shoe is halfway through its stroke."
+keywords: ["cam follower", "eccentric drive", "spring return", "кулачковий механізм", "кулачок", "штовхач", "ексцентрик", "зворотна пружина"]
+family: "kinematic"
+variants:
+  - {"id": "s40-10-6", "options": {"Cam diameter": "40 mm", "Lift": "10 mm", "Shaft diameter": "6 mm"}, "specs": {"Follower": "Flat shoe", "Return": "Compression spring", "Input": "DriveAngle"}, "seat": {"Shaft diameter": "6 mm", "Eccentricity": "5 mm"}}
+  - {"id": "s24-4-4", "options": {"Cam diameter": "24 mm", "Lift": "4 mm", "Shaft diameter": "4 mm"}, "specs": {"Follower": "Flat shoe", "Return": "Compression spring", "Input": "DriveAngle"}, "seat": {"Shaft diameter": "4 mm", "Eccentricity": "2 mm"}}
+  - {"id": "s60-18-10", "options": {"Cam diameter": "60 mm", "Lift": "18 mm", "Shaft diameter": "10 mm"}, "specs": {"Follower": "Flat shoe", "Return": "Compression spring", "Input": "DriveAngle"}, "seat": {"Shaft diameter": "10 mm", "Eccentricity": "9 mm"}}

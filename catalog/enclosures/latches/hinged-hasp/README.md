@@ -4,7 +4,7 @@ Slotted hinged flap, pivot pin and a raised staple on a drilled base.
 
 Check the fit of a hasp across a seam on a service box or a removable cover.
 
-The model shows the flap closed over the eye. Allow clearance for the eye when rotating the flap.
+Change FlapAngle from 0 deg to 90 deg to swing the flap clear of the eye. Use flush fixings beneath the flap.
 
 ## Edit in SolidCraft
 

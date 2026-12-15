@@ -3,7 +3,7 @@ standard: "Metric"
 source: "Purchased"
 description: "Window lever with a square drive spindle and a two-hole oval mounting plate."
 application: "Lay out a rotating handle for a window, panel or enclosure latch mechanism."
-principle: "The spindle projects below the plate. Check the square across flats and leave room for the lever sweep."
+principle: "Set HandleAngle from 0 deg to 90 deg to turn the lever and square spindle together in the fixed mounting plate."
 keywords: ["window hardware", "espagnolette", "square drive handle", "віконна ручка", "віконна фурнітура"]
 variants:
   - {"id": "s115-46-17-43-7-35-5p5", "options": {"Lever reach": "115 mm", "Height": "46 mm", "Spindle square": "7 mm"}, "specs": {"Grip width": "17 mm", "Spindle length": "35 mm"}, "seat": {"Fixing pitch": "43 mm", "Mounting hole": "5.5 mm"}}

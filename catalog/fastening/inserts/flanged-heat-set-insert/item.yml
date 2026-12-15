@@ -1,0 +1,14 @@
+name: "Flanged brass heat-set insert"
+standard: "Metric"
+source: "Purchased"
+description: "A wide stop flange above a straight knurl with a narrow relief under the flange."
+application: "Set a repeatable seating depth in a printed panel or in a counterbored recess."
+principle: "Length includes the flange. Subtract FlangeHeight to find the depth below the seating face. Relief leaves space for displaced material."
+keywords: ["heat set insert", "threaded insert", "knurled", "3D printing", "printed parts", "термовставка", "термовтулка", "латунна вставка", "різьбова вставка", "вплавна гайка", "для 3д друку", "headed insert", "stop collar", "фланцева", "з буртиком", "з фланцем"]
+variants:
+  - {"id": "s3-6-4p6-4-0p9-6p5-0p7-0p6", "options": {"Thread": "M3", "Length": "6 mm"}, "specs": {"Pitch": "0.5 mm", "Material": "Brass", "Outside diameter": "4.6 mm"}, "seat": {"Lead diameter": "4 mm", "Lead length": "0.9 mm", "Flange diameter": "6.5 mm", "Flange thickness": "0.7 mm", "Below flange": "5.3 mm"}}
+  - {"id": "s2-4-3p2-2p8-0p6-4p5-0p5-0p4", "options": {"Thread": "M2", "Length": "4 mm"}, "specs": {"Pitch": "0.4 mm", "Material": "Brass", "Outside diameter": "3.2 mm"}, "seat": {"Lead diameter": "2.8 mm", "Lead length": "0.6 mm", "Flange diameter": "4.5 mm", "Flange thickness": "0.5 mm", "Below flange": "3.5 mm"}}
+  - {"id": "s2p5-5-3p8-3p2-0p7-5p5-0p6-0p5", "options": {"Thread": "M2.5", "Length": "5 mm"}, "specs": {"Pitch": "0.45 mm", "Material": "Brass", "Outside diameter": "3.8 mm"}, "seat": {"Lead diameter": "3.2 mm", "Lead length": "0.7 mm", "Flange diameter": "5.5 mm", "Flange thickness": "0.6 mm", "Below flange": "4.4 mm"}}
+  - {"id": "s4-8-6p3-5p5-1p2-8p5-0p9-0p8", "options": {"Thread": "M4", "Length": "8 mm"}, "specs": {"Pitch": "0.7 mm", "Material": "Brass", "Outside diameter": "6.3 mm"}, "seat": {"Lead diameter": "5.5 mm", "Lead length": "1.2 mm", "Flange diameter": "8.5 mm", "Flange thickness": "0.9 mm", "Below flange": "7.1 mm"}}
+  - {"id": "s5-10-7p1-6p2-1p5-10-1-1", "options": {"Thread": "M5", "Length": "10 mm"}, "specs": {"Pitch": "0.8 mm", "Material": "Brass", "Outside diameter": "7.1 mm"}, "seat": {"Lead diameter": "6.2 mm", "Lead length": "1.5 mm", "Flange diameter": "10 mm", "Flange thickness": "1 mm", "Below flange": "9 mm"}}
+  - {"id": "s6-12-9-7p8-1p8-12-1p2-1p2", "options": {"Thread": "M6", "Length": "12 mm"}, "specs": {"Pitch": "1 mm", "Material": "Brass", "Outside diameter": "9 mm"}, "seat": {"Lead diameter": "7.8 mm", "Lead length": "1.8 mm", "Flange diameter": "12 mm", "Flange thickness": "1.2 mm", "Below flange": "10.8 mm"}}

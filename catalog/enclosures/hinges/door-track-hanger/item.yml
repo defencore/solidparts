@@ -3,7 +3,7 @@ standard: "Metric"
 source: "Purchased"
 description: "Twin flanged rollers on a steel hanger with a drilled attachment foot."
 application: "Plan an overhead guide for a sliding door or a removable equipment shield."
-principle: "Run the roller treads along the top of a matching track. Drop measures from axle height to the mounting face."
+principle: "Set Travel in millimeters along X. Both rollers turn with the travel of the bracket. Drop measures from axle height to the mounting face."
 keywords: ["sliding door", "door hanger", "trolley", "підвіс дверей", "каретка", "ролики для дверей"]
 variants:
   - {"id": "s30-14-55-34-5p5", "options": {"Tread diameter": "30 mm", "Wheel width": "14 mm", "Roller pitch": "55 mm"}, "specs": {"Flange diameter": "35.4 mm", "Tread width": "9.52 mm"}, "seat": {"Drop to foot": "34 mm", "Mounting hole": "5.5 mm", "Hole pitch": "55 mm"}}

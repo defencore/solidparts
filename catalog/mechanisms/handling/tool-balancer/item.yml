@@ -1,13 +1,13 @@
 name: "Spring tool balancer"
 standard: "Metric"
 source: "Assembly"
-description: "Suspended reel housing with a straight line and a separate attachment eye."
-application: "Place a suspended tool relative to a workstation and compare reach at different extensions."
-principle: "Extension moves the lower eye and changes the exposed line length. The internal spring, reel and forces are outside the layout model."
+description: "Open-frame reel with a bronze bushing, strip spring, guided cable and swivel hook."
+application: "Check hook reach and cable travel beneath a suspension point. The open face exposes the spring and drum."
+principle: "Set Extension between zero and Travel. Cable paid out turns the drum and winds the strip between the fixed arbor and moving outer seat. HookSwivel rotates the hook separately. The strip shape approximates winding. Forces and load ratings are not calculated."
 keywords: ["spring balancer", "tool retractor", "пружинний балансир", "балансир інструмента", "підвіс"]
 family: "handling"
 variants:
-  - {"id": "s82-32-65-2-12", "options": {"Case diameter": "82 mm", "Line extension": "65 mm", "Eye bore": "12 mm"}, "specs": {"Line diameter": "2 mm", "Case thickness": "32 mm"}, "seat": {"Eye spacing": "179.2 mm", "Depth over covers": "39.04 mm"}}
-  - {"id": "s60-24-45-1p5-9", "options": {"Case diameter": "60 mm", "Line extension": "45 mm", "Eye bore": "9 mm"}, "specs": {"Line diameter": "1.5 mm", "Case thickness": "24 mm"}, "seat": {"Eye spacing": "129 mm", "Depth over covers": "29.28 mm"}}
-  - {"id": "s100-38-100-2p5-14", "options": {"Case diameter": "100 mm", "Line extension": "100 mm", "Eye bore": "14 mm"}, "specs": {"Line diameter": "2.5 mm", "Case thickness": "38 mm"}, "seat": {"Eye spacing": "238 mm", "Depth over covers": "46.36 mm"}}
-  - {"id": "s120-44-160-3-16", "options": {"Case diameter": "120 mm", "Line extension": "160 mm", "Eye bore": "16 mm"}, "specs": {"Line diameter": "3 mm", "Case thickness": "44 mm"}, "seat": {"Eye spacing": "324 mm", "Depth over covers": "53.68 mm"}}
+  - {"id": "s82-32-65-2-12", "options": {"Case diameter": "82 mm", "Line extension": "65 mm", "Eye bore": "12 mm"}, "specs": {"Line diameter": "2 mm", "Frame depth": "32 mm", "Drum pitch diameter": "55.76 mm"}, "seat": {"Maximum extension": "122.672 mm", "Hook opening diameter": "12 mm"}}
+  - {"id": "s60-24-45-1p5-9", "options": {"Case diameter": "60 mm", "Line extension": "45 mm", "Eye bore": "9 mm"}, "specs": {"Line diameter": "1.5 mm", "Frame depth": "24 mm", "Drum pitch diameter": "40.8 mm"}, "seat": {"Maximum extension": "89.76 mm", "Hook opening diameter": "9 mm"}}
+  - {"id": "s100-38-100-2p5-14", "options": {"Case diameter": "100 mm", "Line extension": "100 mm", "Eye bore": "14 mm"}, "specs": {"Line diameter": "2.5 mm", "Frame depth": "38 mm", "Drum pitch diameter": "68 mm"}, "seat": {"Maximum extension": "149.6 mm", "Hook opening diameter": "14 mm"}}
+  - {"id": "s120-44-160-3-16", "options": {"Case diameter": "120 mm", "Line extension": "160 mm", "Eye bore": "16 mm"}, "specs": {"Line diameter": "3 mm", "Frame depth": "44 mm", "Drum pitch diameter": "81.6 mm"}, "seat": {"Maximum extension": "179.52 mm", "Hook opening diameter": "16 mm"}}

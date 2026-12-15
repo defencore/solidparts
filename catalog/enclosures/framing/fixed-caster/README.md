@@ -4,7 +4,7 @@ Rigid mounting fork and headed axle with a separate hub and rubber tire.
 
 Check ground clearance and wheel packaging for a mobile equipment frame.
 
-The wheel rolls along Y and contacts the floor at Z = 0. The plate stays aligned with the wheel.
+Change Travel in millimeters to move the fork along Y. The hub and tire rotate about the axle according to the distance rolled on the floor at Z = 0.
 
 ## Edit in SolidCraft
 

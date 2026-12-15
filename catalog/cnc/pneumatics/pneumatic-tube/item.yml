@@ -1,0 +1,18 @@
+name: "Polyurethane air tube"
+standard: "Metric"
+source: "Purchased"
+description: "Hollow tube with a continuous circular bore and square-cut ends."
+application: "Reserve space for a straight section of air line and check insertion into a push-in socket."
+principle: "TubeOD matches the outside diameter specified on the fitting. TubeID controls the air passage. Length includes both inserted ends."
+keywords: ["air line", "pneumatic hose", "pneumatic tubing", "pu tubing", "пневмошланг", "пневмотрубка", "шланг", "трубка"]
+family: "pneumatic-tube"
+variants:
+  - {"id": "s6-4-100", "options": {"Tube OD": "6 mm", "Length": "100 mm"}, "specs": {"Tube ID": "4 mm", "Material": "Polyurethane"}, "seat": {"Wall": "1 mm"}}
+  - {"id": "s6-4-50", "options": {"Tube OD": "6 mm", "Length": "50 mm"}, "specs": {"Tube ID": "4 mm", "Material": "Polyurethane"}, "seat": {"Wall": "1 mm"}}
+  - {"id": "s6-4-200", "options": {"Tube OD": "6 mm", "Length": "200 mm"}, "specs": {"Tube ID": "4 mm", "Material": "Polyurethane"}, "seat": {"Wall": "1 mm"}}
+  - {"id": "s4-2p5-100", "options": {"Tube OD": "4 mm", "Length": "100 mm"}, "specs": {"Tube ID": "2.5 mm", "Material": "Polyurethane"}, "seat": {"Wall": "0.75 mm"}}
+  - {"id": "s4-2p5-50", "options": {"Tube OD": "4 mm", "Length": "50 mm"}, "specs": {"Tube ID": "2.5 mm", "Material": "Polyurethane"}, "seat": {"Wall": "0.75 mm"}}
+  - {"id": "s4-2p5-200", "options": {"Tube OD": "4 mm", "Length": "200 mm"}, "specs": {"Tube ID": "2.5 mm", "Material": "Polyurethane"}, "seat": {"Wall": "0.75 mm"}}
+  - {"id": "s8-5-100", "options": {"Tube OD": "8 mm", "Length": "100 mm"}, "specs": {"Tube ID": "5 mm", "Material": "Polyurethane"}, "seat": {"Wall": "1.5 mm"}}
+  - {"id": "s8-5-50", "options": {"Tube OD": "8 mm", "Length": "50 mm"}, "specs": {"Tube ID": "5 mm", "Material": "Polyurethane"}, "seat": {"Wall": "1.5 mm"}}
+  - {"id": "s8-5-200", "options": {"Tube OD": "8 mm", "Length": "200 mm"}, "specs": {"Tube ID": "5 mm", "Material": "Polyurethane"}, "seat": {"Wall": "1.5 mm"}}

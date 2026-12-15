@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Box, Expand, Minus, Pause, Play, Plus, RotateCcw, Shrink } from 'lucide-react'
 import { createScene } from './scene'
+import { motionRange } from './machineMotion'
 import type { Result } from './model'
 
 export default function Viewer({item, variant}: Result) {
@@ -13,13 +14,11 @@ export default function Viewer({item, variant}: Result) {
   const [expanded, setExpanded] = useState(false)
   const motion = status === 'ready' && loaded?.canMove
   const [playing, setPlaying] = useState(false)
-  const [angle, setAngle] = useState(0)
-  const rack = item.id === 'rack-and-pinion'
-  const limit = rack ? 60 : 360
-  const start = rack ? -60 : 0
+  const {min:start,max:limit,home,speed,label,unit} = motionRange(item.id,variant)
+  const [angle, setAngle] = useState(home)
   function rewind() {
     setPlaying(false)
-    setAngle(0)
+    setAngle(home)
   }
   useEffect(() => {
     try { scene.current = createScene(canvas.current!) } catch { setFailed(true) }
@@ -53,12 +52,12 @@ export default function Viewer({item, variant}: Result) {
     const tick = (now: number) => {
       const seconds = Math.min(.1, (now - last) / 1000)
       last = now
-      setAngle(a => Math.min(limit, a + seconds * (rack ? 24 : 45)))
+      setAngle(a => Math.min(limit, a + seconds * speed))
       frame = requestAnimationFrame(tick)
     }
     frame = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(frame)
-  }, [playing, limit, rack])
+  }, [playing, limit, speed])
   useEffect(() => {
     if (angle >= limit) setPlaying(false)
   }, [angle, limit])
@@ -81,9 +80,9 @@ export default function Viewer({item, variant}: Result) {
     {motion ? <div className="motion">
       <button className="icon" aria-label={playing ? 'Pause motion' : 'Play motion'} title="Preview motion at reduced speed"
         onClick={() => { if (angle >= limit) setAngle(start); setPlaying(!playing) }}>{playing ? <Pause/> : <Play/>}</button>
-      <input type="range" aria-label={item.family === 'differential' ? 'Carrier angle · one output fixed' : 'Input angle'} min={start} max={limit} step="0.1" value={angle}
+      <input type="range" aria-label={label || (item.family === 'differential' ? 'Carrier angle · one output fixed' : 'Input angle')} min={start} max={limit} step="0.1" value={angle}
         onChange={e => { setPlaying(false); setAngle(e.target.valueAsNumber) }}/>
-      <span>{Math.round(angle)}°</span>
+      <span>{Math.round(angle)}{unit || '°'}</span>
     </div> :
       <div className="viewer-tip">{status === 'error' ? '3D preview unavailable. Open the selected size in SolidCraft.' : 'Drag to rotate · Scroll to zoom'}</div>}
   </section>

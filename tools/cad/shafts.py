@@ -8,7 +8,7 @@ import tempfile
 from pathlib import Path
 
 from bearing_series import activate, template
-from hardware import hexagon, mm
+from hardware import hexagon, mm, obround_profile
 from motion import CLI, ROOT, Part, compact_model, run
 
 
@@ -182,10 +182,7 @@ def generate_shafts(slug):
 
 def rounded_key(width, length):
     p = Part(Width=width, Length=length, Height='Width', EdgeBreak='Width / 20')
-    p.add('sketch.create', name='Parallel key plan', plane='XY')
-    p.add('sketch.slot.overall', p0=['-Length/2', 0], p1=['Length/2', 0], width='Width')
-    p.add('sketch.solve')
-    p.add('sketch.finish')
+    p.steps.extend(obround_profile('Parallel key plan', '(Width-Length)/2', '(Length-Width)/2', 'Width'))
     p.add('solid.extrude', name='Key blank', body_name='Parallel key', distance='Height')
     p.add('solid.chamfer', name='Break both rims', distance='EdgeBreak',
           edges=[[0, width/2, z] for z in (0, width)])
@@ -254,7 +251,8 @@ def generate(slug):
             raw, model = Path(tmp) / f'{title}.sc', Path(tmp) / 'compact.sc'
             run(p.steps, '--save', raw)
             compact_model(raw, model)
-            for delta in (0, 1):
+            deltas = (0, 1, 12 - values[1]) if build is rounded_key else (0, 1)
+            for delta in deltas:
                 verify(model, build, values, delta)
             output.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(model, output)

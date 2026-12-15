@@ -1,0 +1,12 @@
+name: "V-slot guide wheel"
+standard: "Metric"
+source: "Purchased"
+description: "Plain-bearing acetal wheel with opposing 45° lands."
+application: "Guide a light carriage on a slot 6 rail with chamfered lips."
+principle: "The running surfaces contact the slot edges. The small recess on one face marks wheel rotation."
+keywords: ["v wheel", "ролик", "каретка", "колесо", "CNC"]
+variants:
+  - {"id": "s5p1-10p3", "options": {"Bore": "5.1 mm", "Wheel width": "10.3 mm"}, "specs": {"Material": "Acetal", "Outside diameter": "23.9 mm"}, "seat": {"Slot width": "6 mm"}}
+  - {"id": "s5p1-11", "options": {"Bore": "5.1 mm", "Wheel width": "11 mm"}, "specs": {"Material": "Acetal", "Outside diameter": "23.9 mm"}, "seat": {"Slot width": "6 mm"}}
+  - {"id": "s6p1-11", "options": {"Bore": "6.1 mm", "Wheel width": "11 mm"}, "specs": {"Material": "Acetal", "Outside diameter": "23.9 mm"}, "seat": {"Slot width": "6 mm"}}
+  - {"id": "s8p1-12", "options": {"Bore": "8.1 mm", "Wheel width": "12 mm"}, "specs": {"Material": "Acetal", "Outside diameter": "23.9 mm"}, "seat": {"Slot width": "6 mm"}}

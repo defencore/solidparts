@@ -1,0 +1,11 @@
+name: "Finned hotend heat sink"
+standard: "Metric"
+source: "Purchased"
+description: "A turned aluminum heat sink with eight annular fins, a mounting groove and an M8 × 1.25 socket."
+application: "Check fan duct and carriage clearances around the cold end."
+principle: "The tube bore continues through the threaded socket to the heat break. FinPitch changes the overall stack length."
+keywords: ["3D printer", "filament", "FDM", "hotend", "3д принтер", "хотенд", "філамент", "heatsink", "cooling", "радіатор", "охолодження"]
+variants:
+  - {"id": "s22-12-1-2p5-2-5-3-16-8-10-4p2", "options": {"Fin diameter": "22 mm", "Thread": "M8"}, "specs": {"Material": "Aluminum", "Fins": "8", "Fin pitch": "2.5 mm", "Fin thickness": "1 mm"}, "seat": {"Tap depth": "10 mm", "Guide bore": "4.2 mm", "Groove width": "5 mm", "Groove diameter": "12 mm", "Lip diameter": "16 mm"}}
+  - {"id": "s20-12-1-2p5-2-5-3-16-8-10-4p2", "options": {"Fin diameter": "20 mm", "Thread": "M8"}, "specs": {"Material": "Aluminum", "Fins": "8", "Fin pitch": "2.5 mm", "Fin thickness": "1 mm"}, "seat": {"Tap depth": "10 mm", "Guide bore": "4.2 mm", "Groove width": "5 mm", "Groove diameter": "12 mm", "Lip diameter": "16 mm"}}
+  - {"id": "s25-12-1-2p5-2-5-3-16-8-10-4p2", "options": {"Fin diameter": "25 mm", "Thread": "M8"}, "specs": {"Material": "Aluminum", "Fins": "8", "Fin pitch": "2.5 mm", "Fin thickness": "1 mm"}, "seat": {"Tap depth": "10 mm", "Guide bore": "4.2 mm", "Groove width": "5 mm", "Groove diameter": "12 mm", "Lip diameter": "16 mm"}}

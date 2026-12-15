@@ -1,7 +1,11 @@
 """Cable ends and tension links for mechanism layouts. All sizes in mm."""
-from component import build
+from math import cos, pi, radians, sin
+import sys
+
+from component import build as export_family
+from configure_pairs import read
 from hardware import mm
-from motion import Part, STEEL, CHROME
+from motion import Part, STEEL, CHROME, ROOT, run
 from special_bearings import polymer
 
 
@@ -15,6 +19,9 @@ def turnbuckle(d):
           width='BodyLength-2*End', height='Depth+2 mm', corner=['-Shank*0.75','End-BodyLength/2','-Depth/2-1 mm'])
     p.add('solid.cylinder', name='Rod passage', axis='Y', diameter='Shank+0.1 mm', height='BodyLength+2 mm',
           operation='cut', base=[0, '-BodyLength/2-1 mm', 0])
+    p.add('parameters.add', name='ThreadPitch', expression='Shank/6')
+    p.add('solid.move', name='Opposed lead adjustment', bodies=['Barrel'], axis=[0,1,0],
+          angle='180 deg*(Extension-Travel/2)/ThreadPitch')
     p.finish('Barrel', STEEL)
     for side, sign in [('Left', -1), ('Right', 1)]:
         p.add('solid.torus', name=side+' eye', body_name=side, major='EyeRadius',
@@ -42,20 +49,38 @@ def cable(d):
 
 
 def cord(d):
-    p = Part(**d, Strand='Diameter*0.44', Orbit='Diameter-Strand')
-    p.add('solid.coil', name='Lay', body_name='Strand A', diameter='Orbit',
-          section_size='Strand', axis='Z', turns='Length/Pitch', pitch='Pitch')
+    # A coil sweeps an axial sketch. At a steep pitch that makes the strands
+    # wafer-thin. Carry a transverse section with both end faces normal to Z.
+    p = Part(**d, Strand='Diameter*0.46', Orbit='Diameter-Strand')
+    p.add('sketch.create', name='Helix', plane='XY')
+    p.add('sketch.options', sketch_3d=True)
+    p.add('sketch.equation_curve', x='Orbit/2*cos(360 deg*Length/Pitch*t)',
+          y='Orbit/2*sin(360 deg*Length/Pitch*t)', z='Length*t', start=0, end=1, tolerance=.008)
+    p.add('sketch.solve')
+    p.add('sketch.finish')
+    p.add('sketch.create', name='Section', plane='XY')
+    p.add('sketch.circle.center', center=['Orbit/2', 0], diameter='Strand')
+    p.add('sketch.solve')
+    p.add('sketch.finish')
+    p.add('solid.sweep', name='Lay', body_name='Strand A', sketch='Section',
+          path_sketch='Helix', path=['w1'], orientation=[0,0,1])
     for name, angle in [('Strand B',120), ('Strand C',240)]:
         p.add('solid.move', name='Place '+name, bodies=['Strand A'], copy=True,
               axis=[0,0,1], angle=angle, body_name=name)
     polymer(p, ['Strand A','Strand B','Strand C'], 'Polyester cord', '#e2b96c', 1.38)
+    p.add('browser.visibility', items=['Helix','Section'], visible=False)
     return p
 
 
 def links(d):
-    p = Part(**d, Radius='(InsideWidth+Wire)/2', Span='Pitch-InsideWidth', Step='Pitch-Play')
+    p = Part(**d, Radius='(InsideWidth+Wire)/2', Span='Pitch-InsideWidth',
+             Pivot='(Pitch+Wire)/2', Arm='Pitch-Play-Pivot')
+    for end in ['First','Last']:
+        p.add('parameters.add', name=end+'Swing', unit='deg', expression='0 deg')
+        p.add('parameters.add', name=end+'Tilt', unit='deg',
+              expression=f'min(60 deg,max(-60 deg,{end}Swing))')
     bodies = []
-    for label, shift in [('Center',0), ('First','-Step'), ('Last','Step')]:
+    for label, sign in [('Center',0), ('First',-1), ('Last',1)]:
         bodies.append(label)
         for side, x in [('Top','Radius'), ('Bottom','-Radius')]:
             y = 'Span/2' if side == 'Top' else '-Span/2'
@@ -66,20 +91,26 @@ def links(d):
             p.add('sketch.finish')
             operation = dict(body_name=label) if side == 'Top' else dict(operation='join', targets=[label])
             p.add('solid.revolve', name=feature, axis=dict(origin=[0,y,0], dir=[0,0,1]),
-                  angle=180, **operation)
+                  angle=180 if side == 'Top' else -180, **operation)
             if side == 'Top':
                 for pos, base in [('L','-Radius'), ('R','Radius')]:
                     p.add('solid.cylinder', name=label+' side '+pos, axis='Y', diameter='Wire',
                           height='Span', base=[base,'-Span/2',0], operation='join', targets=[label])
-        if shift:
-            p.add('solid.move', name=label+' link position', bodies=[label], translate=[0,shift,0],
-                  axis=[0,1,0], angle=90)
+        if sign:
+            # Swing about the wire of the fixed link, not the moving link's center.
+            p.add('solid.move', name=label+' link plane', bodies=[label], axis=[0,1,0], angle=90)
+            angle = label+'Tilt'
+            p.add('solid.move', name=label+' articulation', bodies=[label],
+                  translate=[0,f'{sign}*(Pivot+Arm*cos({angle}))',f'{sign}*Arm*sin({angle})'],
+                  axis=[1,0,0], angle=angle)
     p.finish(bodies, STEEL)
     return p
 
 
 def hook(d):
     p = Part(**d, Radius='(Opening+Wire)/2')
+    p.add('parameters.add', name='ReturnAngle', unit='deg', expression='35 deg')
+    p.add('parameters.add', name='Bend', unit='deg', expression='180 deg + min(60 deg,max(0 deg,ReturnAngle))')
     p.add('solid.cylinder', name='Spine', height='Length', axis='Y', base=[0,'-Length/2',0],
           diameter='Wire', body_name='Hook')
     for name, y, x in [('Upper','Length/2','Radius'), ('Lower','-Length/2','-Radius')]:
@@ -88,7 +119,7 @@ def hook(d):
         p.add('sketch.solve')
         p.add('sketch.finish')
         p.add('solid.revolve', name=name+' bend', axis=dict(origin=[x,y,0], dir=[0,0,1]),
-              angle=-215, operation='join')
+              angle='Bend' if name == 'Upper' else '-Bend', operation='join')
     p.finish('Hook', CHROME)
     return p
 
@@ -118,7 +149,58 @@ def strap(d):
     return p
 
 
-if __name__ == '__main__':
+def verify_bends(path, make):
+    # SolidCraft chooses a revolve direction from the sketch normal. A return
+    # turned into the stem still makes a valid closed solid, but loses volume.
+    d = {p['name']: float(p['expr'].split()[0]) for p in read(path)['params']
+         if p['name'] in ('Wire','Opening','Length','Pitch','InsideWidth','Diameter','Play')}
+    test = Part()
+    poses = {hook:[35,0,60], links:[(0,0),(-60,60),(35,0),(60,-60)], cord:[None]}[make]
+    for index, pose in enumerate(poses):
+        if index:
+            changes = {'ReturnAngle':f'{pose} deg'} if make == hook else {
+                'FirstSwing':f'{pose[0]} deg', 'LastSwing':f'{pose[1]} deg'}
+            test.add('parameters.change', changes=changes)
+        if make != hook:
+            test.add('inspect.interference')
+        test.add('inspect.measure')
+    reports = run(test.steps, '--in', path)
+    assert not any(r.get('errors') for r in reports), path
+    for pose, report in zip(poses, (r for r in reports if 'body_count' in r), strict=True):
+        for body in report['bodies']:
+            assert body['closed'], path
+            bounds = body['bbox']
+            if make == cord:
+                volume = pi*(d['Diameter']*.23)**2*d['Length']
+                assert abs(bounds['min'][2]) < .001 and abs(bounds['max'][2]-d['Length']) < .001, path
+            elif make == hook:
+                length = d['Length'] + radians(180+pose)*(d['Opening']+d['Wire'])
+                volume = pi*(d['Wire']/2)**2*length
+                assert body['face_types'].get('plane') == 2, path
+                assert max(map(abs,body['center_of_mass'])) < .001, path
+            else:
+                wire = d['Wire']
+                length = 2*(d['Pitch']-d['InsideWidth']) + pi*(d['InsideWidth']+wire)
+                volume = pi*(wire/2)**2*length
+                if body['name'] != 'Center':
+                    first = body['name'] == 'First'
+                    sign, a = (-1, radians(pose[0])) if first else (1, radians(pose[1]))
+                    pivot = (d['Pitch']+wire)/2
+                    arm = d['Pitch']-d['Play']-pivot
+                    _, y, z = body['center_of_mass']
+                    assert abs(y-sign*(pivot+arm*cos(a))) < .001 and abs(z-sign*arm*sin(a)) < .001, path
+            assert abs(body['volume_mm3']/volume-1) < .002, path
+
+
+def generate(slugs):
+    def build(group, slug, name, make, rows, **fields):
+        if slugs and slug not in slugs:
+            return
+        export_family(group, slug, name, make, rows, **fields)
+        if make in (hook, links, cord):
+            for path in (ROOT.parent / group / slug).rglob('*.sc'):
+                verify_bends(path, make)
+
     group = 'mechanisms/cable-fittings'
     build(group, 'eye-turnbuckle', 'Eye-to-eye turnbuckle', turnbuckle,
           [dict(Shank=s, Opening=s*2, BodyLength=s*12, Travel=s*4, Adjustment=s*2) for s in (5,3,4,6,8)],
@@ -127,7 +209,9 @@ if __name__ == '__main__':
           seat={'Eye spacing':lambda d:mm(d['BodyLength']+d['Adjustment']+d['Opening']+5*d['Shank'])},
           description='Two opposing eye rods in an open adjustment barrel.',
           application='Set the distance between pinned ends of a tension link or brace.',
-          principle='Adjustment changes eye spacing from the closed position up to Travel. The rods move equally. The layout omits thread flanks and carries no load rating.',
+          principle='Set Adjustment from zero to Travel. The barrel rotates while both rods move equally in opposite directions. One turn changes eye spacing by twice ThreadPitch. Thread flanks are omitted. No load rating is implied.',
+          notes={'Adjustment':'Increase in total eye spacing from the shortest setting.',
+                 'ThreadPitch':'Rod travel per barrel revolution at each end.'},
           keywords=['tensioner', 'rigging screw', 'талреп', 'стяжка', 'натягувач троса'], bodies=3, source='Assembly')
     build(group, 'wire-lanyard', 'Double-eye cable lanyard', cable,
           [dict(Diameter=d, Length=l, Eye=e, SleeveLength=d*5) for d,l,e in
@@ -151,6 +235,7 @@ if __name__ == '__main__':
           options={'Diameter':'Diameter','Length':'Length','Pitch':'Pitch'},
           specs={'Material':'Polyester'}, bodies=3,
           notes={'Pitch':'Axial length per full turn. Keep at least eight cord diameters per turn.',
+                 'Length':'Axial distance between the two flat end faces, independent of the lay pitch.',
                  'Diameter':'Outside diameter of the three strands together.'},
           description='Three helical strands for a straight run of synthetic rope.',
           application='Lay out a pull cord or a guide pulley in a small mechanism.',
@@ -168,7 +253,9 @@ if __name__ == '__main__':
           options={'Wire diameter':'Wire', 'Opening':'Opening', 'Straight length':'Length'},
           specs={'Material':'Steel'}, description='Open wire hook with opposed bends and short returns.',
           application='Connect a light return spring to an attachment point.',
-          principle='Opening sets the inside diameter of both bends. Length controls the straight spine between the tangents.',
+          principle='Opening sets the inside diameter of both bends. Length controls the straight spine between the tangents. ReturnAngle extends each half-circle by 0 to 60 degrees.',
+          notes={'ReturnAngle':'Extra bend beyond a half-circle at both tips.',
+                 'Opening':'Inside bend diameter, independent of the angle of the tips.'},
           keywords=['rope hooks', 'spring hook', 'гачок', 'гак', 'гачки'])
     build(group, 'link-chain', 'Three-link chain', links,
           [dict(Wire=d, InsideWidth=2*d, Pitch=5*d, Play=.2*d) for d in (3,1.5,2,4,5)],
@@ -176,7 +263,9 @@ if __name__ == '__main__':
           specs={'Material':'Steel', 'Link clearance':'Play'}, bodies=3, source='Assembly',
           description='Three interlocking oval links with alternating planes.',
           application='Check the passage of a link through a guide or an attachment eye.',
-          principle='Pitch sets the clear inside length of a link. Play reduces the center spacing to leave a gap between adjacent wires. This model has no lifting rating.',
+          principle='FirstSwing and LastSwing move the two end links independently from −60° to 60° around the wire of the middle link. Pitch sets the inside length. Play reduces the center spacing to clear adjacent wires. This model has no lifting rating.',
+          notes={'FirstSwing':'First link angle around the center link, from −60° to 60°.',
+                 'LastSwing':'Last link angle around the center link, from −60° to 60°.'},
           keywords=['welded chain', 'chain link', 'ланка', 'ланцюг', 'овальний ланцюг'])
     build('enclosures/cable-routing', 'cable-tie', 'Cable tie', strap,
           [dict(Length=l, Width=w, Thickness=t, HeadLength=h) for l,w,t,h in
@@ -187,3 +276,7 @@ if __name__ == '__main__':
           application='Check slot width and head clearance in a panel drawing.',
           principle='Length excludes the locking head. The envelope shows a straight strap without teeth or a locking pawl.',
           keywords=['zip tie','wire ties','кабельна стяжка','хомут','стяжки'])
+
+
+if __name__ == '__main__':
+    generate(sys.argv[1:])

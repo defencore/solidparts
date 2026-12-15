@@ -11,6 +11,16 @@ import type { Catalog, EditControls, Part, Result, Values } from './model'
 const Viewer = lazy(() => import('./Viewer'))
 
 const typeLabels: Record<string, string> = {
+  'opposed-heat-set-insert':'Opposed', 'short-heat-set-insert':'Short',
+  'stepped-heat-set-insert':'Stepped', 'flanged-heat-set-insert':'Heat-set flange',
+  't8-lead-screw':'T8 screw', 't8-flange-nut':'T8 nut', 't8-screw-drive':'T8 assembly',
+  'geneva-drive':'Geneva', 'cam-follower':'Cam', 'slider-crank':'Crank', 'ratchet-drive':'Ratchet',
+  'v-slot-carriage':'Carriage', 'v-slot-wheel':'V-wheel', 'friction-wheel-pair':'Parallel', 'disc-variator':'Disc',
+  'mal-air-cylinder':'Round', 'sc-air-cylinder':'Tie rods',
+  'straight-push-fitting':'Straight','elbow-push-fitting':'Elbow','bowden-push-fitting':'Bowden','pneumatic-tube':'Tube',
+  'eccentric-spacer':'Eccentric','hammer-nut':'Drop-in','profile-gusset':'Gusset',
+  'spindle-clamp':'Spindle','stepper-bracket':'Stepper',
+  'brass-nozzle':'Nozzle','heater-block':'Block','heat-break':'Heat break','hotend-heatsink':'Heat sink','ptfe-guide':'PTFE',
   'cross-pin-pinion':'Cross pin', 'jaw-coupling':'Jaw', 'universal-joint':'Cardan',
   'barrel-spring':'Barrel', 'hourglass-spring':'Hourglass', 'crescent-ring':'Crescent',
   'heat-set-insert':'Heat-set', 'press-in-insert':'Press-in', 'helical-thread-insert':'Helical',
@@ -75,7 +85,7 @@ function TypeButtons({item, parts, select}: {item: Part, parts: Part[], select: 
         aria-label={p.head || (byStandard ? p.standard + ' · ' + p.name : p.name)}
         aria-pressed={p.id === item.id} onClick={() => select(p)}>
         <img src={p.image} alt=""/>
-        <span>{p.head || typeLabels[p.id] || (byStandard && p.standard !== 'Metric' ? p.standard : p.name)}</span>
+        <span>{p.head || typeLabels[p.id] || ((byStandard || p.family==='extrusion') && p.standard !== 'Metric' ? p.standard : p.name)}</span>
       </button>)}
     </div>
   </div>

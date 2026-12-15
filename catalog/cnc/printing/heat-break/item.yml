@@ -1,0 +1,10 @@
+name: "Hotend heat break"
+standard: "Metric"
+source: "Purchased"
+description: "A hollow stainless steel throat with an M6 × 1 hot end and M8 × 1.25 cold end."
+application: "Connect the heater block to a finned heat sink with a continuous filament passage."
+principle: "The guide tube stops at the shoulder inside the cold end. The smaller feed bore runs through the neck to the nozzle."
+keywords: ["3D printer", "filament", "FDM", "hotend", "3д принтер", "хотенд", "філамент", "throat", "heatbreak", "термобар’єр", "термобарєр", "горло"]
+variants:
+  - {"id": "s6-8-4p5-10-3-3p2-2-4p1-5", "options": {"Neck length": "3 mm", "Hot thread": "M6", "Cold thread": "M8"}, "specs": {"Material": "Stainless steel", "Feed bore": "2 mm", "Neck diameter": "3.2 mm"}, "seat": {"Block engagement": "4.5 mm", "Sink engagement": "10 mm", "Tube socket": "4.1 mm", "Socket depth": "5 mm"}}
+  - {"id": "s6-8-4p5-10-5-3p2-2-4p1-5", "options": {"Neck length": "5 mm", "Hot thread": "M6", "Cold thread": "M8"}, "specs": {"Material": "Stainless steel", "Feed bore": "2 mm", "Neck diameter": "3.2 mm"}, "seat": {"Block engagement": "4.5 mm", "Sink engagement": "10 mm", "Tube socket": "4.1 mm", "Socket depth": "5 mm"}}

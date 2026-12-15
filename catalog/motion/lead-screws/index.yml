@@ -1,7 +1,10 @@
 name: Lead screws & nuts
-description: Match a trapezoidal Tr or Acme lead screw and travel nut by thread designation and lead.
+description: Match Tr, Acme or T8 screws and travel nuts by thread designation and lead. Try the T8 assembly to check linear travel per turn.
 items:
   - acme-flange-nut/item.yml
   - acme-lead-screw/item.yml
   - tr-flange-nut/item.yml
   - tr-lead-screw/item.yml
+  - t8-lead-screw/item.yml
+  - t8-flange-nut/item.yml
+  - t8-screw-drive/item.yml

@@ -2,7 +2,7 @@
 
 Two three-jaw hubs separated by a six-arm elastomer spider.
 
-Connect a motor to a driven shaft with an elastic element between the hubs. Keep both shaft ends clear of the insert.
+Turn InputAngle or play the One input turn motion study. Both shafts turn together. The insert is shown without elastic deformation.
 
 Each hub engages alternating gaps in the insert. The jaws compress the spider arms to transmit torque. Gap controls the end clearance on each side.
 

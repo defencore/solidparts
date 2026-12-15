@@ -3,7 +3,7 @@ standard: "Metric"
 source: "Purchased"
 description: "A lever, bail and hooked keeper on two flat mounting plates."
 application: "Lay out a quick-release closure between a machine cover and its frame."
-principle: "Length scales the closed assembly about the lever pivot. The model shows nominal clearances without preload."
+principle: "Set LeverAngle from 0 deg to 85 deg. The lever draws the bail along the keeper until 65 deg, then the bail lifts clear. This release path assumes no preload."
 keywords: ["toggle latch", "draw catch", "bail latch", "важільна засувка", "стяжна засувка", "замок-жабка"]
 variants:
   - {"id": "s80-24-4p5", "options": {"Layout length": "80 mm", "Width": "24 mm"}, "specs": {"Bail crossbar": "2.88 mm", "Lever arm": "24.8 mm"}, "seat": {"Pivot to catch": "42.4 mm", "Mounting hole": "4.5 mm"}}

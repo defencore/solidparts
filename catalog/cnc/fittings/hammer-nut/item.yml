@@ -1,0 +1,12 @@
+name: "Drop-in hammer nut"
+standard: "Metric"
+source: "Purchased"
+description: "A threaded hammer head with parallel flats and a tapered underside."
+application: "Add a fixing between existing end plates on a slotted extrusion."
+principle: "The narrow flats pass through the slot. Rotate the nut one quarter turn so the wide shoulder rests behind the lips."
+keywords: ["2020", "3030", "T-slot", "hammer head", "twist-in", "пазова гайка", "молоткова гайка"]
+variants:
+  - {"id": "s5-6-10p4-0p9-6p5-3p1-1p4", "options": {"Thread": "M5", "Slot width": "6 mm"}, "specs": {"Material": "Steel", "Head diameter": "10.4 mm", "Head depth": "3.1 mm"}, "seat": {"Insertion width": "5.7 mm", "Neck height": "1.4 mm"}}
+  - {"id": "s4-6-10p4-0p9-6p5-3p1-1p4", "options": {"Thread": "M4", "Slot width": "6 mm"}, "specs": {"Material": "Steel", "Head diameter": "10.4 mm", "Head depth": "3.1 mm"}, "seat": {"Insertion width": "5.7 mm", "Neck height": "1.4 mm"}}
+  - {"id": "s6-8-14p5-1p6-8p6-5-2p3", "options": {"Thread": "M6", "Slot width": "8 mm"}, "specs": {"Material": "Steel", "Head diameter": "14.5 mm", "Head depth": "5 mm"}, "seat": {"Insertion width": "7.7 mm", "Neck height": "2.3 mm"}}
+  - {"id": "s5-8-14p5-1p6-8p6-5-2p3", "options": {"Thread": "M5", "Slot width": "8 mm"}, "specs": {"Material": "Steel", "Head diameter": "14.5 mm", "Head depth": "5 mm"}, "seat": {"Insertion width": "7.7 mm", "Neck height": "2.3 mm"}}

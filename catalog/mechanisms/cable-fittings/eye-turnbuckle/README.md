@@ -4,7 +4,7 @@ Two opposing eye rods in an open adjustment barrel.
 
 Set the distance between pinned ends of a tension link or brace.
 
-Adjustment changes eye spacing from the closed position up to Travel. The rods move equally. The layout omits thread flanks and carries no load rating.
+Set Adjustment from zero to Travel. The barrel rotates while both rods move equally in opposite directions. One turn changes eye spacing by twice ThreadPitch. Thread flanks are omitted. No load rating is implied.
 
 ## Edit in SolidCraft
 

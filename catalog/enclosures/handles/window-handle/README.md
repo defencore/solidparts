@@ -4,7 +4,7 @@ Window lever with a square drive spindle and a two-hole oval mounting plate.
 
 Lay out a rotating handle for a window, panel or enclosure latch mechanism.
 
-The spindle projects below the plate. Check the square across flats and leave room for the lever sweep.
+Set HandleAngle from 0 deg to 90 deg to turn the lever and square spindle together in the fixed mounting plate.
 
 ## Edit in SolidCraft
 

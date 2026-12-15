@@ -18,7 +18,9 @@ def linear_shaft(d):
 
 
 def bearing_block(d):
-    p = Part(**d, Along='Length * 0.7', Across='Width * 0.74', Bevel='Height / 7')
+    # Leave two thirds of the material outside the hole flat for a screw head.
+    p = Part(**d, Along='Length * 0.7', Across='Width * 0.74',
+             Bevel='min(Height / 7, (Width - Across - MountHole) / 6)')
     # The mounting face is at +Y. Four transverse bores pass beside the sleeve.
     p.add('sketch.create', name='Carriage section', plane='XY')
     p.add('sketch.line', closed=True, infer=False, points=[
@@ -250,7 +252,8 @@ def generate(slug):
               description='Aluminum carriage with a replaceable bronze sleeve and four mounting holes.',
               application='Fit the block on a round guide shaft. Use a second parallel rail to resist rotation.',
               principle='Set Bore for the shaft and SleeveDiameter for the outer bearing seat. The fixing '
-                        'pattern follows the block length and width. Add running clearance for the actual fit.',
+                        'pattern follows the block length and width. The bevel leaves a flat seat around '
+                        'each mounting hole. Add running clearance for the actual fit.',
               keywords=['linear bushing', 'linear bearing', 'guide block', 'carriage', 'plain slide',
                         'лінійний підшипник', 'лінійна втулка', 'каретка', 'підшипник ковзання'],
               options={'Bore': 'Bore', 'Length': 'Length'}, specs={'Width': 'Width', 'Height': 'Height'},

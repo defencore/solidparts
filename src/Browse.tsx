@@ -7,6 +7,10 @@ import type { Shared } from './App'
 const shaftGroups = ['motion/shaft-hardware','motion/springs','motion/couplings','motion/adapters','motion/linear-guides','motion/differentials']
 const transmissionGroups = [...driveGroups,'motion/gears','motion/differentials','motion/reducers']
 const relatedGroups = [
+  ['cnc','motion/lead-screws','motion/linear-guides','motion/belt-drives','fastening/inserts'],
+  ['cnc/rails','cnc/fittings','motion/lead-screws','motion/linear-motion'],
+  ['cnc/printing','cnc/pneumatics','fastening/inserts','fastening/self-tapping'],
+  ['mechanisms/kinematic','motion/friction-drives','motion/reducers','motion/gear-drives'],
   ['motion/pulleys','motion/belts','motion/belt-drives'],
   ['motion/chain-components','motion/chain-drives'],
   ['motion/linear-motion','motion/lead-screws','motion/linear-guides','motion/rollers','motion/bearings'],
@@ -144,7 +148,7 @@ export default function Browse({data, params, saved, toggleSave, change, results
         <a className="text-action" href={href({...params, q:'flanged bearings'})}>Flanged bearings <ArrowRight/></a>}
       {group && related && related.length > 0 && <div className="subgroups">
         {data.groups.filter(g => g.id !== group.id && related.includes(g.id)).map(g =>
-          <a key={g.id} href={href({group:g.id})}><img src={data.items.find(p => p.group === g.id)?.image} alt=""/>{g.name}</a>)}
+          <a key={g.id} href={href({group:g.id})}><img src={data.items.find(p => inGroup(p,g.id))?.image} alt=""/>{g.name}</a>)}
       </div>}
       {children.length > 0 && <div className="subgroups">{children.map(g => <a key={g.id} href={href({group: g.id})}>
         <img src={data.items.find(p => inGroup(p, g.id))?.image} alt=""/>{g.name}</a>)}</div>}

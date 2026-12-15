@@ -1,0 +1,5 @@
+name: Friction drives
+description: Couple parallel rollers or change the speed of a disc drive by adjusting the contact radius. Turn the input in SolidCraft.
+items:
+  - friction-wheel-pair/item.yml
+  - disc-variator/item.yml

@@ -4,7 +4,7 @@ Three interlocking oval links with alternating planes.
 
 Check the passage of a link through a guide or an attachment eye.
 
-Pitch sets the clear inside length of a link. Play reduces the center spacing to leave a gap between adjacent wires. This model has no lifting rating.
+FirstSwing and LastSwing move the two end links independently from −60° to 60° around the wire of the middle link. Pitch sets the inside length. Play reduces the center spacing to clear adjacent wires. This model has no lifting rating.
 
 ## Edit in SolidCraft
 

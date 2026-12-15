@@ -1,0 +1,8 @@
+name: Frame & motor mounts
+description: Mount wheels, steppers and spindles on machine frames. Choose a bracket or drop-in nut for the profile slot.
+items:
+  - eccentric-spacer/item.yml
+  - hammer-nut/item.yml
+  - profile-gusset/item.yml
+  - spindle-clamp/item.yml
+  - stepper-bracket/item.yml

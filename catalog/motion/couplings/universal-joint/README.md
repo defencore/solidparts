@@ -2,7 +2,7 @@
 
 Two steel forks joined by a cross with perpendicular trunnions and separate shaft seats.
 
-Check clearance between a motor and a driven shaft that meet at an angle. Set JointAngle in degrees to swing the output fork about the cross.
+Set JointAngle from −20° to +20° for the shaft bend. Turn InputAngle to rotate the input fork, rock the cross and follow the changing output speed.
 
 The two forks pivot about perpendicular pins. Length measures the aligned assembly. The layout omits bearing caps, pin retainers and set screws.
 

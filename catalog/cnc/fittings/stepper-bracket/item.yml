@@ -1,0 +1,10 @@
+name: "Stepper motor bracket"
+standard: "Metric"
+source: "Purchased"
+description: "A motor angle with a central register opening, four mounting holes and two rounded adjustment slots."
+application: "Position a belt or screw drive on a printer, small mill or positioning stage."
+principle: "The motor mounts outside the upright. Move the base along its slots to adjust the drive position."
+keywords: ["stepper mount", "NEMA17", "NEMA23", "3D printer", "CNC", "кронштейн", "кроковий двигун"]
+variants:
+  - {"id": "s46-46-28-3-22p3-31-3p5-30-25-5p5", "options": {"Motor": "NEMA 17", "Hole pitch": "31 mm"}, "specs": {"Material": "Steel", "Width": "46 mm", "Depth": "46 mm", "Thickness": "3 mm"}, "seat": {"Pilot clearance": "22.3 mm", "Motor fixing hole": "3.5 mm", "Axis height": "28 mm", "Base hole spacing": "30 mm", "Slot width": "5.5 mm", "Slot length": "25 mm"}}
+  - {"id": "s62-60-36-4-38p5-47p14-5p5-44-32-6p6", "options": {"Motor": "NEMA 23", "Hole pitch": "47.14 mm"}, "specs": {"Material": "Steel", "Width": "62 mm", "Depth": "60 mm", "Thickness": "4 mm"}, "seat": {"Pilot clearance": "38.5 mm", "Motor fixing hole": "5.5 mm", "Axis height": "36 mm", "Base hole spacing": "44 mm", "Slot width": "6.6 mm", "Slot length": "32 mm"}}

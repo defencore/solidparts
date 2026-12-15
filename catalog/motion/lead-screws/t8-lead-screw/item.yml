@@ -1,0 +1,12 @@
+name: "T8 lead screw"
+standard: "T8"
+source: "Purchased"
+description: "Steel screw with a 2 mm axial pitch and one, two or four right-handed starts."
+application: "Choose the lead for the required travel per motor turn, then set the shaft length."
+principle: "Pitch is the spacing between adjacent crests. Lead equals Pitch times Starts. Use the same T8 designation on both parts. T8×8 advances 8 mm per turn with four starts. Length includes both ends. The thread clearances are for layout."
+keywords: ["T8", "T8 leadscrew", "3D printer", "Z axis", "CNC", "ЧПК", "Т8", "3д принтер", "трапецеїдальна різьба", "багатозахідна різьба", "хід за оберт", "power screw", "lead screw", "ходовий гвинт", "трапецеїдальний гвинт"]
+variants:
+  - {"id": "s8-2-4-100", "options": {"Thread": "T8×8", "Length": "100 mm"}, "specs": {"Major diameter": "8 mm", "Axial pitch": "2 mm", "Starts": "4", "Lead per turn": "8 mm", "Included angle": "30°", "Material": "Steel"}, "seat": {"Root diameter": "6 mm"}}
+  - {"id": "s8-2-4-300", "options": {"Thread": "T8×8", "Length": "300 mm"}, "specs": {"Major diameter": "8 mm", "Axial pitch": "2 mm", "Starts": "4", "Lead per turn": "8 mm", "Included angle": "30°", "Material": "Steel"}, "seat": {"Root diameter": "6 mm"}}
+  - {"id": "s8-2-2-100", "options": {"Thread": "T8×4", "Length": "100 mm"}, "specs": {"Major diameter": "8 mm", "Axial pitch": "2 mm", "Starts": "2", "Lead per turn": "4 mm", "Included angle": "30°", "Material": "Steel"}, "seat": {"Root diameter": "6 mm"}}
+  - {"id": "s8-2-1-100", "options": {"Thread": "T8×2", "Length": "100 mm"}, "specs": {"Major diameter": "8 mm", "Axial pitch": "2 mm", "Starts": "1", "Lead per turn": "2 mm", "Included angle": "30°", "Material": "Steel"}, "seat": {"Root diameter": "6 mm"}}

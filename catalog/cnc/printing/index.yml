@@ -1,0 +1,8 @@
+name: FDM print heads
+description: Choose a nozzle, heater block, heat break, finned heat sink and guide tube for a 1.75 mm filament path.
+items:
+  - brass-nozzle/item.yml
+  - heater-block/item.yml
+  - heat-break/item.yml
+  - hotend-heatsink/item.yml
+  - ptfe-guide/item.yml

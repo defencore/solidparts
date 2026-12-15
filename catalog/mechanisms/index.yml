@@ -1,6 +1,7 @@
 name: Mechanisms
 description: Working assemblies, subassemblies and their replaceable components.
 groups:
+  - kinematic/index.yml
   - levers/index.yml
   - lever-parts/index.yml
   - cable-fittings/index.yml

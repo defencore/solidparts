@@ -1,7 +1,11 @@
 name: Threaded inserts
-description: Choose an insert for a printed part, a press fit or a threaded repair. Match the thread and the receiving hole.
+description: Compare short, flanged and knurled brass inserts for printed parts, press-fit sleeves and threaded repairs. Match the thread, depth and receiving hole.
 items:
-  - flanged-threaded-insert/item.yml
   - heat-set-insert/item.yml
-  - helical-thread-insert/item.yml
+  - opposed-heat-set-insert/item.yml
+  - short-heat-set-insert/item.yml
+  - flanged-heat-set-insert/item.yml
+  - stepped-heat-set-insert/item.yml
   - press-in-insert/item.yml
+  - flanged-threaded-insert/item.yml
+  - helical-thread-insert/item.yml

@@ -1,0 +1,12 @@
+name: "Ratchet and pawl"
+standard: "12 teeth"
+source: "Assembly"
+description: "A ratchet wheel with an oscillating hand lever, a drive pawl and a fixed holding pawl. Each pawl slides against its own compression spring."
+application: "Study a one-way feed, incremental adjustment or intermittent hand drive."
+principle: "DriveAngle sets the cycle phase. From 0° to 120° the lever advances one tooth. The holding pawl seats by 165° and prevents reverse motion as the lever returns through 330°. The drive pawl then seats by 360°."
+keywords: ["ratchet drive", "ratchet mechanism", "lever", "pawl", "храповик", "храповий механізм", "собачка", "тріскачка", "важіль"]
+family: "kinematic"
+variants:
+  - {"id": "s40-5-6", "options": {"Wheel diameter": "40 mm", "Thickness": "5 mm", "Shaft diameter": "6 mm"}, "specs": {"Tooth count": "12", "Index step": "30°", "Pawls": "2", "Input": "DriveAngle"}, "seat": {"Shaft diameter": "6 mm"}}
+  - {"id": "s30-4-5", "options": {"Wheel diameter": "30 mm", "Thickness": "4 mm", "Shaft diameter": "5 mm"}, "specs": {"Tooth count": "12", "Index step": "30°", "Pawls": "2", "Input": "DriveAngle"}, "seat": {"Shaft diameter": "5 mm"}}
+  - {"id": "s60-8-10", "options": {"Wheel diameter": "60 mm", "Thickness": "8 mm", "Shaft diameter": "10 mm"}, "specs": {"Tooth count": "12", "Index step": "30°", "Pawls": "2", "Input": "DriveAngle"}, "seat": {"Shaft diameter": "10 mm"}}

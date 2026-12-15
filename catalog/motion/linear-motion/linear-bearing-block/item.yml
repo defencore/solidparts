@@ -3,7 +3,7 @@ standard: "Metric"
 source: "Purchased"
 description: "Aluminum carriage with a replaceable bronze sleeve and four mounting holes."
 application: "Fit the block on a round guide shaft. Use a second parallel rail to resist rotation."
-principle: "Set Bore for the shaft and SleeveDiameter for the outer bearing seat. The fixing pattern follows the block length and width. Add running clearance for the actual fit."
+principle: "Set Bore for the shaft and SleeveDiameter for the outer bearing seat. The fixing pattern follows the block length and width. The bevel leaves a flat seat around each mounting hole. Add running clearance for the actual fit."
 keywords: ["linear bushing", "linear bearing", "guide block", "carriage", "plain slide", "лінійний підшипник", "лінійна втулка", "каретка", "підшипник ковзання"]
 variants:
   - {"id": "s10-36-40-24-16-4p5", "options": {"Bore": "10 mm", "Length": "36 mm"}, "specs": {"Width": "40 mm", "Height": "24 mm"}, "seat": {"Sleeve diameter": "16 mm", "Hole diameter": "4.5 mm", "Across shaft": "29.6 mm", "Along shaft": "25.2 mm"}}

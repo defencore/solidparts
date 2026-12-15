@@ -1,0 +1,7 @@
+name: Indexers & linkages
+description: Turn the input angle in SolidCraft to step a wheel or move a guided output. Each file includes the moving parts and their support.
+items:
+  - geneva-drive/item.yml
+  - ratchet-drive/item.yml
+  - cam-follower/item.yml
+  - slider-crank/item.yml

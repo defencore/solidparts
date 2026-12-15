@@ -1,0 +1,11 @@
+name: "V-slot roller carriage"
+standard: "Metric"
+source: "Assembly"
+description: "Four plain-bearing wheels carry a tool plate along a 2020 V-slot rail."
+application: "Check travel and mounting clearances in a light CNC gantry."
+principle: "Change Position from zero to Length minus PlateLength. The plate, axle pins and four wheels travel together. Each wheel turns according to the direction of contact."
+keywords: ["v slot gantry", "V-slot gantry plate", "роликова каретка", "портал", "ЧПУ", "3D printer"]
+variants:
+  - {"id": "s160-62-49", "options": {"Length": "160 mm", "Plate length": "62 mm"}, "specs": {"Profile": "2020", "Travel": "98 mm"}, "seat": {"Tool mounting": "20 × 20 mm", "Wheel bore": "5.1 mm"}}
+  - {"id": "s220-80-70", "options": {"Length": "220 mm", "Plate length": "80 mm"}, "specs": {"Profile": "2020", "Travel": "140 mm"}, "seat": {"Tool mounting": "20 × 20 mm", "Wheel bore": "5.1 mm"}}
+  - {"id": "s300-80-110", "options": {"Length": "300 mm", "Plate length": "80 mm"}, "specs": {"Profile": "2020", "Travel": "220 mm"}, "seat": {"Tool mounting": "20 × 20 mm", "Wheel bore": "5.1 mm"}}

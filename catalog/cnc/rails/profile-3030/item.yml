@@ -1,0 +1,17 @@
+name: "T-slot extrusion 3030"
+standard: "3030"
+source: "Purchased"
+description: "T-slot aluminum extrusion with 8 mm slots and a 30 × 30 mm section."
+application: "Use as a frame member, adjustable support or linear rail in a CNC machine or 3D printer."
+principle: "Choose a section before setting Length. The stock runs along Z. Slot lips and core bores keep their cross section when cut to length."
+keywords: ["aluminium", "extruded profile", "frame", "CNC", "верстатний профіль", "алюмінієвий профіль", "конструкційний профіль", "ЧПУ", "T-slot"]
+family: "extrusion"
+variants:
+  - {"id": "s150", "options": {"Length": "150 mm"}, "specs": {"Section": "30 × 30 mm", "Material": "Aluminum"}, "seat": {"Slot width": "8 mm", "Core bore": "6.8 mm"}}
+  - {"id": "s100", "options": {"Length": "100 mm"}, "specs": {"Section": "30 × 30 mm", "Material": "Aluminum"}, "seat": {"Slot width": "8 mm", "Core bore": "6.8 mm"}}
+  - {"id": "s200", "options": {"Length": "200 mm"}, "specs": {"Section": "30 × 30 mm", "Material": "Aluminum"}, "seat": {"Slot width": "8 mm", "Core bore": "6.8 mm"}}
+  - {"id": "s300", "options": {"Length": "300 mm"}, "specs": {"Section": "30 × 30 mm", "Material": "Aluminum"}, "seat": {"Slot width": "8 mm", "Core bore": "6.8 mm"}}
+  - {"id": "s400", "options": {"Length": "400 mm"}, "specs": {"Section": "30 × 30 mm", "Material": "Aluminum"}, "seat": {"Slot width": "8 mm", "Core bore": "6.8 mm"}}
+  - {"id": "s500", "options": {"Length": "500 mm"}, "specs": {"Section": "30 × 30 mm", "Material": "Aluminum"}, "seat": {"Slot width": "8 mm", "Core bore": "6.8 mm"}}
+  - {"id": "s600", "options": {"Length": "600 mm"}, "specs": {"Section": "30 × 30 mm", "Material": "Aluminum"}, "seat": {"Slot width": "8 mm", "Core bore": "6.8 mm"}}
+  - {"id": "s1000", "options": {"Length": "1000 mm"}, "specs": {"Section": "30 × 30 mm", "Material": "Aluminum"}, "seat": {"Slot width": "8 mm", "Core bore": "6.8 mm"}}

@@ -3,7 +3,7 @@ standard: "Metric"
 source: "Assembly"
 description: "Rotating closed eye on a circular base with a nominal threaded stud."
 application: "Check clearance between a rotating attachment point and nearby fixtures. Layout only, with no rated capacity."
-principle: "Swivel rotates the eye around the stud axis. The model omits internal retention hardware and represents the thread by its designation."
+principle: "Swivel rotates the eye around the stationary stud. A captive head runs inside a recessed seat in the eye. The stud thread is cosmetic."
 keywords: ["hoist rings", "lifting eye", "swivel eye", "поворотний рим-болт", "поворотне кільце", "вушко"]
 family: "handling"
 variants:

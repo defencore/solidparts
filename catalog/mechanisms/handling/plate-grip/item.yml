@@ -1,9 +1,9 @@
 name: "Screw plate clamp"
 standard: "Metric"
 source: "Assembly"
-description: "Slotted plate grip with a mounting eye and adjustable screw envelope."
+description: "Plate grip with a mounting eye and a rotating slotted clamping screw."
 application: "Check clearance for gripping sheet edges in a handling fixture. Layout only, without a lifting rating."
-principle: "Gap sets the distance from the screw tip to the fixed jaw. Reach measures the full slot depth. Threads are omitted."
+principle: "Gap sets the distance from the screw tip to the fixed jaw, from zero to Opening. One turn advances by Lead. Thread flanks are omitted."
 keywords: ["plate lifting clamp", "lifting clamps", "plate grip", "захват для листа", "затискач"]
 family: "handling"
 variants:

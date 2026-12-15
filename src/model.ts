@@ -234,6 +234,8 @@ export const filterValue = (p: Part, v: Variant, key: string) => {
 }
 
 const foldUnits = (s: string) => s.normalize('NFC').toLowerCase().replace(/['’ʼ]/g, '')
+  .replace(/(?<![\p{L}\d])[тt]\s*8\s*(?:lead|хід|x|х|×)\s*([248])\b(?:\s*(?:ø|⌀|d)\s*8\b)?(?:\s*l\s*(?=\d))?/gu,'t8 $1 ')
+  .replace(/(?<![\p{L}\d])[тt]\s*8\b/gu,'t8')
   .replace(/\b(nu|hk|axk|lmf?|ge|ucfl|f)\s*[-‐‑–]?\s*(\d+)\s*(uu|es|e|zz|2z|2rs)?\b/g, '$1$2$3 ')
   .replace(/(\d)\s*[-‐‑–]?\s*(zz|2z|2rs)\b/g, (_, n, suffix) => n + (suffix === '2z' ? 'zz' : suffix))
   .replace(/(?<!\p{L})[eе][ -]?(?:clips?|rings?|type|типу|кліпс[аи]?)(?!\p{L})/gu, 'eclip')
@@ -276,6 +278,12 @@ function gearTerms(v: Variant) {
 }
 
 const groupTerms: Record<string,string> = {
+  'cnc/rails':'cnc чпу чпк напрямна 3d printer верстатні профілі',
+  'cnc/fittings':'cnc чпу чпк фрезер кріплення профілю',
+  'cnc/printing':'3d printer 3д принтер принтери хотенд',
+  'cnc/pneumatics':'пневматика автоматизація чпу pneumatic',
+  'motion/friction-drives':'фрикційні передачі friction drive',
+  'mechanisms/kinematic':'механізм механізми кінематика кінематичні механізми',
   'fastening/inserts':'вставка вставки різьбові різьбова втулки',
   'fastening/magnets':'магніт магніти магнітів неодимові магніти',
   'fastening/shims':'регулювальні прокладки шайби',

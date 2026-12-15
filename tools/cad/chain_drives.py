@@ -7,6 +7,7 @@ import shutil
 import subprocess
 import tempfile
 
+from hardware import obround_profile
 from motion import CLI, ROOT, STEEL, Part, compact_model, run
 
 
@@ -93,10 +94,7 @@ def link(p, label, duplex):
         inside += ' + RowPitch/2'
 
     def plate(which, offset):
-        p.add('sketch.create', name=f'{label} {which} outline', plane='XY')
-        p.add('sketch.slot.overall', p0=['-Pitch*0.4', 0], p1=['Pitch*1.4', 0], width='Pitch * 0.8')
-        p.add('sketch.solve')
-        p.add('sketch.finish')
+        p.steps.extend(obround_profile(f'{label} {which} outline', 0, 'Pitch', 'Pitch * 0.8'))
         params = dict(body_name=body) if which == 'lower' else dict(operation='join', targets=[body])
         p.add('solid.extrude', name=f'{label} {which} plate', start_offset=offset,
               distance='PlateThickness', **params)
@@ -180,8 +178,17 @@ def verify(model, pitch, teeth, count, edited, duplex):
     check.add('inspect.interference')
     for label in ('Input', 'Output'):
         check.add('model.faces', body=label + ' sprocket')
-    tree, fit, first, second = run(check.steps, *args)
+    for label in ('Inner', 'Outer'):
+        check.add('model.faces', body=label + ' link')
+    tree, fit, first, second, *links = run(check.steps, *args)
     assert fit['checked'] == report['body_count']
+    # The rounded plate ends must remain centered on the pins even after
+    # a large pitch change. A valid solid alone does not guarantee that.
+    for link in links:
+        centers = {(round(c['origin'][0], 5), round(c['origin'][1], 5))
+                   for face in link['faces'] if (c := face.get('cylinder'))
+                   and abs(c['radius'] - .4*pitch) < .001}
+        assert len(centers) == 2 and abs(math.dist(*centers) - pitch) < .001, centers
     distance, _, _, pins = layout(teeth, count)
     children = tree['components'][0]['children']
     poses = {component['name']: component['transform'] for component in children}

@@ -1,0 +1,12 @@
+name: "Parallel friction wheels"
+standard: "Metric"
+source: "Assembly"
+description: "Two parallel spindles on a common bearing bridge. The input tire rolls against a metal wheel."
+application: "Study a quiet transmission or a pair of counter-rotating feed rollers."
+principle: "Change DriveAngle to rotate both spindles. OutputAngle reverses direction and scales by the diameter ratio. The model assumes pure rolling."
+keywords: ["friction drive", "фрикційна передача", "фрикційні передачі", "фрикційні колеса"]
+family: "friction-drive"
+variants:
+  - {"id": "s30-60-12-8", "options": {"Input diameter": "30 mm", "Output diameter": "60 mm", "Face width": "12 mm"}, "specs": {"Ratio": "2:1", "Shaft diameter": "8 mm"}, "seat": {}}
+  - {"id": "s20-30-8-5", "options": {"Input diameter": "20 mm", "Output diameter": "30 mm", "Face width": "8 mm"}, "specs": {"Ratio": "1.5:1", "Shaft diameter": "5 mm"}, "seat": {}}
+  - {"id": "s40-100-16-10", "options": {"Input diameter": "40 mm", "Output diameter": "100 mm", "Face width": "16 mm"}, "specs": {"Ratio": "2.5:1", "Shaft diameter": "10 mm"}, "seat": {}}

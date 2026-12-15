@@ -1,0 +1,11 @@
+name: "V-wheel eccentric spacer"
+standard: "Metric"
+source: "Purchased"
+description: "A hexagonal wheel spacer with an eccentric M5 clearance bore and a round pilot."
+application: "Adjust V-wheel engagement on a printer gantry or router axis."
+principle: "The journal locates in the carriage plate. Turning the hex moves the wheel center through twice Offset."
+keywords: ["V-slot", "V roller", "eccentric nut", "M5", "ексцентрик", "ексцентрикова втулка", "ролик"]
+variants:
+  - {"id": "s5p1-8-6-6p35-2p5-0p4", "options": {"Axle bore": "5.1 mm", "Length": "6 mm"}, "specs": {"Material": "Stainless steel", "Across flats": "8 mm", "Offset": "0.4 mm"}, "seat": {"Journal diameter": "6.35 mm", "Pilot length": "2.5 mm", "Full travel": "0.8 mm"}}
+  - {"id": "s5p1-8-6p35-6p35-2p5-0p4", "options": {"Axle bore": "5.1 mm", "Length": "6.35 mm"}, "specs": {"Material": "Stainless steel", "Across flats": "8 mm", "Offset": "0.4 mm"}, "seat": {"Journal diameter": "6.35 mm", "Pilot length": "2.5 mm", "Full travel": "0.8 mm"}}
+  - {"id": "s5p1-8-10-6p35-2p5-0p4", "options": {"Axle bore": "5.1 mm", "Length": "10 mm"}, "specs": {"Material": "Stainless steel", "Across flats": "8 mm", "Offset": "0.4 mm"}, "seat": {"Journal diameter": "6.35 mm", "Pilot length": "2.5 mm", "Full travel": "0.8 mm"}}

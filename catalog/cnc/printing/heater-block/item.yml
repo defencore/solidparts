@@ -1,0 +1,10 @@
+name: "Hotend heater block"
+standard: "Metric"
+source: "Purchased"
+description: "An aluminum block with a through M6 × 1 thread, a heater bore, an M3 set screw hole and a sensor bore."
+application: "Lay out cartridge and sensor access in an FDM print head."
+principle: "The nozzle and heat break seat against each other inside the 11.5 mm block. Their combined threaded lengths leave 0.5 mm between the hex and block."
+keywords: ["3D printer", "filament", "FDM", "hotend", "3д принтер", "хотенд", "філамент", "cartridge", "thermistor", "нагрівальний блок", "термістор"]
+variants:
+  - {"id": "s20-16-11p5-6-5-6p1-9p5-3p1-2p75-5-3", "options": {"Width": "20 mm", "Sensor bore": "3.1 mm", "Thread": "M6"}, "specs": {"Material": "Aluminum", "Thickness": "11.5 mm", "Depth": "16 mm", "Pitch": "1 mm"}, "seat": {"Cartridge bore": "6.1 mm", "Heater offset": "9.5 mm", "Grub screw": "M3"}}
+  - {"id": "s22-16-11p5-6-5-6p1-10p5-2p1-2p75-5-3", "options": {"Width": "22 mm", "Sensor bore": "2.1 mm", "Thread": "M6"}, "specs": {"Material": "Aluminum", "Thickness": "11.5 mm", "Depth": "16 mm", "Pitch": "1 mm"}, "seat": {"Cartridge bore": "6.1 mm", "Heater offset": "10.5 mm", "Grub screw": "M3"}}

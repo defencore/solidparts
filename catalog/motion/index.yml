@@ -5,6 +5,7 @@ groups:
   - gears/index.yml
   - gear-drives/index.yml
   - reducers/index.yml
+  - friction-drives/index.yml
   - differentials/index.yml
   - clutches/index.yml
   - belt-drives/index.yml

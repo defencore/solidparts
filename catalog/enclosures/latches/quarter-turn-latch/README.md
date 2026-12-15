@@ -4,7 +4,7 @@ Slotted panel latch with a circular bezel, spindle and straight round-ended cam.
 
 Place the bezel on a cabinet panel and check the swing radius behind the opening.
 
-Grip measures from the panel face to the cam contact face. Reach sets the swept radius. The model shows one position and omits the retaining nut and detent.
+Change CamAngle from 0 deg to 90 deg to turn the spindle and cam together. Grip is the panel-to-cam distance. Reach sets the swept radius.
 
 ## Edit in SolidCraft
 

@@ -1,0 +1,10 @@
+name: "90° extrusion gusset"
+standard: "Metric"
+source: "Purchased"
+description: "A right-angle bracket with two outer triangular webs and a centered hole through each leg."
+application: "Join two perpendicular T-slot profiles in a printer or CNC frame."
+principle: "Leg follows the nominal profile size. The gap between webs leaves room for the fastener heads."
+keywords: ["2020", "3030", "T-slot", "corner bracket", "кутник", "косинка", "кутовий з’єднувач"]
+variants:
+  - {"id": "s20-18-3-2-13-5p5", "options": {"Profile": "20×20", "Leg": "20 mm"}, "specs": {"Material": "Aluminum", "Width": "18 mm", "Wall thickness": "3 mm", "Rib": "2 mm"}, "seat": {"Hole diameter": "5.5 mm", "Center from heel": "13 mm"}}
+  - {"id": "s30-28-4-3-18-6p6", "options": {"Profile": "30×30", "Leg": "30 mm"}, "specs": {"Material": "Aluminum", "Width": "28 mm", "Wall thickness": "4 mm", "Rib": "3 mm"}, "seat": {"Hole diameter": "6.6 mm", "Center from heel": "18 mm"}}

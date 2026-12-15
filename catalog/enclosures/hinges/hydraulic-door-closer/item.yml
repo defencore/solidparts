@@ -1,12 +1,12 @@
 name: "Articulated door closer"
 standard: "Metric"
-source: "Purchased"
-description: "Surface closer with an articulated two-link arm and a separate mounting shoe."
-application: "Reserve mounting space for the closer body and locate the shoe on the frame."
-principle: "Projection and ReturnArm set pivot distances in a right-angle reference pose. Hydraulic internals are omitted."
+source: "Assembly"
+description: "Articulated closer with a fixed shoe, coupled arms and a cutaway spring-return cylinder."
+application: "Place the hinge at the origin and check the door swing, elbow clearance and piston stroke."
+principle: "Edit DoorAngle from 0 deg to 90 deg. The case swings about Z, the shoe stays on the frame and the crank drives the slotted piston against the spring. Keep the two arm lengths long enough to reach the shoe throughout the swing. The cutaway omits hydraulic flow and seals."
 keywords: ["hydraulic door closer", "door return", "доводчик", "дотягувач дверей"]
 variants:
-  - {"id": "s150-34-126-116-5p5", "options": {"Case length": "150 mm", "Case width": "34 mm", "Main arm": "126 mm", "Return arm": "116 mm"}, "specs": {"Case height": "28.9 mm", "Link angle": "90°"}, "seat": {"Mounting hole": "5.5 mm", "Case pitch X": "127.5 mm", "Case pitch Y": "17 mm", "Shoe pitch": "31.28 mm"}}
-  - {"id": "s110-28-95-86-4p5", "options": {"Case length": "110 mm", "Case width": "28 mm", "Main arm": "95 mm", "Return arm": "86 mm"}, "specs": {"Case height": "23.8 mm", "Link angle": "90°"}, "seat": {"Mounting hole": "4.5 mm", "Case pitch X": "93.5 mm", "Case pitch Y": "14 mm", "Shoe pitch": "25.76 mm"}}
-  - {"id": "s185-40-155-140-6p6", "options": {"Case length": "185 mm", "Case width": "40 mm", "Main arm": "155 mm", "Return arm": "140 mm"}, "specs": {"Case height": "34 mm", "Link angle": "90°"}, "seat": {"Mounting hole": "6.6 mm", "Case pitch X": "157.25 mm", "Case pitch Y": "20 mm", "Shoe pitch": "36.8 mm"}}
-  - {"id": "s220-46-180-170-8p5", "options": {"Case length": "220 mm", "Case width": "46 mm", "Main arm": "180 mm", "Return arm": "170 mm"}, "specs": {"Case height": "39.1 mm", "Link angle": "90°"}, "seat": {"Mounting hole": "8.5 mm", "Case pitch X": "187 mm", "Case pitch Y": "23 mm", "Shoe pitch": "42.32 mm"}}
+  - {"id": "s150-34-126-116-5p5", "options": {"Case length": "150 mm", "Case width": "34 mm", "Main arm": "126 mm", "Return arm": "116 mm"}, "specs": {"Case height": "31.96 mm", "Door travel": "0–90°"}, "seat": {"Mounting hole": "5.5 mm", "Case pitch X": "127.5 mm", "Case pitch Y": "17 mm", "Shoe pitch": "31.28 mm", "Hinge to spindle": "60 mm", "Hinge to shoe": "198 mm"}}
+  - {"id": "s110-28-95-86-4p5", "options": {"Case length": "110 mm", "Case width": "28 mm", "Main arm": "95 mm", "Return arm": "86 mm"}, "specs": {"Case height": "26.32 mm", "Door travel": "0–90°"}, "seat": {"Mounting hole": "4.5 mm", "Case pitch X": "93.5 mm", "Case pitch Y": "14 mm", "Shoe pitch": "25.76 mm", "Hinge to spindle": "44 mm", "Hinge to shoe": "145.2 mm"}}
+  - {"id": "s185-40-155-140-6p6", "options": {"Case length": "185 mm", "Case width": "40 mm", "Main arm": "155 mm", "Return arm": "140 mm"}, "specs": {"Case height": "37.6 mm", "Door travel": "0–90°"}, "seat": {"Mounting hole": "6.6 mm", "Case pitch X": "157.25 mm", "Case pitch Y": "20 mm", "Shoe pitch": "36.8 mm", "Hinge to spindle": "74 mm", "Hinge to shoe": "244.2 mm"}}
+  - {"id": "s220-46-180-170-8p5", "options": {"Case length": "220 mm", "Case width": "46 mm", "Main arm": "180 mm", "Return arm": "170 mm"}, "specs": {"Case height": "43.24 mm", "Door travel": "0–90°"}, "seat": {"Mounting hole": "8.5 mm", "Case pitch X": "187 mm", "Case pitch Y": "23 mm", "Shoe pitch": "42.32 mm", "Hinge to spindle": "88 mm", "Hinge to shoe": "290.4 mm"}}

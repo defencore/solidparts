@@ -1,10 +1,10 @@
 # Spring tool balancer
 
-Suspended reel housing with a straight line and a separate attachment eye.
+Open-frame reel with a bronze bushing, strip spring, guided cable and swivel hook.
 
-Place a suspended tool relative to a workstation and compare reach at different extensions.
+Check hook reach and cable travel beneath a suspension point. The open face exposes the spring and drum.
 
-Extension moves the lower eye and changes the exposed line length. The internal spring, reel and forces are outside the layout model.
+Set Extension between zero and Travel. Cable paid out turns the drum and winds the strip between the fixed arbor and moving outer seat. HookSwivel rotates the hook separately. The strip shape approximates winding. Forces and load ratings are not calculated.
 
 ## Edit in SolidCraft
 
