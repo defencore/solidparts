@@ -1,5 +1,5 @@
 name: Power transmission
-description: Gears, differentials, belt and chain drives, bearings, shafts, couplings, adapters and linear guides.
+description: Gears, differentials, belt and chain drives, bearings, shafts, couplings, adapters, linear guides and springs.
 groups:
   - bearings/index.yml
   - gears/index.yml
@@ -11,3 +11,4 @@ groups:
   - couplings/index.yml
   - adapters/index.yml
   - linear-guides/index.yml
+  - springs/index.yml

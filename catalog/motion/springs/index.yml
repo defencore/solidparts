@@ -1,0 +1,16 @@
+name: Springs
+description: Compare wire coils, flat spirals, disc springs, curved washers and leaf springs. Choose an unloaded size, then edit the individual dimensions in SolidCraft.
+items:
+  - compression-spring/item.yml
+  - extension-spring/item.yml
+  - torsion-spring/item.yml
+  - bent-leg-torsion-spring/item.yml
+  - hook-end-torsion-spring/item.yml
+  - double-torsion-spring/item.yml
+  - hooked-double-torsion-spring/item.yml
+  - conical-spring/item.yml
+  - spiral-spring/item.yml
+  - hooked-spiral-spring/item.yml
+  - disc-spring/item.yml
+  - leaf-spring/item.yml
+  - curved-spring-washer/item.yml

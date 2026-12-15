@@ -1,0 +1,17 @@
+name: Leaf spring
+standard: Metric
+source: Custom
+family: spring
+description: A single cambered steel leaf with a central mounting hole and plain sliding ends.
+application: Use the center hole to position the strip on a support. Allow the ends to move as the leaf straightens.
+principle: Two concentric cylindrical faces form a constant-thickness leaf. Length is the unloaded end-to-end chord. Camber measures the rise from the lower tips to the underside of the crown.
+keywords: [leaf spring, flat spring, cambered strip, bowed strip, spring steel, single leaf, листова пружина, пластинчаста пружина, пластинчаті пружини, плоска пружина, ресора, листова ресора, ресори]
+variants:
+  - {"id": "l80", "options": {"Length": "80 mm"}, "specs": {"Thickness": "1.5 mm", "Material": "Steel", "Width": "20 mm", "Camber": "8 mm"}, "seat": {"Center hole": "6.4 mm", "Free height": "9.5 mm"}}
+  - {"id": "l30", "options": {"Length": "30 mm"}, "specs": {"Thickness": "0.6 mm", "Material": "Steel", "Width": "8 mm", "Camber": "2 mm"}, "seat": {"Center hole": "3.2 mm", "Free height": "2.6 mm"}}
+  - {"id": "l40", "options": {"Length": "40 mm"}, "specs": {"Thickness": "0.8 mm", "Material": "Steel", "Width": "10 mm", "Camber": "3 mm"}, "seat": {"Center hole": "3.2 mm", "Free height": "3.8 mm"}}
+  - {"id": "l50", "options": {"Length": "50 mm"}, "specs": {"Thickness": "1 mm", "Material": "Steel", "Width": "12 mm", "Camber": "4 mm"}, "seat": {"Center hole": "4.3 mm", "Free height": "5 mm"}}
+  - {"id": "l65", "options": {"Length": "65 mm"}, "specs": {"Thickness": "1.2 mm", "Material": "Steel", "Width": "15 mm", "Camber": "5 mm"}, "seat": {"Center hole": "5.3 mm", "Free height": "6.2 mm"}}
+  - {"id": "l100", "options": {"Length": "100 mm"}, "specs": {"Thickness": "2 mm", "Material": "Steel", "Width": "25 mm", "Camber": "10 mm"}, "seat": {"Center hole": "8.4 mm", "Free height": "12 mm"}}
+  - {"id": "l150", "options": {"Length": "150 mm"}, "specs": {"Thickness": "2.5 mm", "Material": "Steel", "Width": "30 mm", "Camber": "15 mm"}, "seat": {"Center hole": "10.5 mm", "Free height": "17.5 mm"}}
+  - {"id": "l200", "options": {"Length": "200 mm"}, "specs": {"Thickness": "3 mm", "Material": "Steel", "Width": "40 mm", "Camber": "20 mm"}, "seat": {"Center hole": "13 mm", "Free height": "23 mm"}}

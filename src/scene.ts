@@ -3,6 +3,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 import { OBJLoader } from 'three/addons/loaders/OBJLoader.js'
 import { gunzipSync, strFromU8 } from 'fflate'
+import { unpackMesh } from './mesh-deltas.mjs'
 import { driveMotion, setDriveRotation } from './drive'
 import { chainMotion, restoreChainLinks } from './chain'
 import { beltPath, timingMotion } from './beltPath'
@@ -13,7 +14,7 @@ function readModel(bytes: ArrayBuffer, circular: boolean) {
   const text = strFromU8(gunzipSync(new Uint8Array(bytes)))
   const split = text.indexOf('\n')
   const colors = JSON.parse(text.slice(0,split))
-  const group = new OBJLoader().parse(text.slice(split+1))
+  const group = new OBJLoader().parse(unpackMesh(text.slice(split+1)))
   group.traverse(node => {
     if (!(node instanceof THREE.Mesh)) return
     const name = node.material.name

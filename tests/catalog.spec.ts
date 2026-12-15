@@ -403,3 +403,37 @@ test('differential shaft profiles change the download, diagram and matching stoc
   await mount.getByRole('button',{name:'Catalog bore'}).click()
   await expect(download).toHaveAttribute('href','data/four-pinion-differential/model.sc')
 })
+
+test('switching E-clip standards preserves the size and refreshes the groove', async ({page}) => {
+  await page.goto('./#group=fastening%2Fretaining-rings')
+  await page.getByRole('link',{name:'E-clips for shafts',exact:true}).click()
+  await expect(page.locator('.part')).toHaveCount(2)
+  await page.locator('.part a').filter({hasText:'DIN 6799'}).click()
+  const fit = page.locator('.configure .pilot-fit')
+  await expect(fit).toContainText('8 mm × 1.05 mm')
+  await page.getByRole('combobox',{name:'Standard',exact:true}).selectOption('JIS B 2804')
+  await expect(page.getByRole('combobox',{name:'Ring size',exact:true})).toHaveValue('8 mm')
+  await expect(fit).toContainText('8.1 mm × 0.9 mm')
+  await expect(page.getByRole('link',{name:'Download .sc'})).toHaveAttribute('href','data/jis-e-clip/model.sc')
+})
+
+test('spring thumbnails switch between individual, paired and flat coils', async ({page}) => {
+  await page.setViewportSize({width:375,height:812})
+  await page.goto('./#part=torsion-spring')
+  const tiles = page.getByRole('group',{name:'Spring type thumbnails'})
+  const menu = page.getByRole('combobox',{name:'Spring type',exact:true})
+  await expect(tiles.locator('img')).toHaveCount(13)
+  for (const [name,param] of [
+    ['Bent-leg torsion spring','BendRadius'],
+    ['Hook-end torsion spring','TipLength'],
+    ['Double torsion spring','Spacing'],
+    ['Double torsion spring with eyes','EyeDiameter'],
+    ['Hooked flat spiral spring','InnerTabLength']
+  ]) {
+    await tiles.getByRole('button',{name,exact:true}).click()
+    await expect(menu).toHaveValue(name)
+    await expect(page.locator('.native-controls')).toContainText(param)
+    await expect(page.locator('.model-label')).toHaveText('3D view',{timeout:20000})
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375)
+  }
+})

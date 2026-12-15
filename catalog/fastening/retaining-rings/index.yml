@@ -1,0 +1,9 @@
+name: Retaining rings
+description: Choose an external ring for a shaft or an internal ring for a housing. E-clips slide in from the side. Check the listed groove diameter and width for each standard.
+items:
+  - e-clip/item.yml
+  - jis-e-clip/item.yml
+  - external-circlip/item.yml
+  - internal-circlip/item.yml
+  - shaft-wire-ring/item.yml
+  - bore-wire-ring/item.yml

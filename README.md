@@ -25,7 +25,7 @@ npm ci
 npm run dev
 ```
 
-`npm run dev` prepares `public/data/` from [catalog/index.yml](catalog/index.yml). After editing catalog files, run `npm run catalog` and reload the development page. For deployment, `npm run build` writes the catalog directly to `dist/data/` so a clean build needs only one copy of the site. The first run exports meshes with SolidCraft. Set `MESH_WORKERS=1` for serial exports when temporary space is limited. Later runs reuse matching files in `.cache/geometry/`. Successful catalog builds remove obsolete preview hashes. Temporary OBJ and MTL exports are discarded even when conversion fails.
+`npm run dev` prepares `public/data/` from [catalog/index.yml](catalog/index.yml). After editing catalog files, run `npm run catalog` and reload the development page. For deployment, `npm run build` writes the catalog directly to `dist/data/` so a clean build needs only one copy of the site. The first run exports meshes with SolidCraft. Set `MESH_WORKERS=1` for serial exports when temporary space is limited. Later runs reuse matching files in `.cache/geometry/`. The preview exporter stores coordinate and triangle index differences before compression and checks that decoding restores the OBJ exactly. The viewer also accepts older plain OBJ exports. Successful catalog builds remove obsolete preview hashes. Temporary OBJ and MTL exports are discarded even when conversion fails.
 
 ### Local model generation
 
@@ -154,6 +154,27 @@ Choose a row in **Config Table** before editing `Bore`, `OuterDiameter` or `Widt
 | Tapered rollers | `tapered_rollers.py` |
 | Linear ball bushings and spherical plain bearings | `special_bearings.py` |
 | Ball and needle thrust bearings | `thrust_series.py` |
+
+## Retaining rings
+
+Choose **Fastening & joining → Retaining rings**. For an external DIN 471 or DIN 7993 A ring select the nominal shaft diameter. For an internal DIN 472 or DIN 7993 B ring select the bore. The circlips show the seated shape with simplified lugs. The round wire rings have an editable `Installed` value (0 for free, 1 for seated). Their listed groove width is the opening of the round groove.
+
+For an E-clip, choose DIN 6799 or JIS B 2804 and a ring size. The shaft range and groove dimensions are shown beside the controls. Recheck the groove after changing the standard. The outline and reliefs represent the nominal envelope.
+
+Run `python3 tools/cad/circlips.py`, `python3 tools/cad/e_clips.py` or `python3 tools/cad/wire_rings.py` for the three pairs of families.
+
+## Springs
+
+Choose **Power transmission → Springs**. Each dimensional choice selects a complete preset. To change dimensions independently, open the .sc file, pick a starting row in **Config Table**, then use **Parameters → Named**. The models show unloaded geometry. They do not calculate forces, working travel or fatigue life.
+
+| Type | Main controls | Generator in tools/cad |
+| --- | --- | --- |
+| Compression, extension and torsion | Wire and mean diameters, turns, free length or pitch, eye diameter or arm lengths and angle | coil_springs.py |
+| Bent-leg and hook-end torsion | Bend radius, tip length and arm angle | formed_torsion.py |
+| Double torsion, straight or with eyes | Turns per coil, spacing between inner wire centers, bridge length, arm length and optional eye diameter | double_torsion.py |
+| Conical and flat spiral | End diameters, turns, wire or strip section | shaped_springs.py |
+| Flat spiral with tab and return hook | Inner tab length from the axis, opening and length of the outer hook | hooked_spiral.py |
+| Disc, curved washer and leaf | Bore, thickness, free height or chord length and camber | flat_springs.py |
 
 ## Power transmission and linear motion
 

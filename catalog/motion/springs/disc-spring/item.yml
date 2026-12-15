@@ -1,0 +1,21 @@
+name: Disc spring
+standard: DIN 2093 B
+source: Purchased
+family: spring
+description: A conical Belleville spring with its inner rim raised above the outer seating edge.
+application: Use the free height for the axial envelope of a spring stack. Check the guide and surrounding pocket against the specified clearances.
+principle: Axial load flattens the cone. The native model preserves the sheet thickness normal to the faces. The sharp rims and unloaded section are idealized for layout.
+keywords: [disc spring, disk spring, Belleville, conical spring washer, spring steel, DIN 2093, series B, тарілчаста пружина, тарілчасті пружини, тарільчаста, конічна пружина, пружинна шайба, бельвіля]
+variants:
+  - {"id": "d20", "options": {"Outside diameter": "20 mm"}, "specs": {"Thickness": "0.8 mm", "Material": "Steel", "Bore": "10.2 mm"}, "seat": {"Free height": "1.35 mm"}}
+  - {"id": "d8", "options": {"Outside diameter": "8 mm"}, "specs": {"Thickness": "0.3 mm", "Material": "Steel", "Bore": "4.2 mm"}, "seat": {"Free height": "0.55 mm"}}
+  - {"id": "d10", "options": {"Outside diameter": "10 mm"}, "specs": {"Thickness": "0.4 mm", "Material": "Steel", "Bore": "5.2 mm"}, "seat": {"Free height": "0.7 mm"}}
+  - {"id": "d12p5", "options": {"Outside diameter": "12.5 mm"}, "specs": {"Thickness": "0.5 mm", "Material": "Steel", "Bore": "6.2 mm"}, "seat": {"Free height": "0.85 mm"}}
+  - {"id": "d16", "options": {"Outside diameter": "16 mm"}, "specs": {"Thickness": "0.6 mm", "Material": "Steel", "Bore": "8.2 mm"}, "seat": {"Free height": "1.05 mm"}}
+  - {"id": "d25", "options": {"Outside diameter": "25 mm"}, "specs": {"Thickness": "0.9 mm", "Material": "Steel", "Bore": "12.2 mm"}, "seat": {"Free height": "1.6 mm"}}
+  - {"id": "d31p5", "options": {"Outside diameter": "31.5 mm"}, "specs": {"Thickness": "1.25 mm", "Material": "Steel", "Bore": "16.3 mm"}, "seat": {"Free height": "2.15 mm"}}
+  - {"id": "d40", "options": {"Outside diameter": "40 mm"}, "specs": {"Thickness": "1.5 mm", "Material": "Steel", "Bore": "20.4 mm"}, "seat": {"Free height": "2.65 mm"}}
+  - {"id": "d50", "options": {"Outside diameter": "50 mm"}, "specs": {"Thickness": "2 mm", "Material": "Steel", "Bore": "25.4 mm"}, "seat": {"Free height": "3.4 mm"}}
+  - {"id": "d63", "options": {"Outside diameter": "63 mm"}, "specs": {"Thickness": "2.5 mm", "Material": "Steel", "Bore": "31 mm"}, "seat": {"Free height": "4.25 mm"}}
+  - {"id": "d80", "options": {"Outside diameter": "80 mm"}, "specs": {"Thickness": "3 mm", "Material": "Steel", "Bore": "41 mm"}, "seat": {"Free height": "5.3 mm"}}
+  - {"id": "d100", "options": {"Outside diameter": "100 mm"}, "specs": {"Thickness": "3.5 mm", "Material": "Steel", "Bore": "51 mm"}, "seat": {"Free height": "6.3 mm"}}

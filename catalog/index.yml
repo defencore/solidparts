@@ -29,6 +29,9 @@ order:
   - planetary-gear-set
   - two-pinion-differential
   - oldham-coupling
+  - compression-spring
+  - e-clip
+  - external-circlip
   - miniature-linear-guide
   - flange-hub-adapter
   - helical-gear-pair
@@ -38,6 +41,7 @@ order:
   - two-bolt-flange-bearing
   - shoulder-screw
   - needle-thrust-bearing
+  - torsion-spring
   - nylon-lock-nut
   - cup-point-set-screw
   - countersunk

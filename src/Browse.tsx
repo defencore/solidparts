@@ -4,7 +4,7 @@ import { bearingFilters, bearingKeys, byNumber, describe, driveGroups, filterNam
 import type { Catalog, Part, Result } from './model'
 import type { Shared } from './App'
 
-const shaftGroups = ['motion/shaft-hardware','motion/couplings','motion/adapters','motion/linear-guides','motion/differentials']
+const shaftGroups = ['motion/shaft-hardware','motion/springs','motion/couplings','motion/adapters','motion/linear-guides','motion/differentials']
 const transmissionGroups = [...driveGroups,'motion/gears','motion/differentials']
 
 function Blueprint() {
@@ -75,10 +75,11 @@ export function Select({label, value, choices, onSelect, placeholder}: {
 }
 
 export function PartMeta({part}: {part: Part}) {
-  const bores = part.family === 'bearing' ? part.variants.map(v => parseFloat(v.specs.Bore)) : []
+  const bores = part.family === 'bearing' ? part.variants.map(v => parseFloat(v.specs.Bore)) :
+    part.family === 'retaining-ring' ? part.variants.map(v => parseFloat(Object.values(v.options)[0])) : []
   return <div className="meta">
     <span>{part.standard || part.source}</span>
-    {!!bores.length && <span>Ø{Math.min(...bores)}–{Math.max(...bores)} mm</span>}
+    {!!bores.length && <span>{part.variants[0].options['Ring size'] ? 'E' : 'Ø'}{Math.min(...bores)}–{Math.max(...bores)} mm</span>}
     <span>{part.variants.length} {part.variants.length === 1 ? 'size' : 'sizes'}</span>
   </div>
 }
@@ -117,6 +118,16 @@ export default function Browse({data, params, saved, toggleSave, change, results
         <a className="text-action" href={href({group:'fastening/set-screws'})}>Socket set screws <ArrowRight/></a>
         <a className="text-action" href={href({group:'fastening/self-tapping'})}>Self-tapping screws for printed parts <ArrowRight/></a>
       </div>}
+      {group.id === 'motion/springs' && !params.q && <div className="fastener-links">
+        <a className="text-action" href={href({...params,q:'torsion'})}>Torsion springs <ArrowRight/></a>
+        <a className="text-action" href={href({...params,q:'spiral'})}>Flat spiral springs <ArrowRight/></a>
+      </div>}
+      {group.id === 'fastening/retaining-rings' && !params.q &&
+        <a className="text-action" href={href({...params,q:'E-clip'})}>E-clips for shafts <ArrowRight/></a>}
+      {['motion/shaft-hardware','mechanisms/lever-parts','fastening/washers','fastening/pins'].includes(group.id) &&
+        <a className="text-action" href={href({group:'fastening/retaining-rings'})}>Retaining rings and E-clips <ArrowRight/></a>}
+      {['mechanisms/lever-parts','fastening/washers','motion/gear-drives'].includes(group.id) &&
+        <div><a className="text-action" href={href({group:'motion/springs'})}>Browse springs <ArrowRight/></a></div>}
       {group.id === 'motion/gears' && <a className="text-action" href={href({group:'motion/gear-drives'})}>Browse assembled gear drives <ArrowRight/></a>}
       {group.id === 'motion/bearings' && !params.q &&
         <a className="text-action" href={href({...params, q:'flanged bearings'})}>Flanged bearings <ArrowRight/></a>}
@@ -152,7 +163,8 @@ export default function Browse({data, params, saved, toggleSave, change, results
     {filters && !isCollection && <div className="filters">
       {filterNames.map(key => {
         const values = sizesFor(key)
-        const label = bearingKeys[bearingFilters.indexOf(key)] || key[0].toUpperCase() + key.slice(1)
+        const label = key === 'groove' ? 'Groove diameter' : key === 'wire' ? 'Wire diameter' :
+          bearingKeys[bearingFilters.indexOf(key)] || key[0].toUpperCase() + key.slice(1)
         return values.length ? <Select key={key} label={label} value={params[key]}
           choices={values} placeholder="Any" onSelect={value => change({...params,[key]:value},true)}/> : null
       })}

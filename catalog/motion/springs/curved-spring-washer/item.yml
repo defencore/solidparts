@@ -1,0 +1,19 @@
+name: Curved spring washer
+standard: DIN 137 A
+source: Purchased
+family: spring
+description: A spring washer curved across one axis with a clearance hole through the crown.
+application: Choose a screw size and check the free height and contact points against the available space. The presets use the upper end of the unloaded height range.
+principle: The arched ring contacts one face at its two lower edges and the opposite face along the crown. The model uses concentric cylindrical surfaces and a circular plan view.
+keywords: [bowed spring washer, curved washer, spring lock washer, form A, spring steel, DIN 137, пружинна шайба, вигнута шайба, дугова шайба, вигнуті пружинні шайби, дугоподібна, пружина]
+variants:
+  - {"id": "m6", "options": {"Screw size": "M6"}, "specs": {"Thickness": "0.5 mm", "Material": "Steel", "Outside diameter": "11 mm", "Bore": "6.4 mm"}, "seat": {"Free height": "2.2 mm"}}
+  - {"id": "m2", "options": {"Screw size": "M2"}, "specs": {"Thickness": "0.3 mm", "Material": "Steel", "Outside diameter": "4.5 mm", "Bore": "2.2 mm"}, "seat": {"Free height": "1 mm"}}
+  - {"id": "m2p5", "options": {"Screw size": "M2.5"}, "specs": {"Thickness": "0.3 mm", "Material": "Steel", "Outside diameter": "5.5 mm", "Bore": "2.6 mm"}, "seat": {"Free height": "1.1 mm"}}
+  - {"id": "m3", "options": {"Screw size": "M3"}, "specs": {"Thickness": "0.4 mm", "Material": "Steel", "Outside diameter": "6 mm", "Bore": "3.2 mm"}, "seat": {"Free height": "1.3 mm"}}
+  - {"id": "m3p5", "options": {"Screw size": "M3.5"}, "specs": {"Thickness": "0.4 mm", "Material": "Steel", "Outside diameter": "7 mm", "Bore": "3.7 mm"}, "seat": {"Free height": "1.4 mm"}}
+  - {"id": "m4", "options": {"Screw size": "M4"}, "specs": {"Thickness": "0.5 mm", "Material": "Steel", "Outside diameter": "8 mm", "Bore": "4.3 mm"}, "seat": {"Free height": "1.6 mm"}}
+  - {"id": "m5", "options": {"Screw size": "M5"}, "specs": {"Thickness": "0.5 mm", "Material": "Steel", "Outside diameter": "10 mm", "Bore": "5.3 mm"}, "seat": {"Free height": "1.8 mm"}}
+  - {"id": "m7", "options": {"Screw size": "M7"}, "specs": {"Thickness": "0.5 mm", "Material": "Steel", "Outside diameter": "12 mm", "Bore": "7.4 mm"}, "seat": {"Free height": "2.4 mm"}}
+  - {"id": "m8", "options": {"Screw size": "M8"}, "specs": {"Thickness": "0.5 mm", "Material": "Steel", "Outside diameter": "15 mm", "Bore": "8.4 mm"}, "seat": {"Free height": "3.4 mm"}}
+  - {"id": "m10", "options": {"Screw size": "M10"}, "specs": {"Thickness": "0.8 mm", "Material": "Steel", "Outside diameter": "18 mm", "Bore": "10.5 mm"}, "seat": {"Free height": "4 mm"}}

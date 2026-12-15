@@ -1,0 +1,17 @@
+name: Compression spring
+family: spring
+standard: Metric
+source: Custom
+description: An open-ended helical compression spring with a round wire section and constant pitch.
+application: Fit it around a guide rod or inside a return mechanism. Check the available bore, radial clearance and travel separately.
+principle: FreeLength spans the full unloaded spring including the two end radii. Set the mean diameter along the wire centerline. Increase the free length or reduce the number of turns to leave space between coils. The ends are plain and unground.
+keywords: [compression spring, helical, coil spring, return spring, open ends, round wire, пружина стиску, пружина стиснення, пружина на стиск, пружина стискання, пружини стиснення, гвинтова пружина, циліндрична, витки, дріт]
+variants:
+  - {"id": "w1-d10-n8-l24", "options": {"Wire diameter": "1 mm", "Mean diameter": "10 mm", "Turns": "8", "Free length": "24 mm"}, "specs": {"Material": "Steel", "Outside diameter": "11 mm", "Inside diameter": "9 mm", "Pitch": "2.875 mm"}, "seat": {"Coil width": "24 mm", "Gap between turns": "1.875 mm"}}
+  - {"id": "w0p5-d4-n6-l9", "options": {"Wire diameter": "0.5 mm", "Mean diameter": "4 mm", "Turns": "6", "Free length": "9 mm"}, "specs": {"Material": "Steel", "Outside diameter": "4.5 mm", "Inside diameter": "3.5 mm", "Pitch": "1.41667 mm"}, "seat": {"Coil width": "9 mm", "Gap between turns": "0.916667 mm"}}
+  - {"id": "w0p8-d6-n7-l15", "options": {"Wire diameter": "0.8 mm", "Mean diameter": "6 mm", "Turns": "7", "Free length": "15 mm"}, "specs": {"Material": "Steel", "Outside diameter": "6.8 mm", "Inside diameter": "5.2 mm", "Pitch": "2.02857 mm"}, "seat": {"Coil width": "15 mm", "Gap between turns": "1.22857 mm"}}
+  - {"id": "w1-d10-n6-l18", "options": {"Wire diameter": "1 mm", "Mean diameter": "10 mm", "Turns": "6", "Free length": "18 mm"}, "specs": {"Material": "Steel", "Outside diameter": "11 mm", "Inside diameter": "9 mm", "Pitch": "2.83333 mm"}, "seat": {"Coil width": "18 mm", "Gap between turns": "1.83333 mm"}}
+  - {"id": "w1p5-d12-n8-l32", "options": {"Wire diameter": "1.5 mm", "Mean diameter": "12 mm", "Turns": "8", "Free length": "32 mm"}, "specs": {"Material": "Steel", "Outside diameter": "13.5 mm", "Inside diameter": "10.5 mm", "Pitch": "3.8125 mm"}, "seat": {"Coil width": "32 mm", "Gap between turns": "2.3125 mm"}}
+  - {"id": "w2-d16-n10-l50", "options": {"Wire diameter": "2 mm", "Mean diameter": "16 mm", "Turns": "10", "Free length": "50 mm"}, "specs": {"Material": "Steel", "Outside diameter": "18 mm", "Inside diameter": "14 mm", "Pitch": "4.8 mm"}, "seat": {"Coil width": "50 mm", "Gap between turns": "2.8 mm"}}
+  - {"id": "w3-d24-n8-l60", "options": {"Wire diameter": "3 mm", "Mean diameter": "24 mm", "Turns": "8", "Free length": "60 mm"}, "specs": {"Material": "Steel", "Outside diameter": "27 mm", "Inside diameter": "21 mm", "Pitch": "7.125 mm"}, "seat": {"Coil width": "60 mm", "Gap between turns": "4.125 mm"}}
+  - {"id": "w4-d32-n10-l90", "options": {"Wire diameter": "4 mm", "Mean diameter": "32 mm", "Turns": "10", "Free length": "90 mm"}, "specs": {"Material": "Steel", "Outside diameter": "36 mm", "Inside diameter": "28 mm", "Pitch": "8.6 mm"}, "seat": {"Coil width": "90 mm", "Gap between turns": "4.6 mm"}}

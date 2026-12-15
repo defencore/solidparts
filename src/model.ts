@@ -72,6 +72,13 @@ export function mountedField(v: Variant) {
 }
 export function describe(v: Variant) {
   if (v.options['Bearing number']) return v.options['Bearing number'] + ' · ' + bearingEnvelope(v)
+  const o = v.options
+  if (o['Ring size']) return 'E' + parseFloat(o['Ring size']) + ' · Groove Ø' + v.seat['Groove diameter']
+  if (o['Wire diameter'] && o.Turns) {
+    const diameter = o['Mean diameter'] || [o['Large diameter'],o['Small diameter']].join(' → ')
+    return ['Wire Ø' + o['Wire diameter'], 'Coil Ø' + diameter, o.Turns + ' turns', o['Free length'] || o['Leg angle']].filter(Boolean).join(' · ')
+  }
+  if (o['Strip thickness']) return 'Strip ' + o['Strip thickness'] + ' × ' + o['Strip width'] + ' · ' + o.Turns + ' turns'
   const field = mountedField(v)
   const size = Object.entries(v.options).filter(([k]) => k !== field).map(([,value]) => value).join(' × ')
   return [size,v.mountLabel].filter(Boolean).join(' · ')
@@ -189,13 +196,16 @@ export function matchingVariant(item: Part, preferred: Values, changed?: string)
 }
 
 export const bearingFilters = ['bore','outside','width']
-export const filterNames = ['source', 'standard', 'thread', 'diameter', 'length', ...bearingFilters, 'material', 'module', 'ratio', 'pitch']
+export const filterNames = ['source', 'standard', 'thread', 'diameter', 'length', ...bearingFilters, 'groove', 'wire', 'material', 'module', 'ratio', 'pitch']
 export const filterValue = (p: Part, v: Variant, key: string) => {
   if (key === 'source') return p.source
   if (key === 'standard') return p.standard
   if (key === 'thread') return v.options.Thread || v.options['Screw size']
-  if (key === 'diameter') return v.options.Diameter || v.specs['Shoulder diameter']
-  if (key === 'length') return v.options.Length || v.options['Shoulder length']
+  if (key === 'diameter') return v.options.Diameter || v.specs['Shoulder diameter'] ||
+    (p.family === 'retaining-ring' ? v.options['Shaft diameter'] || v.options['Bore diameter'] : undefined)
+  if (key === 'groove') return p.family === 'retaining-ring' ? v.seat['Groove diameter'] : undefined
+  if (key === 'wire') return p.family === 'spring' ? v.options['Wire diameter'] : undefined
+  if (key === 'length') return v.options.Length || v.options['Shoulder length'] || v.options['Free length']
   if (bearingFilters.includes(key)) return p.family === 'bearing' ? v.specs[bearingKeys[bearingFilters.indexOf(key)]] : undefined
   if (key === 'module') return v.options.Module
   if (key === 'pitch') return v.options.Pitch
@@ -206,6 +216,9 @@ export const filterValue = (p: Part, v: Variant, key: string) => {
 const foldUnits = (s: string) => s.normalize('NFC').toLowerCase().replace(/['’ʼ]/g, '')
   .replace(/\b(nu|hk|axk|lmf?|ge|ucfl|f)\s*[-‐‑–]?\s*(\d+)\s*(uu|es|e|zz|2z|2rs)?\b/g, '$1$2$3 ')
   .replace(/(\d)\s*[-‐‑–]?\s*(zz|2z|2rs)\b/g, (_, n, suffix) => n + (suffix === '2z' ? 'zz' : suffix))
+  .replace(/(?<!\p{L})[eе][ -]?(?:clips?|rings?|type|типу|кліпс[аи]?)(?!\p{L})/gu, 'eclip')
+  .replace(/\bjis\s*b\s*(?=2804\b)/g, 'jisb')
+  .replace(/\bdin\s*7993\s*([ab])\b/g, 'din7993$1')
   .replace(/\bv[\s-]+belt/g, 'vbelt')
   .replace(/(?<!\p{L})[мm]\s*(?=\d)/gu, 'm').replace(/ø\s*(?=\d)/g, '')
   .replace(/(\d),(?=\d)/g, '$1.').replace(/(iso|din)\s+(?=\d)/g, '$1')
@@ -244,6 +257,9 @@ export function createIndex({items, groups}: Catalog) {
     const names = groups.filter(g => inGroup(item, g.id)).map(g => g.name)
     const title = normalize([item.name, item.standard, ...item.keywords, item.head, item.id].join(' '))
     const aliases = item.family === 'bearing' ? 'підшипник підшипники підшипників вальниця вальниці' :
+      item.family === 'retaining-ring' ? 'retaining ring circlip snap rings стопорне кільце стопорні кільця стопорних кілець стопорное кольцо' +
+        (item.id.endsWith('e-clip') ? ' eclip е подібні е кільця е образное' : '') :
+      item.family === 'spring' ? 'spring springs пружина пружини пружин пружины' :
       item.family === 'shaft' ? 'вал вали валів shaft shafts' :
       item.family === 'nut' ? 'гайка гайки гайок шестигранна' :
       item.family === 'washer' ? 'шайба шайби шайб' :
@@ -264,6 +280,7 @@ export function createIndex({items, groups}: Catalog) {
       variant,
       dimensions: normalize([gearTerms(variant), ...Object.values(variant.options),
         item.family === 'bearing' ? bearingEnvelope(variant) : '', variant.specs['Shoulder diameter'],
+        variant.options['Ring size'] && 'E' + variant.options['Ring size'],
         variant.specs.Drive, variant.specs.Material].join(' ')),
       specs: normalize(Object.values(variant.specs).join(' ')),
     }))

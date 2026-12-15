@@ -42,6 +42,35 @@ export default function ParameterGuide({item, variant, edit}: {item:Part, varian
         {names.includes('FlatDepth') && <> Match <code>FlatDepth</code> to the hub. This dimension is measured from the original round surface.</>}
         {names.includes('KeyWidth') && <> <code>KeyWidth</code> is the slot width. <code>KeyDepth</code> measures the cut into the shaft.</>}
       </p>}
+      {item.family === 'retaining-ring' && <p>
+        {names.includes('RingSize') ? <>
+          <code>RingSize</code> is the E-clip designation. For this preset use a groove of Ø{variant.seat['Groove diameter']} and a width of {variant.seat['Groove width']}. Recheck the groove after changing standards.
+          <span> Edit <code>Opening</code> for the entry gap and <code>WebWidth</code> for the material behind the reliefs.</span>
+        </> : names.includes('Installed') ? <>
+          Set <code>Installed = 0</code> for the free ring or <code>Installed = 1</code> for the seated shape. Use <code>WireDiameter</code> for the section and <code>FreeGap</code> for the opening before installation. The displayed groove width is the opening of the rounded groove.
+        </> : <>
+          <code>GrooveDiameter</code> sets the seated diameter and <code>GrooveWidth</code> leaves axial clearance around the ring. Change <code>PlierHole</code> for both lug holes. Check the new lug and band sizes after editing.
+        </>}
+      </p>}
+      {item.family === 'spring' && <>
+        {names.includes('WireDiameter') && <p>
+          Set <code>WireDiameter</code> for the wire section and <code>Turns</code> for the winding count.
+          {names.includes('MeanDiameter') && <> Measure <code>MeanDiameter</code> through the wire centerline.</>}
+          {names.includes('LargeDiameter') && <> <code>LargeDiameter</code> and <code>SmallDiameter</code> control the two ends of the taper.</>}
+          {names.includes('FreeLength') && <> Change <code>FreeLength</code> for the overall unloaded length. Leave space between turns.</>}
+          {names.includes('Pitch') && <> <code>Pitch</code> is the axial distance per turn.</>}
+          {names.includes('EyeDiameter') && <> <code>EyeDiameter</code> sets both end loops along the wire centerline.</>}
+          {names.includes('BridgeLength') && <> Set <code>BridgeLength</code> for the U-shaped bridge and <code>LegLength</code> for both free arms. <code>Turns</code> applies to each winding.</>}
+          {names.includes('BendRadius') && <> <code>BendRadius</code> measures the bend along the wire centerline.</>}
+          {names.includes('TipLength') && <> <code>TipLength</code> controls the straight ends after the bends.</>}
+          {names.includes('LegAngle') && <> Set <code>LegAngle</code> between the arms. Change <code>FirstLeg</code> and <code>SecondLeg</code> separately.</>}
+        </p>}
+        {names.includes('StripThickness') && <p>Set <code>InnerDiameter</code> and <code>OuterDiameter</code> for the winding. Keep enough space between turns for <code>StripThickness</code>. <code>StripWidth</code> sets the axial width.</p>}
+        {names.includes('InnerTabLength') && <p><code>InnerTabLength</code> measures from the horizontal centerline to the tab tip. Set the gap between the parallel ends with <code>HookGap</code> and the return length with <code>HookLength</code>. The outer diameter excludes the hook.</p>}
+        {names.includes('FreeHeight') && <p>Set <code>Bore</code> and <code>OuterDiameter</code> for the mounting envelope. Keep the unloaded <code>FreeHeight</code> greater than <code>Thickness</code>.</p>}
+        {names.includes('Camber') && <p>Set <code>Length</code> between the tips, <code>Camber</code> for the rise at the center and <code>MountBore</code> for the center hole.</p>}
+        <p>The model shows the unloaded geometry. Spring force, working travel and fatigue life require separate calculations.</p>
+      </>}
       {item.family === 'differential' && <p>Use <code>SideBore</code> for both outputs. Choose <code>CarrierAngle = 30 deg</code> and <code>SplitAngle = 0 deg</code> for equal rotation. Increase <code>SplitAngle</code> to 30° to hold the opposite output still.</p>}
       {item.group === 'motion/linear-guides' && <p>Start at <code>Position = 0 mm</code> to center the carriage. Adjust <code>Length</code> before setting the offset. This preset has {variant.specs.Travel} of total travel.</p>}
       {item.group === 'motion/couplings' && names.includes('InputBore') && <p>Set <code>InputBore</code> and <code>OutputBore</code> independently. Check the remaining wall thickness and insertion depth at each end.</p>}

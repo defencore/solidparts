@@ -1,0 +1,17 @@
+name: Torsion spring
+family: spring
+standard: Metric
+source: Custom
+description: A round-wire torsion spring with two straight tangential legs and an adjustable included angle.
+application: Check the space around a hinge pin, the free leg positions and the reach of the two arms in an unloaded assembly.
+principle: FirstLeg and SecondLeg measure from the winding to the free tips. Turns rounds to full windings. A final partial turn sets LegAngle between the arms, from 0° for parallel arms to 180° for opposite arms.
+keywords: [torsion spring, helical, coil spring, torque spring, hinge spring, angular spring, tangential legs, round wire, пружина кручення, пружина на кручення, пружина скручування, пружини кручення, торсійна пружина, гвинтова пружина, вусики, плечі, дріт]
+variants:
+  - {"id": "w1-d10-n6-p1p1-a90", "options": {"Wire diameter": "1 mm", "Mean diameter": "10 mm", "Turns": "6", "Pitch": "1.1 mm", "Leg angle": "90°", "First leg": "16 mm", "Second leg": "18 mm"}, "specs": {"Material": "Steel", "Outside diameter": "11 mm", "Inside diameter": "9 mm"}, "seat": {"Coil width": "7.875 mm"}}
+  - {"id": "w0p5-d4-n4-p0p55-a90", "options": {"Wire diameter": "0.5 mm", "Mean diameter": "4 mm", "Turns": "4", "Pitch": "0.55 mm", "Leg angle": "90°", "First leg": "8 mm", "Second leg": "8 mm"}, "specs": {"Material": "Steel", "Outside diameter": "4.5 mm", "Inside diameter": "3.5 mm"}, "seat": {"Coil width": "2.8375 mm"}}
+  - {"id": "w0p8-d6-n5-p0p88-a120", "options": {"Wire diameter": "0.8 mm", "Mean diameter": "6 mm", "Turns": "5", "Pitch": "0.88 mm", "Leg angle": "120°", "First leg": "12 mm", "Second leg": "15 mm"}, "specs": {"Material": "Steel", "Outside diameter": "6.8 mm", "Inside diameter": "5.2 mm"}, "seat": {"Coil width": "5.34667 mm"}}
+  - {"id": "w1-d10-n6-p1p1-a180", "options": {"Wire diameter": "1 mm", "Mean diameter": "10 mm", "Turns": "6", "Pitch": "1.1 mm", "Leg angle": "180°", "First leg": "16 mm", "Second leg": "18 mm"}, "specs": {"Material": "Steel", "Outside diameter": "11 mm", "Inside diameter": "9 mm"}, "seat": {"Coil width": "7.6 mm"}}
+  - {"id": "w1p5-d12-n6-p1p65-a60", "options": {"Wire diameter": "1.5 mm", "Mean diameter": "12 mm", "Turns": "6", "Pitch": "1.65 mm", "Leg angle": "60°", "First leg": "22 mm", "Second leg": "25 mm"}, "specs": {"Material": "Steel", "Outside diameter": "13.5 mm", "Inside diameter": "10.5 mm"}, "seat": {"Coil width": "11.95 mm"}}
+  - {"id": "w2-d16-n8-p2p2-a90", "options": {"Wire diameter": "2 mm", "Mean diameter": "16 mm", "Turns": "8", "Pitch": "2.2 mm", "Leg angle": "90°", "First leg": "30 mm", "Second leg": "35 mm"}, "specs": {"Material": "Steel", "Outside diameter": "18 mm", "Inside diameter": "14 mm"}, "seat": {"Coil width": "20.15 mm"}}
+  - {"id": "w3-d24-n6-p3p3-a120", "options": {"Wire diameter": "3 mm", "Mean diameter": "24 mm", "Turns": "6", "Pitch": "3.3 mm", "Leg angle": "120°", "First leg": "45 mm", "Second leg": "50 mm"}, "specs": {"Material": "Steel", "Outside diameter": "27 mm", "Inside diameter": "21 mm"}, "seat": {"Coil width": "23.35 mm"}}
+  - {"id": "w4-d32-n8-p4p4-a90", "options": {"Wire diameter": "4 mm", "Mean diameter": "32 mm", "Turns": "8", "Pitch": "4.4 mm", "Leg angle": "90°", "First leg": "60 mm", "Second leg": "65 mm"}, "specs": {"Material": "Steel", "Outside diameter": "36 mm", "Inside diameter": "28 mm"}, "seat": {"Coil width": "40.3 mm"}}

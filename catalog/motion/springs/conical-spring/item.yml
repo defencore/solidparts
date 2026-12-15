@@ -1,0 +1,16 @@
+name: Conical compression spring
+standard: Metric
+source: Custom
+family: spring
+description: A tapered helical spring with round wire and plain open ends. The mean coil diameter decreases continuously from the base to the tip.
+application: Use the large end against a broad support and check the small end against its guide. Allow room for radial movement as the spring compresses.
+principle: The wire follows a conical helix. Large and small diameters are measured at the wire centerline. The model represents the unloaded shape with no ground seats.
+keywords: [tapered spring, conical coil, compression spring, tapered helix, round wire, пружина, пружини, пружин, конічна, конічні, конусна, конусні, конічних, гвинтова, гвинтові, виті, стиснення, стиску, стискання, звужена]
+variants:
+  - {"id": "s1p6-20-10-24-5", "options": {"Wire diameter": "1.6 mm", "Large diameter": "20 mm", "Small diameter": "10 mm", "Free length": "24 mm", "Turns": "5"}, "specs": {"Material": "Steel", "Axial pitch": "4.48 mm", "Ends": "Plain open"}, "seat": {"Base outside diameter": "21.6 mm", "Tip inside diameter": "8.4 mm"}}
+  - {"id": "s0p5-6-3-8-4", "options": {"Wire diameter": "0.5 mm", "Large diameter": "6 mm", "Small diameter": "3 mm", "Free length": "8 mm", "Turns": "4"}, "specs": {"Material": "Steel", "Axial pitch": "1.875 mm", "Ends": "Plain open"}, "seat": {"Base outside diameter": "6.5 mm", "Tip inside diameter": "2.5 mm"}}
+  - {"id": "s0p8-10-5-12-4p5", "options": {"Wire diameter": "0.8 mm", "Large diameter": "10 mm", "Small diameter": "5 mm", "Free length": "12 mm", "Turns": "4.5"}, "specs": {"Material": "Steel", "Axial pitch": "2.48889 mm", "Ends": "Plain open"}, "seat": {"Base outside diameter": "10.8 mm", "Tip inside diameter": "4.2 mm"}}
+  - {"id": "s1p2-16-8-18-5", "options": {"Wire diameter": "1.2 mm", "Large diameter": "16 mm", "Small diameter": "8 mm", "Free length": "18 mm", "Turns": "5"}, "specs": {"Material": "Steel", "Axial pitch": "3.36 mm", "Ends": "Plain open"}, "seat": {"Base outside diameter": "17.2 mm", "Tip inside diameter": "6.8 mm"}}
+  - {"id": "s2-30-14-32-6", "options": {"Wire diameter": "2 mm", "Large diameter": "30 mm", "Small diameter": "14 mm", "Free length": "32 mm", "Turns": "6"}, "specs": {"Material": "Steel", "Axial pitch": "5 mm", "Ends": "Plain open"}, "seat": {"Base outside diameter": "32 mm", "Tip inside diameter": "12 mm"}}
+  - {"id": "s2p5-36-18-40-6", "options": {"Wire diameter": "2.5 mm", "Large diameter": "36 mm", "Small diameter": "18 mm", "Free length": "40 mm", "Turns": "6"}, "specs": {"Material": "Steel", "Axial pitch": "6.25 mm", "Ends": "Plain open"}, "seat": {"Base outside diameter": "38.5 mm", "Tip inside diameter": "15.5 mm"}}
+  - {"id": "s3-44-24-52-7", "options": {"Wire diameter": "3 mm", "Large diameter": "44 mm", "Small diameter": "24 mm", "Free length": "52 mm", "Turns": "7"}, "specs": {"Material": "Steel", "Axial pitch": "7 mm", "Ends": "Plain open"}, "seat": {"Base outside diameter": "47 mm", "Tip inside diameter": "21 mm"}}

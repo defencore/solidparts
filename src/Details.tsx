@@ -12,6 +12,15 @@ const Viewer = lazy(() => import('./Viewer'))
 
 const typeLabels: Record<string, string> = {
   'shoulder-screw': 'Shoulder',
+  'external-circlip': 'Shaft · 471', 'internal-circlip': 'Bore · 472',
+  'e-clip': 'E · DIN', 'jis-e-clip': 'E · JIS',
+  'shaft-wire-ring': 'Wire · shaft', 'bore-wire-ring': 'Wire · bore',
+  'compression-spring': 'Compression', 'extension-spring': 'Extension', 'torsion-spring': 'Torsion',
+  'double-torsion-spring': 'Double', 'hooked-double-torsion-spring': 'Double · eyes',
+  'bent-leg-torsion-spring': 'Bent legs', 'hook-end-torsion-spring': 'Hook ends',
+  'hooked-spiral-spring': 'Spiral · hook',
+  'conical-spring': 'Conical', 'spiral-spring': 'Spiral', 'disc-spring': 'Disc',
+  'leaf-spring': 'Leaf', 'curved-spring-washer': 'Curved washer',
   'two-pinion-differential': '2 pinions', 'four-pinion-differential': '4 pinions',
   'split-clamp-coupling': 'Split clamp', 'slit-beam-coupling': 'Slit beam',
   'oldham-coupling': 'Oldham', 'rigid-coupling': 'Rigid',
@@ -37,10 +46,11 @@ const typeLabels: Record<string, string> = {
 
 function TypeButtons({item, parts, select}: {item: Part, parts: Part[], select: (part: Part) => void}) {
   const heads = !!item.head || item.group === 'fastening/screws'
-  const label = item.family === 'shaft' ? 'Shaft type' : item.family === 'set-screw' ? 'Point type' : heads ? 'Head type' :
+  const label = item.family === 'spring' ? 'Spring type' : item.family === 'retaining-ring' ? 'Ring type' :
+    item.family === 'shaft' ? 'Shaft type' : item.family === 'set-screw' ? 'Point type' : heads ? 'Head type' :
     item.family === 'bearing' ? 'Bearing type' : isDrive(item) ? 'Drive type' :
     item.group === 'motion/gears' ? 'Gear type' : 'Part type'
-  const byStandard = ['nut','washer','pin'].includes(item.family || '')
+  const byStandard = ['nut','washer','pin','retaining-ring'].includes(item.family || '')
   const showLabel = heads || item.family === 'shaft' || (label === 'Part type' && !byStandard)
   return <div className={'field type-picker' + (showLabel ? '' : ' below-menu')}>
     {showLabel && label}
@@ -147,6 +157,7 @@ export default function Details({data, item, variant, kit, change, saved, toggle
   const coupon = plastic && getItem(data.items,'pilot-test-strip')
   const family = typeChoices(data.items, item)
   const bearing = item.family === 'bearing'
+  const spring = item.family === 'spring'
   const bearingSize = bearing ? Object.fromEntries(bearingKeys.map(key => [key,variant.specs[key]])) : {}
   const drive = isDrive(item)
   const gear = item.group === 'motion/gears'
@@ -227,7 +238,7 @@ export default function Details({data, item, variant, kit, change, saved, toggle
           </span>
         </label>}
         {family.length > 1 && (!custom || gear || drive) && <>
-          {(bearing || gear) && <Select label={bearing ? 'Bearing type' : 'Gear type'} choices={family.map(p => p.name)} value={item.name}
+          {(bearing || gear || spring) && <Select label={bearing ? 'Bearing type' : spring ? 'Spring type' : 'Gear type'} choices={family.map(p => p.name)} value={item.name}
             onSelect={name => selectPart(family.find(p => p.name === name)!)}/>}
           {item.group.startsWith('fastening/') && item.family && !plastic && <label className="field">Standard
             <span className="select-box">
@@ -253,6 +264,7 @@ export default function Details({data, item, variant, kit, change, saved, toggle
         <div className="dimension-fields">
           {Object.entries(settings).map(([key,value],i) => {
             const choices = drive ? driveSizes(item, variant, key) :
+              spring ? sizes(item.variants.map(v => v.options[key])) :
               sizes(item.variants.filter(v => Object.keys(variant.options).slice(0,i)
                 .every(k => v.options[k] === variant.options[k])).map(v => v.options[key]))
             const label = key === mountedField(variant) ? 'Catalog ' + key.toLowerCase() :
@@ -268,6 +280,12 @@ export default function Details({data, item, variant, kit, change, saved, toggle
           {params.mount && !variant.mount && <p className="hint" role="status">This shaft option is unavailable for this size. The catalog bore is selected.</p>}
         </>}
         {ready && <>
+        {item.family === 'retaining-ring' && <div className="pilot-fit" aria-live="polite">
+          <div className="row"><strong>Groove Ø × width</strong><strong>{variant.seat['Groove diameter']} × {variant.seat['Groove width']}</strong></div>
+          <span>{variant.seat['Shaft range'] ? 'For shaft Ø' + variant.seat['Shaft range'] + ' · ' : ''}
+            {variant.seat['Groove radius'] ? 'Wire Ø' : 'Thickness '}{variant.specs.Thickness}</span>
+        </div>}
+        {spring && <p className="hint">Choosing a dimension selects a matching preset. Open Parameters in SolidCraft to edit individual dimensions.</p>}
         {drive && <DriveSpeed variant={variant} rpm={rpm} setRpm={setRpm}/>}
         {item.group === 'motion/gears' && <div className="pitch row">
           {variant.specs['Pitch diameter'] ?
