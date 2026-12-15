@@ -1,0 +1,12 @@
+name: "Two-hole pipe saddle"
+standard: "Metric"
+source: "Purchased"
+description: "Half-round steel clamp with a pair of coplanar fixing ears."
+application: "Capture a round tube or conduit in a half-round seat or combine two opposed saddles."
+principle: "The mounting face passes through the tube center. Match Bore to the outside diameter plus allowance."
+keywords: ["saddle clamp", "hose clamp", "pipe hanger", "скоба", "хомут", "хомут для труб"]
+variants:
+  - {"id": "s20-14-1p5-36-5p5", "options": {"Inside diameter": "20 mm", "Band width": "14 mm"}, "specs": {"Thickness": "1.5 mm", "Overall span": "47 mm"}, "seat": {"Mounting pitch": "36 mm", "Mounting hole": "5.5 mm"}}
+  - {"id": "s10-10-1-22-4p5", "options": {"Inside diameter": "10 mm", "Band width": "10 mm"}, "specs": {"Thickness": "1 mm", "Overall span": "31 mm"}, "seat": {"Mounting pitch": "22 mm", "Mounting hole": "4.5 mm"}}
+  - {"id": "s32-18-2-52-6p6", "options": {"Inside diameter": "32 mm", "Band width": "18 mm"}, "specs": {"Thickness": "2 mm", "Overall span": "65.2 mm"}, "seat": {"Mounting pitch": "52 mm", "Mounting hole": "6.6 mm"}}
+  - {"id": "s50-25-2p5-76-8p5", "options": {"Inside diameter": "50 mm", "Band width": "25 mm"}, "specs": {"Thickness": "2.5 mm", "Overall span": "93 mm"}, "seat": {"Mounting pitch": "76 mm", "Mounting hole": "8.5 mm"}}

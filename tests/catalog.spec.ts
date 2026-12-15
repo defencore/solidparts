@@ -193,19 +193,19 @@ test('navigate seal subgroups, search within a subgroup and change the selected 
   await page.goto('./')
   const nav = page.getByRole('navigation',{name:'Library navigation'})
   await nav.getByRole('link',{name:'Sealing', exact:true}).click()
-  await expect(page.locator('.part')).toHaveCount(3)
+  await expect(page.locator('.part')).toHaveCount(12)
   await expect(page.locator('a[href^="http"]')).toHaveAttribute('href',repository)
   await page.waitForLoadState('networkidle')
   if (!process.env.CI) await page.screenshot({path:testInfo.outputPath('sealing.png')})
   await page.locator('main').getByRole('link',{name:'Static seals'}).click()
-  await expect(page.locator('.part')).toHaveCount(2)
+  await expect(page.locator('.part')).toHaveCount(5)
   await page.getByRole('searchbox').fill('Buna-N')
   await expect(page.locator('.part')).toHaveCount(1)
   await expect(page.locator('.part h2')).toHaveText('Buna-N O-ring')
   await page.getByRole('button',{name:'Clear search'}).click()
-  await expect(page.locator('.part')).toHaveCount(2)
+  await expect(page.locator('.part')).toHaveCount(5)
   await nav.getByRole('link',{name:/Rotary seals/}).click()
-  await expect(page.locator('.part')).toHaveCount(1)
+  await expect(page.locator('.part')).toHaveCount(2)
   await page.getByRole('link',{name:/Rotary shaft seal/}).click()
   await expect(page.locator('.crumbs')).toContainText('Rotary seals')
   await page.getByRole('combobox',{name:'Housing bore'}).selectOption('30 mm')
@@ -417,14 +417,29 @@ test('switching E-clip standards preserves the size and refreshes the groove', a
   await expect(page.getByRole('link',{name:'Download .sc'})).toHaveAttribute('href','data/jis-e-clip/model.sc')
 })
 
+test('both links to a matching bearing block follow the selected shaft diameter', async ({page}) => {
+  await page.goto('./#part=linear-shaft')
+  await page.getByRole('combobox',{name:'Diameter',exact:true}).selectOption('12 mm')
+  const mate = page.getByRole('link',{name:'Matching linear bearing block'})
+  const related = page.locator('.related').getByRole('link',{name:'Linear bearing block',exact:true})
+  const target = await mate.getAttribute('href')
+  expect(target).toMatch(/^#part=linear-bearing-block&size=/)
+  await expect(related).toHaveAttribute('href',target!)
+  await related.click()
+  await expect(page.getByRole('combobox',{name:'Bore',exact:true})).toHaveValue('12 mm')
+  await page.getByRole('link',{name:'Matching end-drilled linear shaft'}).click()
+  await expect(page.getByRole('combobox',{name:'Diameter',exact:true})).toHaveValue('12 mm')
+})
+
 test('spring thumbnails switch between individual, paired and flat coils', async ({page}) => {
   await page.setViewportSize({width:375,height:812})
   await page.goto('./#part=torsion-spring')
   const tiles = page.getByRole('group',{name:'Spring type thumbnails'})
   const menu = page.getByRole('combobox',{name:'Spring type',exact:true})
-  await expect(tiles.locator('img')).toHaveCount(13)
+  await expect(tiles.locator('img')).toHaveCount(15)
   for (const [name,param] of [
     ['Bent-leg torsion spring','BendRadius'],
+    ['Barrel compression spring','EndDiameter'],
     ['Hook-end torsion spring','TipLength'],
     ['Double torsion spring','Spacing'],
     ['Double torsion spring with eyes','EyeDiameter'],

@@ -1,0 +1,13 @@
+name: "Flat-base bulb seal"
+standard: "Metric"
+source: "Purchased"
+description: "Flat-base bulb seal shown straight and uncompressed."
+application: "Check the available section along a panel edge or cover joint."
+principle: "Diameter sets the tube envelope. The flat removes half a wall thickness to create the bonding surface."
+keywords: ["weatherstripping", "door seal", "weather strip", "ущільнювач дверей", "порожнистий профіль"]
+variants:
+  - {"id": "s10-1p5-80", "options": {"Diameter": "10 mm", "Wall": "1.5 mm", "Length": "80 mm"}, "specs": {"Material": "EPDM"}, "seat": {}}
+  - {"id": "s6-1-60", "options": {"Diameter": "6 mm", "Wall": "1 mm", "Length": "60 mm"}, "specs": {"Material": "EPDM"}, "seat": {}}
+  - {"id": "s8-1-60", "options": {"Diameter": "8 mm", "Wall": "1 mm", "Length": "60 mm"}, "specs": {"Material": "EPDM"}, "seat": {}}
+  - {"id": "s12-1p5-100", "options": {"Diameter": "12 mm", "Wall": "1.5 mm", "Length": "100 mm"}, "specs": {"Material": "EPDM"}, "seat": {}}
+  - {"id": "s16-2-100", "options": {"Diameter": "16 mm", "Wall": "2 mm", "Length": "100 mm"}, "specs": {"Material": "EPDM"}, "seat": {}}

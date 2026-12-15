@@ -1,0 +1,14 @@
+name: "Countersunk cup washer"
+standard: "90° cup"
+source: "Purchased"
+description: "Flanged finishing washer with a 90° seat for a countersunk screw."
+application: "Fit a tapered screw head to a flat panel without cutting a recess into its surface."
+principle: "The cone supports the screw head and the flat underside spreads contact over a wider area."
+keywords: ["cup washer", "finish washer", "countersink", "потайна шайба", "шайба під потайну головку"]
+family: "washer"
+variants:
+  - {"id": "s6p6-18-4p5-13", "options": {"Screw size": "M6", "Bore": "6.6 mm"}, "specs": {"Material": "Stainless steel", "Outside diameter": "18 mm", "Height": "4.5 mm"}, "seat": {"Seat diameter": "13 mm", "Seat angle": "90°", "Seat depth": "3.2 mm"}}
+  - {"id": "s3p4-9-2p5-6p8", "options": {"Screw size": "M3", "Bore": "3.4 mm"}, "specs": {"Material": "Stainless steel", "Outside diameter": "9 mm", "Height": "2.5 mm"}, "seat": {"Seat diameter": "6.8 mm", "Seat angle": "90°", "Seat depth": "1.7 mm"}}
+  - {"id": "s4p5-12-3-9", "options": {"Screw size": "M4", "Bore": "4.5 mm"}, "specs": {"Material": "Stainless steel", "Outside diameter": "12 mm", "Height": "3 mm"}, "seat": {"Seat diameter": "9 mm", "Seat angle": "90°", "Seat depth": "2.25 mm"}}
+  - {"id": "s5p5-15-4-11", "options": {"Screw size": "M5", "Bore": "5.5 mm"}, "specs": {"Material": "Stainless steel", "Outside diameter": "15 mm", "Height": "4 mm"}, "seat": {"Seat diameter": "11 mm", "Seat angle": "90°", "Seat depth": "2.75 mm"}}
+  - {"id": "s8p5-23-6-17p5", "options": {"Screw size": "M8", "Bore": "8.5 mm"}, "specs": {"Material": "Stainless steel", "Outside diameter": "23 mm", "Height": "6 mm"}, "seat": {"Seat diameter": "17.5 mm", "Seat angle": "90°", "Seat depth": "4.5 mm"}}

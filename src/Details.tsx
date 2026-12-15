@@ -5,12 +5,27 @@ import { Save, Select } from './Browse'
 import ParameterGuide from './ParameterGuide'
 import ShaftSelector from './ShaftSelector'
 import type { Shared } from './App'
-import { bearingKeys, describe, driveChoices, driveGroups, driveSizes, driveSpeed, getItem, href, inGroup, isDrive, lineSpeed, matchingVariant, mountedField, ref, route, sizes, solidcraft, typeChoices } from './model'
+import { bearingKeys, describe, driveChoices, driveGroups, driveSizes, driveSpeed, getItem, href, inGroup, isDrive, lineSpeed, matchingVariant, matingPart, mountedField, ref, route, sizes, solidcraft, typeChoices } from './model'
 import type { Catalog, EditControls, Part, Result, Values } from './model'
 
 const Viewer = lazy(() => import('./Viewer'))
 
 const typeLabels: Record<string, string> = {
+  'cross-pin-pinion':'Cross pin', 'jaw-coupling':'Jaw', 'universal-joint':'Cardan',
+  'barrel-spring':'Barrel', 'hourglass-spring':'Hourglass', 'crescent-ring':'Crescent',
+  'heat-set-insert':'Heat-set', 'press-in-insert':'Press-in', 'helical-thread-insert':'Helical',
+  'flanged-threaded-insert':'Flanged', 'male-female-standoff':'Male–female',
+  'roller-chain-sprocket':'Sprocket', 'chain-connecting-link':'Link', 'chain-pitch-gauge':'Pitch gauge',
+  'chain-tensioner':'Tensioner', 'timing-pulley':'Timing', 'round-belt-pulley':'Round',
+  'flat-belt-pulley':'Flat', 'v-groove-pulley':'V-groove', 'belt-deflection-gauge':'Deflection',
+  'belt-profile-gauge':'Profile gauge', 'linear-bearing-block':'Bearing block',
+  'linear-actuator':'Actuator', 'shock-absorber':'Damper', 'rod-end':'Rod end', 'linear-shaft':'Guide shaft',
+  'two-piece-shaft-collar':'Split collar', 'flanged-shaft-collar':'Flange collar',
+  'stepped-shaft':'Stepped shaft', 'parallel-key-stock':'Key stock', 'acme-lead-screw':'Acme screw',
+  'acme-flange-nut':'Acme nut', 'tr-lead-screw':'Tr screw', 'tr-flange-nut':'Tr nut',
+  'inline-speed-reducer':'Inline', 'right-angle-reducer':'Right-angle',
+  'flange-gasket':'Flange', 'cover-gasket':'Cover', 'epdm-o-ring':'EPDM ring',
+  'o-ring':'Nitrile ring', 'copper-sealing-washer':'Copper',
   'shoulder-screw': 'Shoulder',
   'external-circlip': 'Shaft · 471', 'internal-circlip': 'Bore · 472',
   'e-clip': 'E · DIN', 'jis-e-clip': 'E · JIS',
@@ -130,15 +145,16 @@ function Tree({item,items,dimensions}: {item: Part,items: Part[],dimensions: Val
   })}</ul>
 }
 
-function Related({data, item, variant}: Result & {data: Catalog}) {
+function Related({data, item, variant, mate}: Result & {data: Catalog, mate?: Result}) {
   const thread = variant.options.Thread || variant.options['Screw size']
   const parts = data.items.filter(p => p.id !== item.id && (thread ?
     p.variants.some(v => (v.options.Thread || v.options['Screw size']) === thread)
-    : p.group === item.group || p.bom?.some(row => row.item === item.id)))
+    : p === mate?.item || p.group === item.group || p.bom?.some(row => row.item === item.id)))
   if (!parts.length) return null
   return <section className="related"><h2>{thread ? 'More parts for ' + thread : 'Related parts'}</h2>
     <div className="subgroups">{parts.map(p => {
-      const choice = matchingVariant(p, {...variant.options, Thread:thread, 'Screw size':thread})
+      const choice = p === mate?.item ? mate.variant :
+        matchingVariant(p, {...variant.options, Thread:thread, 'Screw size':thread})
       return <a key={p.id} href={href(route(p,choice))}><img src={p.image} alt=""/>{p.name}</a>
     })}</div>
   </section>
@@ -156,6 +172,7 @@ export default function Details({data, item, variant, kit, change, saved, toggle
   const plastic = item.family === 'plastic-screw'
   const coupon = plastic && getItem(data.items,'pilot-test-strip')
   const family = typeChoices(data.items, item)
+  const mate = custom ? undefined : matingPart(data.items, item, variant)
   const bearing = item.family === 'bearing'
   const spring = item.family === 'spring'
   const bearingSize = bearing ? Object.fromEntries(bearingKeys.map(key => [key,variant.specs[key]])) : {}
@@ -240,7 +257,8 @@ export default function Details({data, item, variant, kit, change, saved, toggle
         {family.length > 1 && (!custom || gear || drive) && <>
           {(bearing || gear || spring) && <Select label={bearing ? 'Bearing type' : spring ? 'Spring type' : 'Gear type'} choices={family.map(p => p.name)} value={item.name}
             onSelect={name => selectPart(family.find(p => p.name === name)!)}/>}
-          {item.group.startsWith('fastening/') && item.family && !plastic && <label className="field">Standard
+          {item.group.startsWith('fastening/') && item.family && !plastic &&
+            new Set(family.map(p => p.standard)).size === family.length && <label className="field">Standard
             <span className="select-box">
               <select value={item.standard} onChange={e => selectPart(family.find(p => p.standard === e.target.value)!)}>
                 {family.map(p => <option key={p.id} value={p.standard}>
@@ -274,6 +292,9 @@ export default function Details({data, item, variant, kit, change, saved, toggle
             })}/>
           })}
         </div>}
+        {mate && <a className="text-action" href={href(route(mate.item,mate.variant))}>
+          Matching {mate.item.name.toLowerCase()} <ArrowUpRight/>
+        </a>}
         {!custom && variant.shafts && <>
           <ShaftSelector item={item} items={data.items} variant={variant} value={variant.mount || ''}
             onChange={mount => change({...route(item,variant), mount},true)}/>
@@ -342,6 +363,6 @@ export default function Details({data, item, variant, kit, change, saved, toggle
         <p className="hint">Nominal geometry for CAD layouts. Verify tolerances and fit before manufacture.</p>
       </section>
     </div>}
-    <Related item={item} variant={variant} data={data}/>
+    <Related item={item} variant={variant} data={data} mate={mate}/>
   </div>
 }

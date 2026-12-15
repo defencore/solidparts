@@ -1,0 +1,13 @@
+name: "Screw plate clamp"
+standard: "Metric"
+source: "Assembly"
+description: "Slotted plate grip with a mounting eye and adjustable screw envelope."
+application: "Check clearance for gripping sheet edges in a handling fixture. Layout only, without a lifting rating."
+principle: "Gap sets the distance from the screw tip to the fixed jaw. Reach measures the full slot depth. Threads are omitted."
+keywords: ["plate lifting clamp", "lifting clamps", "plate grip", "захват для листа", "затискач"]
+family: "handling"
+variants:
+  - {"id": "s16-36-20-14-10-8", "options": {"Opening": "16 mm", "Reach": "36 mm", "Jaw width": "20 mm"}, "specs": {"Spindle diameter": "10 mm", "Material": "Steel"}, "seat": {"Eye bore": "14 mm", "Plate thickness": "8 mm"}}
+  - {"id": "s10-22-14-9-6-5", "options": {"Opening": "10 mm", "Reach": "22 mm", "Jaw width": "14 mm"}, "specs": {"Spindle diameter": "6 mm", "Material": "Steel"}, "seat": {"Eye bore": "9 mm", "Plate thickness": "5 mm"}}
+  - {"id": "s20-45-24-18-12-10", "options": {"Opening": "20 mm", "Reach": "45 mm", "Jaw width": "24 mm"}, "specs": {"Spindle diameter": "12 mm", "Material": "Steel"}, "seat": {"Eye bore": "18 mm", "Plate thickness": "10 mm"}}
+  - {"id": "s32-60-32-22-16-16", "options": {"Opening": "32 mm", "Reach": "60 mm", "Jaw width": "32 mm"}, "specs": {"Spindle diameter": "16 mm", "Material": "Steel"}, "seat": {"Eye bore": "22 mm", "Plate thickness": "16 mm"}}

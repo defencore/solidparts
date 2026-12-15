@@ -1,0 +1,13 @@
+name: "Hex coupling nut"
+standard: "DIN 6334"
+source: "Purchased"
+description: "A long hexagonal nut with a continuous metric thread and six wrench flats."
+application: "Join two threaded rods or extend a stud in a jig. Allow space for a wrench."
+principle: "The two ends share an open bore. Adjust Height to change the available engagement."
+keywords: ["connector nut", "extension nut", "long nut", "подовжена гайка", "зʼєднувальна гайка"]
+family: "nut"
+variants:
+  - {"id": "s6-10-18", "options": {"Thread": "M6"}, "specs": {"Pitch": "1 mm", "Material": "Steel", "Across flats": "10 mm", "Height": "18 mm"}, "seat": {"Depth to center": "9 mm"}}
+  - {"id": "s8-13-24", "options": {"Thread": "M8"}, "specs": {"Pitch": "1.25 mm", "Material": "Steel", "Across flats": "13 mm", "Height": "24 mm"}, "seat": {"Depth to center": "12 mm"}}
+  - {"id": "s10-17-30", "options": {"Thread": "M10"}, "specs": {"Pitch": "1.5 mm", "Material": "Steel", "Across flats": "17 mm", "Height": "30 mm"}, "seat": {"Depth to center": "15 mm"}}
+  - {"id": "s12-19-36", "options": {"Thread": "M12"}, "specs": {"Pitch": "1.75 mm", "Material": "Steel", "Across flats": "19 mm", "Height": "36 mm"}, "seat": {"Depth to center": "18 mm"}}

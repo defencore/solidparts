@@ -11,6 +11,7 @@ const {items} = JSON.parse(readFileSync('dist/data/catalog.json'))
 const base = 'http://127.0.0.1:' + (process.env.PORT || '4173') + '/api/designs/'
 const cases = {
   'spur-gear':[1.75,29,12.5,9.25],
+  'cross-pin-pinion':[1.25,7.5,6,8.25,2],
   'gear-rack':[1.875,36,9,4],
   'bevel-gear':[2.1,23,7,10],
   'internal-gear':[1.35,52,9,3.5],

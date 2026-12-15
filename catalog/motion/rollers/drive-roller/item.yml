@@ -1,0 +1,13 @@
+name: "Rubber drive roller"
+standard: "Metric"
+source: "Purchased"
+description: "Rubber tire on an aluminum hub with a straight internal keyway."
+application: "Use as a feed wheel, conveyor drive roller or friction drive in a compact assembly."
+principle: "Outside includes the rubber on both sides. Set Tread for radial thickness. Leave enough hub wall beyond KeyDepth when increasing the bore."
+keywords: ["drive roller", "feed roller", "rubber wheel", "friction roller", "pinch roller", "привідний ролик", "приводний ролик", "гумовий ролик", "ролик подачі"]
+variants:
+  - {"id": "s10-40-35-5-3-1p4", "options": {"Bore": "10 mm", "Outside diameter": "40 mm", "Width": "35 mm"}, "specs": {"Tread thickness": "5 mm", "Hub diameter": "30 mm"}, "seat": {"Keyseat width": "3 mm", "Keyseat depth": "1.4 mm"}}
+  - {"id": "s6-24-18-3-2-1", "options": {"Bore": "6 mm", "Outside diameter": "24 mm", "Width": "18 mm"}, "specs": {"Tread thickness": "3 mm", "Hub diameter": "18 mm"}, "seat": {"Keyseat width": "2 mm", "Keyseat depth": "1 mm"}}
+  - {"id": "s8-32-25-4-2-1", "options": {"Bore": "8 mm", "Outside diameter": "32 mm", "Width": "25 mm"}, "specs": {"Tread thickness": "4 mm", "Hub diameter": "24 mm"}, "seat": {"Keyseat width": "2 mm", "Keyseat depth": "1 mm"}}
+  - {"id": "s12-50-50-6-4-1p8", "options": {"Bore": "12 mm", "Outside diameter": "50 mm", "Width": "50 mm"}, "specs": {"Tread thickness": "6 mm", "Hub diameter": "38 mm"}, "seat": {"Keyseat width": "4 mm", "Keyseat depth": "1.8 mm"}}
+  - {"id": "s16-60-75-8-5-2p3", "options": {"Bore": "16 mm", "Outside diameter": "60 mm", "Width": "75 mm"}, "specs": {"Tread thickness": "8 mm", "Hub diameter": "44 mm"}, "seat": {"Keyseat width": "5 mm", "Keyseat depth": "2.3 mm"}}

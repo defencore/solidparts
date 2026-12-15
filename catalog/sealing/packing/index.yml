@@ -1,0 +1,5 @@
+name: Packing tools & sealants
+description: Check shaft recess access and the space needed for a continuous sealant bead.
+items:
+  - packing-driver/item.yml
+  - sealant-bead/item.yml

@@ -1,0 +1,6 @@
+name: Handles
+description: Pull handles and turning handles for covers and access panels.
+items:
+  - bridge-handle/item.yml
+  - window-handle/item.yml
+  - push-bar/item.yml

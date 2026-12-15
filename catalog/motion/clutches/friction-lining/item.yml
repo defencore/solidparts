@@ -1,0 +1,14 @@
+name: "Annular friction lining"
+standard: "Metric"
+source: "Purchased"
+description: "A flat annular brake or clutch facing with eight shallow radial grooves."
+application: "Match the inner diameter, outer diameter and thickness to the clutch plate or brake layout. The flat rear face seats against the carrier."
+principle: "Thickness controls the full axial height. The radial grooves occupy the outer 30% of the thickness on the contact side."
+keywords: ["brake lining", "clutch lining", "brake pad", "friction ring", "friction disc", "гальмівна накладка", "фрикційна накладка", "фрикційне кільце", "накладка зчеплення"]
+variants:
+  - {"id": "s26-50-2", "options": {"Lining OD": "50 mm", "Lining ID": "26 mm", "Thickness": "2 mm"}, "specs": {"Material": "Friction composite", "Radial grooves": "8", "Groove depth": "0.6 mm"}, "seat": {"Contact band width": "12 mm"}}
+  - {"id": "s18-32-1p5", "options": {"Lining OD": "32 mm", "Lining ID": "18 mm", "Thickness": "1.5 mm"}, "specs": {"Material": "Friction composite", "Radial grooves": "8", "Groove depth": "0.45 mm"}, "seat": {"Contact band width": "7 mm"}}
+  - {"id": "s20-40-2", "options": {"Lining OD": "40 mm", "Lining ID": "20 mm", "Thickness": "2 mm"}, "specs": {"Material": "Friction composite", "Radial grooves": "8", "Groove depth": "0.6 mm"}, "seat": {"Contact band width": "10 mm"}}
+  - {"id": "s30-60-2p5", "options": {"Lining OD": "60 mm", "Lining ID": "30 mm", "Thickness": "2.5 mm"}, "specs": {"Material": "Friction composite", "Radial grooves": "8", "Groove depth": "0.75 mm"}, "seat": {"Contact band width": "15 mm"}}
+  - {"id": "s40-80-3", "options": {"Lining OD": "80 mm", "Lining ID": "40 mm", "Thickness": "3 mm"}, "specs": {"Material": "Friction composite", "Radial grooves": "8", "Groove depth": "0.9 mm"}, "seat": {"Contact band width": "20 mm"}}
+  - {"id": "s50-100-4", "options": {"Lining OD": "100 mm", "Lining ID": "50 mm", "Thickness": "4 mm"}, "specs": {"Material": "Friction composite", "Radial grooves": "8", "Groove depth": "1.2 mm"}, "seat": {"Contact band width": "25 mm"}}

@@ -1,0 +1,15 @@
+name: "Roller chain sprocket"
+standard: "Metric"
+source: "Purchased"
+description: "Single-row sprocket with a bored hub and circular roller pockets."
+application: "Choose pitch and tooth count for the required ratio. Match roller size and tooth width to the chain."
+principle: "The pitch circle joins adjacent roller centers by one pitch. Pockets use simplified entry relief for layout."
+keywords: ["sprockets", "roller chain", "зірочка", "зірочки", "ланцюгова зірочка", "зірка ланцюга"]
+family: "chain-component"
+variants:
+  - {"id": "s12p7-12-12-7p62-5p334", "options": {"Pitch": "12.7 mm", "Teeth": "12", "Bore": "12 mm"}, "specs": {"Pitch diameter": "49.069 mm", "Tooth width": "5.334 mm", "Roller diameter": "7.62 mm", "Material": "Steel"}, "seat": {"Shaft diameter": "12 mm", "Hub width": "11.938 mm", "Hub diameter": "19.874 mm"}}
+  - {"id": "s6p35-12-6-3p81-2p667", "options": {"Pitch": "6.35 mm", "Teeth": "12", "Bore": "6 mm"}, "specs": {"Pitch diameter": "24.5345 mm", "Tooth width": "2.667 mm", "Roller diameter": "3.81 mm", "Material": "Steel"}, "seat": {"Shaft diameter": "6 mm", "Hub width": "5.969 mm", "Hub diameter": "9.937 mm"}}
+  - {"id": "s9p525-18-12-5p715-4p0005", "options": {"Pitch": "9.525 mm", "Teeth": "18", "Bore": "12 mm"}, "specs": {"Pitch diameter": "54.8523 mm", "Tooth width": "4.0005 mm", "Roller diameter": "5.715 mm", "Material": "Steel"}, "seat": {"Shaft diameter": "12 mm", "Hub width": "8.9535 mm", "Hub diameter": "17.9055 mm"}}
+  - {"id": "s12p7-24-15-7p62-5p334", "options": {"Pitch": "12.7 mm", "Teeth": "24", "Bore": "15 mm"}, "specs": {"Pitch diameter": "97.2985 mm", "Tooth width": "5.334 mm", "Roller diameter": "7.62 mm", "Material": "Steel"}, "seat": {"Shaft diameter": "15 mm", "Hub width": "11.938 mm", "Hub diameter": "22.874 mm"}}
+  - {"id": "s15p875-18-20-9p525-6p6675", "options": {"Pitch": "15.875 mm", "Teeth": "18", "Bore": "20 mm"}, "specs": {"Pitch diameter": "91.4205 mm", "Tooth width": "6.6675 mm", "Roller diameter": "9.525 mm", "Material": "Steel"}, "seat": {"Shaft diameter": "20 mm", "Hub width": "14.9225 mm", "Hub diameter": "29.8425 mm"}}
+  - {"id": "s19p05-24-25-11p43-8p001", "options": {"Pitch": "19.05 mm", "Teeth": "24", "Bore": "25 mm"}, "specs": {"Pitch diameter": "145.948 mm", "Tooth width": "8.001 mm", "Roller diameter": "11.43 mm", "Material": "Steel"}, "seat": {"Shaft diameter": "25 mm", "Hub width": "17.907 mm", "Hub diameter": "36.811 mm"}}

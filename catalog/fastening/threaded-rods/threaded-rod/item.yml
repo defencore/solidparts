@@ -1,0 +1,13 @@
+name: "Fully threaded rod"
+standard: "Metric"
+source: "Purchased"
+description: "Headless steel rod with a continuous right-hand metric thread."
+application: "Set the spacing of plates with opposing nuts or trim the rod to fit a fixture."
+principle: "Length sets the end-to-end distance. Both ends accept the same coarse thread."
+keywords: ["all thread", "stud", "шпилька", "різьбова шпилька", "різьбовий стрижень"]
+variants:
+  - {"id": "s6-36", "options": {"Thread": "M6", "Length": "36 mm"}, "specs": {"Pitch": "1 mm", "Material": "Steel"}, "seat": {"Threaded length": "36 mm"}}
+  - {"id": "s4-20", "options": {"Thread": "M4", "Length": "20 mm"}, "specs": {"Pitch": "0.7 mm", "Material": "Steel"}, "seat": {"Threaded length": "20 mm"}}
+  - {"id": "s5-25", "options": {"Thread": "M5", "Length": "25 mm"}, "specs": {"Pitch": "0.8 mm", "Material": "Steel"}, "seat": {"Threaded length": "25 mm"}}
+  - {"id": "s8-40", "options": {"Thread": "M8", "Length": "40 mm"}, "specs": {"Pitch": "1.25 mm", "Material": "Steel"}, "seat": {"Threaded length": "40 mm"}}
+  - {"id": "s10-50", "options": {"Thread": "M10", "Length": "50 mm"}, "specs": {"Pitch": "1.5 mm", "Material": "Steel"}, "seat": {"Threaded length": "50 mm"}}

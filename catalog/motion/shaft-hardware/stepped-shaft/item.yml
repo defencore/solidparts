@@ -1,0 +1,14 @@
+name: "Stepped rotary shaft"
+standard: "Metric"
+source: "Purchased"
+description: "A turned steel shaft with two reduced journals, integral shoulders and a transverse pin hole."
+application: "Position bearings or hubs against the shoulders and check the available length for a cross pin at the output."
+principle: "Length includes both journals. The center span follows the two journal lengths. The pin center sits one third of OutputLength from the free end."
+keywords: ["rotary shafts", "drive shaft", "stepped axle", "journal", "поворотний вал", "ступінчастий вал", "ступінчасті вали", "вісь", "цапфа"]
+variants:
+  - {"id": "s14-80-10-8-20-22-2", "options": {"Diameter": "14 mm", "Length": "80 mm", "Input journal": "10 mm", "Output journal": "8 mm"}, "specs": {"Material": "Steel", "Center span": "38 mm"}, "seat": {"Input length": "20 mm", "Output length": "22 mm", "Pin hole diameter": "2 mm", "Pin end offset": "7.33333 mm"}}
+  - {"id": "s10-60-8-6-15-18-1p5", "options": {"Diameter": "10 mm", "Length": "60 mm", "Input journal": "8 mm", "Output journal": "6 mm"}, "specs": {"Material": "Steel", "Center span": "27 mm"}, "seat": {"Input length": "15 mm", "Output length": "18 mm", "Pin hole diameter": "1.5 mm", "Pin end offset": "6 mm"}}
+  - {"id": "s12-70-8-8-18-20-2", "options": {"Diameter": "12 mm", "Length": "70 mm", "Input journal": "8 mm", "Output journal": "8 mm"}, "specs": {"Material": "Steel", "Center span": "32 mm"}, "seat": {"Input length": "18 mm", "Output length": "20 mm", "Pin hole diameter": "2 mm", "Pin end offset": "6.66667 mm"}}
+  - {"id": "s16-100-12-10-25-28-2p5", "options": {"Diameter": "16 mm", "Length": "100 mm", "Input journal": "12 mm", "Output journal": "10 mm"}, "specs": {"Material": "Steel", "Center span": "47 mm"}, "seat": {"Input length": "25 mm", "Output length": "28 mm", "Pin hole diameter": "2.5 mm", "Pin end offset": "9.33333 mm"}}
+  - {"id": "s20-120-16-12-28-32-3", "options": {"Diameter": "20 mm", "Length": "120 mm", "Input journal": "16 mm", "Output journal": "12 mm"}, "specs": {"Material": "Steel", "Center span": "60 mm"}, "seat": {"Input length": "28 mm", "Output length": "32 mm", "Pin hole diameter": "3 mm", "Pin end offset": "10.6667 mm"}}
+  - {"id": "s25-150-20-16-35-40-4", "options": {"Diameter": "25 mm", "Length": "150 mm", "Input journal": "20 mm", "Output journal": "16 mm"}, "specs": {"Material": "Steel", "Center span": "75 mm"}, "seat": {"Input length": "35 mm", "Output length": "40 mm", "Pin hole diameter": "4 mm", "Pin end offset": "13.3333 mm"}}

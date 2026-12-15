@@ -1,0 +1,14 @@
+name: "V-belt"
+standard: "Metric"
+source: "Purchased"
+description: "A continuous 40° V-belt in its fitted position around two equal pulleys."
+application: "Set the pitch diameter and shaft spacing to check the envelope and required loop length."
+principle: "Two straight spans join two half circles. The model uses nominal geometry without stretch."
+keywords: ["drive belt", "endless belt", "приводний ремінь", "пас", "клиновий ремінь", "клиновий пас"]
+family: "belt-component"
+variants:
+  - {"id": "s50-10-6-125", "options": {"Belt width": "10 mm", "Belt height": "6 mm", "Pitch diameter": "50 mm", "Center distance": "125 mm"}, "specs": {"Pitch length": "407.08 mm", "Material": "Elastomer", "Section": "40° trapezoid"}, "seat": {"Pulley pitch diameter": "50 mm", "Pulley spacing": "125 mm"}}
+  - {"id": "s40-8-5-90", "options": {"Belt width": "8 mm", "Belt height": "5 mm", "Pitch diameter": "40 mm", "Center distance": "90 mm"}, "specs": {"Pitch length": "305.664 mm", "Material": "Elastomer", "Section": "40° trapezoid"}, "seat": {"Pulley pitch diameter": "40 mm", "Pulley spacing": "90 mm"}}
+  - {"id": "s60-10-6-150", "options": {"Belt width": "10 mm", "Belt height": "6 mm", "Pitch diameter": "60 mm", "Center distance": "150 mm"}, "specs": {"Pitch length": "488.496 mm", "Material": "Elastomer", "Section": "40° trapezoid"}, "seat": {"Pulley pitch diameter": "60 mm", "Pulley spacing": "150 mm"}}
+  - {"id": "s75-13-6-175", "options": {"Belt width": "13 mm", "Belt height": "6 mm", "Pitch diameter": "75 mm", "Center distance": "175 mm"}, "specs": {"Pitch length": "585.619 mm", "Material": "Elastomer", "Section": "40° trapezoid"}, "seat": {"Pulley pitch diameter": "75 mm", "Pulley spacing": "175 mm"}}
+  - {"id": "s100-17-11-225", "options": {"Belt width": "17 mm", "Belt height": "11 mm", "Pitch diameter": "100 mm", "Center distance": "225 mm"}, "specs": {"Pitch length": "764.159 mm", "Material": "Elastomer", "Section": "40° trapezoid"}, "seat": {"Pulley pitch diameter": "100 mm", "Pulley spacing": "225 mm"}}

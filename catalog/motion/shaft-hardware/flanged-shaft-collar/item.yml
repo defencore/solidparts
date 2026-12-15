@@ -1,0 +1,14 @@
+name: "Flanged shaft collar"
+standard: "Metric"
+source: "Purchased"
+description: "A steel locating collar with a broad shoulder and a radial tapped hole."
+application: "Provide an axial stop for a roller or bushing and check the space needed for the larger flange."
+principle: "A separate radial set screw locks the collar to the shaft. Width includes the flange thickness."
+keywords: ["shaft collars", "flange stop", "set screw collar", "shoulder collar", "фланцеве кільце", "упорна втулка", "стопорна втулка з фланцем"]
+variants:
+  - {"id": "s10-22-16-34-4", "options": {"Bore": "10 mm"}, "specs": {"Barrel diameter": "22 mm", "Width": "16 mm", "Flange diameter": "34 mm", "Flange thickness": "4 mm", "Material": "Steel"}, "seat": {"Shaft diameter": "10 mm", "Set screw": "M4", "Barrel length": "12 mm"}}
+  - {"id": "s6-18-16-30-4", "options": {"Bore": "6 mm"}, "specs": {"Barrel diameter": "18 mm", "Width": "16 mm", "Flange diameter": "30 mm", "Flange thickness": "4 mm", "Material": "Steel"}, "seat": {"Shaft diameter": "6 mm", "Set screw": "M4", "Barrel length": "12 mm"}}
+  - {"id": "s8-20-16-32-4", "options": {"Bore": "8 mm"}, "specs": {"Barrel diameter": "20 mm", "Width": "16 mm", "Flange diameter": "32 mm", "Flange thickness": "4 mm", "Material": "Steel"}, "seat": {"Shaft diameter": "8 mm", "Set screw": "M4", "Barrel length": "12 mm"}}
+  - {"id": "s12-24-16-36-4", "options": {"Bore": "12 mm"}, "specs": {"Barrel diameter": "24 mm", "Width": "16 mm", "Flange diameter": "36 mm", "Flange thickness": "4 mm", "Material": "Steel"}, "seat": {"Shaft diameter": "12 mm", "Set screw": "M4", "Barrel length": "12 mm"}}
+  - {"id": "s16-28-20-40-4", "options": {"Bore": "16 mm"}, "specs": {"Barrel diameter": "28 mm", "Width": "20 mm", "Flange diameter": "40 mm", "Flange thickness": "4 mm", "Material": "Steel"}, "seat": {"Shaft diameter": "16 mm", "Set screw": "M4", "Barrel length": "16 mm"}}
+  - {"id": "s20-32-20-44-4", "options": {"Bore": "20 mm"}, "specs": {"Barrel diameter": "32 mm", "Width": "20 mm", "Flange diameter": "44 mm", "Flange thickness": "4 mm", "Material": "Steel"}, "seat": {"Shaft diameter": "20 mm", "Set screw": "M4", "Barrel length": "16 mm"}}

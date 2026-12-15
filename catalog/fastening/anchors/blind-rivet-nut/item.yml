@@ -1,0 +1,14 @@
+name: "Blind rivet nut"
+standard: "Metric"
+source: "Purchased"
+description: "An open-ended, flanged insert for sheet panels, shown before crimping."
+application: "Add a removable screw connection to a thin enclosure wall with access from one side."
+principle: "The threaded end draws up to form a bulge behind the sheet. Check the panel grip and mounting hole against the actual insert."
+keywords: ["rivnut", "nutsert", "threaded insert", "sheet metal anchor", "гайка-заклепка", "різьбова заклепка", "заклепкова гайка"]
+family: "anchor"
+variants:
+  - {"id": "s6-15-7-9-1p5-13", "options": {"Thread": "M6", "Body diameter": "9 mm", "Length": "15 mm"}, "specs": {"Material": "Steel", "Thread length": "7 mm", "Flange height": "1.5 mm"}, "seat": {"Flange diameter": "13 mm", "Unformed body length": "15 mm", "Collapsible section": "8 mm"}}
+  - {"id": "s3-9-4-5-0p8-7", "options": {"Thread": "M3", "Body diameter": "5 mm", "Length": "9 mm"}, "specs": {"Material": "Steel", "Thread length": "4 mm", "Flange height": "0.8 mm"}, "seat": {"Flange diameter": "7 mm", "Unformed body length": "9 mm", "Collapsible section": "5 mm"}}
+  - {"id": "s4-11-5-6-1-9", "options": {"Thread": "M4", "Body diameter": "6 mm", "Length": "11 mm"}, "specs": {"Material": "Steel", "Thread length": "5 mm", "Flange height": "1 mm"}, "seat": {"Flange diameter": "9 mm", "Unformed body length": "11 mm", "Collapsible section": "6 mm"}}
+  - {"id": "s5-13-6-7-1-10", "options": {"Thread": "M5", "Body diameter": "7 mm", "Length": "13 mm"}, "specs": {"Material": "Steel", "Thread length": "6 mm", "Flange height": "1 mm"}, "seat": {"Flange diameter": "10 mm", "Unformed body length": "13 mm", "Collapsible section": "7 mm"}}
+  - {"id": "s8-18-9-11-1p5-16", "options": {"Thread": "M8", "Body diameter": "11 mm", "Length": "18 mm"}, "specs": {"Material": "Steel", "Thread length": "9 mm", "Flange height": "1.5 mm"}, "seat": {"Flange diameter": "16 mm", "Unformed body length": "18 mm", "Collapsible section": "9 mm"}}

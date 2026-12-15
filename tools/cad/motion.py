@@ -242,7 +242,11 @@ def run(commands, *args):
     for step, delta in zip(commands, results, strict=True):
         if step['command'].startswith('solid.'):
             assert not delta.get('warning') and not delta.get('removed_bodies'), delta
-            assert delta.get('created_bodies') or delta.get('changed_bodies'), delta
+            # A thread designation can add a feature without changing the solid.
+            if step['command'] == 'solid.thread':
+                assert 'feature' in delta, delta
+            else:
+                assert delta.get('created_bodies') or delta.get('changed_bodies'), delta
         elif step['command'] == 'inspect.interference':
             assert not any(delta[k] for k in ('count', 'unchecked', 'pairs_not_checked',
                                               'budget_exceeded', 'truncated')), delta

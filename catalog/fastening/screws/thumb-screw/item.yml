@@ -1,0 +1,14 @@
+name: "Fluted thumb screw"
+standard: "Metric"
+source: "Purchased"
+description: "A hand-operated screw with a broad, straight-fluted head."
+application: "Fasten a service panel or set the position of an adjustable stop without a driver."
+principle: "Measure Length from the underside of the head. Use FullThread = 0 to set ThreadLength from the tip."
+keywords: ["hand screw", "thumbscrew", "knurled", "накатка", "гвинт з накаткою", "ручний гвинт"]
+head: "Thumb"
+family: "thumb-screw"
+variants:
+  - {"id": "s16-1-8-4-6-15", "options": {"Thread": "M4", "Length": "16 mm"}, "specs": {"Pitch": "0.7 mm", "Material": "Steel", "Head diameter": "15 mm", "Head height": "6 mm"}, "seat": {"Clearance hole": "4.5 mm"}}
+  - {"id": "s10-1-5-3-5-12", "options": {"Thread": "M3", "Length": "10 mm"}, "specs": {"Pitch": "0.5 mm", "Material": "Steel", "Head diameter": "12 mm", "Head height": "5 mm"}, "seat": {"Clearance hole": "3.4 mm"}}
+  - {"id": "s20-1-10-5-7-18", "options": {"Thread": "M5", "Length": "20 mm"}, "specs": {"Pitch": "0.8 mm", "Material": "Steel", "Head diameter": "18 mm", "Head height": "7 mm"}, "seat": {"Clearance hole": "5.5 mm"}}
+  - {"id": "s25-1-12p5-6-8-22", "options": {"Thread": "M6", "Length": "25 mm"}, "specs": {"Pitch": "1 mm", "Material": "Steel", "Head diameter": "22 mm", "Head height": "8 mm"}, "seat": {"Clearance hole": "6.6 mm"}}

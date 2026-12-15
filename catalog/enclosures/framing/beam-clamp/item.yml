@@ -1,0 +1,12 @@
+name: "Threaded rod beam clamp"
+standard: "Metric"
+source: "Purchased"
+description: "C-shaped clamp with a separate clamping screw and a full-length rod socket in the spine."
+application: "Locate a fixture rod beside the edge of a machine-frame flange."
+principle: "FlangeThickness sets the distance from the lower jaw to the screw tip. Threaded seats are shown as plain cylindrical envelopes."
+keywords: ["beam flange", "strut clamp", "beam hanger", "балковий затискач", "струбцина", "затискач балки"]
+variants:
+  - {"id": "s8-10-24-18-17-10", "options": {"Rod diameter": "8 mm", "Jaw opening": "18 mm", "Reach": "17 mm"}, "specs": {"Clamp width": "24 mm", "Screw diameter": "10 mm"}, "seat": {"Flange thickness": "10 mm", "Rod to screw": "25 mm"}}
+  - {"id": "s6-8-20-14-12-7", "options": {"Rod diameter": "6 mm", "Jaw opening": "14 mm", "Reach": "12 mm"}, "specs": {"Clamp width": "20 mm", "Screw diameter": "8 mm"}, "seat": {"Flange thickness": "7 mm", "Rod to screw": "18 mm"}}
+  - {"id": "s10-12-30-24-21-14", "options": {"Rod diameter": "10 mm", "Jaw opening": "24 mm", "Reach": "21 mm"}, "specs": {"Clamp width": "30 mm", "Screw diameter": "12 mm"}, "seat": {"Flange thickness": "14 mm", "Rod to screw": "31 mm"}}
+  - {"id": "s12-16-36-30-28-18", "options": {"Rod diameter": "12 mm", "Jaw opening": "30 mm", "Reach": "28 mm"}, "specs": {"Clamp width": "36 mm", "Screw diameter": "16 mm"}, "seat": {"Flange thickness": "18 mm", "Rod to screw": "40 mm"}}

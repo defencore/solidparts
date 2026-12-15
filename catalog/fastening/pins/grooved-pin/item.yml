@@ -1,0 +1,15 @@
+name: "Double-groove pivot pin"
+standard: "Double groove"
+source: "Purchased"
+description: "Headless pivot pin with two matching circumferential grooves and chamfered tips."
+application: "Pin a linkage or free-running roller between two crescent clips of the same nominal shaft size."
+principle: "The length between the inner edges of the grooves sets the available width for the joint and any shims."
+keywords: ["grooved pin", "hinge pin", "pivot axle", "палець з канавками", "вісь", "палець шарніра"]
+family: "pin"
+variants:
+  - {"id": "s8-32-7p2-0p85-2", "options": {"Diameter": "8 mm", "Length": "32 mm"}, "specs": {"Material": "Steel", "End land": "2 mm"}, "seat": {"Groove diameter": "7.2 mm", "Groove width": "0.85 mm", "Between grooves": "26.3 mm"}}
+  - {"id": "s3-12-2p6-0p45-0p75", "options": {"Diameter": "3 mm", "Length": "12 mm"}, "specs": {"Material": "Steel", "End land": "0.75 mm"}, "seat": {"Groove diameter": "2.6 mm", "Groove width": "0.45 mm", "Between grooves": "9.6 mm"}}
+  - {"id": "s4-16-3p5-0p55-1", "options": {"Diameter": "4 mm", "Length": "16 mm"}, "specs": {"Material": "Steel", "End land": "1 mm"}, "seat": {"Groove diameter": "3.5 mm", "Groove width": "0.55 mm", "Between grooves": "12.9 mm"}}
+  - {"id": "s5-20-4p4-0p65-1p25", "options": {"Diameter": "5 mm", "Length": "20 mm"}, "specs": {"Material": "Steel", "End land": "1.25 mm"}, "seat": {"Groove diameter": "4.4 mm", "Groove width": "0.65 mm", "Between grooves": "16.2 mm"}}
+  - {"id": "s6-24-5p4-0p75-1p5", "options": {"Diameter": "6 mm", "Length": "24 mm"}, "specs": {"Material": "Steel", "End land": "1.5 mm"}, "seat": {"Groove diameter": "5.4 mm", "Groove width": "0.75 mm", "Between grooves": "19.5 mm"}}
+  - {"id": "s10-40-9-1p1-2p5", "options": {"Diameter": "10 mm", "Length": "40 mm"}, "specs": {"Material": "Steel", "End land": "2.5 mm"}, "seat": {"Groove diameter": "9 mm", "Groove width": "1.1 mm", "Between grooves": "32.8 mm"}}

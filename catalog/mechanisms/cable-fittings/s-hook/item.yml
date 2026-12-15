@@ -1,0 +1,13 @@
+name: "S-hook"
+standard: "Metric"
+source: "Purchased"
+description: "Open wire hook with opposed bends and short returns."
+application: "Connect a light return spring to an attachment point."
+principle: "Opening sets the inside diameter of both bends. Length controls the straight spine between the tangents."
+keywords: ["rope hooks", "spring hook", "гачок", "гак", "гачки"]
+variants:
+  - {"id": "s3-12-15", "options": {"Wire diameter": "3 mm", "Opening": "12 mm", "Straight length": "15 mm"}, "specs": {"Material": "Steel"}, "seat": {}}
+  - {"id": "s1p5-6-7p5", "options": {"Wire diameter": "1.5 mm", "Opening": "6 mm", "Straight length": "7.5 mm"}, "specs": {"Material": "Steel"}, "seat": {}}
+  - {"id": "s2-8-10", "options": {"Wire diameter": "2 mm", "Opening": "8 mm", "Straight length": "10 mm"}, "specs": {"Material": "Steel"}, "seat": {}}
+  - {"id": "s4-16-20", "options": {"Wire diameter": "4 mm", "Opening": "16 mm", "Straight length": "20 mm"}, "specs": {"Material": "Steel"}, "seat": {}}
+  - {"id": "s5-20-25", "options": {"Wire diameter": "5 mm", "Opening": "20 mm", "Straight length": "25 mm"}, "specs": {"Material": "Steel"}, "seat": {}}

@@ -1,0 +1,13 @@
+name: "Endless web sling"
+standard: "Metric"
+source: "Purchased"
+description: "Flat webbing loop around two parallel supports with equal bend diameters."
+application: "Reserve the space between a fixture and a sling attachment. Layout only, with no rated capacity."
+principle: "Span separates the two bend centers. The web follows straight sides and semicircular ends without modeling stretch or seams."
+keywords: ["webbing", "flat sling", "slings", "strap", "строп", "текстильна стропа", "кільцевий строп"]
+family: "handling"
+variants:
+  - {"id": "s42-155-25-3", "options": {"Bend diameter": "42 mm", "Center span": "155 mm", "Web width": "25 mm"}, "specs": {"Material": "Nylon", "Web thickness": "3 mm"}, "seat": {"Overall length": "203 mm", "Outside width": "48 mm"}}
+  - {"id": "s25-100-15-2", "options": {"Bend diameter": "25 mm", "Center span": "100 mm", "Web width": "15 mm"}, "specs": {"Material": "Nylon", "Web thickness": "2 mm"}, "seat": {"Overall length": "129 mm", "Outside width": "29 mm"}}
+  - {"id": "s60-220-35-4", "options": {"Bend diameter": "60 mm", "Center span": "220 mm", "Web width": "35 mm"}, "specs": {"Material": "Nylon", "Web thickness": "4 mm"}, "seat": {"Overall length": "288 mm", "Outside width": "68 mm"}}
+  - {"id": "s80-300-50-5", "options": {"Bend diameter": "80 mm", "Center span": "300 mm", "Web width": "50 mm"}, "specs": {"Material": "Nylon", "Web thickness": "5 mm"}, "seat": {"Overall length": "390 mm", "Outside width": "90 mm"}}

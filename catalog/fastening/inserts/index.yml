@@ -1,0 +1,7 @@
+name: Threaded inserts
+description: Choose an insert for a printed part, a press fit or a threaded repair. Match the thread and the receiving hole.
+items:
+  - flanged-threaded-insert/item.yml
+  - heat-set-insert/item.yml
+  - helical-thread-insert/item.yml
+  - press-in-insert/item.yml

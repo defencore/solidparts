@@ -46,6 +46,8 @@ export default function ParameterGuide({item, variant, edit}: {item:Part, varian
         {names.includes('RingSize') ? <>
           <code>RingSize</code> is the E-clip designation. For this preset use a groove of Ø{variant.seat['Groove diameter']} and a width of {variant.seat['Groove width']}. Recheck the groove after changing standards.
           <span> Edit <code>Opening</code> for the entry gap and <code>WebWidth</code> for the material behind the reliefs.</span>
+        </> : item.id === 'crescent-ring' ? <>
+          Match <code>GrooveDiameter</code> and <code>GrooveWidth</code> to the pin. Keep <code>Opening</code> smaller than the groove diameter and allow axial clearance for <code>Thickness</code>.
         </> : names.includes('Installed') ? <>
           Set <code>Installed = 0</code> for the free ring or <code>Installed = 1</code> for the seated shape. Use <code>WireDiameter</code> for the section and <code>FreeGap</code> for the opening before installation. The displayed groove width is the opening of the rounded groove.
         </> : <>
@@ -56,6 +58,7 @@ export default function ParameterGuide({item, variant, edit}: {item:Part, varian
         {names.includes('WireDiameter') && <p>
           Set <code>WireDiameter</code> for the wire section and <code>Turns</code> for the winding count.
           {names.includes('MeanDiameter') && <> Measure <code>MeanDiameter</code> through the wire centerline.</>}
+          {names.includes('EndDiameter') && <> Set <code>EndDiameter</code> for both ends and <code>MeanDiameter</code> at the middle turn.</>}
           {names.includes('LargeDiameter') && <> <code>LargeDiameter</code> and <code>SmallDiameter</code> control the two ends of the taper.</>}
           {names.includes('FreeLength') && <> Change <code>FreeLength</code> for the overall unloaded length. Leave space between turns.</>}
           {names.includes('Pitch') && <> <code>Pitch</code> is the axial distance per turn.</>}
@@ -74,6 +77,11 @@ export default function ParameterGuide({item, variant, edit}: {item:Part, varian
       {item.family === 'differential' && <p>Use <code>SideBore</code> for both outputs. Choose <code>CarrierAngle = 30 deg</code> and <code>SplitAngle = 0 deg</code> for equal rotation. Increase <code>SplitAngle</code> to 30° to hold the opposite output still.</p>}
       {item.group === 'motion/linear-guides' && <p>Start at <code>Position = 0 mm</code> to center the carriage. Adjust <code>Length</code> before setting the offset. This preset has {variant.specs.Travel} of total travel.</p>}
       {item.group === 'motion/couplings' && names.includes('InputBore') && <p>Set <code>InputBore</code> and <code>OutputBore</code> independently. Check the remaining wall thickness and insertion depth at each end.</p>}
+      {item.id === 'universal-joint' && <p>Set <code>JointAngle = 0 deg</code> to align the shafts. Try <code>15 deg</code> to tilt the output fork.</p>}
+      {item.id === 'cross-pin-pinion' && <p><code>HubLength</code> sets the axial projection. Keep <code>PinDiameter</code> below both <code>Bore</code> and <code>HubLength</code>.</p>}
+      {item.group === 'motion/lead-screws' && <p>Use the same <code>Major</code> and <code>Pitch</code> on the screw and its nut. Enter both in millimeters, even for Acme sizes. These single-start profiles advance one pitch per turn.</p>}
+      {item.group === 'fastening/inserts' && <p>Choose the thread before editing the insert envelope. Check the actual mounting hole and depth against the selected insert and base material.</p>}
+      {names.includes('Stroke') && names.includes('Extension') && <p>Set <code>Stroke</code> first. Use <code>Extension = 0 mm</code> for the retracted position and <code>Extension = Stroke</code> for full travel.</p>}
       {item.group === 'motion/adapters' && <p>Set <code>Bore</code> for the shaft seat and <code>Outside</code> for the main body.{names.includes('Journal') && <> Use <code>Journal</code> and <code>JournalLength</code> for the projecting end.</>}</p>}
       {item.family === 'bearing' && <p>Start with <code>{variant.options['Bearing number']}</code> in the table. <code>Bore</code> sets the shaft diameter, <code>OuterDiameter</code> the {names.includes('BoltSpacing') ? 'insert' : 'outside'} diameter and <code>Width</code> the full axial size.
         {names.includes('CupWidth') && <> Set <code>CupWidth</code> and <code>ConeWidth</code> for the outer and inner rings separately.</>}
@@ -93,7 +101,7 @@ export default function ParameterGuide({item, variant, edit}: {item:Part, varian
         {item.id === 'clevis-pin' && <> <code>HoleDiameter</code> sets the split pin hole size. <code>EndDistance</code> measures from the tip to the center of the cross hole.</>}
         {names.includes('Slot') && <> <code>Slot</code> sets the installed split width. Check the actual fit separately.</>}
       </p>}
-      {item.family === 'nut' && <p>Choose the matching thread size first. <code>Width</code> sets the distance across the flats and <code>Height</code> sets the overall height.{names.includes('HexHeight') && <> <code>HexHeight</code> sets the height of the wrench flats.</>}</p>}
+      {item.family === 'nut' && <p>Choose the matching thread size first. <code>Width</code> sets the {item.id === 't-slot-nut' ? 'width of the square foot' : 'distance across the flats'} and <code>Height</code> sets the overall height.{names.includes('HexHeight') && <> <code>HexHeight</code> sets the height of the wrench flats.</>}</p>}
       {item.id === 'pilot-test-strip' && <p>Set <code>Nominal</code> to the screw diameter. <code>HoleOffset</code> adds the same amount to all three diameters. Adjust <code>Depth</code> and <code>Floor</code>, then export a new STL for your print.</p>}
       {drive && <p>
         {names.includes('Ratio') && <>Use a supported <code>Ratio</code> as a number{edit.ratios?.length ? <>, for example <code>{edit.ratios[0]}</code> for {edit.ratios[0]}:1</> : null}. </>}

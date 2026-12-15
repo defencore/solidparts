@@ -1,0 +1,13 @@
+name: "Three-link chain"
+standard: "Metric"
+source: "Assembly"
+description: "Three interlocking oval links with alternating planes."
+application: "Check the passage of a link through a guide or an attachment eye."
+principle: "Pitch sets the clear inside length of a link. Play reduces the center spacing to leave a gap between adjacent wires. This model has no lifting rating."
+keywords: ["welded chain", "chain link", "ланка", "ланцюг", "овальний ланцюг"]
+variants:
+  - {"id": "s3-6-15-0p6", "options": {"Pitch": "15 mm", "Wire diameter": "3 mm", "Inside width": "6 mm"}, "specs": {"Material": "Steel", "Link clearance": "0.6 mm"}, "seat": {}}
+  - {"id": "s1p5-3-7p5-0p3", "options": {"Pitch": "7.5 mm", "Wire diameter": "1.5 mm", "Inside width": "3 mm"}, "specs": {"Material": "Steel", "Link clearance": "0.3 mm"}, "seat": {}}
+  - {"id": "s2-4-10-0p4", "options": {"Pitch": "10 mm", "Wire diameter": "2 mm", "Inside width": "4 mm"}, "specs": {"Material": "Steel", "Link clearance": "0.4 mm"}, "seat": {}}
+  - {"id": "s4-8-20-0p8", "options": {"Pitch": "20 mm", "Wire diameter": "4 mm", "Inside width": "8 mm"}, "specs": {"Material": "Steel", "Link clearance": "0.8 mm"}, "seat": {}}
+  - {"id": "s5-10-25-1", "options": {"Pitch": "25 mm", "Wire diameter": "5 mm", "Inside width": "10 mm"}, "specs": {"Material": "Steel", "Link clearance": "1 mm"}, "seat": {}}

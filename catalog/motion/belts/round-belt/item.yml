@@ -1,0 +1,14 @@
+name: "Round drive belt"
+standard: "Metric"
+source: "Purchased"
+description: "Round polyurethane cord formed into an endless belt for two equal grooved pulleys."
+application: "Check the cord section against the groove and set the shaft spacing on the straight run."
+principle: "The centerline follows two semicircles and two straight tangents. The fitted length excludes stretch."
+keywords: ["cord belt", "round drive belt", "круглий ремінь", "круглий пас", "приводний шнур"]
+family: "belt-component"
+variants:
+  - {"id": "s4-32-96", "options": {"Cord diameter": "4 mm", "Pitch diameter": "32 mm", "Center distance": "96 mm"}, "specs": {"Pitch length": "292.531 mm", "Material": "Polyurethane"}, "seat": {"Track radius": "2.1 mm"}}
+  - {"id": "s2-20-60", "options": {"Cord diameter": "2 mm", "Pitch diameter": "20 mm", "Center distance": "60 mm"}, "specs": {"Pitch length": "182.832 mm", "Material": "Polyurethane"}, "seat": {"Track radius": "1.1 mm"}}
+  - {"id": "s3-25-75", "options": {"Cord diameter": "3 mm", "Pitch diameter": "25 mm", "Center distance": "75 mm"}, "specs": {"Pitch length": "228.54 mm", "Material": "Polyurethane"}, "seat": {"Track radius": "1.6 mm"}}
+  - {"id": "s5-40-120", "options": {"Cord diameter": "5 mm", "Pitch diameter": "40 mm", "Center distance": "120 mm"}, "specs": {"Pitch length": "365.664 mm", "Material": "Polyurethane"}, "seat": {"Track radius": "2.6 mm"}}
+  - {"id": "s6-50-150", "options": {"Cord diameter": "6 mm", "Pitch diameter": "50 mm", "Center distance": "150 mm"}, "specs": {"Pitch length": "457.08 mm", "Material": "Polyurethane"}, "seat": {"Track radius": "3.1 mm"}}

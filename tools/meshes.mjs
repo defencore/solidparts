@@ -9,7 +9,7 @@ import { promisify } from 'node:util'
 import { pathToFileURL } from 'node:url'
 import { gzip, gunzipSync } from 'node:zlib'
 import { unzipSync, strFromU8 } from 'fflate'
-import { packMesh, unpackMesh } from '../src/mesh-deltas.mjs'
+import { decodeDeltas, encodeDeltas, packMesh, unpackMesh } from '../src/mesh-deltas.mjs'
 import { compactChain } from './chain-mesh.mjs'
 
 const run = promisify(execFile)
@@ -17,7 +17,7 @@ const compress = promisify(gzip)
 const mac = '/Applications/SolidCraft.app/Contents/MacOS/solidcraft-cli'
 const cli = process.env.SOLIDCRAFT_CLI || (existsSync(mac) ? mac : 'solidcraft-cli')
 const cache = resolve('.cache/geometry')
-export const hash = (bytes, revision = 'obj-v3') => createHash('sha256').update(revision).update(bytes).digest('hex').slice(0, 20)
+export const hash = (bytes, revision = 'obj-v4') => createHash('sha256').update(revision).update(bytes).digest('hex').slice(0, 20)
 
 async function solidcraft(args) {
   try {
@@ -49,13 +49,13 @@ export async function exportMesh(file, key, folder = cache, chain = file.include
   const work = await mkdtemp(join(folder, '.export-'))
   try {
     const result = join(work, key + '.bin')
-    // Repack cached v2 exports without re-running the CAD kernel. An older
+    // Repack cached v3 exports without re-running the CAD kernel. An older
     // mesh is reused only for the exact same source file.
-    const prior = folder === cache && join(cache, hash(await readFile(file), 'obj-v2') + '.bin')
+    const prior = folder === cache && join(cache, hash(await readFile(file), 'obj-v3') + '.bin')
     if (prior && existsSync(prior)) {
       const raw = gunzipSync(await readFile(prior)).toString()
       const split = raw.indexOf('\n') + 1
-      await saveMesh(result, raw.slice(0,split), raw.slice(split), true)
+      await savePreview(result, raw.slice(0,split), raw.slice(split))
     } else {
       await writeMesh(file, join(work, key + '.obj'), join(work, key + '.mtl'), result, chain, folder === cache)
     }
@@ -66,16 +66,27 @@ export async function exportMesh(file, key, folder = cache, chain = file.include
   return out
 }
 
+async function savePreview(out, metadata, text) {
+  const bytes = encodeDeltas(text)
+  if (decodeDeltas(bytes) !== text) throw new Error('Preview encoding mismatch')
+  await writeFile(out, await compress(Buffer.concat([Buffer.from(metadata), bytes])))
+}
+
 async function saveMesh(out, metadata, obj, compact) {
   const packed = compact ? packMesh(obj) : obj
   // Fall back to plain OBJ if an export ever exceeds our decimal precision.
   const text = compact && unpackMesh(packed) !== obj ? obj : packed
-  await writeFile(out, await compress(metadata + text))
+  await savePreview(out, metadata, text)
 }
 
 async function writeMesh(file, obj, mtl, out, chain, compact) {
   let chord = .018
-  if (file.includes('/retaining-rings/') || file.includes('/springs/')) {
+  if (file.includes('/twisted-cord/')) {
+    // Scale the chord with the strand size for a long, three-start helix.
+    const archive = unzipSync(await readFile(file), {filter: entry => entry.name === 'document.json'})
+    const doc = JSON.parse(strFromU8(archive['document.json']))
+    chord = parseFloat(doc.params.find(p => p.name === 'Diameter').expr) * .018
+  } else if (file.includes('/retaining-rings/') || file.includes('/springs/')) {
     const archive = unzipSync(await readFile(file), {filter: entry => entry.name === 'document.json'})
     const doc = JSON.parse(strFromU8(archive['document.json']))
     const sizes = ['ShaftDiameter','BoreDiameter','Outside','OuterDiameter','MeanDiameter','LargeDiameter']

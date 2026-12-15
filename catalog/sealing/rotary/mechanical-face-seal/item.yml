@@ -1,0 +1,14 @@
+name: "Mechanical face seal"
+standard: "Metric"
+source: "Assembly"
+description: "Two mating seal faces with a stepped carbon runner and ceramic seat."
+application: "Reserve space around a rotating shaft at a pump housing."
+principle: "The seat has radial clearance around the shaft. The model includes the face pair only. Add the preload mechanism and secondary seals separately."
+keywords: ["mechanical seals", "pump seal", "торцеве ущільнення", "сальник насоса"]
+variants:
+  - {"id": "s12-26-5-7", "options": {"Shaft diameter": "12 mm", "Outside diameter": "26 mm"}, "specs": {"Stationary seat": "5 mm", "Rotor": "7 mm", "Material": "Carbon / ceramic"}, "seat": {"Total length": "12 mm"}}
+  - {"id": "s8-19-4-5", "options": {"Shaft diameter": "8 mm", "Outside diameter": "19 mm"}, "specs": {"Stationary seat": "4 mm", "Rotor": "5 mm", "Material": "Carbon / ceramic"}, "seat": {"Total length": "9 mm"}}
+  - {"id": "s10-22-5-6", "options": {"Shaft diameter": "10 mm", "Outside diameter": "22 mm"}, "specs": {"Stationary seat": "5 mm", "Rotor": "6 mm", "Material": "Carbon / ceramic"}, "seat": {"Total length": "11 mm"}}
+  - {"id": "s16-32-6-8", "options": {"Shaft diameter": "16 mm", "Outside diameter": "32 mm"}, "specs": {"Stationary seat": "6 mm", "Rotor": "8 mm", "Material": "Carbon / ceramic"}, "seat": {"Total length": "14 mm"}}
+  - {"id": "s20-38-7-9", "options": {"Shaft diameter": "20 mm", "Outside diameter": "38 mm"}, "specs": {"Stationary seat": "7 mm", "Rotor": "9 mm", "Material": "Carbon / ceramic"}, "seat": {"Total length": "16 mm"}}
+  - {"id": "s25-45-8-10", "options": {"Shaft diameter": "25 mm", "Outside diameter": "45 mm"}, "specs": {"Stationary seat": "8 mm", "Rotor": "10 mm", "Material": "Carbon / ceramic"}, "seat": {"Total length": "18 mm"}}

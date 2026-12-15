@@ -1,0 +1,12 @@
+name: "Quarter-turn cam latch"
+standard: "Metric"
+source: "Purchased"
+description: "Slotted panel latch with a circular bezel, spindle and straight round-ended cam."
+application: "Place the bezel on a cabinet panel and check the swing radius behind the opening."
+principle: "Grip measures from the panel face to the cam contact face. Reach sets the swept radius. The model shows one position and omits the retaining nut and detent."
+keywords: ["rotary latch", "panel lock", "cam lock", "поворотна засувка", "замок", "замок шафи"]
+variants:
+  - {"id": "s18-20-35-14-3", "options": {"Barrel diameter": "18 mm", "Grip": "20 mm", "Reach": "35 mm"}, "specs": {"Cam width": "14 mm", "Cam thickness": "3 mm"}, "seat": {"Bezel diameter": "23.76 mm", "Panel to cam": "20 mm"}}
+  - {"id": "s12-12-22-10-2", "options": {"Barrel diameter": "12 mm", "Grip": "12 mm", "Reach": "22 mm"}, "specs": {"Cam width": "10 mm", "Cam thickness": "2 mm"}, "seat": {"Bezel diameter": "15.84 mm", "Panel to cam": "12 mm"}}
+  - {"id": "s16-16-28-12-2p5", "options": {"Barrel diameter": "16 mm", "Grip": "16 mm", "Reach": "28 mm"}, "specs": {"Cam width": "12 mm", "Cam thickness": "2.5 mm"}, "seat": {"Bezel diameter": "21.12 mm", "Panel to cam": "16 mm"}}
+  - {"id": "s22-28-45-18-4", "options": {"Barrel diameter": "22 mm", "Grip": "28 mm", "Reach": "45 mm"}, "specs": {"Cam width": "18 mm", "Cam thickness": "4 mm"}, "seat": {"Bezel diameter": "29.04 mm", "Panel to cam": "28 mm"}}

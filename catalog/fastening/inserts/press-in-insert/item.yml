@@ -1,0 +1,12 @@
+name: "Barbed press-in insert"
+standard: "Metric"
+source: "Purchased"
+description: "A hollow brass insert with four angled ribs for a molded or printed boss."
+application: "Place a reusable screw thread in a housing. Verify interference and wall thickness on a trial part."
+principle: "The tapered faces lead into the bore. The rear shoulders resist withdrawal. RootDiameter and Outside describe the rib profile."
+keywords: ["push in insert", "ribbed bushing", "втулка", "латунна вставка", "запресовувана вставка"]
+variants:
+  - {"id": "s3-6-4p8-4p2", "options": {"Thread": "M3", "Length": "6 mm"}, "specs": {"Pitch": "0.5 mm", "Material": "Brass", "Rib diameter": "4.8 mm"}, "seat": {"Root diameter": "4.2 mm"}}
+  - {"id": "s4-7-6p4-5p6", "options": {"Thread": "M4", "Length": "7 mm"}, "specs": {"Pitch": "0.7 mm", "Material": "Brass", "Rib diameter": "6.4 mm"}, "seat": {"Root diameter": "5.6 mm"}}
+  - {"id": "s5-8-7p5-6p6", "options": {"Thread": "M5", "Length": "8 mm"}, "specs": {"Pitch": "0.8 mm", "Material": "Brass", "Rib diameter": "7.5 mm"}, "seat": {"Root diameter": "6.6 mm"}}
+  - {"id": "s6-10-9-7p9", "options": {"Thread": "M6", "Length": "10 mm"}, "specs": {"Pitch": "1 mm", "Material": "Brass", "Rib diameter": "9 mm"}, "seat": {"Root diameter": "7.9 mm"}}

@@ -1,0 +1,14 @@
+name: "V-groove pulley"
+standard: "Metric"
+source: "Purchased"
+description: "Single 40° belt groove with a projecting hub and six web holes."
+application: "Size the sheave by pitch diameter and the top width and height of its V-belt."
+principle: "The belt projects 1 mm above the rim with 1 mm of clearance beneath the belt."
+keywords: ["v pulley", "vee sheave", "шків клинопасовий", "шків для клинового ременя"]
+family: "pulley"
+variants:
+  - {"id": "s50-10-6-12", "options": {"Pitch diameter": "50 mm", "Belt width": "10 mm", "Belt height": "6 mm", "Bore": "12 mm"}, "specs": {"Groove angle": "40°", "Groove depth": "6 mm", "Rim diameter": "52 mm", "Material": "Steel", "Face width": "14 mm"}, "seat": {"Shaft diameter": "12 mm", "Hub diameter": "21 mm", "Hub extension": "4 mm"}}
+  - {"id": "s40-8-5-8", "options": {"Pitch diameter": "40 mm", "Belt width": "8 mm", "Belt height": "5 mm", "Bore": "8 mm"}, "specs": {"Groove angle": "40°", "Groove depth": "5 mm", "Rim diameter": "41.3333 mm", "Material": "Steel", "Face width": "12 mm"}, "seat": {"Shaft diameter": "8 mm", "Hub diameter": "17 mm", "Hub extension": "4 mm"}}
+  - {"id": "s60-10-6-12", "options": {"Pitch diameter": "60 mm", "Belt width": "10 mm", "Belt height": "6 mm", "Bore": "12 mm"}, "specs": {"Groove angle": "40°", "Groove depth": "6 mm", "Rim diameter": "62 mm", "Material": "Steel", "Face width": "14 mm"}, "seat": {"Shaft diameter": "12 mm", "Hub diameter": "21 mm", "Hub extension": "4 mm"}}
+  - {"id": "s75-13-6-16", "options": {"Pitch diameter": "75 mm", "Belt width": "13 mm", "Belt height": "6 mm", "Bore": "16 mm"}, "specs": {"Groove angle": "40°", "Groove depth": "6 mm", "Rim diameter": "77 mm", "Material": "Steel", "Face width": "17 mm"}, "seat": {"Shaft diameter": "16 mm", "Hub diameter": "25 mm", "Hub extension": "4 mm"}}
+  - {"id": "s100-17-11-20", "options": {"Pitch diameter": "100 mm", "Belt width": "17 mm", "Belt height": "11 mm", "Bore": "20 mm"}, "specs": {"Groove angle": "40°", "Groove depth": "11 mm", "Rim diameter": "105.333 mm", "Material": "Steel", "Face width": "21 mm"}, "seat": {"Shaft diameter": "20 mm", "Hub diameter": "29 mm", "Hub extension": "4 mm"}}

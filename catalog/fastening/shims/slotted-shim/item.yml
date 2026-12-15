@@ -1,0 +1,15 @@
+name: "Slotted shim"
+standard: "Slotted"
+source: "Purchased"
+description: "Rectangular alignment shim with a round-ended opening from the short edge."
+application: "Adjust the height of a motor foot or bearing block around an existing mounting screw."
+principle: "The open slot slides around the screw shank. Set Thickness to the required change in height."
+keywords: ["U shim", "motor foot", "alignment shim", "прокладка регулювальна", "П-подібна шайба", "прорізна прокладка"]
+family: "shim"
+variants:
+  - {"id": "s7-25-30-0p25", "options": {"Slot width": "7 mm", "Thickness": "0.25 mm"}, "specs": {"Material": "Stainless steel", "Width": "25 mm", "Length": "30 mm"}, "seat": {"Slot center from edge": "15 mm"}}
+  - {"id": "s7-25-30-0p5", "options": {"Slot width": "7 mm", "Thickness": "0.5 mm"}, "specs": {"Material": "Stainless steel", "Width": "25 mm", "Length": "30 mm"}, "seat": {"Slot center from edge": "15 mm"}}
+  - {"id": "s5-20-25-0p25", "options": {"Slot width": "5 mm", "Thickness": "0.25 mm"}, "specs": {"Material": "Stainless steel", "Width": "20 mm", "Length": "25 mm"}, "seat": {"Slot center from edge": "12.5 mm"}}
+  - {"id": "s5-20-25-0p5", "options": {"Slot width": "5 mm", "Thickness": "0.5 mm"}, "specs": {"Material": "Stainless steel", "Width": "20 mm", "Length": "25 mm"}, "seat": {"Slot center from edge": "12.5 mm"}}
+  - {"id": "s11-40-50-0p25", "options": {"Slot width": "11 mm", "Thickness": "0.25 mm"}, "specs": {"Material": "Stainless steel", "Width": "40 mm", "Length": "50 mm"}, "seat": {"Slot center from edge": "25 mm"}}
+  - {"id": "s11-40-50-0p5", "options": {"Slot width": "11 mm", "Thickness": "0.5 mm"}, "specs": {"Material": "Stainless steel", "Width": "40 mm", "Length": "50 mm"}, "seat": {"Slot center from edge": "25 mm"}}

@@ -1,14 +1,22 @@
 name: Power transmission
-description: Gears, differentials, belt and chain drives, bearings, shafts, couplings, adapters, linear guides and springs.
+description: Rotary and linear components, including gearboxes, clutches, belt and chain parts, actuators, linear guides and springs.
 groups:
   - bearings/index.yml
   - gears/index.yml
   - gear-drives/index.yml
+  - reducers/index.yml
   - differentials/index.yml
+  - clutches/index.yml
   - belt-drives/index.yml
+  - pulleys/index.yml
+  - belts/index.yml
   - chain-drives/index.yml
+  - chain-components/index.yml
   - shaft-hardware/index.yml
   - couplings/index.yml
   - adapters/index.yml
+  - linear-motion/index.yml
   - linear-guides/index.yml
+  - lead-screws/index.yml
+  - rollers/index.yml
   - springs/index.yml

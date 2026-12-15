@@ -1,0 +1,13 @@
+name: "Linear bearing block"
+standard: "Metric"
+source: "Purchased"
+description: "Aluminum carriage with a replaceable bronze sleeve and four mounting holes."
+application: "Fit the block on a round guide shaft. Use a second parallel rail to resist rotation."
+principle: "Set Bore for the shaft and SleeveDiameter for the outer bearing seat. The fixing pattern follows the block length and width. Add running clearance for the actual fit."
+keywords: ["linear bushing", "linear bearing", "guide block", "carriage", "plain slide", "лінійний підшипник", "лінійна втулка", "каретка", "підшипник ковзання"]
+variants:
+  - {"id": "s10-36-40-24-16-4p5", "options": {"Bore": "10 mm", "Length": "36 mm"}, "specs": {"Width": "40 mm", "Height": "24 mm"}, "seat": {"Sleeve diameter": "16 mm", "Hole diameter": "4.5 mm", "Across shaft": "29.6 mm", "Along shaft": "25.2 mm"}}
+  - {"id": "s6-24-26-16-10-3p4", "options": {"Bore": "6 mm", "Length": "24 mm"}, "specs": {"Width": "26 mm", "Height": "16 mm"}, "seat": {"Sleeve diameter": "10 mm", "Hole diameter": "3.4 mm", "Across shaft": "19.24 mm", "Along shaft": "16.8 mm"}}
+  - {"id": "s8-30-32-20-13-3p4", "options": {"Bore": "8 mm", "Length": "30 mm"}, "specs": {"Width": "32 mm", "Height": "20 mm"}, "seat": {"Sleeve diameter": "13 mm", "Hole diameter": "3.4 mm", "Across shaft": "23.68 mm", "Along shaft": "21 mm"}}
+  - {"id": "s12-40-46-27-18-5p5", "options": {"Bore": "12 mm", "Length": "40 mm"}, "specs": {"Width": "46 mm", "Height": "27 mm"}, "seat": {"Sleeve diameter": "18 mm", "Hole diameter": "5.5 mm", "Across shaft": "34.04 mm", "Along shaft": "28 mm"}}
+  - {"id": "s16-48-56-34-24-6p6", "options": {"Bore": "16 mm", "Length": "48 mm"}, "specs": {"Width": "56 mm", "Height": "34 mm"}, "seat": {"Sleeve diameter": "24 mm", "Hole diameter": "6.6 mm", "Across shaft": "41.44 mm", "Along shaft": "33.6 mm"}}

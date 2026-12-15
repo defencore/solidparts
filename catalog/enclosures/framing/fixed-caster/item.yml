@@ -1,0 +1,12 @@
+name: "Fixed plate caster"
+standard: "Metric"
+source: "Purchased"
+description: "Rigid mounting fork and headed axle with a separate hub and rubber tire."
+application: "Check ground clearance and wheel packaging for a mobile equipment frame."
+principle: "The wheel rolls along Y and contacts the floor at Z = 0. The plate stays aligned with the wheel."
+keywords: ["caster wheel", "fixed wheel", "plate castor", "колесо", "неповоротне колесо", "коліщатко"]
+variants:
+  - {"id": "s50-20-6-60-46-32-44-6p6", "options": {"Wheel diameter": "50 mm", "Tread width": "20 mm"}, "specs": {"Axle diameter": "6 mm", "Overall height": "58.7 mm", "Plate length": "60 mm", "Plate width": "46 mm"}, "seat": {"Across axle": "32 mm", "Along travel": "44 mm", "Fixing hole": "6.6 mm"}}
+  - {"id": "s32-14-5-42-36-25-30-4p5", "options": {"Wheel diameter": "32 mm", "Tread width": "14 mm"}, "specs": {"Axle diameter": "5 mm", "Overall height": "39.25 mm", "Plate length": "42 mm", "Plate width": "36 mm"}, "seat": {"Across axle": "25 mm", "Along travel": "30 mm", "Fixing hole": "4.5 mm"}}
+  - {"id": "s75-25-8-80-60-42-60-8p5", "options": {"Wheel diameter": "75 mm", "Tread width": "25 mm"}, "specs": {"Axle diameter": "8 mm", "Overall height": "86.6 mm", "Plate length": "80 mm", "Plate width": "60 mm"}, "seat": {"Across axle": "42 mm", "Along travel": "60 mm", "Fixing hole": "8.5 mm"}}
+  - {"id": "s100-32-10-100-76-56-76-10p5", "options": {"Wheel diameter": "100 mm", "Tread width": "32 mm"}, "specs": {"Axle diameter": "10 mm", "Overall height": "114.5 mm", "Plate length": "100 mm", "Plate width": "76 mm"}, "seat": {"Across axle": "56 mm", "Along travel": "76 mm", "Fixing hole": "10.5 mm"}}

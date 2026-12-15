@@ -1,0 +1,12 @@
+name: "Surface slide bolt"
+standard: "Metric"
+source: "Purchased"
+description: "A sliding pin and thumb button in two raised guides with a separate keeper."
+application: "Check bolt engagement and panel clearance across a cabinet seam."
+principle: "Retraction moves the bolt away from the keeper. Set it to the full stroke to check the open position."
+keywords: ["barrel bolt", "door bolt", "засув", "шпінгалет", "засувка"]
+variants:
+  - {"id": "s80-32-8-4p5-0", "options": {"Base length": "80 mm", "Width": "32 mm", "Bolt diameter": "8 mm"}, "specs": {"Stroke": "17.6 mm", "Base thickness": "2 mm"}, "seat": {"Mounting hole": "4.5 mm", "Fixing row pitch": "23.04 mm", "Keeper gap": "8 mm"}}
+  - {"id": "s50-22-5-3p4-0", "options": {"Base length": "50 mm", "Width": "22 mm", "Bolt diameter": "5 mm"}, "specs": {"Stroke": "11 mm", "Base thickness": "1.25 mm"}, "seat": {"Mounting hole": "3.4 mm", "Fixing row pitch": "15.84 mm", "Keeper gap": "5 mm"}}
+  - {"id": "s100-40-10-5p5-0", "options": {"Base length": "100 mm", "Width": "40 mm", "Bolt diameter": "10 mm"}, "specs": {"Stroke": "22 mm", "Base thickness": "2.5 mm"}, "seat": {"Mounting hole": "5.5 mm", "Fixing row pitch": "28.8 mm", "Keeper gap": "10 mm"}}
+  - {"id": "s140-52-14-6p6-0", "options": {"Base length": "140 mm", "Width": "52 mm", "Bolt diameter": "14 mm"}, "specs": {"Stroke": "30.8 mm", "Base thickness": "3.5 mm"}, "seat": {"Mounting hole": "6.6 mm", "Fixing row pitch": "37.44 mm", "Keeper gap": "14 mm"}}

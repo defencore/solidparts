@@ -1,0 +1,13 @@
+name: "Rectangular cover gasket"
+standard: "Metric"
+source: "Purchased"
+description: "One-piece frame gasket for a flat enclosure lid."
+application: "Align the outer perimeter with the cover and leave the central opening clear."
+principle: "Length and Width set the outside edges. Band insets all four sides of the opening."
+keywords: ["flat seal", "box gasket", "прокладка кришки", "ущільнювач корпусу"]
+variants:
+  - {"id": "s100-60-5-2", "options": {"Length": "100 mm", "Width": "60 mm", "Thickness": "2 mm"}, "specs": {"Band width": "5 mm", "Material": "EPDM"}, "seat": {}}
+  - {"id": "s40-30-3-1", "options": {"Length": "40 mm", "Width": "30 mm", "Thickness": "1 mm"}, "specs": {"Band width": "3 mm", "Material": "EPDM"}, "seat": {}}
+  - {"id": "s65-45-4-1p5", "options": {"Length": "65 mm", "Width": "45 mm", "Thickness": "1.5 mm"}, "specs": {"Band width": "4 mm", "Material": "EPDM"}, "seat": {}}
+  - {"id": "s120-85-6-2", "options": {"Length": "120 mm", "Width": "85 mm", "Thickness": "2 mm"}, "specs": {"Band width": "6 mm", "Material": "EPDM"}, "seat": {}}
+  - {"id": "s200-120-8-3", "options": {"Length": "200 mm", "Width": "120 mm", "Thickness": "3 mm"}, "specs": {"Band width": "8 mm", "Material": "EPDM"}, "seat": {}}

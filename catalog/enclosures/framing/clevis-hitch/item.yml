@@ -1,0 +1,12 @@
+name: "Plate clevis hitch"
+standard: "Metric"
+source: "Purchased"
+description: "Four-hole base with two parallel lugs and a removable cross-drilled pin."
+application: "Lay out the articulated connection between a cart frame and a mating link."
+principle: "PinHeight is measured from the top of the plate to the pivot axis. Leave clearance for withdrawing the pin along Y."
+keywords: ["hitch", "drawbar", "clevis bracket", "fork joint", "зчіпка", "вилка", "причіпний пристрій"]
+variants:
+  - {"id": "s10-18-25-65-50-48-34-6p6", "options": {"Pin diameter": "10 mm", "Jaw gap": "18 mm", "Pin height": "25 mm"}, "specs": {"Plate length": "65 mm", "Plate width": "50 mm", "Plate thickness": "6 mm"}, "seat": {"Pitch X": "48 mm", "Pitch Y": "34 mm", "Mounting hole": "6.6 mm", "Keeper hole": "2.5 mm"}}
+  - {"id": "s6-10-16-42-32-30-22-4p5", "options": {"Pin diameter": "6 mm", "Jaw gap": "10 mm", "Pin height": "16 mm"}, "specs": {"Plate length": "42 mm", "Plate width": "32 mm", "Plate thickness": "3.6 mm"}, "seat": {"Pitch X": "30 mm", "Pitch Y": "22 mm", "Mounting hole": "4.5 mm", "Keeper hole": "1.5 mm"}}
+  - {"id": "s12-22-32-78-62-58-42-8p5", "options": {"Pin diameter": "12 mm", "Jaw gap": "22 mm", "Pin height": "32 mm"}, "specs": {"Plate length": "78 mm", "Plate width": "62 mm", "Plate thickness": "7.2 mm"}, "seat": {"Pitch X": "58 mm", "Pitch Y": "42 mm", "Mounting hole": "8.5 mm", "Keeper hole": "3 mm"}}
+  - {"id": "s16-28-40-100-80-76-56-10p5", "options": {"Pin diameter": "16 mm", "Jaw gap": "28 mm", "Pin height": "40 mm"}, "specs": {"Plate length": "100 mm", "Plate width": "80 mm", "Plate thickness": "9.6 mm"}, "seat": {"Pitch X": "76 mm", "Pitch Y": "56 mm", "Mounting hole": "10.5 mm", "Keeper hole": "4 mm"}}

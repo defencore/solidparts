@@ -1,0 +1,5 @@
+name: Shims
+description: Adjust end play and mounting height with ring shims or slide-in slotted shims.
+items:
+  - ring-shim/item.yml
+  - slotted-shim/item.yml

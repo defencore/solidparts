@@ -1,0 +1,14 @@
+name: "Jaw coupling"
+standard: "Metric"
+source: "Assembly"
+description: "Two three-jaw hubs separated by a six-arm elastomer spider."
+application: "Connect a motor to a driven shaft with an elastic element between the hubs. Keep both shaft ends clear of the insert."
+principle: "Each hub engages alternating gaps in the insert. The jaws compress the spider arms to transmit torque. Gap controls the end clearance on each side."
+keywords: ["flexible coupling", "elastomer spider", "jaw coupler", "spider coupling", "кулачкова муфта", "пружна муфта", "муфта із зірочкою"]
+variants:
+  - {"id": "s8-10-30-42-10-0p25", "options": {"Input bore": "8 mm", "Output bore": "10 mm"}, "specs": {"Length": "42 mm", "Outside diameter": "30 mm", "Spider width": "10 mm", "Material": "Aluminum / polyurethane"}, "seat": {"Socket depth": "15.75 mm", "End clearance": "0.25 mm", "Set screws": "2 × M4"}}
+  - {"id": "s5-6-20-30-6p66667-0p25", "options": {"Input bore": "5 mm", "Output bore": "6 mm"}, "specs": {"Length": "30 mm", "Outside diameter": "20 mm", "Spider width": "6.66667 mm", "Material": "Aluminum / polyurethane"}, "seat": {"Socket depth": "11.4167 mm", "End clearance": "0.25 mm", "Set screws": "2 × M4"}}
+  - {"id": "s6-8-24-36-8-0p25", "options": {"Input bore": "6 mm", "Output bore": "8 mm"}, "specs": {"Length": "36 mm", "Outside diameter": "24 mm", "Spider width": "8 mm", "Material": "Aluminum / polyurethane"}, "seat": {"Socket depth": "13.75 mm", "End clearance": "0.25 mm", "Set screws": "2 × M4"}}
+  - {"id": "s10-10-30-42-10-0p25", "options": {"Input bore": "10 mm", "Output bore": "10 mm"}, "specs": {"Length": "42 mm", "Outside diameter": "30 mm", "Spider width": "10 mm", "Material": "Aluminum / polyurethane"}, "seat": {"Socket depth": "15.75 mm", "End clearance": "0.25 mm", "Set screws": "2 × M4"}}
+  - {"id": "s12-14-38-52-12p6667-0p25", "options": {"Input bore": "12 mm", "Output bore": "14 mm"}, "specs": {"Length": "52 mm", "Outside diameter": "38 mm", "Spider width": "12.6667 mm", "Material": "Aluminum / polyurethane"}, "seat": {"Socket depth": "19.4167 mm", "End clearance": "0.25 mm", "Set screws": "2 × M4"}}
+  - {"id": "s16-20-52-68-17p3333-0p25", "options": {"Input bore": "16 mm", "Output bore": "20 mm"}, "specs": {"Length": "68 mm", "Outside diameter": "52 mm", "Spider width": "17.3333 mm", "Material": "Aluminum / polyurethane"}, "seat": {"Socket depth": "25.0833 mm", "End clearance": "0.25 mm", "Set screws": "2 × M4"}}

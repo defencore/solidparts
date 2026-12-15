@@ -1,0 +1,14 @@
+name: "Single-face disc clutch"
+standard: "Metric"
+source: "Assembly"
+description: "Opposed steel hubs with an annular friction lining and an adjustable release gap."
+application: "Reserve space for a disengaging shaft connection. Set Gap to 0 mm for face contact or increase it to show the axial release travel."
+principle: "The lining sits against the input plate. The output plate moves along the axis as Gap changes. The actuator, preload hardware and set screws are separate."
+keywords: ["disc clutch", "friction clutch", "disk clutch", "clutches", "зчеплення", "фрикційна муфта", "дискова муфта"]
+variants:
+  - {"id": "s10-12-26-50-2-16-5-0p5", "options": {"Input bore": "10 mm", "Output bore": "12 mm"}, "specs": {"Lining OD": "50 mm", "Lining ID": "26 mm", "Thickness": "2 mm", "Plate thickness": "5 mm", "Outside diameter": "52 mm", "Length": "44.5 mm"}, "seat": {"Socket depth": "21 mm", "Face gap": "0.5 mm", "Set screws": "2 × M4"}}
+  - {"id": "s6-8-18-32-1p5-10p24-3p2-0p5", "options": {"Input bore": "6 mm", "Output bore": "8 mm"}, "specs": {"Lining OD": "32 mm", "Lining ID": "18 mm", "Thickness": "1.5 mm", "Plate thickness": "3.2 mm", "Outside diameter": "34 mm", "Length": "28.88 mm"}, "seat": {"Socket depth": "13.44 mm", "Face gap": "0.5 mm", "Set screws": "2 × M4"}}
+  - {"id": "s8-8-20-40-2-12p8-4-0p5", "options": {"Input bore": "8 mm", "Output bore": "8 mm"}, "specs": {"Lining OD": "40 mm", "Lining ID": "20 mm", "Thickness": "2 mm", "Plate thickness": "4 mm", "Outside diameter": "42 mm", "Length": "36.1 mm"}, "seat": {"Socket depth": "16.8 mm", "Face gap": "0.5 mm", "Set screws": "2 × M4"}}
+  - {"id": "s12-14-30-60-2p5-19p2-6-0p5", "options": {"Input bore": "12 mm", "Output bore": "14 mm"}, "specs": {"Lining OD": "60 mm", "Lining ID": "30 mm", "Thickness": "2.5 mm", "Plate thickness": "6 mm", "Outside diameter": "62 mm", "Length": "53.4 mm"}, "seat": {"Socket depth": "25.2 mm", "Face gap": "0.5 mm", "Set screws": "2 × M4"}}
+  - {"id": "s16-20-40-80-3-25p6-8-0p5", "options": {"Input bore": "16 mm", "Output bore": "20 mm"}, "specs": {"Lining OD": "80 mm", "Lining ID": "40 mm", "Thickness": "3 mm", "Plate thickness": "8 mm", "Outside diameter": "82 mm", "Length": "70.7 mm"}, "seat": {"Socket depth": "33.6 mm", "Face gap": "0.5 mm", "Set screws": "2 × M4"}}
+  - {"id": "s20-25-50-100-4-32-10-0p5", "options": {"Input bore": "20 mm", "Output bore": "25 mm"}, "specs": {"Lining OD": "100 mm", "Lining ID": "50 mm", "Thickness": "4 mm", "Plate thickness": "10 mm", "Outside diameter": "102 mm", "Length": "88.5 mm"}, "seat": {"Socket depth": "42 mm", "Face gap": "0.5 mm", "Set screws": "2 × M4"}}

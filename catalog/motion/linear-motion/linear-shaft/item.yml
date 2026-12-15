@@ -1,0 +1,18 @@
+name: "End-drilled linear shaft"
+standard: "Metric"
+source: "Purchased"
+description: "Round steel guide with chamfered ends and a blind axial pilot at each end."
+application: "Mount between support plates for a linear bushing or a sliding bearing block."
+principle: "Both pilot diameters and depths change together. Keep twice the pilot depth below Length. The pilot holes are plain so a thread can be added after sizing."
+keywords: ["linear shaft", "guide rod", "linear rail", "лінійний вал", "напрямний вал", "вал з отворами", "напрямна", "направляюча"]
+variants:
+  - {"id": "s10-100-4p2-10", "options": {"Diameter": "10 mm", "Length": "100 mm"}, "specs": {"Material": "Steel"}, "seat": {"End pilot": "4.2 mm", "Pilot depth": "10 mm"}}
+  - {"id": "s10-200-4p2-10", "options": {"Diameter": "10 mm", "Length": "200 mm"}, "specs": {"Material": "Steel"}, "seat": {"End pilot": "4.2 mm", "Pilot depth": "10 mm"}}
+  - {"id": "s6-100-2p5-7", "options": {"Diameter": "6 mm", "Length": "100 mm"}, "specs": {"Material": "Steel"}, "seat": {"End pilot": "2.5 mm", "Pilot depth": "7 mm"}}
+  - {"id": "s6-200-2p5-7", "options": {"Diameter": "6 mm", "Length": "200 mm"}, "specs": {"Material": "Steel"}, "seat": {"End pilot": "2.5 mm", "Pilot depth": "7 mm"}}
+  - {"id": "s8-100-3p3-8", "options": {"Diameter": "8 mm", "Length": "100 mm"}, "specs": {"Material": "Steel"}, "seat": {"End pilot": "3.3 mm", "Pilot depth": "8 mm"}}
+  - {"id": "s8-200-3p3-8", "options": {"Diameter": "8 mm", "Length": "200 mm"}, "specs": {"Material": "Steel"}, "seat": {"End pilot": "3.3 mm", "Pilot depth": "8 mm"}}
+  - {"id": "s12-100-5-12", "options": {"Diameter": "12 mm", "Length": "100 mm"}, "specs": {"Material": "Steel"}, "seat": {"End pilot": "5 mm", "Pilot depth": "12 mm"}}
+  - {"id": "s12-200-5-12", "options": {"Diameter": "12 mm", "Length": "200 mm"}, "specs": {"Material": "Steel"}, "seat": {"End pilot": "5 mm", "Pilot depth": "12 mm"}}
+  - {"id": "s16-100-6p8-16", "options": {"Diameter": "16 mm", "Length": "100 mm"}, "specs": {"Material": "Steel"}, "seat": {"End pilot": "6.8 mm", "Pilot depth": "16 mm"}}
+  - {"id": "s16-200-6p8-16", "options": {"Diameter": "16 mm", "Length": "200 mm"}, "specs": {"Material": "Steel"}, "seat": {"End pilot": "6.8 mm", "Pilot depth": "16 mm"}}

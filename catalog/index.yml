@@ -5,6 +5,7 @@ groups:
   - motion/index.yml
   - sealing/index.yml
   - mechanisms/index.yml
+  - enclosures/index.yml
 featured:
   - spur-gear
   - ball-bearing
@@ -20,6 +21,8 @@ order:
   - spur-gear
   - plastic-pan-head
   - cross-pan-head
+  - heat-set-insert
+  - universal-joint
   - flanged-ball-bearing
   - spur-gear-pair
   - v-belt-drive
@@ -27,10 +30,17 @@ order:
   - helical-gear
   - flanged-linear-bearing
   - planetary-gear-set
+  - linear-actuator
+  - butt-hinge
   - two-pinion-differential
   - oldham-coupling
   - compression-spring
   - e-clip
+  - roller-chain-sprocket
+  - tr-lead-screw
+  - closed-eye-bolt
+  - disc-magnet
+  - cross-pin-pinion
   - external-circlip
   - miniature-linear-guide
   - flange-hub-adapter

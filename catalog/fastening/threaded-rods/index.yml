@@ -1,0 +1,5 @@
+name: Threaded rods & studs
+description: Metric threaded stock and double-ended studs for fixtures and plate assemblies.
+items:
+  - double-ended-stud/item.yml
+  - threaded-rod/item.yml

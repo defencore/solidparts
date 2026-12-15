@@ -12,7 +12,7 @@ const lookup = q => search(index,{q}).map(({item,variant}) => item.id + '/' + va
 
 test('retaining rings match standards, E sizes, Ukrainian queries and groove filters', () => {
   const rings = families('retaining-ring')
-  assert.equal(rings.length,6)
+  assert.equal(rings.length,7)
   for (const query of ['Е-типу','стопорні кільця Е-типу','E-clip','E-rings']) {
     assert.deepEqual(lookup(query).sort(),['e-clip/e8','jis-e-clip/e8'],query)
   }
@@ -38,7 +38,7 @@ test('retaining rings match standards, E sizes, Ukrainian queries and groove fil
 
 test('all spring and ring choices have matching native presets and named controls', async () => {
   const springs = families('spring')
-  assert.equal(springs.length,13)
+  assert.equal(springs.length,15)
   for (const item of [...springs,...families('retaining-ring')]) {
     assert.deepEqual(typeChoices(catalog.items,item),families(item.family))
     for (const v of item.variants) {

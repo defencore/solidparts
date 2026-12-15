@@ -1,0 +1,14 @@
+name: "Chain pitch gauge"
+standard: "Metric"
+source: "Custom"
+description: "A two-seat comparison template spanning eight pitches of a straight roller chain."
+application: "Align the cutouts with the first and ninth rollers. Set ExtraLength to compare a longer span."
+principle: "The bridge clears the intermediate rollers. Seat centers are eight pitches plus the selected allowance apart."
+keywords: ["chain tool", "chain wear checker", "шаблон кроку ланцюга", "калібр ланцюга"]
+family: "chain-component"
+variants:
+  - {"id": "s12p7-7p62-1p5-0", "options": {"Pitch": "12.7 mm", "Roller diameter": "7.62 mm"}, "specs": {"Measuring span": "101.6 mm", "Plate thickness": "1.5 mm", "Material": "Steel"}, "seat": {"Seat diameter": "7.67 mm", "Extra span": "0 mm"}}
+  - {"id": "s6p35-3p81-1p5-0", "options": {"Pitch": "6.35 mm", "Roller diameter": "3.81 mm"}, "specs": {"Measuring span": "50.8 mm", "Plate thickness": "1.5 mm", "Material": "Steel"}, "seat": {"Seat diameter": "3.86 mm", "Extra span": "0 mm"}}
+  - {"id": "s9p525-5p715-1p5-0", "options": {"Pitch": "9.525 mm", "Roller diameter": "5.715 mm"}, "specs": {"Measuring span": "76.2 mm", "Plate thickness": "1.5 mm", "Material": "Steel"}, "seat": {"Seat diameter": "5.765 mm", "Extra span": "0 mm"}}
+  - {"id": "s15p875-9p525-1p5-0", "options": {"Pitch": "15.875 mm", "Roller diameter": "9.525 mm"}, "specs": {"Measuring span": "127 mm", "Plate thickness": "1.5 mm", "Material": "Steel"}, "seat": {"Seat diameter": "9.575 mm", "Extra span": "0 mm"}}
+  - {"id": "s19p05-11p43-1p5-0", "options": {"Pitch": "19.05 mm", "Roller diameter": "11.43 mm"}, "specs": {"Measuring span": "152.4 mm", "Plate thickness": "1.5 mm", "Material": "Steel"}, "seat": {"Seat diameter": "11.48 mm", "Extra span": "0 mm"}}

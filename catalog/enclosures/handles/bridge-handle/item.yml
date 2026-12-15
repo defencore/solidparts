@@ -1,0 +1,12 @@
+name: "Bridge pull handle"
+standard: "Metric"
+source: "Purchased"
+description: "Round bridge handle with raised feet and two blind mounting sockets."
+application: "Place pulls on service drawers, removable equipment panels and doors."
+principle: "Mount the feet on Z = 0. Pitch sets the hole spacing. Threads are shown at nominal diameter."
+keywords: ["pull handle", "cabinet handle", "ручка", "ручка-скоба", "ручки", "ручка для дверцят"]
+variants:
+  - {"id": "s96-36-14-5-12", "options": {"Mounting pitch": "96 mm", "Height": "36 mm", "Grip diameter": "14 mm"}, "specs": {"Material": "Aluminum", "Finger clearance": "22 mm"}, "seat": {"Socket diameter": "5 mm", "Socket depth": "12 mm", "Foot diameter": "17.5 mm"}}
+  - {"id": "s64-28-10-4-9", "options": {"Mounting pitch": "64 mm", "Height": "28 mm", "Grip diameter": "10 mm"}, "specs": {"Material": "Aluminum", "Finger clearance": "18 mm"}, "seat": {"Socket diameter": "4 mm", "Socket depth": "9 mm", "Foot diameter": "12.5 mm"}}
+  - {"id": "s128-42-16-6-14", "options": {"Mounting pitch": "128 mm", "Height": "42 mm", "Grip diameter": "16 mm"}, "specs": {"Material": "Aluminum", "Finger clearance": "26 mm"}, "seat": {"Socket diameter": "6 mm", "Socket depth": "14 mm", "Foot diameter": "20 mm"}}
+  - {"id": "s160-50-20-8-18", "options": {"Mounting pitch": "160 mm", "Height": "50 mm", "Grip diameter": "20 mm"}, "specs": {"Material": "Aluminum", "Finger clearance": "30 mm"}, "seat": {"Socket diameter": "8 mm", "Socket depth": "18 mm", "Foot diameter": "25 mm"}}

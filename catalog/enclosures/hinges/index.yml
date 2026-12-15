@@ -1,0 +1,9 @@
+name: Hinges & slides
+description: Locate doors, covers and drawers with hinges, stops, stays, closers and slides.
+items:
+  - butt-hinge/item.yml
+  - door-bumper/item.yml
+  - door-track-hanger/item.yml
+  - drawer-slide/item.yml
+  - hydraulic-door-closer/item.yml
+  - slotted-lid-stay/item.yml

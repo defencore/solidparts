@@ -1,0 +1,12 @@
+name: "Pedal floor lock"
+standard: "Metric"
+source: "Purchased"
+description: "Cart stabilizer with a square mounting plate, foot pedal and extending rubber pad."
+application: "Match the foot position to caster height and check room to reach the pedal."
+principle: "Extension moves the pad down by up to Stroke. The pedal stays fixed in this layout. The internal locking mechanism is omitted."
+keywords: ["cart stabilizer", "floor brake", "leveling foot", "підлоговий стопор", "опора візка"]
+variants:
+  - {"id": "s55-70-22-15-68-50-6p6", "options": {"Foot diameter": "55 mm", "Guide length": "70 mm", "Stroke": "22 mm"}, "specs": {"Extension": "15 mm", "Overall height": "104.05 mm"}, "seat": {"Square plate": "68 mm", "Square hole pitch": "50 mm", "Fixing hole": "6.6 mm"}}
+  - {"id": "s40-50-15-10-52-38-5p5", "options": {"Foot diameter": "40 mm", "Guide length": "50 mm", "Stroke": "15 mm"}, "specs": {"Extension": "10 mm", "Overall height": "74.4 mm"}, "seat": {"Square plate": "52 mm", "Square hole pitch": "38 mm", "Fixing hole": "5.5 mm"}}
+  - {"id": "s70-95-30-20-86-64-8p5", "options": {"Foot diameter": "70 mm", "Guide length": "95 mm", "Stroke": "30 mm"}, "specs": {"Extension": "20 mm", "Overall height": "138.7 mm"}, "seat": {"Square plate": "86 mm", "Square hole pitch": "64 mm", "Fixing hole": "8.5 mm"}}
+  - {"id": "s85-125-40-28-100-75-10p5", "options": {"Foot diameter": "85 mm", "Guide length": "125 mm", "Stroke": "40 mm"}, "specs": {"Extension": "28 mm", "Overall height": "181.35 mm"}, "seat": {"Square plate": "100 mm", "Square hole pitch": "75 mm", "Fixing hole": "10.5 mm"}}

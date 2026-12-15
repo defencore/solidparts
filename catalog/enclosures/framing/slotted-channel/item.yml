@@ -1,0 +1,12 @@
+name: "Slotted strut channel"
+standard: "Metric"
+source: "Purchased"
+description: "Open steel channel with return lips and a centered pattern of round-ended mounting slots."
+application: "Lay out adjustable mounting rails for sensors, clamps or equipment supports."
+principle: "The slot count follows Length and Pitch. Keep at least two pitches of stock and leave a web between slots."
+keywords: ["C channel", "strut channel", "mounting rail", "перфорований профіль", "монтажний профіль", "швелер"]
+variants:
+  - {"id": "s250-41-41-2p5-50-28-14", "options": {"Length": "250 mm", "Width": "41 mm", "Depth": "41 mm"}, "specs": {"Wall": "2.5 mm", "Slots": "5"}, "seat": {"Slot pitch": "50 mm", "Slot length": "28 mm", "Slot width": "14 mm"}}
+  - {"id": "s150-21-15-1p5-30-17-8", "options": {"Length": "150 mm", "Width": "21 mm", "Depth": "15 mm"}, "specs": {"Wall": "1.5 mm", "Slots": "5"}, "seat": {"Slot pitch": "30 mm", "Slot length": "17 mm", "Slot width": "8 mm"}}
+  - {"id": "s300-30-20-2-40-22-10", "options": {"Length": "300 mm", "Width": "30 mm", "Depth": "20 mm"}, "specs": {"Wall": "2 mm", "Slots": "7"}, "seat": {"Slot pitch": "40 mm", "Slot length": "22 mm", "Slot width": "10 mm"}}
+  - {"id": "s500-41-21-2p5-50-28-14", "options": {"Length": "500 mm", "Width": "41 mm", "Depth": "21 mm"}, "specs": {"Wall": "2.5 mm", "Slots": "10"}, "seat": {"Slot pitch": "50 mm", "Slot length": "28 mm", "Slot width": "14 mm"}}

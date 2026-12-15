@@ -1,0 +1,12 @@
+name: "Split packing driver"
+standard: "Metric"
+source: "Purchased"
+description: "Half-shell tool for an annular packing recess around an existing shaft."
+application: "Check whether the driver can reach the bottom of the recess beside the shaft."
+principle: "Bore and Outside set the two guide surfaces. Length excludes the end flange."
+keywords: ["packing tool", "packing tamper", "gland packing", "оправка", "сальникова набивка"]
+variants:
+  - {"id": "s20p5-29p5-30-40-5", "options": {"Bore": "20.5 mm", "Outside diameter": "29.5 mm", "Length": "30 mm"}, "specs": {"Material": "Aluminum", "Flange diameter": "40 mm"}, "seat": {}}
+  - {"id": "s10p5-15p5-20-22-3", "options": {"Bore": "10.5 mm", "Outside diameter": "15.5 mm", "Length": "20 mm"}, "specs": {"Material": "Aluminum", "Flange diameter": "22 mm"}, "seat": {}}
+  - {"id": "s15p5-22p5-24-31-4", "options": {"Bore": "15.5 mm", "Outside diameter": "22.5 mm", "Length": "24 mm"}, "specs": {"Material": "Aluminum", "Flange diameter": "31 mm"}, "seat": {}}
+  - {"id": "s30p5-41p5-42-54-6", "options": {"Bore": "30.5 mm", "Outside diameter": "41.5 mm", "Length": "42 mm"}, "specs": {"Material": "Aluminum", "Flange diameter": "54 mm"}, "seat": {}}

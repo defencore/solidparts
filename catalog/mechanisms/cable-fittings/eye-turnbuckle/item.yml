@@ -1,0 +1,13 @@
+name: "Eye-to-eye turnbuckle"
+standard: "Metric"
+source: "Assembly"
+description: "Two opposing eye rods in an open adjustment barrel."
+application: "Set the distance between pinned ends of a tension link or brace."
+principle: "Adjustment changes eye spacing from the closed position up to Travel. The rods move equally. The layout omits thread flanks and carries no load rating."
+keywords: ["tensioner", "rigging screw", "талреп", "стяжка", "натягувач троса"]
+variants:
+  - {"id": "s5-10-60-20-10", "options": {"Rod diameter": "5 mm", "Eye opening": "10 mm", "Body length": "60 mm"}, "specs": {"Material": "Steel", "Adjustment range": "20 mm"}, "seat": {"Eye spacing": "105 mm"}}
+  - {"id": "s3-6-36-12-6", "options": {"Rod diameter": "3 mm", "Eye opening": "6 mm", "Body length": "36 mm"}, "specs": {"Material": "Steel", "Adjustment range": "12 mm"}, "seat": {"Eye spacing": "63 mm"}}
+  - {"id": "s4-8-48-16-8", "options": {"Rod diameter": "4 mm", "Eye opening": "8 mm", "Body length": "48 mm"}, "specs": {"Material": "Steel", "Adjustment range": "16 mm"}, "seat": {"Eye spacing": "84 mm"}}
+  - {"id": "s6-12-72-24-12", "options": {"Rod diameter": "6 mm", "Eye opening": "12 mm", "Body length": "72 mm"}, "specs": {"Material": "Steel", "Adjustment range": "24 mm"}, "seat": {"Eye spacing": "126 mm"}}
+  - {"id": "s8-16-96-32-16", "options": {"Rod diameter": "8 mm", "Eye opening": "16 mm", "Body length": "96 mm"}, "specs": {"Material": "Steel", "Adjustment range": "32 mm"}, "seat": {"Eye spacing": "168 mm"}}

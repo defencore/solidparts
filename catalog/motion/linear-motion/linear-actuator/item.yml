@@ -1,0 +1,13 @@
+name: "Pin-mounted linear actuator"
+standard: "Metric"
+source: "Purchased"
+description: "Telescoping actuator with parallel pin eyes on the fixed barrel and sliding rod."
+application: "Check pin spacing and available travel in a linkage, hatch or adjustable support."
+principle: "Set Stroke before Extension. The rod stops at zero and full stroke. PinSpacing tracks the current eye centers. The model represents the outside envelope and sliding fit."
+keywords: ["linear actuator", "piston", "cylinder", "push rod", "лінійний актуатор", "лінійний привід", "шток", "циліндр", "електроактуатор"]
+variants:
+  - {"id": "s50-24-10-8-25", "options": {"Stroke": "50 mm", "Barrel diameter": "24 mm"}, "specs": {"Rod diameter": "10 mm", "Extension": "25 mm"}, "seat": {"Pin bore": "8 mm", "Eye width": "11.5 mm", "Retracted centers": "122 mm", "Extended centers": "172 mm"}}
+  - {"id": "s20-16-6-5-10", "options": {"Stroke": "20 mm", "Barrel diameter": "16 mm"}, "specs": {"Rod diameter": "6 mm", "Extension": "10 mm"}, "seat": {"Pin bore": "5 mm", "Eye width": "6.9 mm", "Retracted centers": "67 mm", "Extended centers": "87 mm"}}
+  - {"id": "s30-20-8-6-15", "options": {"Stroke": "30 mm", "Barrel diameter": "20 mm"}, "specs": {"Rod diameter": "8 mm", "Extension": "15 mm"}, "seat": {"Pin bore": "6 mm", "Eye width": "9.2 mm", "Retracted centers": "88 mm", "Extended centers": "118 mm"}}
+  - {"id": "s75-28-12-10-37p5", "options": {"Stroke": "75 mm", "Barrel diameter": "28 mm"}, "specs": {"Rod diameter": "12 mm", "Extension": "37.5 mm"}, "seat": {"Pin bore": "10 mm", "Eye width": "13.8 mm", "Retracted centers": "161 mm", "Extended centers": "236 mm"}}
+  - {"id": "s100-32-14-12-50", "options": {"Stroke": "100 mm", "Barrel diameter": "32 mm"}, "specs": {"Rod diameter": "14 mm", "Extension": "50 mm"}, "seat": {"Pin bore": "12 mm", "Eye width": "16.1 mm", "Retracted centers": "200 mm", "Extended centers": "300 mm"}}

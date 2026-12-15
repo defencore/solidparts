@@ -1,11 +1,17 @@
 name: Fastening & joining
-description: Metric bolts and screws, socket set screws, self-tapping screws for printed parts, nuts, washers, retaining rings, pins and spacers for removable joints and alignment.
+description: Threaded fasteners and inserts, shims, pins, rings, spacers, anchors and magnets for removable joints and alignment.
 groups:
   - screws/index.yml
   - set-screws/index.yml
   - self-tapping/index.yml
+  - threaded-rods/index.yml
+  - eye-bolts/index.yml
   - nuts/index.yml
+  - inserts/index.yml
   - washers/index.yml
+  - shims/index.yml
   - retaining-rings/index.yml
   - pins/index.yml
   - spacers/index.yml
+  - anchors/index.yml
+  - magnets/index.yml

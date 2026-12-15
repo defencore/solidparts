@@ -1,0 +1,13 @@
+name: "Male-female hex standoff"
+standard: "Metric"
+source: "Purchased"
+description: "A brass board support with a projecting stud and a blind tapped socket."
+application: "Stack circuit boards above a threaded chassis or another support."
+principle: "Length is the gap between seating faces. Keep TapDepth below Length to leave a socket floor."
+keywords: ["PCB spacer", "pillar", "male female", "стійка для плат", "латунна стійка", "дистанційна стійка"]
+variants:
+  - {"id": "s3-12-5p5-6-6", "options": {"Thread": "M3", "Length": "12 mm"}, "specs": {"Pitch": "0.5 mm", "Material": "Brass", "Across flats": "5.5 mm"}, "seat": {"Stud length": "6 mm", "Blind thread depth": "6 mm"}}
+  - {"id": "s3-6-5p5-5-4", "options": {"Thread": "M3", "Length": "6 mm"}, "specs": {"Pitch": "0.5 mm", "Material": "Brass", "Across flats": "5.5 mm"}, "seat": {"Stud length": "5 mm", "Blind thread depth": "4 mm"}}
+  - {"id": "s3-20-5p5-6-8", "options": {"Thread": "M3", "Length": "20 mm"}, "specs": {"Pitch": "0.5 mm", "Material": "Brass", "Across flats": "5.5 mm"}, "seat": {"Stud length": "6 mm", "Blind thread depth": "8 mm"}}
+  - {"id": "s4-12-7-6-8", "options": {"Thread": "M4", "Length": "12 mm"}, "specs": {"Pitch": "0.7 mm", "Material": "Brass", "Across flats": "7 mm"}, "seat": {"Stud length": "6 mm", "Blind thread depth": "8 mm"}}
+  - {"id": "s4-20-7-8-10", "options": {"Thread": "M4", "Length": "20 mm"}, "specs": {"Pitch": "0.7 mm", "Material": "Brass", "Across flats": "7 mm"}, "seat": {"Stud length": "8 mm", "Blind thread depth": "10 mm"}}

@@ -1,0 +1,13 @@
+name: "V-groove track roller"
+standard: "Metric"
+source: "Purchased"
+description: "Steel guide roller with a 90° V track and projecting inner sleeve."
+application: "Lay out a V rail carriage, edge guide or sliding door track."
+principle: "Width measures the inner sleeve. The groove depth follows one quarter of Width. The roller shows the running envelope with a small gap around the sleeve."
+keywords: ["track roller", "guide wheel", "v wheel", "roller bearing", "guide roller", "напрямний ролик", "опорний ролик", "колесо з канавкою", "ролик напрямної"]
+variants:
+  - {"id": "s8-30-12", "options": {"Bore": "8 mm", "Outside diameter": "30 mm", "Width": "12 mm"}, "specs": {"Groove angle": "90°", "Material": "Steel"}, "seat": {"Groove depth": "3 mm", "Axle diameter": "8 mm"}}
+  - {"id": "s5-20-8", "options": {"Bore": "5 mm", "Outside diameter": "20 mm", "Width": "8 mm"}, "specs": {"Groove angle": "90°", "Material": "Steel"}, "seat": {"Groove depth": "2 mm", "Axle diameter": "5 mm"}}
+  - {"id": "s6-24-10", "options": {"Bore": "6 mm", "Outside diameter": "24 mm", "Width": "10 mm"}, "specs": {"Groove angle": "90°", "Material": "Steel"}, "seat": {"Groove depth": "2.5 mm", "Axle diameter": "6 mm"}}
+  - {"id": "s10-40-16", "options": {"Bore": "10 mm", "Outside diameter": "40 mm", "Width": "16 mm"}, "specs": {"Groove angle": "90°", "Material": "Steel"}, "seat": {"Groove depth": "4 mm", "Axle diameter": "10 mm"}}
+  - {"id": "s12-48-20", "options": {"Bore": "12 mm", "Outside diameter": "48 mm", "Width": "20 mm"}, "specs": {"Groove angle": "90°", "Material": "Steel"}, "seat": {"Groove depth": "5 mm", "Axle diameter": "12 mm"}}

@@ -1,0 +1,14 @@
+name: "Round belt pulley"
+standard: "Metric"
+source: "Purchased"
+description: "A semicircular track guides a round drive cord around a bored pulley."
+application: "Match the groove to the cord diameter and use the pitch diameter at the cord centerline."
+principle: "The circular groove radius exceeds half the cord diameter by 0.1 mm."
+keywords: ["cord pulley", "round sheave", "шків для круглого ременя", "канавка під шнур"]
+family: "pulley"
+variants:
+  - {"id": "s32-4-8", "options": {"Pitch diameter": "32 mm", "Cord diameter": "4 mm", "Bore": "8 mm"}, "specs": {"Track radius": "2.1 mm", "Material": "Steel", "Face width": "8 mm"}, "seat": {"Shaft diameter": "8 mm", "Hub diameter": "17 mm", "Hub extension": "4 mm"}}
+  - {"id": "s20-2-5", "options": {"Pitch diameter": "20 mm", "Cord diameter": "2 mm", "Bore": "5 mm"}, "specs": {"Track radius": "1.1 mm", "Material": "Steel", "Face width": "6 mm"}, "seat": {"Shaft diameter": "5 mm", "Hub diameter": "14 mm", "Hub extension": "4 mm"}}
+  - {"id": "s25-3-6", "options": {"Pitch diameter": "25 mm", "Cord diameter": "3 mm", "Bore": "6 mm"}, "specs": {"Track radius": "1.6 mm", "Material": "Steel", "Face width": "7 mm"}, "seat": {"Shaft diameter": "6 mm", "Hub diameter": "15 mm", "Hub extension": "4 mm"}}
+  - {"id": "s40-5-10", "options": {"Pitch diameter": "40 mm", "Cord diameter": "5 mm", "Bore": "10 mm"}, "specs": {"Track radius": "2.6 mm", "Material": "Steel", "Face width": "9 mm"}, "seat": {"Shaft diameter": "10 mm", "Hub diameter": "19 mm", "Hub extension": "4 mm"}}
+  - {"id": "s50-6-12", "options": {"Pitch diameter": "50 mm", "Cord diameter": "6 mm", "Bore": "12 mm"}, "specs": {"Track radius": "3.1 mm", "Material": "Steel", "Face width": "10 mm"}, "seat": {"Shaft diameter": "12 mm", "Hub diameter": "21 mm", "Hub extension": "4 mm"}}

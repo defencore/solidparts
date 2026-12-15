@@ -1,0 +1,12 @@
+name: "Acme flanged nut"
+standard: "Acme"
+source: "Purchased"
+description: "Bronze travel nut with a cylindrical locating pilot and four flange holes."
+application: "Use the pilot to center the nut on a carriage and the flange to transfer thrust."
+principle: "The modeled 29° thread is right-handed with one start. Match Major and Pitch on both parts. The basic thread profile and clearances are for layout only. Set Hub and Flange together to leave room for the four bolts."
+keywords: ["lead screw nut", "travel nut", "trapezoidal nut", "гайка ходового гвинта", "трапецеїдальна гайка", "фланцева гайка"]
+variants:
+  - {"id": "s12p7-2p54-22-22-40-6-4p5", "options": {"Thread": "1/2-10", "Length": "22 mm"}, "specs": {"Major diameter": "12.7 mm", "Lead per turn": "2.54 mm", "Included angle": "29°", "Material": "Bronze"}, "seat": {"Pilot diameter": "22 mm", "Flange diameter": "40 mm", "Flange thickness": "6 mm", "Bolt circle": "31 mm", "Hole diameter": "4.5 mm"}}
+  - {"id": "s6p35-1p5875-12-12-24-3-3p4", "options": {"Thread": "1/4-16", "Length": "12 mm"}, "specs": {"Major diameter": "6.35 mm", "Lead per turn": "1.5875 mm", "Included angle": "29°", "Material": "Bronze"}, "seat": {"Pilot diameter": "12 mm", "Flange diameter": "24 mm", "Flange thickness": "3 mm", "Bolt circle": "18 mm", "Hole diameter": "3.4 mm"}}
+  - {"id": "s9p525-2p11667-17-17-32-4-3p4", "options": {"Thread": "3/8-12", "Length": "17 mm"}, "specs": {"Major diameter": "9.525 mm", "Lead per turn": "2.11667 mm", "Included angle": "29°", "Material": "Bronze"}, "seat": {"Pilot diameter": "17 mm", "Flange diameter": "32 mm", "Flange thickness": "4 mm", "Bolt circle": "24.5 mm", "Hole diameter": "3.4 mm"}}
+  - {"id": "s15p875-3p175-26-26-48-8-5p5", "options": {"Thread": "5/8-8", "Length": "26 mm"}, "specs": {"Major diameter": "15.875 mm", "Lead per turn": "3.175 mm", "Included angle": "29°", "Material": "Bronze"}, "seat": {"Pilot diameter": "26 mm", "Flange diameter": "48 mm", "Flange thickness": "8 mm", "Bolt circle": "37 mm", "Hole diameter": "5.5 mm"}}

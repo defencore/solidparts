@@ -1,0 +1,13 @@
+name: "T-slot nut"
+standard: "DIN 508"
+source: "Purchased"
+description: "A square-foot nut with a raised sliding neck for machine table T-slots."
+application: "Locate clamps and adjustable stops along a slotted fixture table."
+principle: "The neck follows the slot opening. The wider foot bears against the underside of the lips."
+keywords: ["T-nut", "fixture table", "Т-подібна гайка", "пазова гайка", "сухар", "Т-паз"]
+family: "nut"
+variants:
+  - {"id": "s6-13-10-6-7p7", "options": {"Thread": "M6", "Slot width": "8 mm"}, "specs": {"Pitch": "1 mm", "Material": "Steel", "Height": "10 mm", "Foot width": "13 mm"}, "seat": {"Neck width": "7.7 mm", "Foot thickness": "6 mm"}}
+  - {"id": "s5-10-8-4-5p7", "options": {"Thread": "M5", "Slot width": "6 mm"}, "specs": {"Pitch": "0.8 mm", "Material": "Steel", "Height": "8 mm", "Foot width": "10 mm"}, "seat": {"Neck width": "5.7 mm", "Foot thickness": "4 mm"}}
+  - {"id": "s8-15-12-6-9p7", "options": {"Thread": "M8", "Slot width": "10 mm"}, "specs": {"Pitch": "1.25 mm", "Material": "Steel", "Height": "12 mm", "Foot width": "15 mm"}, "seat": {"Neck width": "9.7 mm", "Foot thickness": "6 mm"}}
+  - {"id": "s10-18-14-7-11p7", "options": {"Thread": "M10", "Slot width": "12 mm"}, "specs": {"Pitch": "1.5 mm", "Material": "Steel", "Height": "14 mm", "Foot width": "18 mm"}, "seat": {"Neck width": "11.7 mm", "Foot thickness": "7 mm"}}

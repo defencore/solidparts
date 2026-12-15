@@ -1,0 +1,9 @@
+name: Latches & contacts
+description: Compare mechanical latches, sliding bolts, magnetic catches and contact sensors.
+items:
+  - draw-latch/item.yml
+  - hinged-hasp/item.yml
+  - magnetic-catch/item.yml
+  - magnetic-contact/item.yml
+  - quarter-turn-latch/item.yml
+  - slide-bolt/item.yml

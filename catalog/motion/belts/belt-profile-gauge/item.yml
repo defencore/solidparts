@@ -1,0 +1,13 @@
+name: "V-belt profile gauge"
+standard: "Metric"
+source: "Custom"
+description: "A slotted inspection plate for comparing a V-belt section with a nominal profile."
+application: "Place the narrow face of a loose belt into the notch. Compare the sides and top at the lip."
+principle: "The cutout follows the 40° section to full depth. It checks shape only and does not measure tension."
+keywords: ["belt gauge", "belt profile template", "калібр ременя", "шаблон клинового паса"]
+family: "belt-component"
+variants:
+  - {"id": "s10-6-2", "options": {"Belt width": "10 mm", "Belt height": "6 mm"}, "specs": {"Included angle": "40°", "Plate thickness": "2 mm", "Material": "Brass"}, "seat": {"Root width": "5.63236 mm"}}
+  - {"id": "s8-5-2", "options": {"Belt width": "8 mm", "Belt height": "5 mm"}, "specs": {"Included angle": "40°", "Plate thickness": "2 mm", "Material": "Brass"}, "seat": {"Root width": "4.3603 mm"}}
+  - {"id": "s13-6-2", "options": {"Belt width": "13 mm", "Belt height": "6 mm"}, "specs": {"Included angle": "40°", "Plate thickness": "2 mm", "Material": "Brass"}, "seat": {"Root width": "8.63236 mm"}}
+  - {"id": "s17-11-2", "options": {"Belt width": "17 mm", "Belt height": "11 mm"}, "specs": {"Included angle": "40°", "Plate thickness": "2 mm", "Material": "Brass"}, "seat": {"Root width": "8.99265 mm"}}

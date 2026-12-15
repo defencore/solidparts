@@ -1,0 +1,15 @@
+name: "Ring shim"
+standard: "Ring"
+source: "Purchased"
+description: "Thin annular shim for setting axial clearance on a shaft."
+application: "Adjust the spacing behind a bearing, gear or pulley without changing the main spacer."
+principle: "Choose a bore that clears the shaft and an outside diameter that bears on the intended face."
+keywords: ["round shim", "shim ring", "spacer washer", "shaft shim", "регулювальна шайба", "проставна шайба"]
+family: "shim"
+variants:
+  - {"id": "s8p1-14-0p2", "options": {"Bore": "8.1 mm", "Thickness": "0.2 mm"}, "specs": {"Material": "Stainless steel", "Outside diameter": "14 mm"}, "seat": {"Radial contact width": "2.95 mm"}}
+  - {"id": "s8p1-14-0p1", "options": {"Bore": "8.1 mm", "Thickness": "0.1 mm"}, "specs": {"Material": "Stainless steel", "Outside diameter": "14 mm"}, "seat": {"Radial contact width": "2.95 mm"}}
+  - {"id": "s5p1-10-0p2", "options": {"Bore": "5.1 mm", "Thickness": "0.2 mm"}, "specs": {"Material": "Stainless steel", "Outside diameter": "10 mm"}, "seat": {"Radial contact width": "2.45 mm"}}
+  - {"id": "s5p1-10-0p1", "options": {"Bore": "5.1 mm", "Thickness": "0.1 mm"}, "specs": {"Material": "Stainless steel", "Outside diameter": "10 mm"}, "seat": {"Radial contact width": "2.45 mm"}}
+  - {"id": "s12p1-18-0p2", "options": {"Bore": "12.1 mm", "Thickness": "0.2 mm"}, "specs": {"Material": "Stainless steel", "Outside diameter": "18 mm"}, "seat": {"Radial contact width": "2.95 mm"}}
+  - {"id": "s12p1-18-0p1", "options": {"Bore": "12.1 mm", "Thickness": "0.1 mm"}, "specs": {"Material": "Stainless steel", "Outside diameter": "18 mm"}, "seat": {"Radial contact width": "2.95 mm"}}

@@ -1,0 +1,12 @@
+name: "Bail draw latch"
+standard: "Metric"
+source: "Purchased"
+description: "A lever, bail and hooked keeper on two flat mounting plates."
+application: "Lay out a quick-release closure between a machine cover and its frame."
+principle: "Length scales the closed assembly about the lever pivot. The model shows nominal clearances without preload."
+keywords: ["toggle latch", "draw catch", "bail latch", "важільна засувка", "стяжна засувка", "замок-жабка"]
+variants:
+  - {"id": "s80-24-4p5", "options": {"Layout length": "80 mm", "Width": "24 mm"}, "specs": {"Bail crossbar": "2.88 mm", "Lever arm": "24.8 mm"}, "seat": {"Pivot to catch": "42.4 mm", "Mounting hole": "4.5 mm"}}
+  - {"id": "s54-18-3p4", "options": {"Layout length": "54 mm", "Width": "18 mm"}, "specs": {"Bail crossbar": "2.16 mm", "Lever arm": "16.74 mm"}, "seat": {"Pivot to catch": "28.62 mm", "Mounting hole": "3.4 mm"}}
+  - {"id": "s100-30-5p5", "options": {"Layout length": "100 mm", "Width": "30 mm"}, "specs": {"Bail crossbar": "3.6 mm", "Lever arm": "31 mm"}, "seat": {"Pivot to catch": "53 mm", "Mounting hole": "5.5 mm"}}
+  - {"id": "s125-36-6p6", "options": {"Layout length": "125 mm", "Width": "36 mm"}, "specs": {"Bail crossbar": "4.32 mm", "Lever arm": "38.75 mm"}, "seat": {"Pivot to catch": "66.25 mm", "Mounting hole": "6.6 mm"}}

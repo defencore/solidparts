@@ -1,0 +1,12 @@
+name: "Rubber tread wheel"
+standard: "Metric"
+source: "Purchased"
+description: "Unbracketed wheel with a separate rubber tire and a recessed six-hole hub."
+application: "Check axle spacing and side clearance on a small cart or wheeled robot."
+principle: "The hub projects equally on both sides of the tread. Bore gives the axle seat diameter."
+keywords: ["robot wheel", "cart wheel", "rubber wheel", "колесо", "колесо робота", "гумове колесо"]
+variants:
+  - {"id": "s65-22-8-26-6-18p4", "options": {"Outside diameter": "65 mm", "Tread width": "22 mm", "Bore": "8 mm"}, "specs": {"Tread depth": "6 mm", "Hub material": "Aluminum"}, "seat": {"Hub width": "26 mm", "Hub diameter": "18.4 mm"}}
+  - {"id": "s40-16-6-18-4-12p4", "options": {"Outside diameter": "40 mm", "Tread width": "16 mm", "Bore": "6 mm"}, "specs": {"Tread depth": "4 mm", "Hub material": "Aluminum"}, "seat": {"Hub width": "18 mm", "Hub diameter": "12.4 mm"}}
+  - {"id": "s80-26-10-30-8-22p8", "options": {"Outside diameter": "80 mm", "Tread width": "26 mm", "Bore": "10 mm"}, "specs": {"Tread depth": "8 mm", "Hub material": "Aluminum"}, "seat": {"Hub width": "30 mm", "Hub diameter": "22.8 mm"}}
+  - {"id": "s120-35-12-40-12-31p2", "options": {"Outside diameter": "120 mm", "Tread width": "35 mm", "Bore": "12 mm"}, "specs": {"Tread depth": "12 mm", "Hub material": "Aluminum"}, "seat": {"Hub width": "40 mm", "Hub diameter": "31.2 mm"}}

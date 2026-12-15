@@ -1,0 +1,8 @@
+name: Belts & gauges
+description: Match a belt section to its pulleys and check the belt profile or midspan deflection.
+items:
+  - belt-deflection-gauge/item.yml
+  - belt-profile-gauge/item.yml
+  - flat-belt/item.yml
+  - round-belt/item.yml
+  - v-belt/item.yml

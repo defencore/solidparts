@@ -1,0 +1,12 @@
+name: "Slotted lid stay"
+standard: "Metric"
+source: "Purchased"
+description: "Round-ended steel strap with a sliding headed stud and a separate pivot hole."
+application: "Check the range of pivot spacing as a hinged lid or inspection cover opens."
+principle: "Set Travel from zero to Stroke. The head stays above the guide slot. The stay has no locking detent."
+keywords: ["lid support", "slotted arm", "door stay", "упор кришки", "обмежувач відкривання", "планка з пазом"]
+variants:
+  - {"id": "s120-16-3-72-6p5-32", "options": {"Length": "120 mm", "Stroke": "72 mm", "Width": "16 mm"}, "specs": {"Thickness": "3 mm", "Stud diameter": "6.2 mm"}, "seat": {"Pivot hole": "6.5 mm", "Pivot to near end": "32 mm", "Pivot to far end": "104 mm"}}
+  - {"id": "s75-12-2-42-4p5-15", "options": {"Length": "75 mm", "Stroke": "42 mm", "Width": "12 mm"}, "specs": {"Thickness": "2 mm", "Stud diameter": "4.2 mm"}, "seat": {"Pivot hole": "4.5 mm", "Pivot to near end": "21 mm", "Pivot to far end": "63 mm"}}
+  - {"id": "s160-20-4-96-8p5-45", "options": {"Length": "160 mm", "Stroke": "96 mm", "Width": "20 mm"}, "specs": {"Thickness": "4 mm", "Stud diameter": "8.2 mm"}, "seat": {"Pivot hole": "8.5 mm", "Pivot to near end": "44 mm", "Pivot to far end": "140 mm"}}
+  - {"id": "s220-26-5-140-10p5-55", "options": {"Length": "220 mm", "Stroke": "140 mm", "Width": "26 mm"}, "specs": {"Thickness": "5 mm", "Stud diameter": "10.2 mm"}, "seat": {"Pivot hole": "10.5 mm", "Pivot to near end": "54 mm", "Pivot to far end": "194 mm"}}

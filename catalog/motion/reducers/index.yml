@@ -1,0 +1,5 @@
+name: Speed reducers
+description: Reserve space for inline and right-angle gearboxes. Match the shaft and mounting dimensions to the device.
+items:
+  - inline-speed-reducer/item.yml
+  - right-angle-reducer/item.yml

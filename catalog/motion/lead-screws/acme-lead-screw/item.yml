@@ -1,0 +1,12 @@
+name: "Acme lead screw"
+standard: "Acme"
+source: "Purchased"
+description: "Single-start screw with a continuous trapezoidal helix and flat tooth crests."
+application: "Pair with a matching travel nut in a compact linear stage, vise or carriage."
+principle: "The modeled 29° thread is right-handed with one start. Match Major and Pitch on both parts. The basic thread profile and clearances are for layout only. Set Length to cover the travel plus the nut and end supports."
+keywords: ["power screw", "threaded rod", "trapezoidal screw", "ходовий гвинт", "трапецеїдальний гвинт", "гвинтова передача", "різьбовий стрижень"]
+variants:
+  - {"id": "s12p7-2p54-66", "options": {"Thread": "1/2-10", "Length": "66 mm"}, "specs": {"Major diameter": "12.7 mm", "Lead per turn": "2.54 mm", "Included angle": "29°", "Material": "Steel"}, "seat": {"Nominal root diameter": "10.16 mm"}}
+  - {"id": "s6p35-1p5875-41p3", "options": {"Thread": "1/4-16", "Length": "41.3 mm"}, "specs": {"Major diameter": "6.35 mm", "Lead per turn": "1.5875 mm", "Included angle": "29°", "Material": "Steel"}, "seat": {"Nominal root diameter": "4.7625 mm"}}
+  - {"id": "s9p525-2p11667-55", "options": {"Thread": "3/8-12", "Length": "55 mm"}, "specs": {"Major diameter": "9.525 mm", "Lead per turn": "2.11667 mm", "Included angle": "29°", "Material": "Steel"}, "seat": {"Nominal root diameter": "7.40833 mm"}}
+  - {"id": "s15p875-3p175-82p5", "options": {"Thread": "5/8-8", "Length": "82.5 mm"}, "specs": {"Major diameter": "15.875 mm", "Lead per turn": "3.175 mm", "Included angle": "29°", "Material": "Steel"}, "seat": {"Nominal root diameter": "12.7 mm"}}

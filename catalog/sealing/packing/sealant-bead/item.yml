@@ -1,0 +1,13 @@
+name: "Circular sealant bead"
+standard: "Metric"
+source: "Purchased"
+description: "A semicircular bead following a closed circular path on a flange."
+application: "Reserve a continuous sealing path clear of bolt holes and ports."
+principle: "CenterDiameter locates the path. Section gives the footprint width before compression. No spreading or curing is simulated."
+keywords: ["sealants", "formed in place gasket", "герметик", "валик герметика"]
+variants:
+  - {"id": "s40-3", "options": {"Center diameter": "40 mm", "Bead width": "3 mm"}, "specs": {"Free height": "1.5 mm"}, "seat": {}}
+  - {"id": "s20-2", "options": {"Center diameter": "20 mm", "Bead width": "2 mm"}, "specs": {"Free height": "1 mm"}, "seat": {}}
+  - {"id": "s30-2p5", "options": {"Center diameter": "30 mm", "Bead width": "2.5 mm"}, "specs": {"Free height": "1.25 mm"}, "seat": {}}
+  - {"id": "s60-4", "options": {"Center diameter": "60 mm", "Bead width": "4 mm"}, "specs": {"Free height": "2 mm"}, "seat": {}}
+  - {"id": "s100-5", "options": {"Center diameter": "100 mm", "Bead width": "5 mm"}, "specs": {"Free height": "2.5 mm"}, "seat": {}}

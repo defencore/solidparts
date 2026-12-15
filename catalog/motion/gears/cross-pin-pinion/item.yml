@@ -1,0 +1,13 @@
+name: "Cross-drilled pinion"
+standard: "20° involute"
+source: "Custom"
+description: "Small 18-tooth spur pinion with a transverse pin hole in the projecting hub."
+application: "Match the module and pressure angle to the driven wheel or rack."
+principle: "The tooth count is fixed. Module scales the involute. PinDiameter sets the transverse bore at the midpoint of the hub. Leave enough material around the selected shaft profile."
+keywords: ["motor gear", "pinion", "шестерня зі штифтом", "триб", "моторна шестерня"]
+variants:
+  - {"id": "s1-6-5-6-1p5", "options": {"Module": "1 mm", "Teeth": "18", "Bore": "5 mm", "Face width": "6 mm"}, "specs": {"Pitch diameter": "18 mm", "Tip diameter": "20 mm", "Pressure angle": "20°", "Material": "Steel"}, "seat": {"Shaft diameter": "5 mm", "Cross pin": "1.5 mm", "Hub length": "6 mm"}}
+  - {"id": "s0p5-4-2-4-0p8", "options": {"Module": "0.5 mm", "Teeth": "18", "Bore": "2 mm", "Face width": "4 mm"}, "specs": {"Pitch diameter": "9 mm", "Tip diameter": "10 mm", "Pressure angle": "20°", "Material": "Steel"}, "seat": {"Shaft diameter": "2 mm", "Cross pin": "0.8 mm", "Hub length": "4 mm"}}
+  - {"id": "s0p8-5-4-5-1", "options": {"Module": "0.8 mm", "Teeth": "18", "Bore": "4 mm", "Face width": "5 mm"}, "specs": {"Pitch diameter": "14.4 mm", "Tip diameter": "16 mm", "Pressure angle": "20°", "Material": "Steel"}, "seat": {"Shaft diameter": "4 mm", "Cross pin": "1 mm", "Hub length": "5 mm"}}
+  - {"id": "s1p25-8-6-8-2", "options": {"Module": "1.25 mm", "Teeth": "18", "Bore": "6 mm", "Face width": "8 mm"}, "specs": {"Pitch diameter": "22.5 mm", "Tip diameter": "25 mm", "Pressure angle": "20°", "Material": "Steel"}, "seat": {"Shaft diameter": "6 mm", "Cross pin": "2 mm", "Hub length": "8 mm"}}
+  - {"id": "s1p5-10-8-10-2p5", "options": {"Module": "1.5 mm", "Teeth": "18", "Bore": "8 mm", "Face width": "10 mm"}, "specs": {"Pitch diameter": "27 mm", "Tip diameter": "30 mm", "Pressure angle": "20°", "Material": "Steel"}, "seat": {"Shaft diameter": "8 mm", "Cross pin": "2.5 mm", "Hub length": "10 mm"}}

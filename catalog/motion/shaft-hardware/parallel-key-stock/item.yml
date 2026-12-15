@@ -1,0 +1,20 @@
+name: "Parallel key stock"
+standard: "Metric"
+source: "Purchased"
+description: "Straight steel key stock with square ends and four chamfered longitudinal edges."
+application: "Choose the section to fit a shaft and hub keyway. Change Length to represent the cut piece."
+principle: "The stock runs along X. Width sets the distance across the working flanks and Height spans the shaft and hub slots."
+keywords: ["key stock", "machine keys", "square key", "parallel key", "rectangular key", "призматична шпонка", "шпонковий прокат", "шпонка", "шпонки"]
+variants:
+  - {"id": "s4-4-50", "options": {"Width": "4 mm", "Height": "4 mm", "Length": "50 mm"}, "specs": {"Material": "Steel", "Edge break": "0.333333 mm"}, "seat": {"Keyway width": "4 mm"}}
+  - {"id": "s4-4-100", "options": {"Width": "4 mm", "Height": "4 mm", "Length": "100 mm"}, "specs": {"Material": "Steel", "Edge break": "0.333333 mm"}, "seat": {"Keyway width": "4 mm"}}
+  - {"id": "s2-2-50", "options": {"Width": "2 mm", "Height": "2 mm", "Length": "50 mm"}, "specs": {"Material": "Steel", "Edge break": "0.166667 mm"}, "seat": {"Keyway width": "2 mm"}}
+  - {"id": "s2-2-100", "options": {"Width": "2 mm", "Height": "2 mm", "Length": "100 mm"}, "specs": {"Material": "Steel", "Edge break": "0.166667 mm"}, "seat": {"Keyway width": "2 mm"}}
+  - {"id": "s3-3-50", "options": {"Width": "3 mm", "Height": "3 mm", "Length": "50 mm"}, "specs": {"Material": "Steel", "Edge break": "0.25 mm"}, "seat": {"Keyway width": "3 mm"}}
+  - {"id": "s3-3-100", "options": {"Width": "3 mm", "Height": "3 mm", "Length": "100 mm"}, "specs": {"Material": "Steel", "Edge break": "0.25 mm"}, "seat": {"Keyway width": "3 mm"}}
+  - {"id": "s5-5-50", "options": {"Width": "5 mm", "Height": "5 mm", "Length": "50 mm"}, "specs": {"Material": "Steel", "Edge break": "0.416667 mm"}, "seat": {"Keyway width": "5 mm"}}
+  - {"id": "s5-5-100", "options": {"Width": "5 mm", "Height": "5 mm", "Length": "100 mm"}, "specs": {"Material": "Steel", "Edge break": "0.416667 mm"}, "seat": {"Keyway width": "5 mm"}}
+  - {"id": "s6-6-50", "options": {"Width": "6 mm", "Height": "6 mm", "Length": "50 mm"}, "specs": {"Material": "Steel", "Edge break": "0.5 mm"}, "seat": {"Keyway width": "6 mm"}}
+  - {"id": "s6-6-100", "options": {"Width": "6 mm", "Height": "6 mm", "Length": "100 mm"}, "specs": {"Material": "Steel", "Edge break": "0.5 mm"}, "seat": {"Keyway width": "6 mm"}}
+  - {"id": "s8-7-50", "options": {"Width": "8 mm", "Height": "7 mm", "Length": "50 mm"}, "specs": {"Material": "Steel", "Edge break": "0.583333 mm"}, "seat": {"Keyway width": "8 mm"}}
+  - {"id": "s8-7-100", "options": {"Width": "8 mm", "Height": "7 mm", "Length": "100 mm"}, "specs": {"Material": "Steel", "Edge break": "0.583333 mm"}, "seat": {"Keyway width": "8 mm"}}

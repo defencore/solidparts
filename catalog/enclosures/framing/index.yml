@@ -1,0 +1,10 @@
+name: Frames & wheels
+description: Mount and support equipment with slotted channels, brackets, clamps and wheels.
+items:
+  - corner-bracket/item.yml
+  - fixed-caster/item.yml
+  - slotted-channel/item.yml
+  - beam-clamp/item.yml
+  - clevis-hitch/item.yml
+  - floor-lock/item.yml
+  - tread-wheel/item.yml

@@ -11,6 +11,8 @@ def main(item, values, output):
                 'slotted-cheese-head', 'slotted-pan-head', 'slotted-countersunk', 'flanged-button-head',
                 'hex-bolt', 'cross-pan-head', 'cross-countersunk', 'cross-raised-countersunk'):
         from custom_screws import generate
+    elif item == 'cross-pin-pinion':
+        from pinion import generate
     elif item in ('helical-gear', 'herringbone-gear', 'spur-gear'):
         from custom_wheels import generate
     elif item in ('bevel-gear', 'sector-gear', 'gear-rack', 'internal-gear'):

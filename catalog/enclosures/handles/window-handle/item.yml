@@ -1,0 +1,12 @@
+name: "Square spindle window handle"
+standard: "Metric"
+source: "Purchased"
+description: "Window lever with a square drive spindle and a two-hole oval mounting plate."
+application: "Lay out a rotating handle for a window, panel or enclosure latch mechanism."
+principle: "The spindle projects below the plate. Check the square across flats and leave room for the lever sweep."
+keywords: ["window hardware", "espagnolette", "square drive handle", "віконна ручка", "віконна фурнітура"]
+variants:
+  - {"id": "s115-46-17-43-7-35-5p5", "options": {"Lever reach": "115 mm", "Height": "46 mm", "Spindle square": "7 mm"}, "specs": {"Grip width": "17 mm", "Spindle length": "35 mm"}, "seat": {"Fixing pitch": "43 mm", "Mounting hole": "5.5 mm"}}
+  - {"id": "s85-35-14-38-6-25-4p5", "options": {"Lever reach": "85 mm", "Height": "35 mm", "Spindle square": "6 mm"}, "specs": {"Grip width": "14 mm", "Spindle length": "25 mm"}, "seat": {"Fixing pitch": "38 mm", "Mounting hole": "4.5 mm"}}
+  - {"id": "s130-52-20-50-8-40-6p6", "options": {"Lever reach": "130 mm", "Height": "52 mm", "Spindle square": "8 mm"}, "specs": {"Grip width": "20 mm", "Spindle length": "40 mm"}, "seat": {"Fixing pitch": "50 mm", "Mounting hole": "6.6 mm"}}
+  - {"id": "s150-60-24-60-8-50-6p6", "options": {"Lever reach": "150 mm", "Height": "60 mm", "Spindle square": "8 mm"}, "specs": {"Grip width": "24 mm", "Spindle length": "50 mm"}, "seat": {"Fixing pitch": "60 mm", "Mounting hole": "6.6 mm"}}

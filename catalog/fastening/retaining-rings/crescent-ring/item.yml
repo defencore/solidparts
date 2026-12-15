@@ -1,0 +1,15 @@
+name: "Crescent retaining ring"
+standard: "Crescent"
+source: "Purchased"
+description: "Radial clip with a tapered band and a plain opening, shown seated in the shaft groove."
+application: "Locate a linkage on the matching double-groove pivot pin where axial access is limited."
+principle: "An offset outer curve leaves a broad back and two narrow tips. The opening is smaller than the groove diameter."
+keywords: ["C-clip", "crescent clip", "radial ring", "retaining clip", "серпоподібне кільце", "стопорна скоба"]
+family: "retaining-ring"
+variants:
+  - {"id": "s8-7p2-0p85-0p8-12-5p8", "options": {"Shaft diameter": "8 mm"}, "specs": {"Material": "Spring steel", "Thickness": "0.8 mm", "Opening": "5.8 mm", "Outside diameter": "12 mm"}, "seat": {"Groove diameter": "7.2 mm", "Groove width": "0.85 mm", "Axial clearance": "0.05 mm"}}
+  - {"id": "s3-2p6-0p45-0p4-5-2p1", "options": {"Shaft diameter": "3 mm"}, "specs": {"Material": "Spring steel", "Thickness": "0.4 mm", "Opening": "2.1 mm", "Outside diameter": "5 mm"}, "seat": {"Groove diameter": "2.6 mm", "Groove width": "0.45 mm", "Axial clearance": "0.05 mm"}}
+  - {"id": "s4-3p5-0p55-0p5-6p5-2p8", "options": {"Shaft diameter": "4 mm"}, "specs": {"Material": "Spring steel", "Thickness": "0.5 mm", "Opening": "2.8 mm", "Outside diameter": "6.5 mm"}, "seat": {"Groove diameter": "3.5 mm", "Groove width": "0.55 mm", "Axial clearance": "0.05 mm"}}
+  - {"id": "s5-4p4-0p65-0p6-8-3p5", "options": {"Shaft diameter": "5 mm"}, "specs": {"Material": "Spring steel", "Thickness": "0.6 mm", "Opening": "3.5 mm", "Outside diameter": "8 mm"}, "seat": {"Groove diameter": "4.4 mm", "Groove width": "0.65 mm", "Axial clearance": "0.05 mm"}}
+  - {"id": "s6-5p4-0p75-0p7-9-4p3", "options": {"Shaft diameter": "6 mm"}, "specs": {"Material": "Spring steel", "Thickness": "0.7 mm", "Opening": "4.3 mm", "Outside diameter": "9 mm"}, "seat": {"Groove diameter": "5.4 mm", "Groove width": "0.75 mm", "Axial clearance": "0.05 mm"}}
+  - {"id": "s10-9-1p1-1-15-7p2", "options": {"Shaft diameter": "10 mm"}, "specs": {"Material": "Spring steel", "Thickness": "1 mm", "Opening": "7.2 mm", "Outside diameter": "15 mm"}, "seat": {"Groove diameter": "9 mm", "Groove width": "1.1 mm", "Axial clearance": "0.1 mm"}}

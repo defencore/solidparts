@@ -1,0 +1,13 @@
+name: "Closed eye bolt"
+standard: "Closed eye"
+source: "Purchased"
+description: "Closed round eye with a flat shoulder and an adjustable threaded shank."
+application: "Locate a return spring or a cable guide on a bracket. This layout model has no lifting rating."
+principle: "The shoulder seats against the bracket. The eye stays centered on the shank as the opening changes."
+keywords: ["eyebolt", "loop bolt", "spring anchor", "рим-болт", "римболт", "болт з кільцем", "вушко"]
+family: "loop-bolt"
+variants:
+  - {"id": "s6-18-12-16-6-14-4", "options": {"Thread": "M6", "Length": "18 mm", "Eye opening": "16 mm"}, "specs": {"Material": "Steel", "Wire diameter": "6 mm", "Thread length": "12 mm", "Outside diameter": "28 mm"}, "seat": {"Shoulder diameter": "14 mm", "Shoulder height": "4 mm"}}
+  - {"id": "s4-12-8-10-4-9-3", "options": {"Thread": "M4", "Length": "12 mm", "Eye opening": "10 mm"}, "specs": {"Material": "Steel", "Wire diameter": "4 mm", "Thread length": "8 mm", "Outside diameter": "18 mm"}, "seat": {"Shoulder diameter": "9 mm", "Shoulder height": "3 mm"}}
+  - {"id": "s5-16-10-12-5-11-3p5", "options": {"Thread": "M5", "Length": "16 mm", "Eye opening": "12 mm"}, "specs": {"Material": "Steel", "Wire diameter": "5 mm", "Thread length": "10 mm", "Outside diameter": "22 mm"}, "seat": {"Shoulder diameter": "11 mm", "Shoulder height": "3.5 mm"}}
+  - {"id": "s8-24-16-20-8-18-5", "options": {"Thread": "M8", "Length": "24 mm", "Eye opening": "20 mm"}, "specs": {"Material": "Steel", "Wire diameter": "8 mm", "Thread length": "16 mm", "Outside diameter": "36 mm"}, "seat": {"Shoulder diameter": "18 mm", "Shoulder height": "5 mm"}}

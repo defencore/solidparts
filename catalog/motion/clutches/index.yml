@@ -1,0 +1,5 @@
+name: Clutches & linings
+description: Check shaft bores, axial clearance and friction surfaces for disc clutches and brake linings.
+items:
+  - disc-clutch/item.yml
+  - friction-lining/item.yml

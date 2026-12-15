@@ -1,0 +1,19 @@
+name: "EPDM O-ring"
+standard: "Metric"
+source: "Purchased"
+description: "Round elastomer ring in its free state, from 4 to 100 mm inside diameter."
+application: "Place the ring in a cover or flange layout before sizing a groove."
+principle: "Bore is the free inside diameter. Section is the cord diameter. Allow for compression separately."
+keywords: ["oring", "round seal", "кільце ущільнювальне", "ущільнювач", "о-ринг"]
+variants:
+  - {"id": "s24-3", "options": {"Inside diameter": "24 mm", "Cross section": "3 mm"}, "specs": {"Material": "EPDM", "Outside diameter": "30 mm"}, "seat": {}}
+  - {"id": "s4-1", "options": {"Inside diameter": "4 mm", "Cross section": "1 mm"}, "specs": {"Material": "EPDM", "Outside diameter": "6 mm"}, "seat": {}}
+  - {"id": "s8-1p5", "options": {"Inside diameter": "8 mm", "Cross section": "1.5 mm"}, "specs": {"Material": "EPDM", "Outside diameter": "11 mm"}, "seat": {}}
+  - {"id": "s12-2", "options": {"Inside diameter": "12 mm", "Cross section": "2 mm"}, "specs": {"Material": "EPDM", "Outside diameter": "16 mm"}, "seat": {}}
+  - {"id": "s16-2p5", "options": {"Inside diameter": "16 mm", "Cross section": "2.5 mm"}, "specs": {"Material": "EPDM", "Outside diameter": "21 mm"}, "seat": {}}
+  - {"id": "s20-3", "options": {"Inside diameter": "20 mm", "Cross section": "3 mm"}, "specs": {"Material": "EPDM", "Outside diameter": "26 mm"}, "seat": {}}
+  - {"id": "s30-3", "options": {"Inside diameter": "30 mm", "Cross section": "3 mm"}, "specs": {"Material": "EPDM", "Outside diameter": "36 mm"}, "seat": {}}
+  - {"id": "s40-3p5", "options": {"Inside diameter": "40 mm", "Cross section": "3.5 mm"}, "specs": {"Material": "EPDM", "Outside diameter": "47 mm"}, "seat": {}}
+  - {"id": "s50-4", "options": {"Inside diameter": "50 mm", "Cross section": "4 mm"}, "specs": {"Material": "EPDM", "Outside diameter": "58 mm"}, "seat": {}}
+  - {"id": "s80-5", "options": {"Inside diameter": "80 mm", "Cross section": "5 mm"}, "specs": {"Material": "EPDM", "Outside diameter": "90 mm"}, "seat": {}}
+  - {"id": "s100-5", "options": {"Inside diameter": "100 mm", "Cross section": "5 mm"}, "specs": {"Material": "EPDM", "Outside diameter": "110 mm"}, "seat": {}}

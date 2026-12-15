@@ -1,0 +1,12 @@
+name: "Hinged hasp and staple"
+standard: "Metric"
+source: "Purchased"
+description: "Slotted hinged flap, pivot pin and a raised staple on a drilled base."
+application: "Check the fit of a hasp across a seam on a service box or a removable cover."
+principle: "The model shows the flap closed over the eye. Allow clearance for the eye when rotating the flap."
+keywords: ["door hasp", "staple plate", "проушина", "накладка", "вушко", "завіса під замок"]
+variants:
+  - {"id": "s72-24-2-8-4p5", "options": {"Flap length": "72 mm", "Width": "24 mm", "Eye diameter": "8 mm"}, "specs": {"Thickness": "2 mm", "Pivot diameter": "3.4 mm"}, "seat": {"Pivot to staple": "52.56 mm", "Mounting hole": "4.5 mm"}}
+  - {"id": "s48-18-1p5-6-3p4", "options": {"Flap length": "48 mm", "Width": "18 mm", "Eye diameter": "6 mm"}, "specs": {"Thickness": "1.5 mm", "Pivot diameter": "2.55 mm"}, "seat": {"Pivot to staple": "35.04 mm", "Mounting hole": "3.4 mm"}}
+  - {"id": "s90-30-2p5-10-5p5", "options": {"Flap length": "90 mm", "Width": "30 mm", "Eye diameter": "10 mm"}, "specs": {"Thickness": "2.5 mm", "Pivot diameter": "4.25 mm"}, "seat": {"Pivot to staple": "65.7 mm", "Mounting hole": "5.5 mm"}}
+  - {"id": "s120-36-3-12-6p6", "options": {"Flap length": "120 mm", "Width": "36 mm", "Eye diameter": "12 mm"}, "specs": {"Thickness": "3 mm", "Pivot diameter": "5.1 mm"}, "seat": {"Pivot to staple": "87.6 mm", "Mounting hole": "6.6 mm"}}

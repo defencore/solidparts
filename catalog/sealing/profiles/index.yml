@@ -1,0 +1,6 @@
+name: Cord & edge seals
+description: Straight lengths of sealing cord, channel trim and hollow door seals in their free state.
+items:
+  - bulb-seal/item.yml
+  - edge-trim/item.yml
+  - seal-cord/item.yml

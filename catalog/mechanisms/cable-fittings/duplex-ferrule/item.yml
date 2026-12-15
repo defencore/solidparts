@@ -1,0 +1,14 @@
+name: "Double-bore cable ferrule"
+standard: "Metric"
+source: "Purchased"
+description: "Twin cable passages in an uncompressed aluminum sleeve."
+application: "Arrange two parallel cable ends where a loop returns to a straight run."
+principle: "Diameter controls each passage. Wall sets the web and outer lands before crimping."
+keywords: ["wire rope fittings", "swage sleeve", "гільза", "обтискна втулка"]
+variants:
+  - {"id": "s2p2-0p9-10", "options": {"Passage": "2.2 mm", "Length": "10 mm"}, "specs": {"Material": "Aluminum", "Web": "0.9 mm"}, "seat": {}}
+  - {"id": "s1p2-0p6-5", "options": {"Passage": "1.2 mm", "Length": "5 mm"}, "specs": {"Material": "Aluminum", "Web": "0.6 mm"}, "seat": {}}
+  - {"id": "s1p7-0p675-7p5", "options": {"Passage": "1.7 mm", "Length": "7.5 mm"}, "specs": {"Material": "Aluminum", "Web": "0.675 mm"}, "seat": {}}
+  - {"id": "s2p7-1p125-12p5", "options": {"Passage": "2.7 mm", "Length": "12.5 mm"}, "specs": {"Material": "Aluminum", "Web": "1.125 mm"}, "seat": {}}
+  - {"id": "s3p2-1p35-15", "options": {"Passage": "3.2 mm", "Length": "15 mm"}, "specs": {"Material": "Aluminum", "Web": "1.35 mm"}, "seat": {}}
+  - {"id": "s4p2-1p8-20", "options": {"Passage": "4.2 mm", "Length": "20 mm"}, "specs": {"Material": "Aluminum", "Web": "1.8 mm"}, "seat": {}}

@@ -1,0 +1,6 @@
+name: Cable & pipe supports
+description: Route cables, flexible carriers and pipes along the frame.
+items:
+  - cable-carrier-link/item.yml
+  - cable-tie/item.yml
+  - pipe-saddle/item.yml

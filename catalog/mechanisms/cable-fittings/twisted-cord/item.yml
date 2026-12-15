@@ -1,0 +1,13 @@
+name: "Three-strand cord"
+standard: "Metric"
+source: "Purchased"
+description: "Three helical strands for a straight run of synthetic rope."
+application: "Lay out a pull cord or a guide pulley in a small mechanism."
+principle: "Length measures the axial span. Pitch controls the length of one complete turn. The three strands are spaced 120° apart. The envelope excludes fiber texture and stretch."
+keywords: ["fibrous rope", "twisted rope", "шнур", "мотузка", "синтетичний канат"]
+variants:
+  - {"id": "s4-96-32", "options": {"Diameter": "4 mm", "Length": "96 mm", "Pitch": "32 mm"}, "specs": {"Material": "Polyester"}, "seat": {}}
+  - {"id": "s2-48-16", "options": {"Diameter": "2 mm", "Length": "48 mm", "Pitch": "16 mm"}, "specs": {"Material": "Polyester"}, "seat": {}}
+  - {"id": "s3-72-24", "options": {"Diameter": "3 mm", "Length": "72 mm", "Pitch": "24 mm"}, "specs": {"Material": "Polyester"}, "seat": {}}
+  - {"id": "s5-120-40", "options": {"Diameter": "5 mm", "Length": "120 mm", "Pitch": "40 mm"}, "specs": {"Material": "Polyester"}, "seat": {}}
+  - {"id": "s6-144-48", "options": {"Diameter": "6 mm", "Length": "144 mm", "Pitch": "48 mm"}, "specs": {"Material": "Polyester"}, "seat": {}}

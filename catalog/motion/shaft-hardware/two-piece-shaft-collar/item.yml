@@ -1,0 +1,14 @@
+name: "Two-piece shaft collar"
+standard: "Metric"
+source: "Purchased"
+description: "A split shaft stop with a removable cap and two recessed screw seats."
+application: "Fit a stop around a shaft without sliding the collar past an existing gear or bearing. Allow room above the cap for a hex key."
+principle: "The cap carries clearance holes. The base has two tapped holes for separate clamp screws. Gap sets the separation between the two flat faces."
+keywords: ["double split", "two piece clamp", "shaft collars", "shaft stop", "split shaft collar", "затискне кільце", "рознімне кільце", "стопорна втулка"]
+variants:
+  - {"id": "s10-30-12-1", "options": {"Bore": "10 mm"}, "specs": {"Outside diameter": "30 mm", "Width": "12 mm", "Clamping gap": "1 mm", "Material": "Steel"}, "seat": {"Shaft diameter": "10 mm", "Clamp screws": "2 × M4", "Clearance": "4.5 mm", "Head recess": "7.8 mm", "Bolt spacing": "19 mm"}}
+  - {"id": "s6-26-12-1", "options": {"Bore": "6 mm"}, "specs": {"Outside diameter": "26 mm", "Width": "12 mm", "Clamping gap": "1 mm", "Material": "Steel"}, "seat": {"Shaft diameter": "6 mm", "Clamp screws": "2 × M4", "Clearance": "4.5 mm", "Head recess": "7.8 mm", "Bolt spacing": "15 mm"}}
+  - {"id": "s8-28-12-1", "options": {"Bore": "8 mm"}, "specs": {"Outside diameter": "28 mm", "Width": "12 mm", "Clamping gap": "1 mm", "Material": "Steel"}, "seat": {"Shaft diameter": "8 mm", "Clamp screws": "2 × M4", "Clearance": "4.5 mm", "Head recess": "7.8 mm", "Bolt spacing": "17 mm"}}
+  - {"id": "s12-32-12-1", "options": {"Bore": "12 mm"}, "specs": {"Outside diameter": "32 mm", "Width": "12 mm", "Clamping gap": "1 mm", "Material": "Steel"}, "seat": {"Shaft diameter": "12 mm", "Clamp screws": "2 × M4", "Clearance": "4.5 mm", "Head recess": "7.8 mm", "Bolt spacing": "21 mm"}}
+  - {"id": "s16-36-14-1", "options": {"Bore": "16 mm"}, "specs": {"Outside diameter": "36 mm", "Width": "14 mm", "Clamping gap": "1 mm", "Material": "Steel"}, "seat": {"Shaft diameter": "16 mm", "Clamp screws": "2 × M4", "Clearance": "4.5 mm", "Head recess": "7.8 mm", "Bolt spacing": "25 mm"}}
+  - {"id": "s20-40-14-1", "options": {"Bore": "20 mm"}, "specs": {"Outside diameter": "40 mm", "Width": "14 mm", "Clamping gap": "1 mm", "Material": "Steel"}, "seat": {"Shaft diameter": "20 mm", "Clamp screws": "2 × M4", "Clearance": "4.5 mm", "Head recess": "7.8 mm", "Bolt spacing": "29 mm"}}

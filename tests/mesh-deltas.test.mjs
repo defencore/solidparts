@@ -1,6 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {packMesh, unpackMesh} from '../src/mesh-deltas.mjs'
+import {decodeDeltas, encodeDeltas, packMesh, unpackMesh} from '../src/mesh-deltas.mjs'
 
 test('preview transport preserves OBJ coordinates, hard normals, face order and multiple material groups', () => {
   const obj = [
@@ -12,5 +12,17 @@ test('preview transport preserves OBJ coordinates, hard normals, face order and 
   const packed = packMesh(obj)
   assert.notEqual(packed,obj)
   assert.equal(unpackMesh(packed),obj)
+  const bytes = encodeDeltas(packed)
+  assert.equal(bytes[0],0)
+  assert.equal(unpackMesh(decodeDeltas(bytes)),obj)
+  assert.equal(unpackMesh(decodeDeltas(new TextEncoder().encode(packed))),obj)
+  assert.equal(decodeDeltas(encodeDeltas(obj)),obj)
   assert.equal(unpackMesh(obj),obj)
+})
+
+test('binary deltas handle signed boundaries, UTF-8 labels and truncated data', () => {
+  const mesh = packMesh('o Пружина\nv 0.064 -0.064 0\nv 8.256 -32.768 1024\nf 7//1 2//20 9//5\n')
+  const bytes = encodeDeltas(mesh)
+  assert.equal(decodeDeltas(bytes),mesh)
+  assert.throws(() => decodeDeltas(bytes.slice(0,-1)),/delta/)
 })

@@ -1,0 +1,4 @@
+name: Anchors & rivet nuts
+description: Blind threaded anchors for thin panels with access from one side.
+items:
+  - blind-rivet-nut/item.yml

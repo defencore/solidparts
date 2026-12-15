@@ -1,0 +1,13 @@
+name: "Magnetic pickup head"
+standard: "Metric"
+source: "Assembly"
+description: "Steel pot with a separate flush magnetic insert and a tapped mounting boss."
+application: "Position a magnetic gripper on a transfer arm. This layout model omits magnetic force and load ratings."
+principle: "The contact face stays at Z = 0 as Height changes. BossHeight controls the nominal threaded socket depth. The thread is cosmetic."
+keywords: ["pot magnet", "lifting magnets", "magnetic gripper", "магнітний захват", "чашковий магніт"]
+family: "handling"
+variants:
+  - {"id": "s6-32-8-9", "options": {"Thread": "M6", "Diameter": "32 mm", "Cup height": "8 mm"}, "specs": {"Boss height": "9 mm", "Magnet diameter": "26.16 mm"}, "seat": {"Thread depth": "9 mm", "Overall height": "17 mm"}}
+  - {"id": "s4-16-5-6", "options": {"Thread": "M4", "Diameter": "16 mm", "Cup height": "5 mm"}, "specs": {"Boss height": "6 mm", "Magnet diameter": "12.88 mm"}, "seat": {"Thread depth": "6 mm", "Overall height": "11 mm"}}
+  - {"id": "s5-25-7-8", "options": {"Thread": "M5", "Diameter": "25 mm", "Cup height": "7 mm"}, "specs": {"Boss height": "8 mm", "Magnet diameter": "20.35 mm"}, "seat": {"Thread depth": "8 mm", "Overall height": "15 mm"}}
+  - {"id": "s8-42-10-12", "options": {"Thread": "M8", "Diameter": "42 mm", "Cup height": "10 mm"}, "specs": {"Boss height": "12 mm", "Magnet diameter": "34.46 mm"}, "seat": {"Thread depth": "12 mm", "Overall height": "22 mm"}}

@@ -1,0 +1,13 @@
+name: "Countersunk magnet"
+standard: "Metric"
+source: "Purchased"
+description: "Neodymium countersunk magnet for positioning and retention."
+application: "Bore is the screw clearance. Head sets the large end of the 90° countersink."
+principle: "Use the nominal envelope for fit checks. Allow for any adhesive or coating in the mating part. Magnetic strength is not calculated."
+keywords: ["magnet", "neodymium", "магніт", "магніти", "неодимовий", "screw mount", "потай", "під гвинт"]
+variants:
+  - {"id": "s15-3p4-6p5-4", "options": {"Diameter": "15 mm", "Bore": "3.4 mm", "Head": "6.5 mm", "Thickness": "4 mm"}, "specs": {"Material": "NdFeB"}, "seat": {}}
+  - {"id": "s10-2p4-4p6-3", "options": {"Diameter": "10 mm", "Bore": "2.4 mm", "Head": "4.6 mm", "Thickness": "3 mm"}, "specs": {"Material": "NdFeB"}, "seat": {}}
+  - {"id": "s20-4p5-8p5-5", "options": {"Diameter": "20 mm", "Bore": "4.5 mm", "Head": "8.5 mm", "Thickness": "5 mm"}, "specs": {"Material": "NdFeB"}, "seat": {}}
+  - {"id": "s25-5p5-10p5-6", "options": {"Diameter": "25 mm", "Bore": "5.5 mm", "Head": "10.5 mm", "Thickness": "6 mm"}, "specs": {"Material": "NdFeB"}, "seat": {}}
+  - {"id": "s32-6p6-12p6-7", "options": {"Diameter": "32 mm", "Bore": "6.6 mm", "Head": "12.6 mm", "Thickness": "7 mm"}, "specs": {"Material": "NdFeB"}, "seat": {}}

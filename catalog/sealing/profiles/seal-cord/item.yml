@@ -1,0 +1,14 @@
+name: "Round sealing cord"
+standard: "Metric"
+source: "Purchased"
+description: "Round sealing cord shown straight and uncompressed."
+application: "Check the available section along a panel edge or cover joint."
+principle: "Set Diameter to the round cord section and Length to the straight cut length."
+keywords: ["cord stock", "rubber cord", "ущільнювальний шнур", "гумовий шнур"]
+variants:
+  - {"id": "s4-60", "options": {"Diameter": "4 mm", "Length": "60 mm"}, "specs": {"Material": "EPDM"}, "seat": {}}
+  - {"id": "s1p5-30", "options": {"Diameter": "1.5 mm", "Length": "30 mm"}, "specs": {"Material": "EPDM"}, "seat": {}}
+  - {"id": "s2-40", "options": {"Diameter": "2 mm", "Length": "40 mm"}, "specs": {"Material": "EPDM"}, "seat": {}}
+  - {"id": "s3-50", "options": {"Diameter": "3 mm", "Length": "50 mm"}, "specs": {"Material": "EPDM"}, "seat": {}}
+  - {"id": "s6-100", "options": {"Diameter": "6 mm", "Length": "100 mm"}, "specs": {"Material": "EPDM"}, "seat": {}}
+  - {"id": "s8-120", "options": {"Diameter": "8 mm", "Length": "120 mm"}, "specs": {"Material": "EPDM"}, "seat": {}}

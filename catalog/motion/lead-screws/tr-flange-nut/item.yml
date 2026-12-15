@@ -1,0 +1,12 @@
+name: "Tr flanged nut"
+standard: "Tr"
+source: "Purchased"
+description: "Bronze travel nut with a cylindrical locating pilot and four flange holes."
+application: "Use the pilot to center the nut on a carriage and the flange to transfer thrust."
+principle: "The modeled 30° thread is right-handed with one start. Match Major and Pitch on both parts. The basic thread profile and clearances are for layout only. Set Hub and Flange together to leave room for the four bolts."
+keywords: ["lead screw nut", "travel nut", "trapezoidal nut", "гайка ходового гвинта", "трапецеїдальна гайка", "фланцева гайка"]
+variants:
+  - {"id": "s8-2-12-12-24-3p5-3p4", "options": {"Thread": "Tr8×2", "Length": "12 mm"}, "specs": {"Major diameter": "8 mm", "Lead per turn": "2 mm", "Included angle": "30°", "Material": "Bronze"}, "seat": {"Pilot diameter": "12 mm", "Flange diameter": "24 mm", "Flange thickness": "3.5 mm", "Bolt circle": "18 mm", "Hole diameter": "3.4 mm"}}
+  - {"id": "s6-1-10-10-21-3-3p2", "options": {"Thread": "Tr6×1", "Length": "10 mm"}, "specs": {"Major diameter": "6 mm", "Lead per turn": "1 mm", "Included angle": "30°", "Material": "Bronze"}, "seat": {"Pilot diameter": "10 mm", "Flange diameter": "21 mm", "Flange thickness": "3 mm", "Bolt circle": "15.5 mm", "Hole diameter": "3.2 mm"}}
+  - {"id": "s10-2-16-16-30-5-4p3", "options": {"Thread": "Tr10×2", "Length": "16 mm"}, "specs": {"Major diameter": "10 mm", "Lead per turn": "2 mm", "Included angle": "30°", "Material": "Bronze"}, "seat": {"Pilot diameter": "16 mm", "Flange diameter": "30 mm", "Flange thickness": "5 mm", "Bolt circle": "23 mm", "Hole diameter": "4.3 mm"}}
+  - {"id": "s12-3-20-20-36-6-4p5", "options": {"Thread": "Tr12×3", "Length": "20 mm"}, "specs": {"Major diameter": "12 mm", "Lead per turn": "3 mm", "Included angle": "30°", "Material": "Bronze"}, "seat": {"Pilot diameter": "20 mm", "Flange diameter": "36 mm", "Flange thickness": "6 mm", "Bolt circle": "28 mm", "Hole diameter": "4.5 mm"}}

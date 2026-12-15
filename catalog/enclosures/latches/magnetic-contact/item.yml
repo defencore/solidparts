@@ -1,0 +1,12 @@
+name: "Magnetic door contact"
+standard: "Metric"
+source: "Purchased"
+description: "Separate switch and magnet housings with mounting ears and two short lead exits."
+application: "Reserve space for a panel position sensor and its mating magnet."
+principle: "Gap controls the physical separation of the housings. Confirm the sensing distance for the chosen switch."
+keywords: ["reed switch", "magnetic switch", "position sensor", "геркон", "магнітний контакт", "датчик дверей"]
+variants:
+  - {"id": "s36-10-10-3p4-4", "options": {"Case length": "36 mm", "Case width": "10 mm", "Gap": "4 mm"}, "specs": {"Height": "10 mm", "Pair width": "24 mm"}, "seat": {"Fixing pitch": "26 mm", "Mounting hole": "3.4 mm"}}
+  - {"id": "s24-7-7-2p4-2", "options": {"Case length": "24 mm", "Case width": "7 mm", "Gap": "2 mm"}, "specs": {"Height": "7 mm", "Pair width": "16 mm"}, "seat": {"Fixing pitch": "17 mm", "Mounting hole": "2.4 mm"}}
+  - {"id": "s42-12-12-3p4-5", "options": {"Case length": "42 mm", "Case width": "12 mm", "Gap": "5 mm"}, "specs": {"Height": "12 mm", "Pair width": "29 mm"}, "seat": {"Fixing pitch": "30 mm", "Mounting hole": "3.4 mm"}}
+  - {"id": "s56-14-14-4p5-6", "options": {"Case length": "56 mm", "Case width": "14 mm", "Gap": "6 mm"}, "specs": {"Height": "14 mm", "Pair width": "34 mm"}, "seat": {"Fixing pitch": "42 mm", "Mounting hole": "4.5 mm"}}

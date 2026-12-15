@@ -1,0 +1,12 @@
+name: "Articulated door closer"
+standard: "Metric"
+source: "Purchased"
+description: "Surface closer with an articulated two-link arm and a separate mounting shoe."
+application: "Reserve mounting space for the closer body and locate the shoe on the frame."
+principle: "Projection and ReturnArm set pivot distances in a right-angle reference pose. Hydraulic internals are omitted."
+keywords: ["hydraulic door closer", "door return", "доводчик", "дотягувач дверей"]
+variants:
+  - {"id": "s150-34-126-116-5p5", "options": {"Case length": "150 mm", "Case width": "34 mm", "Main arm": "126 mm", "Return arm": "116 mm"}, "specs": {"Case height": "28.9 mm", "Link angle": "90°"}, "seat": {"Mounting hole": "5.5 mm", "Case pitch X": "127.5 mm", "Case pitch Y": "17 mm", "Shoe pitch": "31.28 mm"}}
+  - {"id": "s110-28-95-86-4p5", "options": {"Case length": "110 mm", "Case width": "28 mm", "Main arm": "95 mm", "Return arm": "86 mm"}, "specs": {"Case height": "23.8 mm", "Link angle": "90°"}, "seat": {"Mounting hole": "4.5 mm", "Case pitch X": "93.5 mm", "Case pitch Y": "14 mm", "Shoe pitch": "25.76 mm"}}
+  - {"id": "s185-40-155-140-6p6", "options": {"Case length": "185 mm", "Case width": "40 mm", "Main arm": "155 mm", "Return arm": "140 mm"}, "specs": {"Case height": "34 mm", "Link angle": "90°"}, "seat": {"Mounting hole": "6.6 mm", "Case pitch X": "157.25 mm", "Case pitch Y": "20 mm", "Shoe pitch": "36.8 mm"}}
+  - {"id": "s220-46-180-170-8p5", "options": {"Case length": "220 mm", "Case width": "46 mm", "Main arm": "180 mm", "Return arm": "170 mm"}, "specs": {"Case height": "39.1 mm", "Link angle": "90°"}, "seat": {"Mounting hole": "8.5 mm", "Case pitch X": "187 mm", "Case pitch Y": "23 mm", "Shoe pitch": "42.32 mm"}}

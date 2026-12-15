@@ -1,0 +1,12 @@
+name: "Double-ended stud"
+standard: "Metric"
+source: "Purchased"
+description: "Two metric threaded ends separated by a reduced plain shank."
+application: "Leave the short end in a tapped base while removing the nut and cover."
+principle: "Set FirstThread and SecondThread independently. Keep their sum below Length to preserve the grip."
+keywords: ["stud bolt", "double end stud", "шпилька", "двостороння шпилька", "двобічна шпилька"]
+variants:
+  - {"id": "s6-30-7-12-5p3", "options": {"Thread": "M6", "Length": "30 mm"}, "specs": {"Pitch": "1 mm", "Material": "Steel", "Shank diameter": "5.3 mm"}, "seat": {"Mounting thread": "7 mm", "Nut thread": "12 mm", "Plain grip": "11 mm"}}
+  - {"id": "s4-20-5-8-3p5", "options": {"Thread": "M4", "Length": "20 mm"}, "specs": {"Pitch": "0.7 mm", "Material": "Steel", "Shank diameter": "3.5 mm"}, "seat": {"Mounting thread": "5 mm", "Nut thread": "8 mm", "Plain grip": "7 mm"}}
+  - {"id": "s5-25-6-10-4p4", "options": {"Thread": "M5", "Length": "25 mm"}, "specs": {"Pitch": "0.8 mm", "Material": "Steel", "Shank diameter": "4.4 mm"}, "seat": {"Mounting thread": "6 mm", "Nut thread": "10 mm", "Plain grip": "9 mm"}}
+  - {"id": "s8-40-10-16-7", "options": {"Thread": "M8", "Length": "40 mm"}, "specs": {"Pitch": "1.25 mm", "Material": "Steel", "Shank diameter": "7 mm"}, "seat": {"Mounting thread": "10 mm", "Nut thread": "16 mm", "Plain grip": "14 mm"}}

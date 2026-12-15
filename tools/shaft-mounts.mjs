@@ -18,6 +18,7 @@ const positions = {
   Bore: ['hub','Hub','Shaft diameter'],
 }
 const singles = {
+  'tread-wheel': ['hub','Hub','Bore'],
   'flange-hub-adapter': ['hub','Hub','Bore'],
   'shaft-extension-adapter': ['hub','Socket','Bore'],
   'worm-gear-drive': ['wheel','Worm wheel','Wheel bore'],
@@ -105,7 +106,9 @@ export function addMountJobs(items, output, jobs, root) {
   const keys = new Map(items.find(p => p.id === 'keyed-shaft').variants.map(v => [parseFloat(v.options.Diameter),v.specs]))
   for (const {id, group, variants} of items) {
     if (!['motion/gears','motion/gear-drives','motion/belt-drives','motion/chain-drives','motion/differentials'].includes(group) &&
-        !['flange-hub-adapter','shaft-extension-adapter','oldham-coupling'].includes(id)) continue
+        !['flange-hub-adapter','shaft-extension-adapter','oldham-coupling','universal-joint',
+          'jaw-coupling','disc-clutch','v-groove-pulley','round-belt-pulley','flat-belt-pulley',
+          'roller-chain-sprocket','tread-wheel'].includes(id)) continue
     for (const variant of variants) {
       const seats = shaftPorts(id,variant,sizes)
       if (!seats.length) continue

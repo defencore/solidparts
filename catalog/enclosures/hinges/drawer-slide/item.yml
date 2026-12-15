@@ -1,0 +1,12 @@
+name: "Captive drawer slide"
+standard: "Metric"
+source: "Purchased"
+description: "Two sections with a T-shaped runner retained by the lips of a fixed rail."
+application: "Check tray clearance and access to equipment inside a cabinet."
+principle: "Set Extension to move the runner along X. The layout maintains at least 35% overlap. Mounting screws and stops are omitted."
+keywords: ["drawer track", "telescopic slide", "tray slide", "напрямна", "висувна шухляда", "профіль"]
+variants:
+  - {"id": "s200-27-10-2-4p5-80", "options": {"Closed length": "200 mm", "Width": "27 mm", "Height": "10 mm"}, "specs": {"Extension": "80 mm", "Maximum travel": "130 mm"}, "seat": {"Mounting hole": "4.5 mm", "Hole pitch": "80 mm"}}
+  - {"id": "s100-20-8-1p5-3p4-40", "options": {"Closed length": "100 mm", "Width": "20 mm", "Height": "8 mm"}, "specs": {"Extension": "40 mm", "Maximum travel": "65 mm"}, "seat": {"Mounting hole": "3.4 mm", "Hole pitch": "40 mm"}}
+  - {"id": "s300-35-12-2p5-5p5-120", "options": {"Closed length": "300 mm", "Width": "35 mm", "Height": "12 mm"}, "specs": {"Extension": "120 mm", "Maximum travel": "195 mm"}, "seat": {"Mounting hole": "5.5 mm", "Hole pitch": "120 mm"}}
+  - {"id": "s450-45-15-3-6p6-180", "options": {"Closed length": "450 mm", "Width": "45 mm", "Height": "15 mm"}, "specs": {"Extension": "180 mm", "Maximum travel": "292.5 mm"}, "seat": {"Mounting hole": "6.6 mm", "Hole pitch": "180 mm"}}

@@ -1,0 +1,8 @@
+name: Handling hardware
+description: Check clearances and mounting points for handling devices. These layouts do not specify working loads.
+items:
+  - endless-web-sling/item.yml
+  - magnetic-pickup-head/item.yml
+  - swivel-hoist-ring/item.yml
+  - tool-balancer/item.yml
+  - plate-grip/item.yml

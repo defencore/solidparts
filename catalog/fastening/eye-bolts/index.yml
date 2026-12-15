@@ -1,0 +1,5 @@
+name: Eye bolts & U-bolts
+description: Choose the clear opening and threaded length for a cable guide or pipe saddle.
+items:
+  - closed-eye-bolt/item.yml
+  - round-u-bolt/item.yml

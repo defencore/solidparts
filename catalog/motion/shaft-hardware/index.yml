@@ -8,3 +8,7 @@ items:
   - shaft-collar/item.yml
   - rounded-key/item.yml
   - woodruff-key/item.yml
+  - flanged-shaft-collar/item.yml
+  - parallel-key-stock/item.yml
+  - stepped-shaft/item.yml
+  - two-piece-shaft-collar/item.yml

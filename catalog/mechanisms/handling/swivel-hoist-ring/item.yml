@@ -1,0 +1,13 @@
+name: "Swivel hoist ring"
+standard: "Metric"
+source: "Assembly"
+description: "Rotating closed eye on a circular base with a nominal threaded stud."
+application: "Check clearance between a rotating attachment point and nearby fixtures. Layout only, with no rated capacity."
+principle: "Swivel rotates the eye around the stud axis. The model omits internal retention hardware and represents the thread by its designation."
+keywords: ["hoist rings", "lifting eye", "swivel eye", "поворотний рим-болт", "поворотне кільце", "вушко"]
+family: "handling"
+variants:
+  - {"id": "s8-14-24-20-7", "options": {"Thread": "M8", "Eye opening": "20 mm", "Stud length": "14 mm"}, "specs": {"Loop section": "7 mm", "Material": "Steel"}, "seat": {"Base diameter": "24 mm", "Loop outside diameter": "34 mm"}}
+  - {"id": "s6-11-19-15-5", "options": {"Thread": "M6", "Eye opening": "15 mm", "Stud length": "11 mm"}, "specs": {"Loop section": "5 mm", "Material": "Steel"}, "seat": {"Base diameter": "19 mm", "Loop outside diameter": "25 mm"}}
+  - {"id": "s10-18-30-26-9", "options": {"Thread": "M10", "Eye opening": "26 mm", "Stud length": "18 mm"}, "specs": {"Loop section": "9 mm", "Material": "Steel"}, "seat": {"Base diameter": "30 mm", "Loop outside diameter": "44 mm"}}
+  - {"id": "s12-22-36-32-11", "options": {"Thread": "M12", "Eye opening": "32 mm", "Stud length": "22 mm"}, "specs": {"Loop section": "11 mm", "Material": "Steel"}, "seat": {"Base diameter": "36 mm", "Loop outside diameter": "54 mm"}}

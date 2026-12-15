@@ -5,7 +5,17 @@ import type { Catalog, Part, Result } from './model'
 import type { Shared } from './App'
 
 const shaftGroups = ['motion/shaft-hardware','motion/springs','motion/couplings','motion/adapters','motion/linear-guides','motion/differentials']
-const transmissionGroups = [...driveGroups,'motion/gears','motion/differentials']
+const transmissionGroups = [...driveGroups,'motion/gears','motion/differentials','motion/reducers']
+const relatedGroups = [
+  ['motion/pulleys','motion/belts','motion/belt-drives'],
+  ['motion/chain-components','motion/chain-drives'],
+  ['motion/linear-motion','motion/lead-screws','motion/linear-guides','motion/rollers','motion/bearings'],
+  ['motion/reducers','motion/gear-drives','motion/clutches','motion/couplings'],
+  ['fastening/inserts','fastening/screws','fastening/self-tapping','fastening/anchors'],
+  ['fastening/threaded-rods','fastening/eye-bolts','fastening/nuts','fastening/spacers'],
+  ['fastening/shims','fastening/washers','fastening/pins'],
+  ['mechanisms/cable-fittings','mechanisms/handling','fastening/eye-bolts'],
+]
 
 function Blueprint() {
   return <svg aria-hidden="true" viewBox="0 0 660 250" className="blueprint">
@@ -89,9 +99,12 @@ export default function Browse({data, params, saved, toggleSave, change, results
   const [expanded, setExpanded] = useState(false)
   const group = data.groups.find(g => g.id === params.group)
   const children = data.groups.filter(g => g.parent === group?.id)
-  const related = group && (driveGroups.includes(group.id) ? transmissionGroups :
-    group.id === 'motion/differentials' ? [...shaftGroups,'motion/gear-drives'] :
-    shaftGroups.includes(group.id) ? shaftGroups : [])
+  const related = group && [
+    ...(driveGroups.includes(group.id) ? transmissionGroups : []),
+    ...(group.id === 'motion/differentials' ? ['motion/gear-drives'] : []),
+    ...(shaftGroups.includes(group.id) ? shaftGroups : []),
+    ...relatedGroups.filter(row => row.includes(group.id)).flat(),
+  ]
   const isSaved = params.view === 'saved'
   const isRecent = params.view === 'recent'
   const isCollection = isSaved || isRecent
@@ -114,10 +127,8 @@ export default function Browse({data, params, saved, toggleSave, change, results
         <ChevronRight/>{group.name}
       </div>
       <p>{group.description}</p>
-      {group.id === 'fastening/screws' && <div className="fastener-links">
-        <a className="text-action" href={href({group:'fastening/set-screws'})}>Socket set screws <ArrowRight/></a>
-        <a className="text-action" href={href({group:'fastening/self-tapping'})}>Self-tapping screws for printed parts <ArrowRight/></a>
-      </div>}
+      {group.id === 'fastening/screws' &&
+        <a className="text-action" href={href({group:'fastening/set-screws'})}>Socket set screws <ArrowRight/></a>}
       {group.id === 'motion/springs' && !params.q && <div className="fastener-links">
         <a className="text-action" href={href({...params,q:'torsion'})}>Torsion springs <ArrowRight/></a>
         <a className="text-action" href={href({...params,q:'spiral'})}>Flat spiral springs <ArrowRight/></a>

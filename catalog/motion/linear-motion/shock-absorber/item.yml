@@ -1,0 +1,13 @@
+name: "Flanged shock absorber"
+standard: "Metric"
+source: "Purchased"
+description: "Compact end stop with a sliding steel plunger, elastic bumper and mounting flange."
+application: "Check mounting clearance at the end of a linear slide or conveyor stop."
+principle: "Compression moves the bumper toward the housing up to Stroke. Keep Length greater than Stroke plus Diameter. The model shows travel without calculating energy absorption."
+keywords: ["shock absorber", "damper", "linear buffer", "end stop", "амортизатор", "демпфер", "буфер", "обмежувач ходу"]
+variants:
+  - {"id": "s12-20-50-8-38-4p5-0", "options": {"Stroke": "12 mm", "Body diameter": "20 mm"}, "specs": {"Case length": "50 mm", "Rod diameter": "8 mm", "Compression": "0 mm"}, "seat": {"Flange diameter": "38 mm", "Mounting hole": "4.5 mm", "Bolt circle": "29 mm"}}
+  - {"id": "s5-12-28-5-24-3p4-0", "options": {"Stroke": "5 mm", "Body diameter": "12 mm"}, "specs": {"Case length": "28 mm", "Rod diameter": "5 mm", "Compression": "0 mm"}, "seat": {"Flange diameter": "24 mm", "Mounting hole": "3.4 mm", "Bolt circle": "18 mm"}}
+  - {"id": "s8-16-40-6-30-3p4-0", "options": {"Stroke": "8 mm", "Body diameter": "16 mm"}, "specs": {"Case length": "40 mm", "Rod diameter": "6 mm", "Compression": "0 mm"}, "seat": {"Flange diameter": "30 mm", "Mounting hole": "3.4 mm", "Bolt circle": "23 mm"}}
+  - {"id": "s18-25-65-10-46-5p5-0", "options": {"Stroke": "18 mm", "Body diameter": "25 mm"}, "specs": {"Case length": "65 mm", "Rod diameter": "10 mm", "Compression": "0 mm"}, "seat": {"Flange diameter": "46 mm", "Mounting hole": "5.5 mm", "Bolt circle": "35.5 mm"}}
+  - {"id": "s25-32-80-14-58-6p6-0", "options": {"Stroke": "25 mm", "Body diameter": "32 mm"}, "specs": {"Case length": "80 mm", "Rod diameter": "14 mm", "Compression": "0 mm"}, "seat": {"Flange diameter": "58 mm", "Mounting hole": "6.6 mm", "Bolt circle": "45 mm"}}

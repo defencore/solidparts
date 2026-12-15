@@ -1,0 +1,8 @@
+name: Enclosures & frames
+description: Hardware for machine frames, access panels, cable runs and moving covers.
+groups:
+  - hinges/index.yml
+  - latches/index.yml
+  - handles/index.yml
+  - framing/index.yml
+  - cable-routing/index.yml

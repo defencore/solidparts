@@ -1,0 +1,12 @@
+name: "Gusseted corner bracket"
+standard: "Metric"
+source: "Purchased"
+description: "Equal-leg mounting angle with four clearance holes and a central gusset."
+application: "Join a perpendicular plate to the base of a frame, cabinet or instrument."
+principle: "The holes on each face straddle the reinforcing rib. Measure both rows from the outside corner."
+keywords: ["angle bracket", "corner brace", "L bracket", "кронштейн", "кутник", "монтажний кутник"]
+variants:
+  - {"id": "s30-30-3-16-5p5", "options": {"Leg length": "30 mm", "Width": "30 mm", "Thickness": "3 mm"}, "specs": {"Material": "Aluminum", "Included angle": "90°"}, "seat": {"Hole diameter": "5.5 mm", "Pitch": "16 mm", "Edge to centers": "18 mm"}}
+  - {"id": "s20-20-2-11-3p4", "options": {"Leg length": "20 mm", "Width": "20 mm", "Thickness": "2 mm"}, "specs": {"Material": "Aluminum", "Included angle": "90°"}, "seat": {"Hole diameter": "3.4 mm", "Pitch": "11 mm", "Edge to centers": "12 mm"}}
+  - {"id": "s40-40-4-22-6p6", "options": {"Leg length": "40 mm", "Width": "40 mm", "Thickness": "4 mm"}, "specs": {"Material": "Aluminum", "Included angle": "90°"}, "seat": {"Hole diameter": "6.6 mm", "Pitch": "22 mm", "Edge to centers": "24 mm"}}
+  - {"id": "s50-50-5-28-9", "options": {"Leg length": "50 mm", "Width": "50 mm", "Thickness": "5 mm"}, "specs": {"Material": "Aluminum", "Included angle": "90°"}, "seat": {"Hole diameter": "9 mm", "Pitch": "28 mm", "Edge to centers": "30 mm"}}

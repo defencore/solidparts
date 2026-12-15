@@ -50,6 +50,8 @@ export function fields(item:string): Field[] {
     ]
   }
   switch (item) {
+    case 'cross-pin-pinion':
+      return [dim('Module',1,.5,5),width(6,40),bore('Bore',5),dim('Hub length',6,2,40),dim('Cross pin',1.5,.5,12)]
     case 'spur-gear':
       return [mod,count('Teeth',20,18,96),dim('Face width',10,2,40),dim('Bore',10,4,100)]
     case 'helical-gear':

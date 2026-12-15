@@ -1,0 +1,14 @@
+name: "Block magnet"
+standard: "Metric"
+source: "Purchased"
+description: "Neodymium block magnet for positioning and retention."
+application: "Match the block to a rectangular recess."
+principle: "Use the nominal envelope for fit checks. Allow for any adhesive or coating in the mating part. Magnetic strength is not calculated."
+keywords: ["magnet", "neodymium", "магніт", "магніти", "неодимовий", "bar", "rectangular", "прямокутний"]
+variants:
+  - {"id": "s20-10-3", "options": {"Length": "20 mm", "Width": "10 mm", "Thickness": "3 mm"}, "specs": {"Material": "NdFeB"}, "seat": {}}
+  - {"id": "s5-3-1", "options": {"Length": "5 mm", "Width": "3 mm", "Thickness": "1 mm"}, "specs": {"Material": "NdFeB"}, "seat": {}}
+  - {"id": "s10-5-2", "options": {"Length": "10 mm", "Width": "5 mm", "Thickness": "2 mm"}, "specs": {"Material": "NdFeB"}, "seat": {}}
+  - {"id": "s15-5-3", "options": {"Length": "15 mm", "Width": "5 mm", "Thickness": "3 mm"}, "specs": {"Material": "NdFeB"}, "seat": {}}
+  - {"id": "s25-10-5", "options": {"Length": "25 mm", "Width": "10 mm", "Thickness": "5 mm"}, "specs": {"Material": "NdFeB"}, "seat": {}}
+  - {"id": "s40-10-5", "options": {"Length": "40 mm", "Width": "10 mm", "Thickness": "5 mm"}, "specs": {"Material": "NdFeB"}, "seat": {}}

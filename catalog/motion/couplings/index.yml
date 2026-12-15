@@ -5,3 +5,5 @@ items:
   - split-clamp-coupling/item.yml
   - slit-beam-coupling/item.yml
   - oldham-coupling/item.yml
+  - jaw-coupling/item.yml
+  - universal-joint/item.yml

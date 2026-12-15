@@ -1,0 +1,12 @@
+name: "Three-knuckle butt hinge"
+standard: "Metric"
+source: "Purchased"
+description: "Two flat leaves with alternating knuckles and a separate headed pin."
+application: "Lay out a hinged access cover or machine guard with both leaves fully open."
+principle: "The pivot runs along Y. Center the four mounting holes on the selected rows and columns."
+keywords: ["door hinge", "lid hinge", "петля", "завіса", "шарнір", "петлі"]
+variants:
+  - {"id": "s50-42-1p5-8-4-4p5-26-32", "options": {"Leaf length": "50 mm", "Open width": "42 mm"}, "specs": {"Leaf thickness": "1.5 mm", "Barrel diameter": "8 mm", "Pin diameter": "4 mm"}, "seat": {"Hole diameter": "4.5 mm", "Across hinge": "26 mm", "Along hinge": "32 mm"}}
+  - {"id": "s25-24-1-5-2p5-3p4-16-15", "options": {"Leaf length": "25 mm", "Open width": "24 mm"}, "specs": {"Leaf thickness": "1 mm", "Barrel diameter": "5 mm", "Pin diameter": "2.5 mm"}, "seat": {"Hole diameter": "3.4 mm", "Across hinge": "16 mm", "Along hinge": "15 mm"}}
+  - {"id": "s40-36-1p4-7-3p5-4p5-24-25", "options": {"Leaf length": "40 mm", "Open width": "36 mm"}, "specs": {"Leaf thickness": "1.4 mm", "Barrel diameter": "7 mm", "Pin diameter": "3.5 mm"}, "seat": {"Hole diameter": "4.5 mm", "Across hinge": "24 mm", "Along hinge": "25 mm"}}
+  - {"id": "s75-60-2-10-6-5p5-40-50", "options": {"Leaf length": "75 mm", "Open width": "60 mm"}, "specs": {"Leaf thickness": "2 mm", "Barrel diameter": "10 mm", "Pin diameter": "6 mm"}, "seat": {"Hole diameter": "5.5 mm", "Across hinge": "40 mm", "Along hinge": "50 mm"}}

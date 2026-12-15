@@ -3,3 +3,4 @@ description: "Threaded and plain supports for boards, panels and plates."
 items:
   - hex-standoff/item.yml
   - round-spacer/item.yml
+  - male-female-standoff/item.yml

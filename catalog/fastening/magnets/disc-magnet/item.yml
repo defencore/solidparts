@@ -1,0 +1,18 @@
+name: "Disc magnet"
+standard: "Metric"
+source: "Purchased"
+description: "Neodymium disc magnet for positioning and retention."
+application: "Place the disc in a cylindrical pocket."
+principle: "Use the nominal envelope for fit checks. Allow for any adhesive or coating in the mating part. Magnetic strength is not calculated."
+keywords: ["magnet", "neodymium", "магніт", "магніти", "неодимовий", "disk", "round", "круглий", "дисковий"]
+variants:
+  - {"id": "s10-3", "options": {"Diameter": "10 mm", "Thickness": "3 mm"}, "specs": {"Material": "NdFeB"}, "seat": {}}
+  - {"id": "s3-1", "options": {"Diameter": "3 mm", "Thickness": "1 mm"}, "specs": {"Material": "NdFeB"}, "seat": {}}
+  - {"id": "s4-2", "options": {"Diameter": "4 mm", "Thickness": "2 mm"}, "specs": {"Material": "NdFeB"}, "seat": {}}
+  - {"id": "s5-2", "options": {"Diameter": "5 mm", "Thickness": "2 mm"}, "specs": {"Material": "NdFeB"}, "seat": {}}
+  - {"id": "s6-2", "options": {"Diameter": "6 mm", "Thickness": "2 mm"}, "specs": {"Material": "NdFeB"}, "seat": {}}
+  - {"id": "s8-3", "options": {"Diameter": "8 mm", "Thickness": "3 mm"}, "specs": {"Material": "NdFeB"}, "seat": {}}
+  - {"id": "s12-3", "options": {"Diameter": "12 mm", "Thickness": "3 mm"}, "specs": {"Material": "NdFeB"}, "seat": {}}
+  - {"id": "s15-5", "options": {"Diameter": "15 mm", "Thickness": "5 mm"}, "specs": {"Material": "NdFeB"}, "seat": {}}
+  - {"id": "s20-5", "options": {"Diameter": "20 mm", "Thickness": "5 mm"}, "specs": {"Material": "NdFeB"}, "seat": {}}
+  - {"id": "s25-5", "options": {"Diameter": "25 mm", "Thickness": "5 mm"}, "specs": {"Material": "NdFeB"}, "seat": {}}

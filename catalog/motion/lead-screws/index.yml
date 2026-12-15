@@ -1,0 +1,7 @@
+name: Lead screws & nuts
+description: Match a trapezoidal Tr or Acme lead screw and travel nut by thread designation and lead.
+items:
+  - acme-flange-nut/item.yml
+  - acme-lead-screw/item.yml
+  - tr-flange-nut/item.yml
+  - tr-lead-screw/item.yml

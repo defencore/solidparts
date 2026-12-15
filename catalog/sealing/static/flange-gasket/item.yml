@@ -1,0 +1,13 @@
+name: "Four-hole flange gasket"
+standard: "Metric"
+source: "Purchased"
+description: "Flat flange seal with four equally spaced bolt clearances."
+application: "Match a pump port or inspection cover with a round opening."
+principle: "BoltCircle passes through all four hole centers. Hole controls each clearance independently."
+keywords: ["flat gasket", "фланцева прокладка", "ущільнення", "прокладки"]
+variants:
+  - {"id": "s30-64-50-5p5-2", "options": {"Bore": "30 mm", "Bolt circle": "50 mm", "Thickness": "2 mm"}, "specs": {"Outside diameter": "64 mm", "Material": "EPDM"}, "seat": {"Bolt holes": "4 × Ø5.5 mm"}}
+  - {"id": "s12-38-28-3p5-1", "options": {"Bore": "12 mm", "Bolt circle": "28 mm", "Thickness": "1 mm"}, "specs": {"Outside diameter": "38 mm", "Material": "EPDM"}, "seat": {"Bolt holes": "4 × Ø3.5 mm"}}
+  - {"id": "s20-50-38-4p5-1p5", "options": {"Bore": "20 mm", "Bolt circle": "38 mm", "Thickness": "1.5 mm"}, "specs": {"Outside diameter": "50 mm", "Material": "EPDM"}, "seat": {"Bolt holes": "4 × Ø4.5 mm"}}
+  - {"id": "s40-80-64-6p6-2", "options": {"Bore": "40 mm", "Bolt circle": "64 mm", "Thickness": "2 mm"}, "specs": {"Outside diameter": "80 mm", "Material": "EPDM"}, "seat": {"Bolt holes": "4 × Ø6.6 mm"}}
+  - {"id": "s60-104-84-9-3", "options": {"Bore": "60 mm", "Bolt circle": "84 mm", "Thickness": "3 mm"}, "specs": {"Outside diameter": "104 mm", "Material": "EPDM"}, "seat": {"Bolt holes": "4 × Ø9 mm"}}

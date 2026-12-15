@@ -1,0 +1,13 @@
+name: "Double-eye cable lanyard"
+standard: "Metric"
+source: "Purchased"
+description: "Straight tether with two closed loops and swaged ends."
+application: "Keep a removable pin or cover attached to a machine frame."
+principle: "Length runs between the ferrule ends. Eye sets both clear loop diameters. The cable is a smooth envelope without strand detail or a load rating."
+keywords: ["tether", "wire rope", "lanyards", "тросик", "страхувальний трос", "повідець"]
+variants:
+  - {"id": "s2-90-10-10", "options": {"Diameter": "2 mm", "Length": "90 mm", "Eye opening": "10 mm"}, "specs": {"Material": "Stainless steel", "Sleeve length": "10 mm"}, "seat": {"Eye spacing": "102 mm"}}
+  - {"id": "s1-60-6-5", "options": {"Diameter": "1 mm", "Length": "60 mm", "Eye opening": "6 mm"}, "specs": {"Material": "Stainless steel", "Sleeve length": "5 mm"}, "seat": {"Eye spacing": "67 mm"}}
+  - {"id": "s1p5-80-8-7p5", "options": {"Diameter": "1.5 mm", "Length": "80 mm", "Eye opening": "8 mm"}, "specs": {"Material": "Stainless steel", "Sleeve length": "7.5 mm"}, "seat": {"Eye spacing": "89.5 mm"}}
+  - {"id": "s2p5-120-12-12p5", "options": {"Diameter": "2.5 mm", "Length": "120 mm", "Eye opening": "12 mm"}, "specs": {"Material": "Stainless steel", "Sleeve length": "12.5 mm"}, "seat": {"Eye spacing": "134.5 mm"}}
+  - {"id": "s3-180-16-15", "options": {"Diameter": "3 mm", "Length": "180 mm", "Eye opening": "16 mm"}, "specs": {"Material": "Stainless steel", "Sleeve length": "15 mm"}, "seat": {"Eye spacing": "199 mm"}}

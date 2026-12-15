@@ -1,0 +1,14 @@
+name: "Sliding chain tensioner"
+standard: "Metric"
+source: "Assembly"
+description: "Smooth idler roller on a slotted steel arm with a headed axle."
+application: "Fit the idler against the slack run and allow clearance for both side plates."
+principle: "The slot permits manual adjustment before the arm is secured. Mounting hardware is separate."
+keywords: ["chain idler", "chain roller", "натягувач ланцюга", "натяжний ролик"]
+family: "chain-component"
+variants:
+  - {"id": "s32-16-6p6-30", "options": {"Roller diameter": "32 mm", "Roller width": "16 mm", "Travel": "30 mm"}, "specs": {"Roller": "Acetal", "Arm": "Steel", "Axle diameter": "9.6 mm"}, "seat": {"Mounting slot width": "6.6 mm", "Slot length": "36.6 mm"}}
+  - {"id": "s20-10-4p5-15", "options": {"Roller diameter": "20 mm", "Roller width": "10 mm", "Travel": "15 mm"}, "specs": {"Roller": "Acetal", "Arm": "Steel", "Axle diameter": "6 mm"}, "seat": {"Mounting slot width": "4.5 mm", "Slot length": "19.5 mm"}}
+  - {"id": "s25-12-5p5-20", "options": {"Roller diameter": "25 mm", "Roller width": "12 mm", "Travel": "20 mm"}, "specs": {"Roller": "Acetal", "Arm": "Steel", "Axle diameter": "7.5 mm"}, "seat": {"Mounting slot width": "5.5 mm", "Slot length": "25.5 mm"}}
+  - {"id": "s40-20-9-35", "options": {"Roller diameter": "40 mm", "Roller width": "20 mm", "Travel": "35 mm"}, "specs": {"Roller": "Acetal", "Arm": "Steel", "Axle diameter": "12 mm"}, "seat": {"Mounting slot width": "9 mm", "Slot length": "44 mm"}}
+  - {"id": "s50-25-11-45", "options": {"Roller diameter": "50 mm", "Roller width": "25 mm", "Travel": "45 mm"}, "specs": {"Roller": "Acetal", "Arm": "Steel", "Axle diameter": "15 mm"}, "seat": {"Mounting slot width": "11 mm", "Slot length": "56 mm"}}

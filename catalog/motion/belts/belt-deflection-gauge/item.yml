@@ -1,0 +1,14 @@
+name: "Belt deflection gauge"
+standard: "Metric"
+source: "Assembly"
+description: "A three-point bridge with a sliding probe for checking belt deflection over a chosen span."
+application: "Set Span to the spacing between supports and change Deflection to position the center contact."
+principle: "Six grooves divide the available travel into five equal steps. A separate force measurement is needed to infer tension."
+keywords: ["belt gauge", "belt tension gauge", "натяг ременя", "вимірювач прогину ременя"]
+family: "belt-component"
+variants:
+  - {"id": "s100-14-6-10-4", "options": {"Contact span": "100 mm", "Contact width": "14 mm", "Probe travel": "10 mm"}, "specs": {"Probe diameter": "6 mm", "Scale interval": "2 mm", "Bridge": "Aluminum", "Probe": "Brass"}, "seat": {"Probe offset": "4 mm", "Reference span": "100 mm"}}
+  - {"id": "s60-10-4-5-2", "options": {"Contact span": "60 mm", "Contact width": "10 mm", "Probe travel": "5 mm"}, "specs": {"Probe diameter": "4 mm", "Scale interval": "1 mm", "Bridge": "Aluminum", "Probe": "Brass"}, "seat": {"Probe offset": "2 mm", "Reference span": "60 mm"}}
+  - {"id": "s80-12-5-5-2", "options": {"Contact span": "80 mm", "Contact width": "12 mm", "Probe travel": "5 mm"}, "specs": {"Probe diameter": "5 mm", "Scale interval": "1 mm", "Bridge": "Aluminum", "Probe": "Brass"}, "seat": {"Probe offset": "2 mm", "Reference span": "80 mm"}}
+  - {"id": "s150-20-8-15-6", "options": {"Contact span": "150 mm", "Contact width": "20 mm", "Probe travel": "15 mm"}, "specs": {"Probe diameter": "8 mm", "Scale interval": "3 mm", "Bridge": "Aluminum", "Probe": "Brass"}, "seat": {"Probe offset": "6 mm", "Reference span": "150 mm"}}
+  - {"id": "s200-25-10-20-8", "options": {"Contact span": "200 mm", "Contact width": "25 mm", "Probe travel": "20 mm"}, "specs": {"Probe diameter": "10 mm", "Scale interval": "4 mm", "Bridge": "Aluminum", "Probe": "Brass"}, "seat": {"Probe offset": "8 mm", "Reference span": "200 mm"}}

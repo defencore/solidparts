@@ -1,0 +1,12 @@
+name: "Flanged threaded insert"
+standard: "Metric"
+source: "Purchased"
+description: "A threaded steel adapter with a smaller tapped bore and a slotted flange."
+application: "Adapt a tapped housing to a smaller fastener. Allow clearance for the flange."
+principle: "The flange seats against the housing face. Length excludes the flange. The outer and inner threads follow External and Nominal respectively."
+keywords: ["reducer bushing", "screw in insert", "перехідна втулка", "різьбовий перехідник", "фланцева вставка"]
+variants:
+  - {"id": "s4-8-8-11-2", "options": {"Thread": "M4", "External thread": "M8", "Length": "8 mm"}, "specs": {"Pitch": "0.7 mm", "Material": "Steel", "External pitch": "1.25 mm"}, "seat": {"Flange diameter": "11 mm", "Flange height": "2 mm"}}
+  - {"id": "s3-6-6-9-1p6", "options": {"Thread": "M3", "External thread": "M6", "Length": "6 mm"}, "specs": {"Pitch": "0.5 mm", "Material": "Steel", "External pitch": "1 mm"}, "seat": {"Flange diameter": "9 mm", "Flange height": "1.6 mm"}}
+  - {"id": "s5-10-10-14-2p5", "options": {"Thread": "M5", "External thread": "M10", "Length": "10 mm"}, "specs": {"Pitch": "0.8 mm", "Material": "Steel", "External pitch": "1.5 mm"}, "seat": {"Flange diameter": "14 mm", "Flange height": "2.5 mm"}}
+  - {"id": "s6-12-12-16-3", "options": {"Thread": "M6", "External thread": "M12", "Length": "12 mm"}, "specs": {"Pitch": "1 mm", "Material": "Steel", "External pitch": "1.75 mm"}, "seat": {"Flange diameter": "16 mm", "Flange height": "3 mm"}}

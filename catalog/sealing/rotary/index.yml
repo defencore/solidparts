@@ -1,4 +1,5 @@
 name: Rotary seals
-description: Spring-loaded lip seals for shafts rotating in a stationary housing.
+description: Spring-loaded lip seals and mechanical face pairs for rotating shafts.
 items:
   - rotary-shaft-seal/item.yml
+  - mechanical-face-seal/item.yml

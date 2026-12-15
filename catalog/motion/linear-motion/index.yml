@@ -1,0 +1,8 @@
+name: Linear motion
+description: Actuators, guide shafts, bearing blocks, dampers and rod ends for moving assemblies.
+items:
+  - linear-actuator/item.yml
+  - linear-bearing-block/item.yml
+  - linear-shaft/item.yml
+  - rod-end/item.yml
+  - shock-absorber/item.yml

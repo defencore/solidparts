@@ -1,0 +1,14 @@
+name: "Single universal joint"
+standard: "Metric"
+source: "Assembly"
+description: "Two steel forks joined by a cross with perpendicular trunnions and separate shaft seats."
+application: "Check clearance between a motor and a driven shaft that meet at an angle. Set JointAngle in degrees to swing the output fork about the cross."
+principle: "The two forks pivot about perpendicular pins. Length measures the aligned assembly. The layout omits bearing caps, pin retainers and set screws."
+keywords: ["U-joint", "U-joints", "Cardan", "Hooke joint", "universal joints", "cardan shaft", "карданний шарнір", "карданна передача", "кардан", "хрестовина"]
+variants:
+  - {"id": "s8-10-30-60-5-0p1", "options": {"Input bore": "8 mm", "Output bore": "10 mm"}, "specs": {"Straight length": "60 mm", "Yoke diameter": "30 mm", "Trunnion diameter": "5 mm", "Diametral play": "0.1 mm", "Material": "Steel"}, "seat": {"Socket depth": "17.1 mm", "Set screws": "2 × M4", "Initial joint angle": "15°"}}
+  - {"id": "s5-6-20-40-3p33333-0p1", "options": {"Input bore": "5 mm", "Output bore": "6 mm"}, "specs": {"Straight length": "40 mm", "Yoke diameter": "20 mm", "Trunnion diameter": "3.33333 mm", "Diametral play": "0.1 mm", "Material": "Steel"}, "seat": {"Socket depth": "11.4 mm", "Set screws": "2 × M4", "Initial joint angle": "15°"}}
+  - {"id": "s6-8-24-48-4-0p1", "options": {"Input bore": "6 mm", "Output bore": "8 mm"}, "specs": {"Straight length": "48 mm", "Yoke diameter": "24 mm", "Trunnion diameter": "4 mm", "Diametral play": "0.1 mm", "Material": "Steel"}, "seat": {"Socket depth": "13.68 mm", "Set screws": "2 × M4", "Initial joint angle": "15°"}}
+  - {"id": "s10-10-30-60-5-0p1", "options": {"Input bore": "10 mm", "Output bore": "10 mm"}, "specs": {"Straight length": "60 mm", "Yoke diameter": "30 mm", "Trunnion diameter": "5 mm", "Diametral play": "0.1 mm", "Material": "Steel"}, "seat": {"Socket depth": "17.1 mm", "Set screws": "2 × M4", "Initial joint angle": "15°"}}
+  - {"id": "s12-14-38-76-6p33333-0p1", "options": {"Input bore": "12 mm", "Output bore": "14 mm"}, "specs": {"Straight length": "76 mm", "Yoke diameter": "38 mm", "Trunnion diameter": "6.33333 mm", "Diametral play": "0.1 mm", "Material": "Steel"}, "seat": {"Socket depth": "21.66 mm", "Set screws": "2 × M4", "Initial joint angle": "15°"}}
+  - {"id": "s16-20-52-104-8p66667-0p1", "options": {"Input bore": "16 mm", "Output bore": "20 mm"}, "specs": {"Straight length": "104 mm", "Yoke diameter": "52 mm", "Trunnion diameter": "8.66667 mm", "Diametral play": "0.1 mm", "Material": "Steel"}, "seat": {"Socket depth": "29.64 mm", "Set screws": "2 × M4", "Initial joint angle": "15°"}}

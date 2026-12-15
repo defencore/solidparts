@@ -1,5 +1,7 @@
 name: Sealing
-description: Metric seals for static joints and rotating shafts.
+description: Seals for covers, panel edges and rotating shafts. Check the free section and the available installation space.
 groups:
   - static/index.yml
   - rotary/index.yml
+  - profiles/index.yml
+  - packing/index.yml

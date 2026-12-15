@@ -1,0 +1,14 @@
+name: "Flat belt pulley"
+standard: "Metric"
+source: "Purchased"
+description: "Straight running face on a lightened pulley with a projecting hub."
+application: "Use with a flat belt on parallel shafts. Check lateral tracking independently."
+principle: "The belt pitch line lies halfway through its thickness with 0.04 mm radial layout clearance."
+keywords: ["flat pulley", "плоский шків", "шків для плоского ременя"]
+family: "pulley"
+variants:
+  - {"id": "s50-12-2p4-12", "options": {"Pitch diameter": "50 mm", "Belt width": "12 mm", "Belt thickness": "2.4 mm", "Bore": "12 mm"}, "specs": {"Running diameter": "47.52 mm", "Material": "Steel", "Face width": "16 mm"}, "seat": {"Shaft diameter": "12 mm", "Hub diameter": "21 mm", "Hub extension": "4 mm"}}
+  - {"id": "s32-8-1p6-8", "options": {"Pitch diameter": "32 mm", "Belt width": "8 mm", "Belt thickness": "1.6 mm", "Bore": "8 mm"}, "specs": {"Running diameter": "30.32 mm", "Material": "Steel", "Face width": "12 mm"}, "seat": {"Shaft diameter": "8 mm", "Hub diameter": "17 mm", "Hub extension": "4 mm"}}
+  - {"id": "s40-10-2-10", "options": {"Pitch diameter": "40 mm", "Belt width": "10 mm", "Belt thickness": "2 mm", "Bore": "10 mm"}, "specs": {"Running diameter": "37.92 mm", "Material": "Steel", "Face width": "14 mm"}, "seat": {"Shaft diameter": "10 mm", "Hub diameter": "19 mm", "Hub extension": "4 mm"}}
+  - {"id": "s75-18-2p4-16", "options": {"Pitch diameter": "75 mm", "Belt width": "18 mm", "Belt thickness": "2.4 mm", "Bore": "16 mm"}, "specs": {"Running diameter": "72.52 mm", "Material": "Steel", "Face width": "22 mm"}, "seat": {"Shaft diameter": "16 mm", "Hub diameter": "25 mm", "Hub extension": "4 mm"}}
+  - {"id": "s100-25-3-20", "options": {"Pitch diameter": "100 mm", "Belt width": "25 mm", "Belt thickness": "3 mm", "Bore": "20 mm"}, "specs": {"Running diameter": "96.92 mm", "Material": "Steel", "Face width": "29 mm"}, "seat": {"Shaft diameter": "20 mm", "Hub diameter": "29 mm", "Hub extension": "4 mm"}}

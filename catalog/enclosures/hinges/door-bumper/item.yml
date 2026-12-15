@@ -1,0 +1,12 @@
+name: "Recessed rubber stop"
+standard: "Metric"
+source: "Purchased"
+description: "Tapered rubber bumper with a recessed screw seat and a flat base."
+application: "Limit lid travel or set the closed gap of a service panel."
+principle: "The screw clamps the base below the contact face. Height gives the uncompressed dimension."
+keywords: ["door stop", "buffer", "rubber foot", "відбійник", "упор", "гумова ніжка", "обмежувач"]
+variants:
+  - {"id": "s20-12-4p5-9p5", "options": {"Base diameter": "20 mm", "Height": "12 mm"}, "specs": {"Material": "Rubber", "Head recess": "9.5 mm"}, "seat": {"Clearance hole": "4.5 mm", "Seat thickness": "3.6 mm"}}
+  - {"id": "s12-8-3p4-6p5", "options": {"Base diameter": "12 mm", "Height": "8 mm"}, "specs": {"Material": "Rubber", "Head recess": "6.5 mm"}, "seat": {"Clearance hole": "3.4 mm", "Seat thickness": "2.4 mm"}}
+  - {"id": "s25-15-5p5-11", "options": {"Base diameter": "25 mm", "Height": "15 mm"}, "specs": {"Material": "Rubber", "Head recess": "11 mm"}, "seat": {"Clearance hole": "5.5 mm", "Seat thickness": "4.5 mm"}}
+  - {"id": "s32-20-6p6-14", "options": {"Base diameter": "32 mm", "Height": "20 mm"}, "specs": {"Material": "Rubber", "Head recess": "14 mm"}, "seat": {"Clearance hole": "6.6 mm", "Seat thickness": "6 mm"}}

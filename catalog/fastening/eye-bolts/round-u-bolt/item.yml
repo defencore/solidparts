@@ -1,0 +1,13 @@
+name: "Round U-bolt"
+standard: "Round U"
+source: "Purchased"
+description: "Round bend with parallel legs and two matching threaded ends."
+application: "Secure a round guide tube to a plate. Allow clearance around the tube and space for two nuts."
+principle: "Opening sets the inside width. Add one thread diameter to obtain the pitch of the two mounting holes."
+keywords: ["U bolt", "U-bolts", "ubolt", "pipe hanger", "tube clamp", "скоба", "хомут", "U-болт", "П-подібний болт"]
+family: "loop-bolt"
+variants:
+  - {"id": "s6-42-14-22", "options": {"Thread": "M6", "Inside width": "22 mm", "Length": "42 mm"}, "specs": {"Material": "Steel", "Thread length per leg": "14 mm", "Overall length": "48 mm"}, "seat": {"Hole spacing": "28 mm", "Straight leg": "31 mm"}}
+  - {"id": "s4-26-9p1-12", "options": {"Thread": "M4", "Inside width": "12 mm", "Length": "26 mm"}, "specs": {"Material": "Steel", "Thread length per leg": "9.1 mm", "Overall length": "30 mm"}, "seat": {"Hole spacing": "16 mm", "Straight leg": "20 mm"}}
+  - {"id": "s5-34-12-16", "options": {"Thread": "M5", "Inside width": "16 mm", "Length": "34 mm"}, "specs": {"Material": "Steel", "Thread length per leg": "12 mm", "Overall length": "39 mm"}, "seat": {"Hole spacing": "21 mm", "Straight leg": "26 mm"}}
+  - {"id": "s8-48-16-26", "options": {"Thread": "M8", "Inside width": "26 mm", "Length": "48 mm"}, "specs": {"Material": "Steel", "Thread length per leg": "16 mm", "Overall length": "56 mm"}, "seat": {"Hole spacing": "34 mm", "Straight leg": "35 mm"}}

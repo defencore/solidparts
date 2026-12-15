@@ -1,0 +1,14 @@
+name: "Ring magnet"
+standard: "Metric"
+source: "Purchased"
+description: "Neodymium ring magnet for positioning and retention."
+application: "Center the ring on a locating boss or shaft."
+principle: "Use the nominal envelope for fit checks. Allow for any adhesive or coating in the mating part. Magnetic strength is not calculated."
+keywords: ["magnet", "neodymium", "магніт", "магніти", "неодимовий", "annular", "кільцевий"]
+variants:
+  - {"id": "s15-6-4", "options": {"Diameter": "15 mm", "Bore": "6 mm", "Thickness": "4 mm"}, "specs": {"Material": "NdFeB"}, "seat": {}}
+  - {"id": "s6-2-2", "options": {"Diameter": "6 mm", "Bore": "2 mm", "Thickness": "2 mm"}, "specs": {"Material": "NdFeB"}, "seat": {}}
+  - {"id": "s10-4-3", "options": {"Diameter": "10 mm", "Bore": "4 mm", "Thickness": "3 mm"}, "specs": {"Material": "NdFeB"}, "seat": {}}
+  - {"id": "s20-8-5", "options": {"Diameter": "20 mm", "Bore": "8 mm", "Thickness": "5 mm"}, "specs": {"Material": "NdFeB"}, "seat": {}}
+  - {"id": "s25-10-5", "options": {"Diameter": "25 mm", "Bore": "10 mm", "Thickness": "5 mm"}, "specs": {"Material": "NdFeB"}, "seat": {}}
+  - {"id": "s30-15-6", "options": {"Diameter": "30 mm", "Bore": "15 mm", "Thickness": "6 mm"}, "specs": {"Material": "NdFeB"}, "seat": {}}

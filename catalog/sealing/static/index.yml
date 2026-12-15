@@ -1,5 +1,8 @@
 name: Static seals
-description: O-rings and copper sealing washers for joints between stationary surfaces.
+description: O-rings, flange and frame gaskets and copper sealing washers for joints between stationary surfaces.
 items:
   - o-ring/item.yml
   - copper-sealing-washer/item.yml
+  - cover-gasket/item.yml
+  - epdm-o-ring/item.yml
+  - flange-gasket/item.yml

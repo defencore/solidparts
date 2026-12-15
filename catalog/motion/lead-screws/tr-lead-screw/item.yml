@@ -1,0 +1,12 @@
+name: "Tr lead screw"
+standard: "Tr"
+source: "Purchased"
+description: "Single-start screw with a continuous trapezoidal helix and flat tooth crests."
+application: "Pair with a matching travel nut in a compact linear stage, vise or carriage."
+principle: "The modeled 30° thread is right-handed with one start. Match Major and Pitch on both parts. The basic thread profile and clearances are for layout only. Set Length to cover the travel plus the nut and end supports."
+keywords: ["power screw", "threaded rod", "trapezoidal screw", "ходовий гвинт", "трапецеїдальний гвинт", "гвинтова передача", "різьбовий стрижень"]
+variants:
+  - {"id": "s8-2-52", "options": {"Thread": "Tr8×2", "Length": "52 mm"}, "specs": {"Major diameter": "8 mm", "Lead per turn": "2 mm", "Included angle": "30°", "Material": "Steel"}, "seat": {"Nominal root diameter": "6 mm"}}
+  - {"id": "s6-1-26", "options": {"Thread": "Tr6×1", "Length": "26 mm"}, "specs": {"Major diameter": "6 mm", "Lead per turn": "1 mm", "Included angle": "30°", "Material": "Steel"}, "seat": {"Nominal root diameter": "5 mm"}}
+  - {"id": "s10-2-52", "options": {"Thread": "Tr10×2", "Length": "52 mm"}, "specs": {"Major diameter": "10 mm", "Lead per turn": "2 mm", "Included angle": "30°", "Material": "Steel"}, "seat": {"Nominal root diameter": "8 mm"}}
+  - {"id": "s12-3-78", "options": {"Thread": "Tr12×3", "Length": "78 mm"}, "specs": {"Major diameter": "12 mm", "Lead per turn": "3 mm", "Included angle": "30°", "Material": "Steel"}, "seat": {"Nominal root diameter": "9 mm"}}

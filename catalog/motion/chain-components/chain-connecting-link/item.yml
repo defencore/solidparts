@@ -1,0 +1,14 @@
+name: "Chain connecting link"
+standard: "Metric"
+source: "Assembly"
+description: "Two grooved pins on an outer plate with a separate cover plate for a single-strand chain."
+application: "Match the pitch, pin diameter and distance between plates to the two inner links."
+principle: "The cover seats over the pin ends. The retaining clip is omitted to expose both grooves."
+keywords: ["roller chain", "master link", "chain link", "замок ланцюга", "з’єднувальна ланка"]
+family: "chain-component"
+variants:
+  - {"id": "s12p7-9p144-3p683-1p2065", "options": {"Pitch": "12.7 mm", "Pin diameter": "3.683 mm"}, "specs": {"Plate thickness": "1.2065 mm", "Plate height": "10.16 mm", "Material": "Steel"}, "seat": {"Inside gap": "9.144 mm", "Pin spacing": "12.7 mm"}}
+  - {"id": "s6p35-4p572-1p8415-0p60325", "options": {"Pitch": "6.35 mm", "Pin diameter": "1.8415 mm"}, "specs": {"Plate thickness": "0.60325 mm", "Plate height": "5.08 mm", "Material": "Steel"}, "seat": {"Inside gap": "4.572 mm", "Pin spacing": "6.35 mm"}}
+  - {"id": "s9p525-6p858-2p76225-0p904875", "options": {"Pitch": "9.525 mm", "Pin diameter": "2.76225 mm"}, "specs": {"Plate thickness": "0.904875 mm", "Plate height": "7.62 mm", "Material": "Steel"}, "seat": {"Inside gap": "6.858 mm", "Pin spacing": "9.525 mm"}}
+  - {"id": "s15p875-11p43-4p60375-1p50812", "options": {"Pitch": "15.875 mm", "Pin diameter": "4.60375 mm"}, "specs": {"Plate thickness": "1.50812 mm", "Plate height": "12.7 mm", "Material": "Steel"}, "seat": {"Inside gap": "11.43 mm", "Pin spacing": "15.875 mm"}}
+  - {"id": "s19p05-13p716-5p5245-1p80975", "options": {"Pitch": "19.05 mm", "Pin diameter": "5.5245 mm"}, "specs": {"Plate thickness": "1.80975 mm", "Plate height": "15.24 mm", "Material": "Steel"}, "seat": {"Inside gap": "13.716 mm", "Pin spacing": "19.05 mm"}}

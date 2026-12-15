@@ -1,0 +1,13 @@
+name: "U-channel edge seal"
+standard: "Metric"
+source: "Purchased"
+description: "U-channel edge seal shown straight and uncompressed."
+application: "Check the available section along a panel edge or cover joint."
+principle: "Panel sets the open slot width. Depth is the clear insertion length below the bridge."
+keywords: ["edge trim", "rubber channel", "профіль", "кант", "крайовий ущільнювач"]
+variants:
+  - {"id": "s2-1p5-8-60", "options": {"Panel thickness": "2 mm", "Wall": "1.5 mm", "Depth": "8 mm", "Length": "60 mm"}, "specs": {"Material": "EPDM"}, "seat": {}}
+  - {"id": "s1-1-5-60", "options": {"Panel thickness": "1 mm", "Wall": "1 mm", "Depth": "5 mm", "Length": "60 mm"}, "specs": {"Material": "EPDM"}, "seat": {}}
+  - {"id": "s1p5-1-6-60", "options": {"Panel thickness": "1.5 mm", "Wall": "1 mm", "Depth": "6 mm", "Length": "60 mm"}, "specs": {"Material": "EPDM"}, "seat": {}}
+  - {"id": "s3-2-10-60", "options": {"Panel thickness": "3 mm", "Wall": "2 mm", "Depth": "10 mm", "Length": "60 mm"}, "specs": {"Material": "EPDM"}, "seat": {}}
+  - {"id": "s5-2-12-60", "options": {"Panel thickness": "5 mm", "Wall": "2 mm", "Depth": "12 mm", "Length": "60 mm"}, "specs": {"Material": "EPDM"}, "seat": {}}

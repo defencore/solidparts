@@ -1,0 +1,14 @@
+name: "Flat drive belt"
+standard: "Metric"
+source: "Purchased"
+description: "A continuous flat belt in its fitted position around two equal pulleys."
+application: "Set the pitch diameter and shaft spacing to check the envelope and required loop length."
+principle: "Two straight spans join two half circles. The model uses nominal geometry without stretch."
+keywords: ["drive belt", "endless belt", "приводний ремінь", "пас", "плоский ремінь", "плоский пас"]
+family: "belt-component"
+variants:
+  - {"id": "s50-12-2p4-125", "options": {"Belt width": "12 mm", "Belt thickness": "2.4 mm", "Pitch diameter": "50 mm", "Center distance": "125 mm"}, "specs": {"Pitch length": "407.08 mm", "Material": "Elastomer", "Section": "Rectangular"}, "seat": {"Pulley pitch diameter": "50 mm", "Pulley spacing": "125 mm"}}
+  - {"id": "s32-8-1p6-80", "options": {"Belt width": "8 mm", "Belt thickness": "1.6 mm", "Pitch diameter": "32 mm", "Center distance": "80 mm"}, "specs": {"Pitch length": "260.531 mm", "Material": "Elastomer", "Section": "Rectangular"}, "seat": {"Pulley pitch diameter": "32 mm", "Pulley spacing": "80 mm"}}
+  - {"id": "s40-10-2-100", "options": {"Belt width": "10 mm", "Belt thickness": "2 mm", "Pitch diameter": "40 mm", "Center distance": "100 mm"}, "specs": {"Pitch length": "325.664 mm", "Material": "Elastomer", "Section": "Rectangular"}, "seat": {"Pulley pitch diameter": "40 mm", "Pulley spacing": "100 mm"}}
+  - {"id": "s75-18-2p4-175", "options": {"Belt width": "18 mm", "Belt thickness": "2.4 mm", "Pitch diameter": "75 mm", "Center distance": "175 mm"}, "specs": {"Pitch length": "585.619 mm", "Material": "Elastomer", "Section": "Rectangular"}, "seat": {"Pulley pitch diameter": "75 mm", "Pulley spacing": "175 mm"}}
+  - {"id": "s100-25-3-225", "options": {"Belt width": "25 mm", "Belt thickness": "3 mm", "Pitch diameter": "100 mm", "Center distance": "225 mm"}, "specs": {"Pitch length": "764.159 mm", "Material": "Elastomer", "Section": "Rectangular"}, "seat": {"Pulley pitch diameter": "100 mm", "Pulley spacing": "225 mm"}}

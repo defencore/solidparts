@@ -1,0 +1,10 @@
+name: Chain & rope fittings
+description: Cable stock, tethers, hooks, ferrules, links and turnbuckles for positioning and retention.
+items:
+  - duplex-ferrule/item.yml
+  - eye-turnbuckle/item.yml
+  - link-chain/item.yml
+  - s-hook/item.yml
+  - wire-lanyard/item.yml
+  - wire-rope/item.yml
+  - twisted-cord/item.yml

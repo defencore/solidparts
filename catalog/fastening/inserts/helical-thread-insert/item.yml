@@ -1,0 +1,13 @@
+name: "Helical thread insert"
+standard: "Metric"
+source: "Purchased"
+description: "A tangless wire coil with a diamond-shaped section in the installed position."
+application: "Check engagement depth and space around a reinforced female thread in a soft metal housing."
+principle: "Pitch controls the spacing and wire section. The installed profile is approximate. Use the specified insert tap and drill sizes for the chosen part."
+keywords: ["wire thread insert", "repair coil", "різьбова вставка", "спіральна вставка", "відновлення різьби"]
+variants:
+  - {"id": "s4-6-0p7", "options": {"Thread": "M4", "Length": "6 mm"}, "specs": {"Pitch": "0.7 mm", "Material": "Stainless steel"}, "seat": {"Outside envelope": "5.12 mm"}}
+  - {"id": "s3-4p5-0p5", "options": {"Thread": "M3", "Length": "4.5 mm"}, "specs": {"Pitch": "0.5 mm", "Material": "Stainless steel"}, "seat": {"Outside envelope": "3.8 mm"}}
+  - {"id": "s5-7p5-0p8", "options": {"Thread": "M5", "Length": "7.5 mm"}, "specs": {"Pitch": "0.8 mm", "Material": "Stainless steel"}, "seat": {"Outside envelope": "6.28 mm"}}
+  - {"id": "s6-9-1", "options": {"Thread": "M6", "Length": "9 mm"}, "specs": {"Pitch": "1 mm", "Material": "Stainless steel"}, "seat": {"Outside envelope": "7.6 mm"}}
+  - {"id": "s8-12-1p25", "options": {"Thread": "M8", "Length": "12 mm"}, "specs": {"Pitch": "1.25 mm", "Material": "Stainless steel"}, "seat": {"Outside envelope": "10 mm"}}

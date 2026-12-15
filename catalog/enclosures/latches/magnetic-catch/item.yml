@@ -1,0 +1,12 @@
+name: "Magnetic panel catch"
+standard: "Metric"
+source: "Purchased"
+description: "Magnet in a recessed housing with a matching flat steel strike plate."
+application: "Fit a removable cover or a small unlatched door to a frame."
+principle: "The magnet projects 0.5 mm above its case. Set Gap to zero for the closed position."
+keywords: ["magnetic latch", "magnet holder", "cupboard catch", "магнітна засувка", "магнітний фіксатор"]
+variants:
+  - {"id": "s48-14-14-38-4p5-3", "options": {"Case length": "48 mm", "Width": "14 mm", "Height": "14 mm"}, "specs": {"Strike gap": "3 mm", "Strike thickness": "2.33333 mm"}, "seat": {"Mounting pitch": "38 mm", "Mounting hole": "4.5 mm"}}
+  - {"id": "s32-10-10-25-3p4-2", "options": {"Case length": "32 mm", "Width": "10 mm", "Height": "10 mm"}, "specs": {"Strike gap": "2 mm", "Strike thickness": "1.66667 mm"}, "seat": {"Mounting pitch": "25 mm", "Mounting hole": "3.4 mm"}}
+  - {"id": "s60-16-16-48-5p5-4", "options": {"Case length": "60 mm", "Width": "16 mm", "Height": "16 mm"}, "specs": {"Strike gap": "4 mm", "Strike thickness": "2.66667 mm"}, "seat": {"Mounting pitch": "48 mm", "Mounting hole": "5.5 mm"}}
+  - {"id": "s80-20-20-64-6p6-5", "options": {"Case length": "80 mm", "Width": "20 mm", "Height": "20 mm"}, "specs": {"Strike gap": "5 mm", "Strike thickness": "3.33333 mm"}, "seat": {"Mounting pitch": "64 mm", "Mounting hole": "6.6 mm"}}

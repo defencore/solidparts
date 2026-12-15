@@ -1,0 +1,12 @@
+name: "Cable carrier link"
+standard: "Metric"
+source: "Purchased"
+description: "A single hollow drag-chain link with staggered ears, integral pivots and twin crossbars."
+application: "Repeat the link by Pitch along X to lay out a straight cable run beside a moving slide."
+principle: "The narrow nose enters the next pair of ears. ClearWidth and ClearHeight define the cable passage. The link omits bend stops and snap details."
+keywords: ["drag chain", "cable chain", "energy chain", "кабельний ланцюг", "кабелеукладач", "кабель-канал"]
+variants:
+  - {"id": "s25-20-10-2", "options": {"Pitch": "25 mm", "Inside width": "20 mm", "Inside height": "10 mm"}, "specs": {"Wall": "2 mm", "Material": "Nylon"}, "seat": {"Pivot diameter": "3.64 mm", "Outside width": "28.4 mm"}}
+  - {"id": "s15-10-6-1p5", "options": {"Pitch": "15 mm", "Inside width": "10 mm", "Inside height": "6 mm"}, "specs": {"Wall": "1.5 mm", "Material": "Nylon"}, "seat": {"Pivot diameter": "2.34 mm", "Outside width": "16.4 mm"}}
+  - {"id": "s35-30-15-3", "options": {"Pitch": "35 mm", "Inside width": "30 mm", "Inside height": "15 mm"}, "specs": {"Wall": "3 mm", "Material": "Nylon"}, "seat": {"Pivot diameter": "5.46 mm", "Outside width": "42.4 mm"}}
+  - {"id": "s50-50-22-4", "options": {"Pitch": "50 mm", "Inside width": "50 mm", "Inside height": "22 mm"}, "specs": {"Wall": "4 mm", "Material": "Nylon"}, "seat": {"Pivot diameter": "7.8 mm", "Outside width": "66.4 mm"}}

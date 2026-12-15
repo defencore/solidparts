@@ -1,0 +1,13 @@
+name: "Spherical rod end"
+standard: "Metric"
+source: "Purchased"
+description: "Through-bored ball in a steel eye with a plain axial pilot for the link."
+application: "Place the pin center on a linkage pivot to check rod alignment and joint clearance."
+principle: "Reach runs from the socket end to the ball center. Match Bore to the pin and Pilot to the link. The spherical seat includes a small modeling gap. Add threads as needed."
+keywords: ["rod end", "heim joint", "ball joint", "spherical bearing", "шарнірний наконечник", "сферичний шарнір", "шарнірна головка", "наконечник тяги"]
+variants:
+  - {"id": "s8-24-11-38-6p8", "options": {"Bore": "8 mm", "Reach": "38 mm"}, "specs": {"Eye diameter": "24 mm"}, "seat": {"Ball width": "11 mm", "Link pilot": "6.8 mm", "Pilot depth": "23.6 mm"}}
+  - {"id": "s5-16-7-27-4p2", "options": {"Bore": "5 mm", "Reach": "27 mm"}, "specs": {"Eye diameter": "16 mm"}, "seat": {"Ball width": "7 mm", "Link pilot": "4.2 mm", "Pilot depth": "17.4 mm"}}
+  - {"id": "s6-19-8-31-5", "options": {"Bore": "6 mm", "Reach": "31 mm"}, "specs": {"Eye diameter": "19 mm"}, "seat": {"Ball width": "8 mm", "Link pilot": "5 mm", "Pilot depth": "19.6 mm"}}
+  - {"id": "s10-29-14-46-8p5", "options": {"Bore": "10 mm", "Reach": "46 mm"}, "specs": {"Eye diameter": "29 mm"}, "seat": {"Ball width": "14 mm", "Link pilot": "8.5 mm", "Pilot depth": "28.6 mm"}}
+  - {"id": "s12-34-16-54-10p2", "options": {"Bore": "12 mm", "Reach": "54 mm"}, "specs": {"Eye diameter": "34 mm"}, "seat": {"Ball width": "16 mm", "Link pilot": "10.2 mm", "Pilot depth": "33.6 mm"}}

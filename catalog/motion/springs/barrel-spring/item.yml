@@ -1,0 +1,13 @@
+name: "Barrel compression spring"
+standard: "Metric"
+source: "Custom"
+description: "Narrow end coils with a wider middle and two plain open ends."
+application: "Locate the ends in small pockets where the middle of the spring has more radial space."
+principle: "MeanDiameter sets the center coil. EndDiameter sets both end coils. Each diameter runs through the wire centerline. Keep the axial pitch greater than the wire diameter."
+keywords: ["barrel spring", "convex spring", "бочкоподібна пружина", "пружина стиску", "пружина стиснення"]
+family: "spring"
+variants:
+  - {"id": "s1p2-16-9-6-24", "options": {"Wire diameter": "1.2 mm", "Mean diameter": "16 mm", "End diameter": "9 mm", "Turns": "6", "Free length": "24 mm"}, "specs": {"Material": "Steel", "Ends": "Plain open", "Axial pitch": "3.8 mm"}, "seat": {"Outside diameter at ends": "10.2 mm", "Largest outside diameter": "17.2 mm", "Smallest inside diameter": "7.8 mm"}}
+  - {"id": "s0p6-8-5-4-10", "options": {"Wire diameter": "0.6 mm", "Mean diameter": "8 mm", "End diameter": "5 mm", "Turns": "4", "Free length": "10 mm"}, "specs": {"Material": "Steel", "Ends": "Plain open", "Axial pitch": "2.35 mm"}, "seat": {"Outside diameter at ends": "5.6 mm", "Largest outside diameter": "8.6 mm", "Smallest inside diameter": "4.4 mm"}}
+  - {"id": "s1-12-7-5-18", "options": {"Wire diameter": "1 mm", "Mean diameter": "12 mm", "End diameter": "7 mm", "Turns": "5", "Free length": "18 mm"}, "specs": {"Material": "Steel", "Ends": "Plain open", "Axial pitch": "3.4 mm"}, "seat": {"Outside diameter at ends": "8 mm", "Largest outside diameter": "13 mm", "Smallest inside diameter": "6 mm"}}
+  - {"id": "s2-26-16-7-42", "options": {"Wire diameter": "2 mm", "Mean diameter": "26 mm", "End diameter": "16 mm", "Turns": "7", "Free length": "42 mm"}, "specs": {"Material": "Steel", "Ends": "Plain open", "Axial pitch": "5.71429 mm"}, "seat": {"Outside diameter at ends": "18 mm", "Largest outside diameter": "28 mm", "Smallest inside diameter": "14 mm"}}

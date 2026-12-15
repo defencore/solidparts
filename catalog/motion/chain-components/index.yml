@@ -1,0 +1,7 @@
+name: Sprockets & chain parts
+description: Match sprockets, connecting links, tensioners and gauges to the roller chain pitch.
+items:
+  - chain-connecting-link/item.yml
+  - chain-pitch-gauge/item.yml
+  - chain-tensioner/item.yml
+  - roller-chain-sprocket/item.yml

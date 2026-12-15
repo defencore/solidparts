@@ -1,0 +1,6 @@
+name: Pulleys
+description: Fit V-belts, flat belts or round cord to a hub with a selectable shaft profile.
+items:
+  - flat-belt-pulley/item.yml
+  - round-belt-pulley/item.yml
+  - v-groove-pulley/item.yml

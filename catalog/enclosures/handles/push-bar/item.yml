@@ -1,0 +1,12 @@
+name: "Panel push bar"
+standard: "Metric"
+source: "Assembly"
+description: "Recessing push rail with fixed end blocks and a backing plate."
+application: "Check the panel fixing pattern and travel of a wide mechanical control."
+principle: "Press moves the rail inward up to Stroke. The return spring and latch linkage are omitted."
+keywords: ["push bars", "push plate", "натискна планка", "натискна ручка"]
+variants:
+  - {"id": "s320-36-28-5p5-6-0", "options": {"Length": "320 mm", "Height": "36 mm", "Depth": "28 mm"}, "specs": {"Stroke": "6 mm", "Material": "Aluminum"}, "seat": {"Mounting hole": "5.5 mm", "Horizontal pitch": "298.4 mm", "Vertical pitch": "20.16 mm"}}
+  - {"id": "s180-30-24-4p5-5-0", "options": {"Length": "180 mm", "Height": "30 mm", "Depth": "24 mm"}, "specs": {"Stroke": "5 mm", "Material": "Aluminum"}, "seat": {"Mounting hole": "4.5 mm", "Horizontal pitch": "162 mm", "Vertical pitch": "16.8 mm"}}
+  - {"id": "s450-45-36-6p6-8-0", "options": {"Length": "450 mm", "Height": "45 mm", "Depth": "36 mm"}, "specs": {"Stroke": "8 mm", "Material": "Aluminum"}, "seat": {"Mounting hole": "6.6 mm", "Horizontal pitch": "423 mm", "Vertical pitch": "25.2 mm"}}
+  - {"id": "s600-50-42-6p6-10-0", "options": {"Length": "600 mm", "Height": "50 mm", "Depth": "42 mm"}, "specs": {"Stroke": "10 mm", "Material": "Aluminum"}, "seat": {"Mounting hole": "6.6 mm", "Horizontal pitch": "570 mm", "Vertical pitch": "28 mm"}}

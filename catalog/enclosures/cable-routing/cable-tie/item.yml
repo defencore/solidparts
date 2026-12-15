@@ -1,0 +1,13 @@
+name: "Cable tie"
+standard: "Metric"
+source: "Purchased"
+description: "Flat cable strap with a rectangular passage in its head."
+application: "Check slot width and head clearance in a panel drawing."
+principle: "Length excludes the locking head. The envelope shows a straight strap without teeth or a locking pawl."
+keywords: ["zip tie", "wire ties", "кабельна стяжка", "хомут", "стяжки"]
+variants:
+  - {"id": "s100-2p5-1-5", "options": {"Length": "100 mm", "Width": "2.5 mm", "Thickness": "1 mm"}, "specs": {"Material": "Nylon", "Head length": "5 mm"}, "seat": {}}
+  - {"id": "s80-2p5-1-5", "options": {"Length": "80 mm", "Width": "2.5 mm", "Thickness": "1 mm"}, "specs": {"Material": "Nylon", "Head length": "5 mm"}, "seat": {}}
+  - {"id": "s140-3p6-1p2-6", "options": {"Length": "140 mm", "Width": "3.6 mm", "Thickness": "1.2 mm"}, "specs": {"Material": "Nylon", "Head length": "6 mm"}, "seat": {}}
+  - {"id": "s200-4p8-1p4-8", "options": {"Length": "200 mm", "Width": "4.8 mm", "Thickness": "1.4 mm"}, "specs": {"Material": "Nylon", "Head length": "8 mm"}, "seat": {}}
+  - {"id": "s300-7p6-1p8-10", "options": {"Length": "300 mm", "Width": "7.6 mm", "Thickness": "1.8 mm"}, "specs": {"Material": "Nylon", "Head length": "10 mm"}, "seat": {}}

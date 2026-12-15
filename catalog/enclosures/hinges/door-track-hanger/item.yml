@@ -1,0 +1,12 @@
+name: "Twin roller track hanger"
+standard: "Metric"
+source: "Purchased"
+description: "Twin flanged rollers on a steel hanger with a drilled attachment foot."
+application: "Plan an overhead guide for a sliding door or a removable equipment shield."
+principle: "Run the roller treads along the top of a matching track. Drop measures from axle height to the mounting face."
+keywords: ["sliding door", "door hanger", "trolley", "підвіс дверей", "каретка", "ролики для дверей"]
+variants:
+  - {"id": "s30-14-55-34-5p5", "options": {"Tread diameter": "30 mm", "Wheel width": "14 mm", "Roller pitch": "55 mm"}, "specs": {"Flange diameter": "35.4 mm", "Tread width": "9.52 mm"}, "seat": {"Drop to foot": "34 mm", "Mounting hole": "5.5 mm", "Hole pitch": "55 mm"}}
+  - {"id": "s20-10-36-24-4p5", "options": {"Tread diameter": "20 mm", "Wheel width": "10 mm", "Roller pitch": "36 mm"}, "specs": {"Flange diameter": "23.6 mm", "Tread width": "6.8 mm"}, "seat": {"Drop to foot": "24 mm", "Mounting hole": "4.5 mm", "Hole pitch": "36 mm"}}
+  - {"id": "s40-18-70-45-6p6", "options": {"Tread diameter": "40 mm", "Wheel width": "18 mm", "Roller pitch": "70 mm"}, "specs": {"Flange diameter": "47.2 mm", "Tread width": "12.24 mm"}, "seat": {"Drop to foot": "45 mm", "Mounting hole": "6.6 mm", "Hole pitch": "70 mm"}}
+  - {"id": "s50-20-90-56-8p5", "options": {"Tread diameter": "50 mm", "Wheel width": "20 mm", "Roller pitch": "90 mm"}, "specs": {"Flange diameter": "59 mm", "Tread width": "13.6 mm"}, "seat": {"Drop to foot": "56 mm", "Mounting hole": "8.5 mm", "Hole pitch": "90 mm"}}

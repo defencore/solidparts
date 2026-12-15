@@ -1,0 +1,7 @@
+name: Magnets
+description: Choose a disc, ring, block or countersunk magnet by its mounting envelope.
+items:
+  - block-magnet/item.yml
+  - countersunk-magnet/item.yml
+  - disc-magnet/item.yml
+  - ring-magnet/item.yml
