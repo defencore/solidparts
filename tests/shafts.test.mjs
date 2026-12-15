@@ -12,7 +12,7 @@ const mechanisms = items.filter(i => i.variants[0].shafts)
 const archive = async (part,v) => strFromU8(unzipSync(await readFile('catalog/' + part.group + '/' + v.model.slice(5)))['document.json'])
 
 test('shaft stock has distinct profiles and editable diameter and length, including old links', async () => {
-  assert.equal(shafts.length,3)
+  assert.equal(shafts.length,4)
   assert.equal(resolve(items,'keyed-shaft/d10-300').variant.options.Length,'300 mm')
   for (const part of shafts) {
     assert.deepEqual(typeChoices(items,part),shafts)
@@ -28,15 +28,16 @@ test('shaft stock has distinct profiles and editable diameter and length, includ
 })
 
 test('shaft choices resolve to a matching stock shaft and a unique, shareable mechanism file', () => {
-  assert.ok(mechanisms.length >= 23)
+  assert.ok(mechanisms.length >= 28)
   const outputs = new Set()
   for (const part of mechanisms) for (const v of part.variants) {
     assert.ok(v.shafts.length)
     assert.equal(mountedVariant(v,'../../invalid'),v)
     for (const {seat,profile,diameter,name} of mountChoices(v)) {
       const selected = mountedVariant(v,name)
-      assert.equal(selected.seat[seat.field],diameter+' mm')
-      assert.ok(shafts.find(p=>p.id===profile+'-shaft').variants.some(s=>s.options.Diameter===diameter+' mm'))
+      assert.equal(selected.seat[seat.field],diameter + (profile === 'hex' ? ' mm across flats' : ' mm'))
+      const stock = profile === 'external' ? 'keyed' : profile
+      assert.ok(shafts.find(p=>p.id===stock+'-shaft').variants.some(s=>s.options.Diameter===diameter+' mm'))
       assert.equal(selected.model,'data/'+part.id+'/mounts/'+v.id+'/'+name+'.sc')
       assert.ok(!outputs.has(selected.model))
       outputs.add(selected.model)
@@ -44,7 +45,7 @@ test('shaft choices resolve to a matching stock shaft and a unique, shareable me
       assert.equal(resolve(items,ref(part,selected)).variant.model,selected.model)
     }
   }
-  assert.ok(outputs.size >= 3000)
+  assert.ok(outputs.size >= 5000)
 })
 
 test('mounted native files keep the chosen port, matching table row and actual cut features', async () => {
@@ -65,7 +66,19 @@ test('mounted native files keep the chosen port, matching table row and actual c
       const names = doc.features.filter(f=>!f.suppressed).map(f=>f.name)
       assert.equal(names.includes('Cut D bore'),profile === 'd',part.id)
       assert.equal(names.includes('Parallel keyseat'),profile === 'keyed',part.id)
-      if (profile === 'keyed') assert.equal(values.ShaftKeyWidth,key.specs['Keyway width'])
+      assert.equal(names.includes('Hex bore'),profile === 'hex',part.id)
+      assert.equal(names.includes('Cut bore with integral key'),profile === 'external',part.id)
+      if (profile === 'hex') {
+        const hex = doc.features.find(f => f.name === 'Hex shaft section')
+        assert.equal(hex.sketch.curves.length,6)
+        assert.ok(hex.sketch.points[1].exprs.x.includes(seat.bore))
+      }
+      if (profile === 'keyed' || profile === 'external') {
+        assert.equal(values.ShaftKeyWidth,key.specs['Keyway width'])
+        const groove = parseFloat(key.specs['Keyway depth'])
+        const depth = parseFloat(values.ShaftKeyDepth)
+        assert.equal(Number((profile === 'keyed' ? depth+groove-parseFloat(values.ShaftKeyWidth) : groove-depth).toFixed(3)),.2)
+      }
       if (profile === 'd') assert.ok(values.ShaftFlatDepth.includes(seat.bore))
     }
   }

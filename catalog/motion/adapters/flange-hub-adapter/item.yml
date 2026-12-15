@@ -1,0 +1,16 @@
+name: Flange hub adapter
+standard: Metric
+source: Custom
+description: Steel hub with a through bore, four mounting holes on a bolt circle and a radial set-screw hole.
+application: Attach a wheel, pulley or disc with a matching four-hole pattern to a shaft.
+principle: A radial screw locks the hub to the shaft. Four equally spaced clearance holes secure the driven part to the flange.
+keywords: [flanged hub, shaft adapter, mounting flange, wheel hub, адаптер, адаптери, перехідник, перехідники, фланець, фланцева маточина, фланцевий адаптер]
+variants:
+  - {"id": "d8", "options": {"Bore": "8 mm"}, "specs": {"Length": "20 mm", "Material": "Steel", "Hub diameter": "20 mm", "Flange diameter": "40 mm", "Flange thickness": "5 mm"}, "seat": {"Bolt circle": "30 mm", "Mounting holes": "4 × Ø4.5 mm", "Set screw": "M4"}}
+  - {"id": "d5", "options": {"Bore": "5 mm"}, "specs": {"Length": "16 mm", "Material": "Steel", "Hub diameter": "16 mm", "Flange diameter": "32 mm", "Flange thickness": "4 mm"}, "seat": {"Bolt circle": "24 mm", "Mounting holes": "4 × Ø3.4 mm", "Set screw": "M4"}}
+  - {"id": "d6", "options": {"Bore": "6 mm"}, "specs": {"Length": "18 mm", "Material": "Steel", "Hub diameter": "18 mm", "Flange diameter": "34 mm", "Flange thickness": "4 mm"}, "seat": {"Bolt circle": "26 mm", "Mounting holes": "4 × Ø3.4 mm", "Set screw": "M4"}}
+  - {"id": "d10", "options": {"Bore": "10 mm"}, "specs": {"Length": "22 mm", "Material": "Steel", "Hub diameter": "22 mm", "Flange diameter": "42 mm", "Flange thickness": "5 mm"}, "seat": {"Bolt circle": "32 mm", "Mounting holes": "4 × Ø4.5 mm", "Set screw": "M4"}}
+  - {"id": "d12", "options": {"Bore": "12 mm"}, "specs": {"Length": "24 mm", "Material": "Steel", "Hub diameter": "26 mm", "Flange diameter": "48 mm", "Flange thickness": "6 mm"}, "seat": {"Bolt circle": "37 mm", "Mounting holes": "4 × Ø5.5 mm", "Set screw": "M4"}}
+  - {"id": "d14", "options": {"Bore": "14 mm"}, "specs": {"Length": "26 mm", "Material": "Steel", "Hub diameter": "28 mm", "Flange diameter": "50 mm", "Flange thickness": "6 mm"}, "seat": {"Bolt circle": "39 mm", "Mounting holes": "4 × Ø5.5 mm", "Set screw": "M4"}}
+  - {"id": "d16", "options": {"Bore": "16 mm"}, "specs": {"Length": "28 mm", "Material": "Steel", "Hub diameter": "32 mm", "Flange diameter": "56 mm", "Flange thickness": "7 mm"}, "seat": {"Bolt circle": "44 mm", "Mounting holes": "4 × Ø6.6 mm", "Set screw": "M4"}}
+  - {"id": "d20", "options": {"Bore": "20 mm"}, "specs": {"Length": "32 mm", "Material": "Steel", "Hub diameter": "36 mm", "Flange diameter": "62 mm", "Flange thickness": "8 mm"}, "seat": {"Bolt circle": "49 mm", "Mounting holes": "4 × Ø6.6 mm", "Set screw": "M4"}}

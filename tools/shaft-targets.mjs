@@ -5,6 +5,11 @@ const belt = {InputBore: ['Driver'], OutputBore: ['Driven']}
 const chain = {InputBore: ['Input sprocket'], OutputBore: ['Output sprocket']}
 const bevel = {DriverBore: ['Driver'], DrivenBore: ['Driven']}
 const ports = {
+  'two-pinion-differential': {SideBore: ['Side']},
+  'four-pinion-differential': {SideBore: ['Side']},
+  'flange-hub-adapter': {Bore: ['Flange hub']},
+  'shaft-extension-adapter': {Bore: ['Shaft extension']},
+  'oldham-coupling': {InputBore:['Input hub'],OutputBore:['Output hub']},
   'spur-gear': {Bore: ['Pinion']},
   'helical-gear': {Bore: ['Wheel']},
   'herringbone-gear': {Bore: ['Wheel']},
@@ -43,12 +48,12 @@ export function shaftTargets(id, doc, port) {
     const source = features.find(f => f.body_names?.includes(body))
     if (!source) throw new Error(`No shaft body ${body} in ${id}`)
     const target = {body, component:source.component}
-    if (id === 'timing-pulley') {
+    if (['timing-pulley','flange-hub-adapter','shaft-extension-adapter','oldham-coupling'].includes(id)) {
       // The radial locking screw must end at the finished shaft profile.
-      target.index = features.findIndex(f => f.type === 'hole')
+      target.index = features.findIndex((f,i) => f.type === 'hole' && i > features.indexOf(source))
       if (target.index < 0) throw new Error('Missing radial locking screw in ' + id)
-    } else if (ports[id] === bevel || id === 'miter-gear-pair') {
-      // Cut before the first offset/rotation. In a miter pair the move
+    } else if (ports[id] === bevel || id === 'miter-gear-pair' || id.endsWith('-differential')) {
+      // Cut before the first offset/rotation. In a miter pair or differential a move
       // copies the driver, so a single cut configures both gears.
       target.index = features.findIndex(f => f.type === 'move' && f.bodies.includes(body))
       if (target.index < 0) throw new Error(`No axis move for ${body} in ${id}`)

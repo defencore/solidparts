@@ -10,9 +10,12 @@
 .shaft-mount .text-action { width:fit-content }
 .shaft-mount .text-action svg { width:14px; height:14px }
 .shaft-mount .text-action:disabled { cursor:default; color:var(--soft); text-decoration:none }
-.shaft-mount .type-tiles { grid-auto-flow:column; grid-auto-columns:1fr; grid-template-columns:none }
-.shaft-mount .type-tiles img { width:64px }
-.shaft-mount .type-tiles button { font-size:12px }
+.shaft-mount .text-action img { width:36px; height:28px }
+.shaft-mount .type-tiles { display:flex; flex-wrap:wrap }
+.shaft-mount .type-tiles button { flex:1 1 calc((100% - 12px) / 3); font-size:12px }
+.shaft-mount .type-tiles button.shaft-key { flex-basis:calc((100% - 6px) / 2) }
+.shaft-mount .type-tiles svg { width:48px; height:40px }
+.shaft-mount .type-tiles [aria-pressed=true] svg>circle { fill:var(--focus) }
 .shaft-section {
   display:grid;
   grid-template-columns:min(36%,98px) 1fr;

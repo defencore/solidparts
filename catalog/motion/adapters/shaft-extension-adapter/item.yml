@@ -1,0 +1,16 @@
+name: Shaft extension adapter
+standard: Metric
+source: Custom
+description: Stepped steel shaft with a blind socket, a radial locking hole and a projecting round journal.
+application: Extend a short motor shaft or adapt it to a different journal diameter.
+principle: The motor shaft stops against the internal shoulder and is retained by a set screw. The projecting journal carries the mating component.
+keywords: [shaft extender, shaft extension, stepped shaft, male female adapter, адаптер, адаптери, перехідник, перехідники, подовжувач вала, перехідний вал]
+variants:
+  - {"id": "d8-10", "options": {"Bore": "8 mm", "Journal diameter": "10 mm"}, "specs": {"Length": "46 mm", "Material": "Steel", "Hub diameter": "20 mm", "Journal length": "25 mm"}, "seat": {"Socket depth": "18 mm", "Set screw": "M4"}}
+  - {"id": "d5-6", "options": {"Bore": "5 mm", "Journal diameter": "6 mm"}, "specs": {"Length": "35 mm", "Material": "Steel", "Hub diameter": "16 mm", "Journal length": "18 mm"}, "seat": {"Socket depth": "14 mm", "Set screw": "M4"}}
+  - {"id": "d6-8", "options": {"Bore": "6 mm", "Journal diameter": "8 mm"}, "specs": {"Length": "40 mm", "Material": "Steel", "Hub diameter": "18 mm", "Journal length": "21 mm"}, "seat": {"Socket depth": "16 mm", "Set screw": "M4"}}
+  - {"id": "d10-12", "options": {"Bore": "10 mm", "Journal diameter": "12 mm"}, "specs": {"Length": "50 mm", "Material": "Steel", "Hub diameter": "22 mm", "Journal length": "27 mm"}, "seat": {"Socket depth": "20 mm", "Set screw": "M4"}}
+  - {"id": "d12-10", "options": {"Bore": "12 mm", "Journal diameter": "10 mm"}, "specs": {"Length": "54 mm", "Material": "Steel", "Hub diameter": "24 mm", "Journal length": "28 mm"}, "seat": {"Socket depth": "23 mm", "Set screw": "M4"}}
+  - {"id": "d14-12", "options": {"Bore": "14 mm", "Journal diameter": "12 mm"}, "specs": {"Length": "60 mm", "Material": "Steel", "Hub diameter": "26 mm", "Journal length": "30 mm"}, "seat": {"Socket depth": "27 mm", "Set screw": "M4"}}
+  - {"id": "d16-14", "options": {"Bore": "16 mm", "Journal diameter": "14 mm"}, "specs": {"Length": "66 mm", "Material": "Steel", "Hub diameter": "30 mm", "Journal length": "33 mm"}, "seat": {"Socket depth": "30 mm", "Set screw": "M4"}}
+  - {"id": "d20-16", "options": {"Bore": "20 mm", "Journal diameter": "16 mm"}, "specs": {"Length": "76 mm", "Material": "Steel", "Hub diameter": "36 mm", "Journal length": "38 mm"}, "seat": {"Socket depth": "35 mm", "Set screw": "M4"}}

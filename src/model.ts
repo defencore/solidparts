@@ -1,3 +1,5 @@
+import { available, hasKey, measure, titles } from './shaft-profiles.mjs'
+
 export type Values = Record<string, string>
 export interface EditControls {
   names: string[]
@@ -21,7 +23,7 @@ export interface Variant {
   published?: boolean
   mountsPublished?: boolean
   shafts?: {port:string, label:string, field:string, bore:string, nominal:number, diameters:number[],
-    profiles:('round'|'d'|'keyed')[]}[]
+    profiles:(keyof typeof titles)[]}[]
   mount?: string
   mountLabel?: string
 }
@@ -63,10 +65,17 @@ export const sizes = (values: string[]) => Array.from(new Set(values))
   .sort((a,b) => parseFloat(a) - parseFloat(b) || byNumber(a,b))
 export const bearingKeys = ['Bore', 'Outside diameter', 'Width']
 export const bearingEnvelope = (v: Variant) => bearingKeys.map(k => parseFloat(v.specs[k])).join(' × ') + ' mm'
-export const describe = (v: Variant) => v.options['Bearing number'] ?
-  v.options['Bearing number'] + ' · ' + bearingEnvelope(v) :
-  Object.entries(v.options).filter(([k]) => !v.mount || !['Bore','Wheel bore'].includes(k))
-    .map(([,value]) => value).join(' × ') + (v.mountLabel ? ' · ' + v.mountLabel : '')
+export function mountedField(v: Variant) {
+  const port = v.mount?.split('-')[0]
+  const seat = v.shafts?.find(s => s.port === port)
+  return seat?.field === 'Shaft diameter' ? 'Bore' : seat?.field
+}
+export function describe(v: Variant) {
+  if (v.options['Bearing number']) return v.options['Bearing number'] + ' · ' + bearingEnvelope(v)
+  const field = mountedField(v)
+  const size = Object.entries(v.options).filter(([k]) => k !== field).map(([,value]) => value).join(' × ')
+  return [size,v.mountLabel].filter(Boolean).join(' · ')
+}
 export const driveGroups = ['motion/gear-drives', 'motion/belt-drives', 'motion/chain-drives']
 export const isDrive = (item: Part) => item.source === 'Assembly' && driveGroups.includes(item.group)
 
@@ -86,20 +95,22 @@ export function mountedVariant(variant: Variant, value?: string): Variant {
   const seat = variant.shafts.find(s => s.port === port)
   const profile = seat?.profiles.find(p => p === type)
   const diameter = seat?.diameters.find(d => String(d) === size)
-  if (!seat || !profile || !diameter || (profile === 'keyed' && diameter < 6) ||
+  if (!seat || !profile || !diameter || !available(profile,diameter) ||
       [port,type,size].join('-') !== value) return variant
-  const title = {round:'Round',d:'D-flat',keyed:'Keyed'}[profile]
-  const mountLabel = seat.label + ' · ' + title + ' Ø' + size + ' mm'
+  const title = titles[profile]
+  const dimension = profile === 'hex' ? measure(profile,size) : size + ' mm'
+  const mountLabel = seat.label + ' · ' + title + ' ' + measure(profile,size)
   const model = variant.model.split('/').slice(0,2).join('/') + '/mounts/' + variant.id + '/' + value + '.sc'
-  const fit: Values = {...variant.seat, [seat.field]:size + ' mm', 'Bore type':title}
+  const fit: Values = {...variant.seat, [seat.field]:dimension, 'Bore type':title}
   for (const key of ['Keyseat width','Keyseat depth','Keyseat direction']) delete fit[key]
   const specs = {...variant.specs}
-  for (const k of ['Bore','Wheel bore']) if (variant.options[k]) specs[k] = size + ' mm'
-  // Hub wall thickness is fixed on wheels listing an outside hub diameter.
-  for (const group of [fit,specs]) if (group['Hub diameter']) {
+  const field = mountedField({...variant, mount:value})
+  if (field && variant.options[field]) specs[field] = dimension
+  // Gear hubs retain their wall thickness. Adapter blanks have a fixed OD.
+  for (const group of [fit,specs]) if (group['Hub diameter'] && seat.field !== 'Bore') {
     group['Hub diameter'] = Number((parseFloat(group['Hub diameter']) + diameter - seat.nominal).toFixed(3)) + ' mm'
   }
-  const extra = profile === 'keyed' ? ['ShaftKeyWidth','ShaftKeyDepth'] : profile === 'd' ? ['ShaftFlatDepth'] : []
+  const extra = hasKey(profile) ? ['ShaftKeyWidth','ShaftKeyDepth'] : profile === 'd' ? ['ShaftFlatDepth'] : []
   const edit = variant.edit && {...variant.edit, names:[...variant.edit.names,...extra], example:seat.bore + ' = ' + size + ' mm'}
   return {...variant, model, mount:value, mountLabel, seat:fit, specs, edit, published:variant.mountsPublished}
 }
@@ -240,6 +251,10 @@ export function createIndex({items, groups}: Catalog) {
       item.family === 'set-screw' ? 'установний гвинт установчий гвинт установчі гвинти стопорні гвинти гужон без головки' :
       item.family === 'screw' || item.family === 'shoulder-screw' ? 'гвинт гвинти гвинтів болт болти' :
       item.family === 'plastic-screw' ? 'самонаріз саморізи шурупи для пластику для 3д друку 3d друкованих деталей self tapping' :
+      item.group === 'motion/differentials' ? 'диференціал диференціали диференціалів диференціала' :
+      item.group === 'motion/couplings' ? 'муфта муфти муфт муфты з’єднання валів' :
+      item.group === 'motion/adapters' ? 'адаптер адаптери адаптерів перехідник перехідники перехідників переідники переідників' :
+      item.group === 'motion/linear-guides' ? 'направляюча направляючі направляючих напрямна напрямні напрямних' :
       item.group === 'motion/gears' ? 'шестерні шестерня зубчасті колеса' :
       item.group === 'motion/gear-drives' ? 'зубчасті передачі зубчаста передача' :
       item.group === 'motion/belt-drives' ? 'пасова передача пасові передачі ремінна передача пас ремінь' :

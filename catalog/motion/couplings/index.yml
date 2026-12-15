@@ -1,0 +1,7 @@
+name: Shaft couplings
+description: Connect shafts with equal or stepped bores. Compare split clamps, flexure beams and sliding-disc couplings.
+items:
+  - rigid-coupling/item.yml
+  - split-clamp-coupling/item.yml
+  - slit-beam-coupling/item.yml
+  - oldham-coupling/item.yml

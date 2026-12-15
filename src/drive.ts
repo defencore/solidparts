@@ -1,11 +1,22 @@
 import type { Variant } from './model'
+import type { Euler } from 'three'
 
 export type Motion = {
   spin: number
   orbit?: number
   slide?: number
-  axis?: 'x'
+  axis?: 'x' | 'y'
   origin?: [number, number, number]
+}
+
+export function setDriveRotation(rotation: Euler, motion: Motion, angle: number) {
+  const spin = motion.spin * angle
+  // A transverse pinion rolls about its own axis before the carrier rotates it
+  // around Z. For parallel shafts (planets), spin already includes the orbit.
+  if (motion.axis) {
+    rotation.set(motion.axis === 'x' ? spin : 0, motion.axis === 'y' ? spin : 0,
+      (motion.orbit || 0) * angle, 'ZYX')
+  } else rotation.z = spin
 }
 
 // Angles are relative to the assembled pose in the native export.
@@ -15,6 +26,17 @@ export function driveMotion(id: string, {options, specs, seat}: Variant): Record
   const teeth = Number(specs['Input teeth']) / Number(specs['Output teeth'])
   const distance = parseFloat(options['Center distance'] || specs['Center distance'] || seat['Center distance'])
   switch (id) {
+    case 'two-pinion-differential':
+    case 'four-pinion-differential': {
+      // SplitAngle = CarrierAngle holds the -Z output still. The other side
+      // turns twice as fast as the flange. Each pinion points radially outward.
+      const roll = -Number(specs['Side teeth']) / Number(specs['Pinion teeth'])
+      const pin = (axis: 'x' | 'y', spin: number): Motion => ({axis, spin, orbit:1, origin:[0,0,0]})
+      const assembly = {Carrier:input, Side:{...input, spin:2}, Opposite:{...input, spin:0}, Pin:pin('x',roll)}
+      return Number(specs.Pinions) === 4
+        ? {...assembly, Pin2:pin('y',roll), Pin3:pin('x',-roll), Pin4:pin('y',-roll)}
+        : {...assembly, Pin2:pin('x',-roll)}
+    }
     case 'helical-gear-pair':
     case 'herringbone-gear-pair':
     case 'spur-gear-pair':

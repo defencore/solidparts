@@ -1,0 +1,7 @@
+name: Linear guides
+description: Choose a miniature profile rail, supported shaft, twin-rod carriage or dovetail slide. Set the length and carriage position in SolidCraft.
+items:
+  - miniature-linear-guide/item.yml
+  - supported-round-guide/item.yml
+  - twin-rod-slide/item.yml
+  - dovetail-slide/item.yml

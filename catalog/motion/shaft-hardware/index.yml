@@ -1,10 +1,10 @@
 name: Shaft hardware
-description: Round, D-flat and keyed shafts, machine keys, collars and couplings. Choose a shaft profile, diameter and length to match your hub.
+description: Round, D-flat, hex and keyed shafts, machine keys and collars. Choose a shaft profile, diameter and length to match your hub.
 items:
   - round-shaft/item.yml
   - d-shaft/item.yml
+  - hex-shaft/item.yml
   - keyed-shaft/item.yml
   - shaft-collar/item.yml
-  - rigid-coupling/item.yml
   - rounded-key/item.yml
   - woodruff-key/item.yml

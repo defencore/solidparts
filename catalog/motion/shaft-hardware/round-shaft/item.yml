@@ -5,7 +5,7 @@ family: shaft
 description: A cylindrical steel shaft with chamfered ends and a smooth seat over its full length.
 application: Pair it with a round bore, a clamping hub or a split collar. Check the required fit and axial restraint separately.
 principle: Diameter sets the circular section. Length extends along the axis from the first end. Both end chamfers follow the diameter.
-keywords: [smooth, round shaft, plain shaft, cylindrical, drive shaft, axle, rod, круглий вал, круглі вали, гладкий вал, гладкі вали, циліндричний вал, вісь, пруток]
+keywords: [smooth, round shaft, plain shaft, cylindrical, drive shaft, axle, rod, round hole, round bore, круглий вал, круглі вали, гладкий вал, гладкі вали, циліндричний вал, круглий отвір, вісь, пруток]
 variants:
   - {"id": "d12-50", "options": {"Diameter": "12 mm", "Length": "50 mm"}, "specs": {"Material": "Carbon steel"}, "seat": {"Nominal bore": "12 mm"}}
   - {"id": "d3-50", "options": {"Diameter": "3 mm", "Length": "50 mm"}, "specs": {"Material": "Carbon steel"}, "seat": {"Nominal bore": "3 mm"}}

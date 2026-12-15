@@ -4,6 +4,9 @@ import { bearingFilters, bearingKeys, byNumber, describe, driveGroups, filterNam
 import type { Catalog, Part, Result } from './model'
 import type { Shared } from './App'
 
+const shaftGroups = ['motion/shaft-hardware','motion/couplings','motion/adapters','motion/linear-guides','motion/differentials']
+const transmissionGroups = [...driveGroups,'motion/gears','motion/differentials']
+
 function Blueprint() {
   return <svg aria-hidden="true" viewBox="0 0 660 250" className="blueprint">
     <defs>
@@ -85,6 +88,9 @@ export default function Browse({data, params, saved, toggleSave, change, results
   const [expanded, setExpanded] = useState(false)
   const group = data.groups.find(g => g.id === params.group)
   const children = data.groups.filter(g => g.parent === group?.id)
+  const related = group && (driveGroups.includes(group.id) ? transmissionGroups :
+    group.id === 'motion/differentials' ? [...shaftGroups,'motion/gear-drives'] :
+    shaftGroups.includes(group.id) ? shaftGroups : [])
   const isSaved = params.view === 'saved'
   const isRecent = params.view === 'recent'
   const isCollection = isSaved || isRecent
@@ -114,8 +120,8 @@ export default function Browse({data, params, saved, toggleSave, change, results
       {group.id === 'motion/gears' && <a className="text-action" href={href({group:'motion/gear-drives'})}>Browse assembled gear drives <ArrowRight/></a>}
       {group.id === 'motion/bearings' && !params.q &&
         <a className="text-action" href={href({...params, q:'flanged bearings'})}>Flanged bearings <ArrowRight/></a>}
-      {driveGroups.includes(group.id) && <div className="subgroups">
-        {data.groups.filter(g => g.id !== group.id && (driveGroups.includes(g.id) || g.id === 'motion/gears')).map(g =>
+      {group && related && related.length > 0 && <div className="subgroups">
+        {data.groups.filter(g => g.id !== group.id && related.includes(g.id)).map(g =>
           <a key={g.id} href={href({group:g.id})}><img src={data.items.find(p => p.group === g.id)?.image} alt=""/>{g.name}</a>)}
       </div>}
       {children.length > 0 && <div className="subgroups">{children.map(g => <a key={g.id} href={href({group: g.id})}>

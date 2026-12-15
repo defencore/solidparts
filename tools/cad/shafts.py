@@ -8,7 +8,7 @@ import tempfile
 from pathlib import Path
 
 from bearing_series import activate, template
-from hardware import mm
+from hardware import hexagon, mm
 from motion import CLI, ROOT, Part, compact_model, run
 
 
@@ -19,7 +19,8 @@ KEYWAYS = {
     14: (5, 3), 15: (5, 3), 16: (5, 3), 18: (6, 3.5),
     20: (6, 3.5), 22: (6, 3.5), 25: (8, 4), 30: (8, 4),
 }
-SHAFT_DEFAULTS = {'round-shaft': (12, 50), 'd-shaft': (8, 50), 'keyed-shaft': (22, 200)}
+SHAFT_DEFAULTS = {'round-shaft': (12, 50), 'd-shaft': (8, 50), 'keyed-shaft': (22, 200),
+                  'hex-shaft': (8, 50)}
 SHAFT_NOTES = {
     'Diameter': 'Nominal stock diameter. Change the profile dimensions with it or choose a table row.',
     'Length': 'Distance along +X from the origin to the opposite end.',
@@ -49,12 +50,22 @@ def shaft_table(slug):
     return table
 
 
-def shaft(dims):
+def shaft(dims, *, hex_profile=False):
     p = Part(**dims, EdgeBreak='Diameter / 40')
-    p.add('solid.cylinder', name='Shaft stock', body_name='Shaft', axis='X',
-          base=[0, 0, 0], diameter='Diameter', height='Length')
-    p.add('solid.chamfer', name='Lead-ins', distance='EdgeBreak',
-          edges=[[x, 0, -dims['Diameter']/2] for x in (0, dims['Length'])])
+    radius = dims['Diameter']/2
+    ends = (0, dims['Length'])
+    if hex_profile:
+        section = hexagon('Hexagonal section', 'Diameter')
+        section[0]['params']['plane'] = 'YZ'
+        p.steps.extend(section)
+        p.add('solid.extrude', name='Hexagonal stock', body_name='Shaft', distance='Length')
+        angles = [math.radians(a) for a in range(30, 360, 60)]
+        rims = [[x, radius*math.cos(a), radius*math.sin(a)] for x in ends for a in angles]
+    else:
+        p.add('solid.cylinder', name='Shaft stock', body_name='Shaft', axis='X',
+              base=[0, 0, 0], diameter='Diameter', height='Length')
+        rims = [[x, 0, -radius] for x in ends]
+    p.add('solid.chamfer', name='Lead-ins', distance='EdgeBreak', edges=rims)
     if 'KeyWidth' in dims:
         p.add('solid.box', name='Full-length keyway', operation='cut', length='Length + 2 mm',
               width='KeyWidth', height='KeyDepth + 1 mm', corner=[-1, '-KeyWidth/2', 'Diameter/2 - KeyDepth'])
@@ -66,10 +77,13 @@ def shaft(dims):
     return p
 
 
-def shaft_variant(key, dims):
+def shaft_variant(key, dims, *, hex_profile=False):
     diameter, length = dims['Diameter'], dims['Length']
     specs = {'Material': 'Carbon steel'}
     seat = {'Nominal bore': mm(diameter)}
+    if hex_profile:
+        specs['Across corners'] = mm(2 * diameter / math.sqrt(3))
+        seat = {'Bore across flats': mm(diameter), 'Flat direction': '±Z'}
     if 'KeyWidth' in dims:
         specs.update({'Keyway width': mm(dims['KeyWidth']), 'Keyway depth': mm(dims['KeyDepth'])})
         seat.update({'Keyway length': mm(length), 'Keyway direction': '+Z'})
@@ -79,7 +93,7 @@ def shaft_variant(key, dims):
     return dict(id=key, options={'Diameter': mm(diameter), 'Length': mm(length)}, specs=specs, seat=seat)
 
 
-def verify_shaft(path, key, table, switch):
+def verify_shaft(path, key, table, switch, *, hex_profile=False):
     dims = table[key]
     p = Part()
     p.add('config.table')
@@ -112,7 +126,16 @@ def verify_shaft(path, key, table, switch):
         if 'FlatDepth' in values:
             top = radius - values['FlatDepth']
             assert any(abs(f['centroid'][2] - top) < .001 for f in planes)
-        expected = [0, -radius, -radius, length, radius, top]
+        half_width = radius
+        if hex_profile:
+            half_width = 2 * radius / math.sqrt(3)
+            flats = [f for f in planes if abs(f['plane_normal'][0]) < .001]
+            assert len(flats) == 6
+            for f in flats:
+                assert abs(math.hypot(*f['centroid'][1:]) - radius) < .001
+            for z in (-radius, radius):
+                assert any(abs(f['centroid'][2] - z) < .001 for f in flats)
+        expected = [0, -half_width, -radius, length, half_width, top]
         actual = body['bbox']['min'] + body['bbox']['max']
         assert all(abs(a-b) < .001 for a, b in zip(actual, expected, strict=True)), (key, actual, expected)
 
@@ -131,20 +154,25 @@ def generate_shafts(slug):
     lines = [header, 'variants:']
     table = shaft_table(slug)
     first, last = next(iter(table)), next(reversed(table))
+    hex_profile = slug == 'hex-shaft'
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
-        doc = template(shaft(table[first]), header.splitlines()[0].removeprefix('name: '), table, root)
+        part = shaft(table[first], hex_profile=hex_profile)
+        doc = template(part, header.splitlines()[0].removeprefix('name: '), table, root)
         for parameter in doc['params']:
-            if parameter['name'] in SHAFT_NOTES:
+            if hex_profile and parameter['name'] == 'Diameter':
+                parameter['comment'] = 'Width across opposite flats. Match the hex bore across flats.'
+            elif parameter['name'] in SHAFT_NOTES:
                 parameter['comment'] = SHAFT_NOTES[parameter['name']]
         paths = []
         for key, dims in table.items():
             path = root / ('model.sc' if key == first else f'variants/{key}.sc')
             path.parent.mkdir(exist_ok=True)
             activate(doc, key, dims, path)
-            verify_shaft(path, key, table, last if key == first else first if key == last else None)
+            other = last if key == first else first if key == last else None
+            verify_shaft(path, key, table, other, hex_profile=hex_profile)
             paths.append(path)
-            lines.append('  - ' + json.dumps(shaft_variant(key, dims)))
+            lines.append('  - ' + json.dumps(shaft_variant(key, dims, hex_profile=hex_profile), ensure_ascii=False))
         (folder / 'variants').mkdir(exist_ok=True)
         for path in paths:
             shutil.copyfile(path, folder / path.relative_to(root))

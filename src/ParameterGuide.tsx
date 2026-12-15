@@ -32,15 +32,20 @@ export default function ParameterGuide({item, variant, edit}: {item:Part, varian
         <>Select <b>Include pilot tool</b> to adjust the hole diameter and depth in the same file.</>}</p>}
     </> : <>
       <p>Adjust <Dimensions names={names}/>. {edit.example && <>This size starts with <code>{edit.example}</code>. Keep the units shown in the field.</>}</p>
-      {variant.mount && <p><b>{variant.mountLabel}</b> is already applied to the selected hub. Change <code>{variant.shafts?.find(s => s.port === variant.mount?.split('-')[0])?.bore}</code> for the shaft diameter.
+      {variant.mount && <p><b>{variant.mountLabel}</b> is already applied to the selected hub. Change <code>{variant.shafts?.find(s => s.port === variant.mount?.split('-')[0])?.bore}</code> for the {variant.mount.includes('-hex-') ? 'distance across opposite flats' : 'shaft diameter'}.
         {names.includes('ShaftFlatDepth') && <> <code>ShaftFlatDepth</code> sets the flat depth from the round surface. Match it to the shaft flat.</>}
-        {names.includes('ShaftKeyDepth') && <> Use <code>ShaftKeyWidth</code> and <code>ShaftKeyDepth</code> for the hub slot. The separate shaft has its own groove depth.</>}
+        {names.includes('ShaftKeyDepth') && <> Use <code>ShaftKeyWidth</code> and <code>ShaftKeyDepth</code> for the {variant.mount.includes('-external-') ? 'width and projection of the built-in key. Keep the projection shallower than the shaft slot.' : 'hub slot. The separate shaft has its own groove depth.'}</>}
         {rows > 1 && <> Check the bore again after switching table rows.</>}
       </p>}
       {item.family === 'shaft' && <p>Set <code>Diameter</code> and <code>Length</code> for the shaft stock.
+        {item.id === 'hex-shaft' && <> <code>Diameter</code> is the width across two opposite flats. Match it to the Hex-hole size.</>}
         {names.includes('FlatDepth') && <> Match <code>FlatDepth</code> to the hub. This dimension is measured from the original round surface.</>}
         {names.includes('KeyWidth') && <> <code>KeyWidth</code> is the slot width. <code>KeyDepth</code> measures the cut into the shaft.</>}
       </p>}
+      {item.family === 'differential' && <p>Use <code>SideBore</code> for both outputs. Choose <code>CarrierAngle = 30 deg</code> and <code>SplitAngle = 0 deg</code> for equal rotation. Increase <code>SplitAngle</code> to 30° to hold the opposite output still.</p>}
+      {item.group === 'motion/linear-guides' && <p>Start at <code>Position = 0 mm</code> to center the carriage. Adjust <code>Length</code> before setting the offset. This preset has {variant.specs.Travel} of total travel.</p>}
+      {item.group === 'motion/couplings' && names.includes('InputBore') && <p>Set <code>InputBore</code> and <code>OutputBore</code> independently. Check the remaining wall thickness and insertion depth at each end.</p>}
+      {item.group === 'motion/adapters' && <p>Set <code>Bore</code> for the shaft seat and <code>Outside</code> for the main body.{names.includes('Journal') && <> Use <code>Journal</code> and <code>JournalLength</code> for the projecting end.</>}</p>}
       {item.family === 'bearing' && <p>Start with <code>{variant.options['Bearing number']}</code> in the table. <code>Bore</code> sets the shaft diameter, <code>OuterDiameter</code> the {names.includes('BoltSpacing') ? 'insert' : 'outside'} diameter and <code>Width</code> the full axial size.
         {names.includes('CupWidth') && <> Set <code>CupWidth</code> and <code>ConeWidth</code> for the outer and inner rings separately.</>}
         {names.includes('RingWidth') && <> <code>RingWidth</code> controls the narrower outer ring.</>}

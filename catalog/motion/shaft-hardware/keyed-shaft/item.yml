@@ -5,7 +5,7 @@ family: shaft
 description: Carbon steel shaft with a full-length keyway for a parallel key.
 application: Place a keyed pulley, gear or coupling anywhere along the shaft.
 principle: The key bridges the grooves in the shaft and hub. A separate axial stop locates the hub.
-keywords: [keyway, drive shaft, axle, keyed stock, parallel key, keyed shaft, шпонка, шпонковий вал, шпонкові вали, шпонковий паз, вал зі шпонкою, вал під шпонку, вісь]
+keywords: [keyway, drive shaft, axle, keyed stock, parallel key, keyed shaft, external key hole, internal key hole, keyed bore, шпонка, шпонковий вал, шпонкові вали, шпонковий паз, вал зі шпонкою, вал під шпонку, внутрішній шпонковий паз, зовнішній шпонковий паз, отвір під шпонку, вісь]
 variants:
   - {"id": "d22-200", "options": {"Diameter": "22 mm", "Length": "200 mm"}, "specs": {"Material": "Carbon steel", "Keyway width": "6 mm", "Keyway depth": "3.5 mm"}, "seat": {"Nominal bore": "22 mm", "Keyway length": "200 mm", "Keyway direction": "+Z"}}
   - {"id": "d6-50", "options": {"Diameter": "6 mm", "Length": "50 mm"}, "specs": {"Material": "Carbon steel", "Keyway width": "2 mm", "Keyway depth": "1.2 mm"}, "seat": {"Nominal bore": "6 mm", "Keyway length": "50 mm", "Keyway direction": "+Z"}}

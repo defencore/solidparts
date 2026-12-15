@@ -1,0 +1,19 @@
+name: Split shaft reducing sleeve
+standard: Metric
+source: Custom
+description: Slotted brass sleeve with a retaining lip to fit a smaller round shaft into a larger clamping hub.
+application: Adapt a motor or encoder shaft to a clamp coupling without changing the hub bore.
+principle: The sleeve fits inside the hub up to the lip. The axial gap allows the sleeve to contract with the surrounding clamp.
+keywords: [reducer bushing, shaft adapter, split sleeve, bore reducer, адаптер, адаптери, перехідник, перехідники, перехідна втулка, редукційна втулка]
+variants:
+  - {"id": "d8-12", "options": {"Bore": "8 mm", "Outside diameter": "12 mm"}, "specs": {"Length": "22 mm", "Material": "Brass", "Lip diameter": "16 mm", "Lip thickness": "2.2 mm"}, "seat": {"Hub bore": "12 mm", "Insertion depth": "19.8 mm"}}
+  - {"id": "d3-5", "options": {"Bore": "3 mm", "Outside diameter": "5 mm"}, "specs": {"Length": "12 mm", "Material": "Brass", "Lip diameter": "9 mm", "Lip thickness": "1.2 mm"}, "seat": {"Hub bore": "5 mm", "Insertion depth": "10.8 mm"}}
+  - {"id": "d5-8", "options": {"Bore": "5 mm", "Outside diameter": "8 mm"}, "specs": {"Length": "16 mm", "Material": "Brass", "Lip diameter": "12 mm", "Lip thickness": "1.6 mm"}, "seat": {"Hub bore": "8 mm", "Insertion depth": "14.4 mm"}}
+  - {"id": "d6-8", "options": {"Bore": "6 mm", "Outside diameter": "8 mm"}, "specs": {"Length": "16 mm", "Material": "Brass", "Lip diameter": "12 mm", "Lip thickness": "1.6 mm"}, "seat": {"Hub bore": "8 mm", "Insertion depth": "14.4 mm"}}
+  - {"id": "d8-10", "options": {"Bore": "8 mm", "Outside diameter": "10 mm"}, "specs": {"Length": "20 mm", "Material": "Brass", "Lip diameter": "14 mm", "Lip thickness": "2 mm"}, "seat": {"Hub bore": "10 mm", "Insertion depth": "18 mm"}}
+  - {"id": "d10-12", "options": {"Bore": "10 mm", "Outside diameter": "12 mm"}, "specs": {"Length": "22 mm", "Material": "Brass", "Lip diameter": "16 mm", "Lip thickness": "2.2 mm"}, "seat": {"Hub bore": "12 mm", "Insertion depth": "19.8 mm"}}
+  - {"id": "d12-16", "options": {"Bore": "12 mm", "Outside diameter": "16 mm"}, "specs": {"Length": "25 mm", "Material": "Brass", "Lip diameter": "20 mm", "Lip thickness": "2.5 mm"}, "seat": {"Hub bore": "16 mm", "Insertion depth": "22.5 mm"}}
+  - {"id": "d14-16", "options": {"Bore": "14 mm", "Outside diameter": "16 mm"}, "specs": {"Length": "25 mm", "Material": "Brass", "Lip diameter": "20 mm", "Lip thickness": "2.5 mm"}, "seat": {"Hub bore": "16 mm", "Insertion depth": "22.5 mm"}}
+  - {"id": "d16-20", "options": {"Bore": "16 mm", "Outside diameter": "20 mm"}, "specs": {"Length": "30 mm", "Material": "Brass", "Lip diameter": "24 mm", "Lip thickness": "3 mm"}, "seat": {"Hub bore": "20 mm", "Insertion depth": "27 mm"}}
+  - {"id": "d20-25", "options": {"Bore": "20 mm", "Outside diameter": "25 mm"}, "specs": {"Length": "36 mm", "Material": "Brass", "Lip diameter": "29 mm", "Lip thickness": "3.6 mm"}, "seat": {"Hub bore": "25 mm", "Insertion depth": "32.4 mm"}}
+  - {"id": "d25-30", "options": {"Bore": "25 mm", "Outside diameter": "30 mm"}, "specs": {"Length": "42 mm", "Material": "Brass", "Lip diameter": "34 mm", "Lip thickness": "4.2 mm"}, "seat": {"Hub bore": "30 mm", "Insertion depth": "37.8 mm"}}

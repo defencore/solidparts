@@ -1,0 +1,54 @@
+name: Hex shaft
+standard: Metric
+source: Purchased
+family: shaft
+description: A steel shaft with six continuous flats and chamfered ends. The nominal size measures the distance across opposite flats.
+application: Choose a hex-hole gear, pulley or sprocket with the same nominal width across flats. Check the corner clearance and provide a separate axial stop.
+principle: The six flats transmit rotation along the shaft. Diameter sets the width across flats. The distance across opposite corners is twice this value divided by the square root of three.
+keywords: [hex shaft, hex bar, hexagonal, Hex-hole, hex bore, across flats, axle, drive shaft, шестигранник, шестигранний вал, шестигранні вали, шестигранний отвір, шестигранний профіль, вісь]
+variants:
+  - {"id": "d8-50", "options": {"Diameter": "8 mm", "Length": "50 mm"}, "specs": {"Material": "Carbon steel", "Across corners": "9.2376 mm"}, "seat": {"Bore across flats": "8 mm", "Flat direction": "±Z"}}
+  - {"id": "d3-50", "options": {"Diameter": "3 mm", "Length": "50 mm"}, "specs": {"Material": "Carbon steel", "Across corners": "3.4641 mm"}, "seat": {"Bore across flats": "3 mm", "Flat direction": "±Z"}}
+  - {"id": "d3-100", "options": {"Diameter": "3 mm", "Length": "100 mm"}, "specs": {"Material": "Carbon steel", "Across corners": "3.4641 mm"}, "seat": {"Bore across flats": "3 mm", "Flat direction": "±Z"}}
+  - {"id": "d3-200", "options": {"Diameter": "3 mm", "Length": "200 mm"}, "specs": {"Material": "Carbon steel", "Across corners": "3.4641 mm"}, "seat": {"Bore across flats": "3 mm", "Flat direction": "±Z"}}
+  - {"id": "d4-50", "options": {"Diameter": "4 mm", "Length": "50 mm"}, "specs": {"Material": "Carbon steel", "Across corners": "4.6188 mm"}, "seat": {"Bore across flats": "4 mm", "Flat direction": "±Z"}}
+  - {"id": "d4-100", "options": {"Diameter": "4 mm", "Length": "100 mm"}, "specs": {"Material": "Carbon steel", "Across corners": "4.6188 mm"}, "seat": {"Bore across flats": "4 mm", "Flat direction": "±Z"}}
+  - {"id": "d4-200", "options": {"Diameter": "4 mm", "Length": "200 mm"}, "specs": {"Material": "Carbon steel", "Across corners": "4.6188 mm"}, "seat": {"Bore across flats": "4 mm", "Flat direction": "±Z"}}
+  - {"id": "d5-50", "options": {"Diameter": "5 mm", "Length": "50 mm"}, "specs": {"Material": "Carbon steel", "Across corners": "5.7735 mm"}, "seat": {"Bore across flats": "5 mm", "Flat direction": "±Z"}}
+  - {"id": "d5-100", "options": {"Diameter": "5 mm", "Length": "100 mm"}, "specs": {"Material": "Carbon steel", "Across corners": "5.7735 mm"}, "seat": {"Bore across flats": "5 mm", "Flat direction": "±Z"}}
+  - {"id": "d5-200", "options": {"Diameter": "5 mm", "Length": "200 mm"}, "specs": {"Material": "Carbon steel", "Across corners": "5.7735 mm"}, "seat": {"Bore across flats": "5 mm", "Flat direction": "±Z"}}
+  - {"id": "d6-50", "options": {"Diameter": "6 mm", "Length": "50 mm"}, "specs": {"Material": "Carbon steel", "Across corners": "6.9282 mm"}, "seat": {"Bore across flats": "6 mm", "Flat direction": "±Z"}}
+  - {"id": "d6-100", "options": {"Diameter": "6 mm", "Length": "100 mm"}, "specs": {"Material": "Carbon steel", "Across corners": "6.9282 mm"}, "seat": {"Bore across flats": "6 mm", "Flat direction": "±Z"}}
+  - {"id": "d6-200", "options": {"Diameter": "6 mm", "Length": "200 mm"}, "specs": {"Material": "Carbon steel", "Across corners": "6.9282 mm"}, "seat": {"Bore across flats": "6 mm", "Flat direction": "±Z"}}
+  - {"id": "d8-100", "options": {"Diameter": "8 mm", "Length": "100 mm"}, "specs": {"Material": "Carbon steel", "Across corners": "9.2376 mm"}, "seat": {"Bore across flats": "8 mm", "Flat direction": "±Z"}}
+  - {"id": "d8-200", "options": {"Diameter": "8 mm", "Length": "200 mm"}, "specs": {"Material": "Carbon steel", "Across corners": "9.2376 mm"}, "seat": {"Bore across flats": "8 mm", "Flat direction": "±Z"}}
+  - {"id": "d10-50", "options": {"Diameter": "10 mm", "Length": "50 mm"}, "specs": {"Material": "Carbon steel", "Across corners": "11.547 mm"}, "seat": {"Bore across flats": "10 mm", "Flat direction": "±Z"}}
+  - {"id": "d10-100", "options": {"Diameter": "10 mm", "Length": "100 mm"}, "specs": {"Material": "Carbon steel", "Across corners": "11.547 mm"}, "seat": {"Bore across flats": "10 mm", "Flat direction": "±Z"}}
+  - {"id": "d10-200", "options": {"Diameter": "10 mm", "Length": "200 mm"}, "specs": {"Material": "Carbon steel", "Across corners": "11.547 mm"}, "seat": {"Bore across flats": "10 mm", "Flat direction": "±Z"}}
+  - {"id": "d12-50", "options": {"Diameter": "12 mm", "Length": "50 mm"}, "specs": {"Material": "Carbon steel", "Across corners": "13.8564 mm"}, "seat": {"Bore across flats": "12 mm", "Flat direction": "±Z"}}
+  - {"id": "d12-100", "options": {"Diameter": "12 mm", "Length": "100 mm"}, "specs": {"Material": "Carbon steel", "Across corners": "13.8564 mm"}, "seat": {"Bore across flats": "12 mm", "Flat direction": "±Z"}}
+  - {"id": "d12-200", "options": {"Diameter": "12 mm", "Length": "200 mm"}, "specs": {"Material": "Carbon steel", "Across corners": "13.8564 mm"}, "seat": {"Bore across flats": "12 mm", "Flat direction": "±Z"}}
+  - {"id": "d14-50", "options": {"Diameter": "14 mm", "Length": "50 mm"}, "specs": {"Material": "Carbon steel", "Across corners": "16.1658 mm"}, "seat": {"Bore across flats": "14 mm", "Flat direction": "±Z"}}
+  - {"id": "d14-100", "options": {"Diameter": "14 mm", "Length": "100 mm"}, "specs": {"Material": "Carbon steel", "Across corners": "16.1658 mm"}, "seat": {"Bore across flats": "14 mm", "Flat direction": "±Z"}}
+  - {"id": "d14-200", "options": {"Diameter": "14 mm", "Length": "200 mm"}, "specs": {"Material": "Carbon steel", "Across corners": "16.1658 mm"}, "seat": {"Bore across flats": "14 mm", "Flat direction": "±Z"}}
+  - {"id": "d15-50", "options": {"Diameter": "15 mm", "Length": "50 mm"}, "specs": {"Material": "Carbon steel", "Across corners": "17.3205 mm"}, "seat": {"Bore across flats": "15 mm", "Flat direction": "±Z"}}
+  - {"id": "d15-100", "options": {"Diameter": "15 mm", "Length": "100 mm"}, "specs": {"Material": "Carbon steel", "Across corners": "17.3205 mm"}, "seat": {"Bore across flats": "15 mm", "Flat direction": "±Z"}}
+  - {"id": "d15-200", "options": {"Diameter": "15 mm", "Length": "200 mm"}, "specs": {"Material": "Carbon steel", "Across corners": "17.3205 mm"}, "seat": {"Bore across flats": "15 mm", "Flat direction": "±Z"}}
+  - {"id": "d16-50", "options": {"Diameter": "16 mm", "Length": "50 mm"}, "specs": {"Material": "Carbon steel", "Across corners": "18.4752 mm"}, "seat": {"Bore across flats": "16 mm", "Flat direction": "±Z"}}
+  - {"id": "d16-100", "options": {"Diameter": "16 mm", "Length": "100 mm"}, "specs": {"Material": "Carbon steel", "Across corners": "18.4752 mm"}, "seat": {"Bore across flats": "16 mm", "Flat direction": "±Z"}}
+  - {"id": "d16-200", "options": {"Diameter": "16 mm", "Length": "200 mm"}, "specs": {"Material": "Carbon steel", "Across corners": "18.4752 mm"}, "seat": {"Bore across flats": "16 mm", "Flat direction": "±Z"}}
+  - {"id": "d18-50", "options": {"Diameter": "18 mm", "Length": "50 mm"}, "specs": {"Material": "Carbon steel", "Across corners": "20.7846 mm"}, "seat": {"Bore across flats": "18 mm", "Flat direction": "±Z"}}
+  - {"id": "d18-100", "options": {"Diameter": "18 mm", "Length": "100 mm"}, "specs": {"Material": "Carbon steel", "Across corners": "20.7846 mm"}, "seat": {"Bore across flats": "18 mm", "Flat direction": "±Z"}}
+  - {"id": "d18-200", "options": {"Diameter": "18 mm", "Length": "200 mm"}, "specs": {"Material": "Carbon steel", "Across corners": "20.7846 mm"}, "seat": {"Bore across flats": "18 mm", "Flat direction": "±Z"}}
+  - {"id": "d20-50", "options": {"Diameter": "20 mm", "Length": "50 mm"}, "specs": {"Material": "Carbon steel", "Across corners": "23.094 mm"}, "seat": {"Bore across flats": "20 mm", "Flat direction": "±Z"}}
+  - {"id": "d20-100", "options": {"Diameter": "20 mm", "Length": "100 mm"}, "specs": {"Material": "Carbon steel", "Across corners": "23.094 mm"}, "seat": {"Bore across flats": "20 mm", "Flat direction": "±Z"}}
+  - {"id": "d20-200", "options": {"Diameter": "20 mm", "Length": "200 mm"}, "specs": {"Material": "Carbon steel", "Across corners": "23.094 mm"}, "seat": {"Bore across flats": "20 mm", "Flat direction": "±Z"}}
+  - {"id": "d22-50", "options": {"Diameter": "22 mm", "Length": "50 mm"}, "specs": {"Material": "Carbon steel", "Across corners": "25.4034 mm"}, "seat": {"Bore across flats": "22 mm", "Flat direction": "±Z"}}
+  - {"id": "d22-100", "options": {"Diameter": "22 mm", "Length": "100 mm"}, "specs": {"Material": "Carbon steel", "Across corners": "25.4034 mm"}, "seat": {"Bore across flats": "22 mm", "Flat direction": "±Z"}}
+  - {"id": "d22-200", "options": {"Diameter": "22 mm", "Length": "200 mm"}, "specs": {"Material": "Carbon steel", "Across corners": "25.4034 mm"}, "seat": {"Bore across flats": "22 mm", "Flat direction": "±Z"}}
+  - {"id": "d25-50", "options": {"Diameter": "25 mm", "Length": "50 mm"}, "specs": {"Material": "Carbon steel", "Across corners": "28.8675 mm"}, "seat": {"Bore across flats": "25 mm", "Flat direction": "±Z"}}
+  - {"id": "d25-100", "options": {"Diameter": "25 mm", "Length": "100 mm"}, "specs": {"Material": "Carbon steel", "Across corners": "28.8675 mm"}, "seat": {"Bore across flats": "25 mm", "Flat direction": "±Z"}}
+  - {"id": "d25-200", "options": {"Diameter": "25 mm", "Length": "200 mm"}, "specs": {"Material": "Carbon steel", "Across corners": "28.8675 mm"}, "seat": {"Bore across flats": "25 mm", "Flat direction": "±Z"}}
+  - {"id": "d30-50", "options": {"Diameter": "30 mm", "Length": "50 mm"}, "specs": {"Material": "Carbon steel", "Across corners": "34.641 mm"}, "seat": {"Bore across flats": "30 mm", "Flat direction": "±Z"}}
+  - {"id": "d30-100", "options": {"Diameter": "30 mm", "Length": "100 mm"}, "specs": {"Material": "Carbon steel", "Across corners": "34.641 mm"}, "seat": {"Bore across flats": "30 mm", "Flat direction": "±Z"}}
+  - {"id": "d30-200", "options": {"Diameter": "30 mm", "Length": "200 mm"}, "specs": {"Material": "Carbon steel", "Across corners": "34.641 mm"}, "seat": {"Bore across flats": "30 mm", "Flat direction": "±Z"}}

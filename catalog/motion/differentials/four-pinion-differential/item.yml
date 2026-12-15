@@ -1,0 +1,74 @@
+name: Four-pinion bevel differential
+standard: Open · 4 pinions
+source: Assembly
+family: differential
+description: Four bevel pinions sit 90° apart on a cross-shaped spider. Each pinion engages both side gears. A four-hole flange drives the spider.
+application: Align the half shafts with Z and the input with the flange bolt circle. In SolidCraft, edit SideBore for both outputs, PinBore for all four journals and FaceWidth along the cone.
+principle: CarrierAngle sets the mean output angle. With CarrierAngle at zero, setting SplitAngle to 20° turns one side 20° and the other −20°. All four pinions rotate 30° about their own axes.
+keywords:
+  - open differentials
+  - spider gears
+  - four satellite
+  - диференціал
+  - диференціали
+  - диференціалів
+  - відкритий диференціал
+  - конічний диференціал
+  - чотири сателіти
+  - хрестовина
+  - півосі
+variants:
+  - id: m2
+    options:
+      Module: 2 mm
+    specs:
+      Side teeth: "24"
+      Pinion teeth: "16"
+      Pinions: "4"
+      Side pitch diameter: 48 mm
+      Pinion pitch diameter: 32 mm
+      Face width: 8 mm
+      Pressure angle: 20°
+      Material: Steel
+    seat:
+      Side bore: 12 mm
+      Pin bore: 6 mm
+      Carrier diameter: 72 mm
+      Bolt circle: 67 mm
+      Mounting holes: 4 × Ø2.4 mm
+  - id: m1
+    options:
+      Module: 1 mm
+    specs:
+      Side teeth: "24"
+      Pinion teeth: "16"
+      Pinions: "4"
+      Side pitch diameter: 24 mm
+      Pinion pitch diameter: 16 mm
+      Face width: 4 mm
+      Pressure angle: 20°
+      Material: Steel
+    seat:
+      Side bore: 6 mm
+      Pin bore: 3 mm
+      Carrier diameter: 36 mm
+      Bolt circle: 33.5 mm
+      Mounting holes: 4 × Ø1.2 mm
+  - id: m1-5
+    options:
+      Module: 1.5 mm
+    specs:
+      Side teeth: "24"
+      Pinion teeth: "16"
+      Pinions: "4"
+      Side pitch diameter: 36 mm
+      Pinion pitch diameter: 24 mm
+      Face width: 6 mm
+      Pressure angle: 20°
+      Material: Steel
+    seat:
+      Side bore: 9 mm
+      Pin bore: 4.5 mm
+      Carrier diameter: 54 mm
+      Bolt circle: 50.25 mm
+      Mounting holes: 4 × Ø1.8 mm

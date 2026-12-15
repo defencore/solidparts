@@ -1,0 +1,6 @@
+name: Shaft adapters
+description: Match a shaft to a larger bore, attach a four-hole flange or extend a motor shaft with a stepped journal.
+items:
+  - shaft-reducing-sleeve/item.yml
+  - flange-hub-adapter/item.yml
+  - shaft-extension-adapter/item.yml

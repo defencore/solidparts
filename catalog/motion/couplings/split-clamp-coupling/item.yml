@@ -1,0 +1,18 @@
+name: Split clamp coupling
+standard: Metric
+source: Custom
+description: One-piece aluminum coupling with independent round shaft seats, an axial split and two recessed clamp screws.
+application: Join aligned motor and driven shafts with equal or different diameters.
+principle: Two transverse screws close the split around the shafts. The narrow center shoulder sets insertion depth from both ends.
+keywords: [split coupling, rigid coupler, clamp hub, stepped bore, муфта, муфти, затискна муфта, розрізна муфта, з'єднання валів]
+variants:
+  - {"id": "d8-10", "options": {"Input bore": "8 mm", "Output bore": "10 mm"}, "specs": {"Length": "40 mm", "Outside diameter": "30 mm", "Material": "Aluminum", "Split width": "1.2 mm"}, "seat": {"Seat depth per side": "19 mm", "Clamp screws": "2 × M4"}}
+  - {"id": "d5-8", "options": {"Input bore": "5 mm", "Output bore": "8 mm"}, "specs": {"Length": "32 mm", "Outside diameter": "26 mm", "Material": "Aluminum", "Split width": "1.2 mm"}, "seat": {"Seat depth per side": "15 mm", "Clamp screws": "2 × M4"}}
+  - {"id": "d6-8", "options": {"Input bore": "6 mm", "Output bore": "8 mm"}, "specs": {"Length": "32 mm", "Outside diameter": "26 mm", "Material": "Aluminum", "Split width": "1.2 mm"}, "seat": {"Seat depth per side": "15 mm", "Clamp screws": "2 × M4"}}
+  - {"id": "d8-8", "options": {"Input bore": "8 mm", "Output bore": "8 mm"}, "specs": {"Length": "32 mm", "Outside diameter": "26 mm", "Material": "Aluminum", "Split width": "1.2 mm"}, "seat": {"Seat depth per side": "15 mm", "Clamp screws": "2 × M4"}}
+  - {"id": "d10-10", "options": {"Input bore": "10 mm", "Output bore": "10 mm"}, "specs": {"Length": "40 mm", "Outside diameter": "30 mm", "Material": "Aluminum", "Split width": "1.2 mm"}, "seat": {"Seat depth per side": "19 mm", "Clamp screws": "2 × M4"}}
+  - {"id": "d10-12", "options": {"Input bore": "10 mm", "Output bore": "12 mm"}, "specs": {"Length": "42 mm", "Outside diameter": "32 mm", "Material": "Aluminum", "Split width": "1.2 mm"}, "seat": {"Seat depth per side": "20 mm", "Clamp screws": "2 × M4"}}
+  - {"id": "d12-14", "options": {"Input bore": "12 mm", "Output bore": "14 mm"}, "specs": {"Length": "46 mm", "Outside diameter": "34 mm", "Material": "Aluminum", "Split width": "1.2 mm"}, "seat": {"Seat depth per side": "22 mm", "Clamp screws": "2 × M4"}}
+  - {"id": "d14-16", "options": {"Input bore": "14 mm", "Output bore": "16 mm"}, "specs": {"Length": "50 mm", "Outside diameter": "38 mm", "Material": "Aluminum", "Split width": "1.2 mm"}, "seat": {"Seat depth per side": "24 mm", "Clamp screws": "2 × M4"}}
+  - {"id": "d16-20", "options": {"Input bore": "16 mm", "Output bore": "20 mm"}, "specs": {"Length": "60 mm", "Outside diameter": "44 mm", "Material": "Aluminum", "Split width": "1.2 mm"}, "seat": {"Seat depth per side": "29 mm", "Clamp screws": "2 × M4"}}
+  - {"id": "d20-20", "options": {"Input bore": "20 mm", "Output bore": "20 mm"}, "specs": {"Length": "60 mm", "Outside diameter": "44 mm", "Material": "Aluminum", "Split width": "1.2 mm"}, "seat": {"Seat depth per side": "29 mm", "Clamp screws": "2 × M4"}}

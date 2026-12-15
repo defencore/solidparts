@@ -1,6 +1,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { strFromU8, strToU8, unzipSync, zipSync } from 'fflate'
+import { available, keyFit, measure, titles } from '../src/shaft-profiles.mjs'
 import { shaftTargets } from './shaft-targets.mjs'
 import { addShaftProfile } from './shaft-profile.mjs'
 
@@ -12,10 +13,13 @@ const positions = {
   MiddleBore: ['middle','Intermediate','Intermediate bore'],
   OutputBore: ['output','Output','Output bore'],
   DrivenBore: ['output','Output','Output bore'],
+  SideBore: ['both','Both side gears','Side bore'],
   SunBore: ['sun','Sun gear','Sun bore'],
   Bore: ['hub','Hub','Shaft diameter'],
 }
 const singles = {
+  'flange-hub-adapter': ['hub','Hub','Bore'],
+  'shaft-extension-adapter': ['hub','Socket','Bore'],
   'worm-gear-drive': ['wheel','Worm wheel','Wheel bore'],
   'rack-and-pinion': ['pinion','Pinion','Shaft diameter'],
   'internal-gear-pair': ['pinion','Pinion','Pinion bore'],
@@ -29,13 +33,13 @@ export function shaftPorts(id, variant, sizes) {
     if (!(nominal > 0)) throw new Error('Missing bore for ' + id + '/' + variant.id)
     // Stay within the original bore envelope and keep the static site small.
     const diameters = sizes.filter(d => d <= nominal).slice(-3)
-    const profiles = diameters.some(d => d >= 6) ? ['round','d','keyed'] : ['round','d']
+    const profiles = Object.keys(titles).filter(profile => diameters.some(d => available(profile,d)))
     return {port,label,field,bore,nominal,diameters,profiles}
   })
 }
 
 // Leave the full hub, web and relief dimensions intact. A small circular
-// pilot lies completely inside the D cut. Existing edge treatments on the
+// pilot lies completely inside the finished cut. Existing edge treatments on the
 // pilot disappear when the final bore is cut.
 function pilot(doc, bore) {
   const inner = [bore+'/2', '('+bore+')/2', bore+'/2+Break', bore+'/2+Chamfer']
@@ -66,7 +70,7 @@ export function mountDocument(source, id, seat, profile, diameter, key) {
   const expr = diameter + ' mm'
   parameter.expr = expr
   const cfg = doc.configs
-  const title = label + ' · ' + ({round:'Round',d:'D-flat',keyed:'Keyed'})[profile] + ' Ø' + diameter
+  const title = label + ' · ' + titles[profile] + ' ' + measure(profile, diameter)
   if (cfg) {
     const column = cfg.columns.findIndex(c => c.param === bore)
     const active = cfg.rows.find(r => r.name === cfg.active)
@@ -79,18 +83,17 @@ export function mountDocument(source, id, seat, profile, diameter, key) {
     doc.params = doc.params.filter(p => p.name !== 'KeyWidth' && p.name !== 'KeyDepth')
   }
   if (profile === 'round') return doc
-  if (profile === 'd') pilot(doc, bore)
+  if (profile !== 'keyed') pilot(doc, bore)
   const targets = shaftTargets(id,doc,bore)
   if (!targets.length) throw new Error('Missing shaft target ' + id + '/' + bore)
-  const keyWidth = key && parseFloat(key['Keyway width'])
-  const keyDepth = key && Number((keyWidth - parseFloat(key['Keyway depth']) + 0.2).toFixed(3))
+  const {width:keyWidth,depth:keyDepth} = keyFit(profile,key)
   for (const target of targets) addShaftProfile(doc,{...target, profile, diameter, bore, keyWidth, keyDepth})
   return doc
 }
 
 export function* mountChoices(variant) {
   for (const seat of variant.shafts) for (const diameter of seat.diameters) for (const profile of seat.profiles) {
-    if (profile === 'keyed' && diameter < 6) continue
+    if (!available(profile,diameter)) continue
     yield {seat,diameter,profile,name:[seat.port,profile,diameter].join('-')}
   }
 }
@@ -101,7 +104,8 @@ export function addMountJobs(items, output, jobs, root) {
   const sizes = [...new Set(shaft.variants.map(v => parseFloat(v.options.Diameter)))].sort((a,b)=>a-b)
   const keys = new Map(items.find(p => p.id === 'keyed-shaft').variants.map(v => [parseFloat(v.options.Diameter),v.specs]))
   for (const {id, group, variants} of items) {
-    if (!['motion/gears','motion/gear-drives','motion/belt-drives','motion/chain-drives'].includes(group)) continue
+    if (!['motion/gears','motion/gear-drives','motion/belt-drives','motion/chain-drives','motion/differentials'].includes(group) &&
+        !['flange-hub-adapter','shaft-extension-adapter','oldham-coupling'].includes(id)) continue
     for (const variant of variants) {
       const seats = shaftPorts(id,variant,sizes)
       if (!seats.length) continue

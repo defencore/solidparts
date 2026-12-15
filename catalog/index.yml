@@ -27,6 +27,10 @@ order:
   - helical-gear
   - flanged-linear-bearing
   - planetary-gear-set
+  - two-pinion-differential
+  - oldham-coupling
+  - miniature-linear-guide
+  - flange-hub-adapter
   - helical-gear-pair
   - worm-gear-drive
   - hex-standoff

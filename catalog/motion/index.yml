@@ -1,9 +1,13 @@
 name: Power transmission
-description: Gears and assemblies, belt and chain drives, bearings and shaft hardware.
+description: Gears, differentials, belt and chain drives, bearings, shafts, couplings, adapters and linear guides.
 groups:
   - bearings/index.yml
   - gears/index.yml
   - gear-drives/index.yml
+  - differentials/index.yml
   - belt-drives/index.yml
   - chain-drives/index.yml
   - shaft-hardware/index.yml
+  - couplings/index.yml
+  - adapters/index.yml
+  - linear-guides/index.yml

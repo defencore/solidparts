@@ -5,7 +5,7 @@ family: shaft
 description: A steel shaft with one continuous flat and a chamfer on each end.
 application: Match the flat to a D-shaped pulley or gear bore, or place a set screw against the flat. Check the across-flat dimension before choosing a hub.
 principle: FlatDepth measures the radial cut from the original cylindrical surface. Each preset starts at 15% of Diameter. The remaining height from the flat to the opposite side is Diameter minus FlatDepth.
-keywords: [D-shaft, D flat, D cut, D-shaped, single flat, flat shaft, drive shaft, axle, set screw, motor shaft, D-подібний вал, D-вал, вал двигуна, вал з лискою, вал зі зрізом, вали, лиска, вісь]
+keywords: [D-shaft, D flat, D cut, D-shaped, D-hole, D bore, single flat, flat shaft, drive shaft, axle, set screw, motor shaft, D-подібний вал, D-вал, D-подібний отвір, вал двигуна, вал з лискою, вал зі зрізом, вали, лиска, вісь]
 variants:
   - {"id": "d8-50", "options": {"Diameter": "8 mm", "Length": "50 mm"}, "specs": {"Material": "Carbon steel", "Flat depth": "1.2 mm", "Across flat": "6.8 mm"}, "seat": {"Nominal bore": "8 mm", "Flat length": "50 mm", "Flat direction": "+Z"}}
   - {"id": "d3-50", "options": {"Diameter": "3 mm", "Length": "50 mm"}, "specs": {"Material": "Carbon steel", "Flat depth": "0.45 mm", "Across flat": "2.55 mm"}, "seat": {"Nominal bore": "3 mm", "Flat length": "50 mm", "Flat direction": "+Z"}}

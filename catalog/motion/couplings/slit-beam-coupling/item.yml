@@ -1,0 +1,18 @@
+name: Slit beam coupling
+standard: Metric
+source: Custom
+description: One-piece aluminum flexure with eight alternating radial slits between two set-screw hubs.
+application: Connect a small motor to a lead screw or an encoder where slight shaft misalignment is expected.
+principle: Successive opposed cuts leave flexible webs in perpendicular planes. The shafts stop in the solid end sections so they do not bridge the flexure.
+keywords: [flexible coupling, flexure, slotted coupler, beam coupler, lead screw, муфта, муфти, гнучка муфта, пружна муфта, прорізна муфта]
+variants:
+  - {"id": "d8-10", "options": {"Input bore": "8 mm", "Output bore": "10 mm"}, "specs": {"Length": "40 mm", "Outside diameter": "30 mm", "Material": "Aluminum", "Slit width": "1.25 mm"}, "seat": {"Seat depth per side": "10 mm", "Set screws": "2 × M4"}}
+  - {"id": "d5-8", "options": {"Input bore": "5 mm", "Output bore": "8 mm"}, "specs": {"Length": "32 mm", "Outside diameter": "26 mm", "Material": "Aluminum", "Slit width": "1 mm"}, "seat": {"Seat depth per side": "8 mm", "Set screws": "2 × M4"}}
+  - {"id": "d6-8", "options": {"Input bore": "6 mm", "Output bore": "8 mm"}, "specs": {"Length": "32 mm", "Outside diameter": "26 mm", "Material": "Aluminum", "Slit width": "1 mm"}, "seat": {"Seat depth per side": "8 mm", "Set screws": "2 × M4"}}
+  - {"id": "d8-8", "options": {"Input bore": "8 mm", "Output bore": "8 mm"}, "specs": {"Length": "32 mm", "Outside diameter": "26 mm", "Material": "Aluminum", "Slit width": "1 mm"}, "seat": {"Seat depth per side": "8 mm", "Set screws": "2 × M4"}}
+  - {"id": "d10-10", "options": {"Input bore": "10 mm", "Output bore": "10 mm"}, "specs": {"Length": "40 mm", "Outside diameter": "30 mm", "Material": "Aluminum", "Slit width": "1.25 mm"}, "seat": {"Seat depth per side": "10 mm", "Set screws": "2 × M4"}}
+  - {"id": "d10-12", "options": {"Input bore": "10 mm", "Output bore": "12 mm"}, "specs": {"Length": "42 mm", "Outside diameter": "32 mm", "Material": "Aluminum", "Slit width": "1.3125 mm"}, "seat": {"Seat depth per side": "10.5 mm", "Set screws": "2 × M4"}}
+  - {"id": "d12-14", "options": {"Input bore": "12 mm", "Output bore": "14 mm"}, "specs": {"Length": "46 mm", "Outside diameter": "34 mm", "Material": "Aluminum", "Slit width": "1.4375 mm"}, "seat": {"Seat depth per side": "11.5 mm", "Set screws": "2 × M4"}}
+  - {"id": "d14-16", "options": {"Input bore": "14 mm", "Output bore": "16 mm"}, "specs": {"Length": "50 mm", "Outside diameter": "38 mm", "Material": "Aluminum", "Slit width": "1.5625 mm"}, "seat": {"Seat depth per side": "12.5 mm", "Set screws": "2 × M4"}}
+  - {"id": "d16-20", "options": {"Input bore": "16 mm", "Output bore": "20 mm"}, "specs": {"Length": "60 mm", "Outside diameter": "44 mm", "Material": "Aluminum", "Slit width": "1.875 mm"}, "seat": {"Seat depth per side": "15 mm", "Set screws": "2 × M4"}}
+  - {"id": "d20-20", "options": {"Input bore": "20 mm", "Output bore": "20 mm"}, "specs": {"Length": "60 mm", "Outside diameter": "44 mm", "Material": "Aluminum", "Slit width": "1.875 mm"}, "seat": {"Seat depth per side": "15 mm", "Set screws": "2 × M4"}}

@@ -3,7 +3,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 import { OBJLoader } from 'three/addons/loaders/OBJLoader.js'
 import { gunzipSync, strFromU8 } from 'fflate'
-import { driveMotion } from './drive'
+import { driveMotion, setDriveRotation } from './drive'
 import { chainMotion, restoreChainLinks } from './chain'
 import { beltPath, timingMotion } from './beltPath'
 import { isDrive } from './model'
@@ -90,8 +90,10 @@ function movingBelt(mesh: THREE.Mesh, {options, specs}: Variant) {
   return update
 }
 
+const hasMotion = (item: Result['item']) => isDrive(item) || item.family === 'differential'
+
 function motionFor(model: THREE.Group, {item, variant}: Result) {
-  if (!isDrive(item)) return
+  if (!hasMotion(item)) return
   const motions = driveMotion(item.id, variant)
   const axes = model.children.map(mesh => {
     // Repeated planets carry their occurrence number in parentheses.
@@ -125,7 +127,7 @@ function motionFor(model: THREE.Group, {item, variant}: Result) {
     const shift = new THREE.Vector3()
     const z = new THREE.Vector3(0,0,1)
     return (angle: number) => {
-      mesh.rotation[motion.axis || 'z'] = motion.spin * angle
+      setDriveRotation(mesh.rotation, motion, angle)
       shift.copy(center).applyQuaternion(mesh.quaternion)
       mesh.position.copy(center).applyAxisAngle(z, (motion.orbit || 0) * angle).sub(shift)
       mesh.position.x += (motion.slide || 0) * angle
@@ -182,7 +184,7 @@ export function createScene(canvas: HTMLCanvasElement) {
       if (!response.ok) throw new Error('Mesh unavailable')
       const bytes = await response.arrayBuffer()
       if (signal.aborted) return
-      const next = readModel(bytes, result.item.group === 'motion/gears' || isDrive(result.item))
+      const next = readModel(bytes, result.item.group === 'motion/gears' || hasMotion(result.item))
       if (model) { pivot.remove(model); dispose(model) }
       model = next
       move = motionFor(model, result)

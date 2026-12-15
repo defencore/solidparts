@@ -1,0 +1,5 @@
+name: Differentials
+description: Open bevel differentials with two coaxial outputs, a flanged carrier and either a single cross pin or a four-arm spider.
+items:
+  - two-pinion-differential/item.yml
+  - four-pinion-differential/item.yml

@@ -5,13 +5,19 @@ import { Save, Select } from './Browse'
 import ParameterGuide from './ParameterGuide'
 import ShaftSelector from './ShaftSelector'
 import type { Shared } from './App'
-import { bearingKeys, describe, driveChoices, driveGroups, driveSizes, driveSpeed, getItem, href, inGroup, isDrive, lineSpeed, matchingVariant, ref, route, sizes, solidcraft, typeChoices } from './model'
+import { bearingKeys, describe, driveChoices, driveGroups, driveSizes, driveSpeed, getItem, href, inGroup, isDrive, lineSpeed, matchingVariant, mountedField, ref, route, sizes, solidcraft, typeChoices } from './model'
 import type { Catalog, EditControls, Part, Result, Values } from './model'
 
 const Viewer = lazy(() => import('./Viewer'))
 
 const typeLabels: Record<string, string> = {
   'shoulder-screw': 'Shoulder',
+  'two-pinion-differential': '2 pinions', 'four-pinion-differential': '4 pinions',
+  'split-clamp-coupling': 'Split clamp', 'slit-beam-coupling': 'Slit beam',
+  'oldham-coupling': 'Oldham', 'rigid-coupling': 'Rigid',
+  'shaft-reducing-sleeve': 'Reducer', 'flange-hub-adapter': 'Flange hub', 'shaft-extension-adapter': 'Extension',
+  'miniature-linear-guide': 'MGN rail', 'supported-round-guide': 'Supported shaft',
+  'twin-rod-slide': 'Twin rods', 'dovetail-slide': 'Dovetail',
   'ball-bearing': 'Open ball', 'miniature-ball-bearing': 'Miniature', 'thin-section-bearing': 'Thin section',
   'shielded-ball-bearing': 'Shielded', 'sealed-ball-bearing': 'Sealed', 'angular-contact-bearing': 'Angular contact',
   'self-aligning-ball-bearing': 'Self-aligning', 'cylindrical-roller-bearing': 'Cylindrical',
@@ -223,7 +229,7 @@ export default function Details({data, item, variant, kit, change, saved, toggle
         {family.length > 1 && (!custom || gear || drive) && <>
           {(bearing || gear) && <Select label={bearing ? 'Bearing type' : 'Gear type'} choices={family.map(p => p.name)} value={item.name}
             onSelect={name => selectPart(family.find(p => p.name === name)!)}/>}
-          {item.family && item.family !== 'shaft' && !plastic && !bearing && <label className="field">Standard
+          {item.group.startsWith('fastening/') && item.family && !plastic && <label className="field">Standard
             <span className="select-box">
               <select value={item.standard} onChange={e => selectPart(family.find(p => p.standard === e.target.value)!)}>
                 {family.map(p => <option key={p.id} value={p.standard}>
@@ -249,7 +255,8 @@ export default function Details({data, item, variant, kit, change, saved, toggle
             const choices = drive ? driveSizes(item, variant, key) :
               sizes(item.variants.filter(v => Object.keys(variant.options).slice(0,i)
                 .every(k => v.options[k] === variant.options[k])).map(v => v.options[key]))
-            const label = variant.mount && (key === 'Bore' || key === 'Wheel bore') ? 'Catalog ' + key.toLowerCase() : key
+            const label = key === mountedField(variant) ? 'Catalog ' + key.toLowerCase() :
+              key === 'Diameter' && item.id === 'hex-shaft' ? 'Across flats' : key
             return <Select key={key} label={label} value={value} choices={choices} onSelect={setting => choose({
               item, variant:matchingVariant(item, {...settings,[key]:setting}, key)
             })}/>
@@ -311,7 +318,9 @@ export default function Details({data, item, variant, kit, change, saved, toggle
         </>}
       </section>
       <section className="panel">
-        <h2>Specifications</h2><Specs values={{...variant.options,...variant.specs}}/>
+        <h2>Specifications</h2><Specs values={item.id === 'hex-shaft' ?
+          {'Across flats':variant.options.Diameter, Length:variant.options.Length, ...variant.specs} :
+          {...variant.options,...variant.specs}}/>
         <p className="hint">Nominal geometry for CAD layouts. Verify tolerances and fit before manufacture.</p>
       </section>
     </div>}

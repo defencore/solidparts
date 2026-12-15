@@ -378,3 +378,28 @@ test('the default socket cap opens its original published model from the local c
   await editorUrl(page,'data/socket-head-cap/model.sc')
   await expect(page.getByRole('link',{name:'Download .sc'})).toHaveAttribute('href','data/socket-head-cap/model.sc')
 })
+
+test('differential shaft profiles change the download, diagram and matching stock together', async ({page}) => {
+  await page.setViewportSize({width:375,height:812})
+  await page.goto('./#group=motion%2Fshaft-hardware')
+  await page.locator('main').getByRole('link',{name:'Differentials',exact:true}).click()
+  await page.getByRole('link',{name:/Four-pinion bevel differential/}).click()
+  const mount = page.getByRole('region',{name:'Shaft mounting'})
+  const download = page.getByRole('link',{name:'Download .sc',exact:true})
+  for (const [title,profile,stock] of [
+    ['Round','round','round'],['D-hole','d','d'],['Hex-hole','hex','hex'],
+    ['Internal key hole','keyed','keyed'],['External key hole','external','keyed'],
+  ]) {
+    const button = mount.getByRole('button',{name:title,exact:true})
+    await button.click()
+    await expect(button).toHaveAttribute('aria-pressed','true')
+    await expect(mount.getByRole('img',{name:new RegExp(title + ' section')})).toBeVisible()
+    await expect(download).toHaveAttribute('href','data/four-pinion-differential/mounts/m2/both-'+profile+'-12.sc')
+    await expect(mount.getByRole('link',{name:/Matching shaft/})).toHaveAttribute('href','#part='+stock+'-shaft&size=d12-50')
+  }
+  await expect(mount).toContainText('Hub key 4 mm × 2.3 mm')
+  await expect(mount).toContainText('Shaft slot 4 mm × 2.5 mm')
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375)
+  await mount.getByRole('button',{name:'Catalog bore'}).click()
+  await expect(download).toHaveAttribute('href','data/four-pinion-differential/model.sc')
+})

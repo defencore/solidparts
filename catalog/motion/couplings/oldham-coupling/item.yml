@@ -1,0 +1,18 @@
+name: Oldham coupling
+standard: Metric
+source: Custom
+description: Two aluminum hubs with perpendicular drive slots and a separate acetal sliding disc.
+application: Link parallel shafts where their centerlines may have a small lateral offset.
+principle: Each face of the center disc carries a tongue. The two tongues slide at right angles in matching hub slots while transmitting rotation.
+keywords: [Oldham, sliding disc, cross slider, offset shafts, flexible coupler, муфта, муфти, муфта Олдема, кулачково-дискова муфта]
+variants:
+  - {"id": "d8-10", "options": {"Input bore": "8 mm", "Output bore": "10 mm"}, "specs": {"Length": "40 mm", "Outside diameter": "30 mm", "Material": "Aluminum / acetal", "Disc thickness": "8.8 mm"}, "seat": {"Seat depth per side": "11.55 mm", "Set screws": "2 × M4"}}
+  - {"id": "d5-8", "options": {"Input bore": "5 mm", "Output bore": "8 mm"}, "specs": {"Length": "32 mm", "Outside diameter": "26 mm", "Material": "Aluminum / acetal", "Disc thickness": "7.04 mm"}, "seat": {"Seat depth per side": "9.21 mm", "Set screws": "2 × M4"}}
+  - {"id": "d6-8", "options": {"Input bore": "6 mm", "Output bore": "8 mm"}, "specs": {"Length": "32 mm", "Outside diameter": "26 mm", "Material": "Aluminum / acetal", "Disc thickness": "7.04 mm"}, "seat": {"Seat depth per side": "9.21 mm", "Set screws": "2 × M4"}}
+  - {"id": "d8-8", "options": {"Input bore": "8 mm", "Output bore": "8 mm"}, "specs": {"Length": "32 mm", "Outside diameter": "26 mm", "Material": "Aluminum / acetal", "Disc thickness": "7.04 mm"}, "seat": {"Seat depth per side": "9.21 mm", "Set screws": "2 × M4"}}
+  - {"id": "d10-10", "options": {"Input bore": "10 mm", "Output bore": "10 mm"}, "specs": {"Length": "40 mm", "Outside diameter": "30 mm", "Material": "Aluminum / acetal", "Disc thickness": "8.8 mm"}, "seat": {"Seat depth per side": "11.55 mm", "Set screws": "2 × M4"}}
+  - {"id": "d10-12", "options": {"Input bore": "10 mm", "Output bore": "12 mm"}, "specs": {"Length": "42 mm", "Outside diameter": "32 mm", "Material": "Aluminum / acetal", "Disc thickness": "9.24 mm"}, "seat": {"Seat depth per side": "12.135 mm", "Set screws": "2 × M4"}}
+  - {"id": "d12-14", "options": {"Input bore": "12 mm", "Output bore": "14 mm"}, "specs": {"Length": "46 mm", "Outside diameter": "34 mm", "Material": "Aluminum / acetal", "Disc thickness": "10.12 mm"}, "seat": {"Seat depth per side": "13.305 mm", "Set screws": "2 × M4"}}
+  - {"id": "d14-16", "options": {"Input bore": "14 mm", "Output bore": "16 mm"}, "specs": {"Length": "50 mm", "Outside diameter": "38 mm", "Material": "Aluminum / acetal", "Disc thickness": "11 mm"}, "seat": {"Seat depth per side": "14.475 mm", "Set screws": "2 × M4"}}
+  - {"id": "d16-20", "options": {"Input bore": "16 mm", "Output bore": "20 mm"}, "specs": {"Length": "60 mm", "Outside diameter": "44 mm", "Material": "Aluminum / acetal", "Disc thickness": "13.2 mm"}, "seat": {"Seat depth per side": "17.4 mm", "Set screws": "2 × M4"}}
+  - {"id": "d20-20", "options": {"Input bore": "20 mm", "Output bore": "20 mm"}, "specs": {"Length": "60 mm", "Outside diameter": "44 mm", "Material": "Aluminum / acetal", "Disc thickness": "13.2 mm"}, "seat": {"Seat depth per side": "17.4 mm", "Set screws": "2 × M4"}}

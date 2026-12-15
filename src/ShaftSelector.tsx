@@ -2,46 +2,81 @@ import { ArrowRight, Check, RotateCcw } from 'lucide-react'
 import { Select } from './Browse'
 import { getItem, href, route } from './model'
 import type { Part, Variant } from './model'
+import { available, hasKey, keyFit, measure, titles } from './shaft-profiles.mjs'
 import './shaft.css'
 
 type Mount = NonNullable<Variant['shafts']>[number]
-type Profile = Mount['profiles'][number]
-const titles = { round: 'Round', d: 'D-flat', keyed: 'Keyed' }
+type Profile = keyof typeof titles
 const mm = (n: number) => Number(n.toFixed(3)) + ' mm'
 
 function sizes(mount: Mount, profile: Profile) {
-  return mount.diameters.filter(d => profile !== 'keyed' || d >= 6)
+  return mount.diameters.filter(d => available(profile, d))
 }
 
-// Draw the selected hub opening, with the flat or keyway facing up. The
-// surrounding ring is schematic. Scale the profile to the nominal bore.
-function BoreSection({profile, diameter, shaft}: {profile: Profile, diameter: number, shaft: Variant}) {
-  const {specs} = shaft
+function shaftOption(items: Part[], mount: Mount, profile: Profile, requested: number) {
+  const diameters = sizes(mount, profile)
+  if (!diameters.length) return
+  const diameter = diameters.reduce((a, b) => Math.abs(a-requested) <= Math.abs(b-requested) ? a : b)
+  const shaft = getItem(items, (hasKey(profile) ? 'keyed' : profile) + '-shaft')
+  const match = shaft?.variants.find(v => v.options.Diameter === mm(diameter))
+  if (!shaft || !match) return
+  const {width,depth} = keyFit(profile,match.specs)
+  return {profile, diameter, shaft, match, width, depth, code:[mount.port, profile, diameter].join('-')}
+}
+
+type ShaftOption = NonNullable<ReturnType<typeof shaftOption>>
+
+// The hub is schematic. Each opening is scaled to its shaft dimension.
+// The keyway extends outwards, the integral tongue projects into the bore.
+function Opening({profile, diameter, match, width, depth}: ShaftOption) {
+  if (profile === 'round') return <circle cx="50" cy="42" r="26"/>
+  if (profile === 'hex') {
+    const r = 52 / Math.sqrt(3)
+    return <path d={`M50 ${42-r} L76 ${42-r/2} V${42+r/2} L50 ${42+r} L24 ${42+r/2} V${42-r/2}Z`}/>
+  }
   const scale = 52 / diameter
-  const width = profile === 'keyed' ? parseFloat(specs['Keyway width']) : 0
-  const depth = profile === 'keyed' ? width - parseFloat(specs['Keyway depth']) + .2 : 0
-  const flat = profile === 'd' ? parseFloat(specs['Flat depth']) : 0
-  const half = profile === 'keyed' ? width * scale / 2 : Math.sqrt(26 ** 2 - (26 - flat * scale) ** 2)
+  const half = profile === 'd' ? Math.sqrt(26 ** 2 - (26 - parseFloat(match.specs['Flat depth']) * scale) ** 2)
+    : width * scale / 2
   const rim = 42 - Math.sqrt(26 ** 2 - half ** 2)
-  const top = profile === 'keyed' ? 16 - depth * scale : rim
-  return <div className="shaft-section" aria-live="polite">
-    <svg viewBox="0 0 100 108" role="img" aria-label={titles[profile] + ' bore section, Ø' + mm(diameter)}>
-      <circle cx="50" cy="42" r="39" fill="var(--line)" stroke="var(--faint)"/>
-      <g fill="var(--panel)" stroke="var(--accent)" strokeWidth="1.6">
-        {profile === 'round' ? <circle cx="50" cy="42" r="26"/> :
-          <path d={`M${50-half} ${rim} V${top} H${50+half} V${rim} A26 26 0 1 1 ${50-half} ${rim}Z`}/>}
-      </g>
+  const tip = profile === 'd' ? rim : 16 + (profile === 'external' ? depth : -depth) * scale
+  return <path d={`M${50-half} ${rim} V${tip} H${50+half} V${rim} A26 26 0 1 1 ${50-half} ${rim}Z`}/>
+}
+
+function SectionDiagram({option, small}: {option: ShaftOption, small?: boolean}) {
+  const {profile, diameter} = option
+  return <svg viewBox={small ? '0 0 100 84' : '0 0 100 108'} aria-hidden={small}
+    role={small ? undefined : 'img'} aria-label={small ? undefined : titles[profile] + ' section, ' + measure(profile, diameter)}>
+    <circle cx="50" cy="42" r="39" fill="var(--line)" stroke="var(--faint)"/>
+    <g fill="var(--panel)" stroke={small ? 'currentColor' : 'var(--accent)'} strokeWidth={small ? 3 : 1.6}>
+      <Opening {...option}/>
+    </g>
+    {!small && <>
       <path d="M5 42H95 M50 2V82" stroke="var(--faint)" strokeDasharray="8 3 2 3"/>
       <path d="M24 69V91 M76 69V91 M24 87H76" stroke="currentColor"/>
       <path d="M24 87l6 -2v4Z M76 87l-6 -2v4Z" fill="currentColor"/>
-      <text x="50" y="103" textAnchor="middle" fill="currentColor">Ø{mm(diameter)}</text>
-    </svg>
+      <text x="50" y="103" textAnchor="middle" fill="currentColor">{profile !== 'hex' && 'Ø'}{mm(diameter)}</text>
+    </>}
+  </svg>
+}
+
+function BoreSection({option}: {option: ShaftOption}) {
+  const {profile, diameter, match:{specs}, width, depth} = option
+  return <div className="shaft-section" aria-live="polite">
+    <SectionDiagram option={option}/>
     <div>
-      <strong>{profile === 'keyed' ? 'Parallel key' : titles[profile] + ' bore'}</strong>
-      {profile === 'keyed' ? <>
-        <span>Slot width {mm(width)}</span>
-        <span>Hub depth {mm(depth)}</span>
-        <span>Shaft depth {specs['Keyway depth']}</span>
+      <strong>{profile === 'round' ? 'Round bore' : titles[profile]}</strong>
+      {hasKey(profile) ? <>
+        {profile === 'keyed' ? <>
+          <span>A separate key bridges the slots in the hub and shaft.</span>
+          <span>Hub slot {mm(width)} × {mm(depth)}</span>
+        </> : <>
+          <span>The built-in key projects from the hub into the shaft slot.</span>
+          <span>Hub key {mm(width)} × {mm(depth)}</span>
+        </>}
+        <span>Shaft slot {mm(width)} × {specs['Keyway depth']}</span>
+      </> : profile === 'hex' ? <>
+        <span>Across flats {mm(diameter)}</span>
+        <span>Across corners {specs['Across corners']}</span>
       </> : profile === 'd' ? <>
         <span>Flat depth {specs['Flat depth']}</span>
         <span>Across flat {specs['Across flat']}</span>
@@ -61,12 +96,11 @@ export default function ShaftSelector({item, variant, items, value, onChange}: {
     (item.id === 'spur-gear' && mount.profiles.includes('keyed') ? 'keyed' : mount.profiles[0])
   const diameter = Number(size) || mount.nominal
   const choices = value ? sizes(mount, profile) : mount.diameters
-  const shaft = getItem(items, profile + '-shaft')
-  const match = shaft?.variants.find(v => v.options.Diameter === mm(diameter))
+  const options = mount.profiles.map(p => shaftOption(items, mount, p, diameter))
+  const selected = options.find(option => option?.code === value)
   function choose(target: Mount, shape: Profile, requested: number) {
-    const available = sizes(target, shape)
-    const closest = available.reduce((a, b) => Math.abs(a-requested) <= Math.abs(b-requested) ? a : b)
-    onChange([target.port, shape, closest].join('-'))
+    const option = shaftOption(items, target, shape, requested)
+    if (option) onChange(option.code)
   }
   return <section className="shaft-mount" aria-label="Shaft mounting">
     <div className="row">
@@ -81,22 +115,24 @@ export default function ShaftSelector({item, variant, items, value, onChange}: {
           const next = mounts.find(m => m.label === label)!
           choose(next, next.profiles.includes(profile) ? profile : next.profiles[0], next.nominal)
         }}/>}
-      <Select label="Shaft diameter" choices={choices.map(mm)}
+      <Select label={selected?.profile === 'hex' ? 'Across flats' : 'Shaft diameter'} choices={choices.map(mm)}
         value={choices.includes(diameter) ? mm(diameter) : ''} placeholder={choices.includes(diameter) ? undefined : mm(diameter) + ' · Catalog'}
-        onSelect={n => choose(mount, profile === 'keyed' && parseFloat(n) < 6 ? 'round' : profile, parseFloat(n))}/>
+        onSelect={n => choose(mount, !available(profile,parseFloat(n)) ? 'round' : profile, parseFloat(n))}/>
     </div>
     <div className="type-picker">
       <div role="group" aria-label="Shaft type" className="type-tiles">
-        {mount.profiles.map(p => <button type="button" key={p} aria-pressed={!!value && p === profile}
-          onClick={() => choose(mount, p, diameter)}>
-          <img src={getItem(items, p + '-shaft')?.image} alt=""/>
-          <span>{titles[p]}</span>
+        {options.map(option => option && <button type="button" key={option.profile} aria-pressed={selected === option}
+          className={hasKey(option.profile) ? 'shaft-key' : undefined} onClick={() => onChange(option.code)}>
+          <SectionDiagram option={option} small/>
+          <span>{titles[option.profile]}</span>
         </button>)}
       </div>
     </div>
-    {value && shaft && match && <>
-      <BoreSection profile={profile} diameter={diameter} shaft={match}/>
-      <a className="text-action" href={href(route(shaft, match))}>Matching shaft · Ø{mm(diameter)} <ArrowRight/></a>
+    {selected && <>
+      <BoreSection option={selected}/>
+      <a className="text-action" href={href(route(selected.shaft, selected.match))}>
+        <img src={selected.shaft.image} alt=""/>Matching shaft · {measure(profile, diameter)} <ArrowRight/>
+      </a>
     </>}
     <div className="shaft-note">{mounts.length === 1 && <b>{mount.label} · </b>}{value ?
       <>The 3D view shows the catalog model. Download .sc and Open in SolidCraft use the selected bore.</> :

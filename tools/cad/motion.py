@@ -205,7 +205,7 @@ PARTS = {
         'z20-d5': (20, 5, 9), 'z20-d8': (20, 8, 9), 'z24-d5': (24, 5, 9), 'z24-d8': (24, 8, 9)}),
     'shaft-hardware/shaft-collar': (collar, 'Width', {
         'd10': (10, 30, 12), 'd8': (8, 28, 12), 'd12': (12, 32, 12), 'd16': (16, 36, 12)}),
-    'shaft-hardware/rigid-coupling': (coupling, 'Length', {
+    'couplings/rigid-coupling': (coupling, 'Length', {
         'd8': (8, 20, 30), 'd6': (6, 18, 25), 'd10': (10, 22, 32)}),
 }
 

@@ -155,9 +155,28 @@ Choose a row in **Config Table** before editing `Bore`, `OuterDiameter` or `Widt
 | Linear ball bushings and spherical plain bearings | `special_bearings.py` |
 | Ball and needle thrust bearings | `thrust_series.py` |
 
+## Power transmission and linear motion
+
+- **Differentials** include two- and four-pinion open bevel layouts. `SideBore` sets both coaxial outputs. Select a module, then use `CarrierAngle` and `SplitAngle` to adjust the output angles to the sum and difference of these two values. The housing, bearings, retainers and half shafts are omitted.
+- **Shaft couplings** include rigid, split clamp, slit beam and Oldham couplings. Select both bore sizes for a stepped coupling. The Oldham hubs also support the shaft profiles below.
+- **Shaft adapters** include reducing sleeves, four-hole flanged hubs and socket extensions. The last two accept a custom shaft profile. The split sleeve has a circular bore.
+- **Linear guides** include miniature MGN C and H rails, supported round shafts, twin rods and a dovetail slide. Set `Length` before moving the carriage with `Position` from its midpoint. The slides are simplified layouts.
+
+Run `python3 tools/cad/differentials.py`, `python3 tools/cad/couplings.py` or `python3 tools/cad/linear_guides.py` to regenerate the corresponding families. The original rigid coupling remains in `tools/cad/motion.py`.
+
 ## Shafts and hub profiles
 
-In **Shaft mounting** choose a position and one of the available round, D-flat or parallel-key seats. The selector offers up to three stock diameters at or below the original bore. The key option starts at 6 mm. The separate matching shaft page also lets you pick the length. Check clearances, torque capacity and axial retention for your application.
+In **Shaft mounting** choose a position and one of up to three stock sizes at or below the nominal bore. Both key options start at 6 mm.
+
+| Profile | Matching stock and editing |
+| --- | --- |
+| Round | Plain shaft of the chosen diameter |
+| D-hole | D shaft with one flat, controlled by `ShaftFlatDepth` |
+| Hex-hole | Hex bar sized between opposite flats. The native bore dimension and the shaft's `Diameter` both measure this width. |
+| Internal key hole | Slots in the hub and shaft accept a separate parallel key. |
+| External key hole | An integral hub key projects into the external groove of the shaft. |
+
+The key controls set the width and radial depth of the hub slot or projection. The separate matching shaft page also lets you pick the length. Check clearances, torque capacity and axial retention for your application.
 
 The static build writes each supported choice to `data/<part>/mounts/<size>/<position>-<profile>-<diameter>.sc`. The download and editor use this same native file. The selector changes one position at a time, including both members of a shared intermediate shaft. Other positions retain their catalog sizes. Saved links keep the selection. Changing the base size restores the catalog bore.
 

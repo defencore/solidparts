@@ -81,7 +81,7 @@ export default function Viewer({item, variant}: Result) {
     {motion ? <div className="motion">
       <button className="icon" aria-label={playing ? 'Pause motion' : 'Play motion'} title="Preview motion at reduced speed"
         onClick={() => { if (angle >= limit) setAngle(start); setPlaying(!playing) }}>{playing ? <Pause/> : <Play/>}</button>
-      <input type="range" aria-label="Input angle" min={start} max={limit} step="0.1" value={angle}
+      <input type="range" aria-label={item.family === 'differential' ? 'Carrier angle · one output fixed' : 'Input angle'} min={start} max={limit} step="0.1" value={angle}
         onChange={e => { setPlaying(false); setAngle(e.target.valueAsNumber) }}/>
       <span>{Math.round(angle)}°</span>
     </div> :
