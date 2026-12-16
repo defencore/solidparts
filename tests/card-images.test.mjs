@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
@@ -22,7 +22,8 @@ test('responsive cards preserve source images and omit missing or unhelpful conv
     await writeFile(join(root,id,'render.webp'),bytes)
     items.push({id,image:'data/'+id+'/render.webp'})
   }
-  t.mock.method(console,'warn',() => {})
+  const warnings = []
+  t.mock.method(console,'warn',(...args) => warnings.push(args.join(' ')))
   const result = await addCardImages(root,items)
   assert.deepEqual(await readFile(join(root,'screw/render.webp')),original)
   assert.equal(cardImage(items[1]),items[1].image)
@@ -31,8 +32,10 @@ test('responsive cards preserve source images and omit missing or unhelpful conv
     assert.equal(cardImage(items[0]),items[0].image)
     return
   }
-  assert.equal(result.count,1)
+  assert.equal(result.count,1,warnings.join('\n'))
   assert.equal(result.failed,1)
+  assert.deepEqual(await readdir(join(root,'broken')),['render.webp'])
+  assert.deepEqual((await readdir(join(root,'screw'))).sort(),['card.webp','render.webp'])
   assert.equal(items[0].cardWidth,720)
   const card = await readFile(join(root,'screw/card.webp'))
   assert.ok(card.length < original.length*.75)

@@ -1,5 +1,5 @@
 import { execFile } from 'node:child_process'
-import { stat, writeFile } from 'node:fs/promises'
+import { readFile, rename, rm, stat } from 'node:fs/promises'
 import { join } from 'node:path'
 import { promisify } from 'node:util'
 import { inParallel } from './meshes.mjs'
@@ -28,23 +28,27 @@ export async function addCardImages(output, items) {
     const path = join(output, item.image.slice('data/'.length))
     const original = await stat(path)
     if (original.size < 12*1024) return
-    // Read the original width and the encoded card in one process. Only
-    // advertise a card after a successful conversion and a useful saving.
+    // Keep stdout text-only. ImageMagick 6 and 7 can buffer the width
+    // and binary WebP differently when they share the same stream.
+    const pending = join(output,item.id,`.card-${process.pid}.webp`)
     try {
-      const {stdout} = await run(converter, ['-limit','thread','1',path,'-print','%w\n',
-        '-resize','320x>','-strip','-quality','86','webp:-'], {encoding:'buffer',timeout:15000})
-      const split = stdout.indexOf(10)
-      const width = Number(stdout.toString('ascii',0,split))
-      const bytes = stdout.subarray(split+1)
-      if (!Number.isInteger(width) || split <= 0 || bytes.toString('ascii',8,12) !== 'WEBP' ||
+      const {stdout} = await run(converter, ['-limit','thread','1',path,'-format','%w','-write','info:',
+        '-resize','320x>','-strip','-quality','86',pending], {timeout:15000})
+      const width = Number(stdout.trim())
+      const bytes = await readFile(pending)
+      if (!Number.isInteger(width) || width <= 0 || bytes.toString('ascii',0,4) !== 'RIFF' ||
+          bytes.toString('ascii',8,12) !== 'WEBP' ||
           bytes.readUInt32LE(4)+8 !== bytes.length) throw new Error('Invalid card image')
       if (width <= 320 || bytes.length > original.size*.75) return
-      await writeFile(join(output,item.id,'card.webp'),bytes)
+      await rename(pending,join(output,item.id,'card.webp'))
       item.cardWidth = width
       count++
       size += bytes.length
-    } catch {
+    } catch (error) {
+      if (!failed) console.warn('Card conversion failed for',item.id,error.message)
       failed++
+    } finally {
+      await rm(pending,{force:true})
     }
   }))
   if (failed) console.warn('Using original renders for',failed,'failed card conversions.')
