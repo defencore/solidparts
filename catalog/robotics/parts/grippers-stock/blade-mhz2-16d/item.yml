@@ -1,0 +1,9 @@
+name: "Parallel finger unit MHZ2-16D"
+source: "Purchased"
+standard: "SMC MHZ2-16D"
+family: "robot-stock"
+description: "Order the standard double-acting version with mounting threads in the opening direction."
+application: "Used in Miniature relay picker. Transfer an 8 mm wide molded relay from a presentation rail into a test nest."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["SMC MHZ2-16D", "MHZ2-16D", "relay", "component insertion", "захват реле", "монтаж компонентів"]
+variants: [{"id": "default", "options": {}, "specs": {"Total closing travel": "6 mm", "Body width": "30 mm"}, "seat": {"Rear mount": "2 × M4, 16 mm centers", "Attachment threads": "2 × M3 on 7 mm centers per finger"}}]

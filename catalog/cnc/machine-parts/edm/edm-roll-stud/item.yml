@@ -1,0 +1,9 @@
+name: "Offset straightener pin"
+source: "Custom"
+standard: "Ø6 × 18 steel blank"
+family: "machine-stock"
+description: "Turn the Ø3 journal 0.25 mm off the shank axis. Fit the bearing and swage the exposed end to form the retaining head."
+application: "Used in XY wire EDM with measured pay-off tension. Check travel and workholding for small conductive coupons."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["Ø6 × 18 steel blank"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "Ø6 × 18 steel blank"}, "seat": {"Stem": "Ø6 × 10 mm", "Journal": "Ø3 × 4 mm"}}]

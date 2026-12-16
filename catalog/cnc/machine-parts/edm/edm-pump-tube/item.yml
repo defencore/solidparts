@@ -1,0 +1,9 @@
+name: "Pump outlet riser"
+source: "Custom"
+standard: "PP Ø20 × 3 mm"
+family: "machine-stock"
+description: "Connect to the left filter inlet. Retain the high-side tap and fit a service union at the cap."
+application: "Used in Four-axis immersion wire EDM. Straight and tapered wire paths through conductive stock. Check generator, gap control and flushing separately."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["PP Ø20 × 3 mm"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "PP Ø20 × 3 mm"}, "seat": {"Bore": "14 mm"}}]

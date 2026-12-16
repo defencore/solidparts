@@ -1,0 +1,9 @@
+name: "Immersion overflow downpipe"
+source: "Custom"
+standard: "PP Ø24 × 2 mm and two elbows"
+family: "machine-stock"
+description: "Seal the skimming box and leave the receiver vented. Support the elbows and fit a break union for cleaning."
+application: "Used in Four-axis immersion wire EDM. Straight and tapered wire paths through conductive stock. Check generator, gap control and flushing separately."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["PP Ø24 × 2 mm and two elbows"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "PP Ø24 × 2 mm and two elbows"}, "seat": {"Bore": "Ø20 mm, free discharge into the dirty compartment"}}]

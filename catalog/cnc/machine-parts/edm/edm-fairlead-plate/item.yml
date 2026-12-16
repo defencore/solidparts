@@ -1,0 +1,9 @@
+name: "Wire fairlead plate"
+source: "Custom"
+standard: "74 × 59 × 6 plate"
+family: "machine-stock"
+description: "Bore at the two wire tangents and secure the rear edge to the spine."
+application: "Used in XY wire EDM with measured pay-off tension. Check travel and workholding for small conductive coupons."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["74 × 59 × 6 plate"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "74 × 59 × 6 plate"}, "seat": {"Eyes": "Ø12 seats on 50 mm centres", "Mount": "M3 on 60 mm centres"}}]

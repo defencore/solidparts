@@ -1,0 +1,9 @@
+name: "Cross slide saddle"
+source: "Custom"
+standard: "176 × 48 × 375 mm · 6082-T6"
+family: "machine-stock"
+description: "Square both sides. Finish the X block seats from the front. Bolt to the X blocks before fitting the Z rails and ball screw."
+application: "Used in Fixed-bridge XYZ mill. Face and pocket flat polymer parts or tooling boards."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["176 × 48 × 375 mm · 6082-T6"]
+variants: [{"id": "default", "options": {}, "specs": {"Blank": "176 × 48 × 375 mm · 6082-T6"}, "seat": {"Installation": "Square both sides. Finish the X block seats from the front. Bolt to the X blocks before fitting the Z rails and ball screw."}}]

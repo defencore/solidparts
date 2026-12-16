@@ -1,0 +1,9 @@
+name: "Radial air chuck MHSL3-50D"
+source: "Purchased"
+standard: "SMC MHSL3-50D"
+family: "robot-stock"
+description: "Double acting, master jaws included. Match the rear mounting pattern and pneumatic option."
+application: "Used in Expanding sleeve mandrel. Lift a lightweight sleeve with a 118 mm bore while leaving the outside free for inspection."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["SMC MHSL3-50D", "MHSL3-50D", "SMC", "centric gripper", "internal", "трикулачковий", "розтиск"]
+variants: [{"id": "default", "options": {}, "specs": {"Body diameter": "70 mm", "Stroke per jaw": "14 mm", "Jaws": "3"}, "seat": {"Mount": "3 × M6, Ø62 mm pitch circle", "Finger interface": "2 × M5, 14 mm centers"}}]

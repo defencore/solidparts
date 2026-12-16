@@ -1,0 +1,11 @@
+name: "Retracting electric screwdriver"
+standard: "IND.05.08.000"
+source: "Assembly"
+family: "robot-cell"
+description: "The shank advances through a fixed guide. Rotation starts after the bit reaches the work."
+application: "Seat a captive M4 cover screw on an electronics enclosure. One turn follows a 0.7 mm pitch."
+principle: "Use the OnRobot mounting kit and matched bit system. Align the spindle with the tapped hole, set the axial feed and verify the torque program on the joint. The first 50 mm illustrates free travel. The final turn advances 0.7 mm. The housing, bit carrier and connector outlines are schematic. Screw presenter and controller are separate."
+bom: [{"item": "or-screwdriver-set", "variant": "default", "note": "Order the screwdriver kit with wrist coupling and a matched insert for M4 screws.", "quantity": 1, "code": "IND.05.08.001"}]
+keywords: ["OnRobot", "automatic screwdriver", "викрутка", "закручування гвинтів", "робот", "робототехніка", "industrial robotics", "OnRobot Screwdriver · Quick Changer kit"]
+operation: {"axes": [{"name": "Shank feed", "axis": [0, 0, 1], "origin": [0, 0, 203], "values": [0, 45, 50, 50.35, 50.7, 0], "kind": "slider", "parent": "base", "key": "reach", "bodies": ["Carriage", "Sleeve"], "component": "Input 1 - Shank feed"}, {"name": "Bit rotation", "axis": [0, 0, 1], "origin": [0, 0, 300], "values": [0, 0, 0, 180, 360, 360], "kind": "revolute", "parent": "reach", "key": "spin", "bodies": ["Spindle", "Socket", "Bit", "Blade"], "component": "Input 2 - Bit rotation"}], "covers": ["Feed body", "Guide"], "phases": ["Extend shank", "Engage", "Half turn", "Seat screw", "Withdraw"]}
+variants: [{"id": "default", "options": {}, "specs": {"Cycle steps": "5", "Moving axes": "2", "Shank stroke": "55 mm", "Programmed reach": "50.7 mm", "Pitch": "0.7 mm per turn", "Housing reference": "308 × 86 × 114 mm"}, "seat": {"Tool connection": "OnRobot Quick Changer", "Wrist adapter": "ISO 9409-1-50-4-M6", "Bit": "Match driver insert to screw recess"}}]

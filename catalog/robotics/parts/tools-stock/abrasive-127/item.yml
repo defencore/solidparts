@@ -1,0 +1,9 @@
+name: "Perforated sanding disc"
+source: "Purchased"
+standard: "Ø127 mm · hook and loop"
+family: "robot-stock"
+description: "Match the hole pattern to the actual pad. Select grit for the coating."
+application: "Used in Orbital finishing head. Sand a flat composite panel with a robot following overlapping passes. Reserve perimeter clearance for the orbit and extraction line."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["Ø127 mm · hook and loop", "OnRobot", "orbital sander", "orbital", "орбітальне шліфування", "полірування"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "Ø127 mm · hook and loop"}, "seat": {"Backing": "Hook and loop"}}]

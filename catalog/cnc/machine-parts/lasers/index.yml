@@ -1,0 +1,36 @@
+name: "XY laser machines · parts"
+description: "Components and mounting geometry for xy laser machines."
+items:
+  - laser-diode-chassis/item.yml
+  - laser-diode-collector/item.yml
+  - laser-service-fan/item.yml
+  - laser-service-vent/item.yml
+  - laser-diode-deck/item.yml
+  - laser-diode-angle/item.yml
+  - laser-diode-package/item.yml
+  - laser-diode-riser/item.yml
+  - laser-diode-foot/item.yml
+  - laser-co2-chassis/item.yml
+  - laser-co2-collector/item.yml
+  - laser-cooling-coupling/item.yml
+  - laser-co2-cooling/item.yml
+  - laser-co2-deck/item.yml
+  - laser-co2-angle/item.yml
+  - laser-co2-package/item.yml
+  - laser-co2-plinth/item.yml
+  - laser-co2-post/item.yml
+  - laser-co2-table/item.yml
+  - laser-fiber-chassis/item.yml
+  - laser-fiber-collector/item.yml
+  - laser-fiber-cooling/item.yml
+  - laser-fiber-tray/item.yml
+  - laser-fiber-slat/item.yml
+  - laser-fiber-angle/item.yml
+  - laser-fiber-package/item.yml
+  - laser-fiber-sill/item.yml
+  - laser-fiber-bridge/item.yml
+  - laser-fiber-y-module/item.yml
+  - laser-fiber-x-module/item.yml
+  - laser-fiber-kit/item.yml
+  - laser-fiber-motor/item.yml
+  - laser-fiber-clamp/item.yml

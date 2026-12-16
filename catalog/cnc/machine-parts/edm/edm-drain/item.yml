@@ -1,0 +1,9 @@
+name: "Gravity drain"
+source: "Custom"
+standard: "316L Ø24 × 2 tube · 405 mm"
+family: "machine-stock"
+description: "Seal to the pan, route through the bed and discharge over the settling compartment. Keep the return vented."
+application: "Used in XY wire EDM with measured pay-off tension. Check travel and workholding for small conductive coupons."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["316L Ø24 × 2 tube · 405 mm"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "316L Ø24 × 2 tube · 405 mm"}, "seat": {"Bore": "Ø20 mm", "Service": "Pull the pipe before removing the carriage deck"}}]

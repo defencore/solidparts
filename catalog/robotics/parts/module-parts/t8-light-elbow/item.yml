@@ -1,0 +1,9 @@
+name: "T8 outside elbow kit"
+source: "Purchased"
+standard: "A-2220-01"
+description: "A lightweight 90° adapter between the output of one actuator and the rear of the next."
+application: "Set the second shaft 65 mm above the first output. Use the supplied M5×10 screws and alignment pins."
+principle: "Opening sets the cable port. Use the outside configuration with the upper face toward local −Y. These are mounting envelopes. Threads, small alignment features, kit screws, internal drives and cabling are omitted."
+keywords: ["HEBI", "T8-16+", "robot joint", "модуль робота"]
+variants:
+  - {"id": "default", "options": {}, "specs": {"Axis height": "65 mm", "Face offset": "36.85 mm"}}

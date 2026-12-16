@@ -1,0 +1,5 @@
+name: "Enclosed 3D printers"
+description: "Cartesian FDM printers with moving beds, doors and removable panels."
+items:
+  - printer-enclosed-mini/item.yml
+  - printer-enclosed-large/item.yml

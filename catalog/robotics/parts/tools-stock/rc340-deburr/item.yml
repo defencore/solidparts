@@ -1,0 +1,9 @@
+name: "Radially compliant air spindle"
+source: "Purchased"
+standard: "ATI 9150-RC-340"
+family: "robot-stock"
+description: "Order the air spindle with its standard 1/4 inch collet."
+application: "Used in Compliant edge deburring spindle. Follow a molded housing perimeter with a small cylindrical burr, allowing for variation in the flash line."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["ATI 9150-RC-340", "ATI", "deburring", "floating spindle", "зняття задирок", "шпиндель"]
+variants: [{"id": "default", "options": {}, "specs": {"Overall length": "226.4 mm", "Motor": "340 W"}, "seat": {"Collet": "Ø6.35 mm"}}]

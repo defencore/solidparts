@@ -1,0 +1,9 @@
+name: "Load pin end washer"
+source: "Custom"
+standard: "Ø10 × 1 mm stainless"
+family: "machine-stock"
+description: "Seat against the front inner race without touching the roller hub."
+application: "Used in XY wire EDM with measured pay-off tension. Check travel and workholding for small conductive coupons."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["Ø10 × 1 mm stainless"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "Ø10 × 1 mm stainless"}, "seat": {"Bore": "Ø5.3 mm"}}]

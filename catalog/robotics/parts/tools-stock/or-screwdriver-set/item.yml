@@ -1,0 +1,9 @@
+name: "Electric screwdriver package"
+source: "Purchased"
+standard: "OnRobot Screwdriver · Quick Changer kit"
+family: "robot-stock"
+description: "Order the screwdriver kit with wrist coupling and a matched insert for M4 screws."
+application: "Used in Retracting electric screwdriver. Seat a captive M4 cover screw on an electronics enclosure. One turn follows a 0.7 mm pitch."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["OnRobot Screwdriver · Quick Changer kit", "OnRobot", "automatic screwdriver", "викрутка", "закручування гвинтів"]
+variants: [{"id": "default", "options": {}, "specs": {"Shank stroke": "55 mm"}, "seat": {"Wrist adapter": "ISO 9409-1-50-4-M6"}}]

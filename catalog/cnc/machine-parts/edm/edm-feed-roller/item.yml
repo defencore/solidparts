@@ -1,0 +1,9 @@
+name: "Capstan wire roller"
+source: "Custom"
+standard: "Ø32 capstan"
+family: "machine-stock"
+description: "Secure the roller to the drive journal."
+application: "Used in XY wire EDM with measured pay-off tension. Check travel and workholding for small conductive coupons."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["Ø32 capstan"]
+variants: [{"id": "default", "options": {}, "specs": {"Wire centre radius": "16 mm", "Face width": "14 mm"}, "seat": {"Shaft": "Ø8 mm through", "Running OD": "31.75 mm"}}]

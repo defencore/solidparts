@@ -1,0 +1,47 @@
+name: "Enclosed 3D printers · parts"
+description: "Components and mounting geometry for enclosed 3d printers."
+items:
+  - box3d-canopy-400/item.yml
+  - box3d-skins-400/item.yml
+  - box3d-control/item.yml
+  - box3d-window-400/item.yml
+  - box3d-shim/item.yml
+  - box3d-beam-y-400/item.yml
+  - box3d-rail-300/item.yml
+  - box3d-block/item.yml
+  - box3d-pulley/item.yml
+  - box3d-idler/item.yml
+  - box3d-saddle/item.yml
+  - box3d-belt-400/item.yml
+  - box3d-ledge-plates/item.yml
+  - box3d-beam-x-400/item.yml
+  - box3d-mount/item.yml
+  - box3d-lift-180/item.yml
+  - box3d-z-motor/item.yml
+  - box3d-coupler/item.yml
+  - box3d-column-180/item.yml
+  - box3d-cap/item.yml
+  - box3d-foot/item.yml
+  - box3d-slide/item.yml
+  - box3d-cradle-180/item.yml
+  - box3d-bed-180/item.yml
+  - box3d-pad-150/item.yml
+  - box3d-stand/item.yml
+  - box3d-axle/item.yml
+  - box3d-reel-bush/item.yml
+  - box3d-sensor/item.yml
+  - box3d-sensor-saddle/item.yml
+  - box3d-exhaust-bolt/item.yml
+  - box3d-canopy-600/item.yml
+  - box3d-skins-600/item.yml
+  - box3d-window-600/item.yml
+  - box3d-beam-y-600/item.yml
+  - box3d-rail-500/item.yml
+  - box3d-belt-600/item.yml
+  - box3d-beam-x-600/item.yml
+  - box3d-rail-400/item.yml
+  - box3d-lift-350/item.yml
+  - box3d-column-350/item.yml
+  - box3d-cradle-350/item.yml
+  - box3d-bed-350/item.yml
+  - box3d-pad-300/item.yml

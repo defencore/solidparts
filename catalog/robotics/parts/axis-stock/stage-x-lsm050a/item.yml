@@ -1,0 +1,9 @@
+name: "Miniature fine screw axis"
+source: "Purchased"
+standard: "Zaber X-LSM050A"
+family: "robot-stock"
+description: "Use one unit on the base and the other across the first carriage. Retain both removable plates."
+application: "Used in Miniature XY probe table. Move a six-position sensor strip beneath a fixed optical probe. The 18 mm pitch by 12 mm pattern fits inside both 50.8 mm strokes."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["Zaber X-LSM050A", "Cartesian robot", "лінійний модуль", "miniature", "microscope", "мікропозиціонування"]
+variants: [{"id": "default", "options": {}, "specs": {"Stroke": "50.8 mm", "Overall length": "188.8 mm", "Stage height": "21 mm"}, "seat": {"Interface": "M3 at 20 mm square"}}]

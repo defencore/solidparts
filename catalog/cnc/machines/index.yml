@@ -1,0 +1,9 @@
+name: Machines & stages
+description: Explore the travel and drive of each axis. Open the assembly in SolidCraft or download the assembly, parts and build notes together.
+groups:
+  - lasers/index.yml
+  - mills/index.yml
+  - fixtures/index.yml
+  - edm/index.yml
+  - openprinters/index.yml
+  - closedprinters/index.yml

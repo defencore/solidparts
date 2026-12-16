@@ -92,7 +92,18 @@ export function mountDocument(source, id, seat, profile, diameter, key) {
   const targets = shaftTargets(id,doc,bore)
   if (!targets.length) throw new Error('Missing shaft target ' + id + '/' + bore)
   const {width:keyWidth,depth:keyDepth} = keyFit(profile,key)
-  for (const target of targets) addShaftProfile(doc,{...target, profile, diameter, bore, keyWidth, keyDepth})
+  for (const target of targets) {
+    // The Cardan set screws enter along +Y. Turn a flat toward the screw
+    // while keeping any keyway at +X. The slotted end stays recessed 0.5 mm.
+    if (target.lock && (profile === 'd' || profile === 'hex')) {
+      target.angle = 90
+      if (profile === 'd') {
+        target.lock.base[1] = bore + ' / 2 - ShaftFlatDepth'
+        target.lock.height = 'Outside / 2 - 0.5 mm - (' + target.lock.base[1] + ')'
+      }
+    }
+    addShaftProfile(doc,{...target, profile, diameter, bore, keyWidth, keyDepth})
+  }
   return doc
 }
 

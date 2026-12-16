@@ -1,0 +1,9 @@
+name: "Mixed bed deionizing cartridge"
+source: "Purchased"
+standard: "Pentek PCF1-10MB · 155273-43"
+family: "machine-stock"
+description: "Fit on the metered side stream only. Check end seal compression and track conductivity in the clean compartment."
+application: "Used in Four-axis immersion wire EDM. Straight and tapered wire paths through conductive stock. Check generator, gap control and flushing separately."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["Pentek PCF1-10MB · 155273-43"]
+variants: [{"id": "default", "options": {}, "specs": {"Cartridge": "Ø68 × 248 mm", "Suggested flow": "0.95 L/min"}, "seat": {}}]

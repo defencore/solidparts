@@ -1,0 +1,9 @@
+name: "Slotted machine bed"
+source: "Custom"
+standard: "720 × 495 × 54 mm · tooling plate"
+family: "machine-stock"
+description: "Face both Y rail seats together. Counterbore the eight upright holes from below. Use the four Ø11 outer holes to anchor the bed to a flat bench."
+application: "Used in Fixed-bridge XYZ mill. Face and pocket flat polymer parts or tooling boards."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["720 × 495 × 54 mm · tooling plate"]
+variants: [{"id": "default", "options": {}, "specs": {"Blank": "720 × 495 × 54 mm · tooling plate"}, "seat": {"Installation": "Face both Y rail seats together. Counterbore the eight upright holes from below. Use the four Ø11 outer holes to anchor the bed to a flat bench."}}]

@@ -1,10 +1,10 @@
 # KFL miniature flange bearing
 
-Compact mounted ball bearing with two seals and an extended locking ring.
+An eight-ball bearing with a pocketed cage, two lip seals and two radial socket screws in the extended inner ring.
 
 Support a rotating shaft through a panel.
 
-Vary ShaftAngle to turn the inner ring. Hide both seals to see the ball orbit. The model uses simplified raceways and plain lock holes. It omits the cage, screws, ball spin and insert tilt. Check shaft and mounting fits against the actual unit.
+Vary ShaftAngle to rotate the inner ring and both locking screws. Hide the seals to follow the cage and eight balls. The cage angle follows the ball diameter and pitch circle. The study uses an aligned shaft and tracks ball centers. Check mounting dimensions, tap sizes and screw lengths against your insert.
 
 ## Edit in SolidCraft
 

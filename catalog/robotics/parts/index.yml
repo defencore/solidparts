@@ -1,0 +1,11 @@
+name: Robot components
+description: Stock units and custom components matched to the mechanical assemblies. Check supplier drawings before committing to a mounting pattern.
+groups:
+  - robots-stock/index.yml
+  - grippers-stock/index.yml
+  - joint-motors-stock/index.yml
+  - rotary-stock/index.yml
+  - axis-stock/index.yml
+  - mobile-stock/index.yml
+  - tools-stock/index.yml
+  - module-parts/index.yml

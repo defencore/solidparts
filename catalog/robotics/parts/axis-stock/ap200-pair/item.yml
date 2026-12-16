@@ -1,0 +1,9 @@
+name: "LSQ gantry crossmember adapters"
+source: "Purchased"
+standard: "Zaber AP200"
+family: "robot-stock"
+description: "Use the supplied fasteners. Keep home and away plates on their respective ends."
+application: "Used in XYZ screw pick-and-place gantry. Transfer IC trays between nests separated by 240 mm in X and 180 mm in Y. Mount a pickup head outboard of the Y bridge."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["Zaber AP200", "Cartesian robot", "лінійний модуль", "gantry", "портал", "pick and place"]
+variants: [{"id": "default", "options": {}, "specs": {"Plate thickness": "9.5 mm"}, "seat": {"Fixing": "M6 · 25 × 50 mm"}}]

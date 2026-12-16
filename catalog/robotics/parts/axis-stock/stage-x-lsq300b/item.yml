@@ -1,0 +1,9 @@
+name: "X-LSQ300B screw axis"
+source: "Purchased"
+standard: "Zaber X-LSQ300B"
+family: "robot-stock"
+description: "Reference the stage on a flat bed. Place the drive end clear of the transfer window."
+application: "Used in Lift-and-transfer shuttle. Raise a machined part off a conveyor pallet, carry it to an adjacent gauge and lower it onto the gauge supports."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["Zaber X-LSQ300B", "Cartesian robot", "лінійний модуль", "transfer", "підйомник", "палета"]
+variants: [{"id": "default", "options": {}, "specs": {"Stroke": "300 mm", "Control": "Integrated", "Drive": "Medium screw", "Travel per turn": "6.35 mm"}, "seat": {"Fixing": "M6 at 25 × 50 mm", "Table": "M6 × 1 on 12.5 mm pitch, 6.3 mm deep"}}]

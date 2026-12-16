@@ -1,0 +1,9 @@
+name: "Pneumatic semi-rotary vane drive"
+source: "Purchased"
+standard: "Festo DSR-16-180-P · 11910"
+family: "robot-stock"
+description: "Procure the double-acting keyed shaft unit with the matching bracket and line fittings."
+application: "Used in Pneumatic vane tool inverter. Flip a lightweight inspection mirror from its parked side to the reverse face of a camera mount."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["Festo DSR-16-180-P · 11910", "vane motor", "flip unit", "пневмоповоротник", "лопатевий привод"]
+variants: [{"id": "default", "options": {}, "specs": {"Sweep": "180° out and back", "Actuation": "Double-acting compressed air"}, "seat": {"Output": "Ø10 mm shaft", "Key": "3 × 3 × 18 mm", "Shaft end": "M3", "Body": "Side bracket, verify pitch on drawing"}}]

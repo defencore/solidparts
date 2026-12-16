@@ -1,0 +1,29 @@
+name: "End-of-arm tooling · parts"
+description: "Components and mounting geometry for end-of-arm tooling."
+items:
+  - fste-25-vg/item.yml
+  - suf-80-nbr/item.yml
+  - vacuum-carrier-blank/item.yml
+  - hs-28-32/item.yml
+  - suf-30-nbr/item.yml
+  - mhm32d-head/item.yml
+  - qc11-master/item.yml
+  - qc11-tool/item.yml
+  - rmp60-probe/item.yml
+  - m4-ruby-50/item.yml
+  - xc-metering-pump/item.yml
+  - xc-glass-syringe/item.yml
+  - age-xy-050/item.yml
+  - or-screwdriver-set/item.yml
+  - rc340-deburr/item.yml
+  - rc340-adapter/item.yml
+  - cylindrical-rotary-burr/item.yml
+  - orbital-sander-kit/item.yml
+  - abrasive-127/item.yml
+  - fme-1050-p/item.yml
+  - er16-collet-six/item.yml
+  - trim-cutter-six/item.yml
+  - age-z2-050/item.yml
+  - hemera-xs-kit/item.yml
+  - polymer-feedstock/item.yml
+  - crt12-file/item.yml

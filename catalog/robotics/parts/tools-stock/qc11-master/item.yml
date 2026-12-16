@@ -1,0 +1,9 @@
+name: "Locking master plate"
+source: "Purchased"
+standard: "ATI 9120-011M-000-000"
+family: "robot-stock"
+description: "Attach the master to a compatible robot adapter with the supplied mounting set."
+application: "Used in Pneumatic tool exchange coupling. Exchange a vacuum end effector and a gauging probe at a fixed tool rack."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["ATI 9120-011M-000-000", "automatic tool changer", "ATI", "швидкозміна", "заміна інструменту"]
+variants: [{"id": "default", "options": {}, "specs": {"Stack height": "15.5 mm"}, "seat": {"Bolt circle": "4 × M3 on Ø40 mm"}}]

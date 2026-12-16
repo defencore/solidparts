@@ -1,0 +1,9 @@
+name: "Modular arm hardware"
+description: "Purchased rotary modules, mounting kits and hollow links."
+items:
+  - t8-rotary-module/item.yml
+  - t8-rail-plate/item.yml
+  - t8-light-elbow/item.yml
+  - t8-output-adapter/item.yml
+  - t8-housing-adapter/item.yml
+  - t8-index-tube/item.yml

@@ -1,0 +1,9 @@
+name: "Runout sensor retaining clip"
+source: "Custom"
+standard: "38 × 34 mm snap cradle"
+family: "machine-stock"
+description: "Print the saddle with resilient cheeks. Bond its foot to the roof over the feed opening. Check retention and provide cable relief."
+application: "Used in Enclosed Cartesian printer · 180 mm. Print small sensor carriers and snap-fit covers in a compact cabinet."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["38 × 34 mm snap cradle"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "38 × 34 mm snap cradle"}, "seat": {"Guide": "Ø4.2 through centre"}}]

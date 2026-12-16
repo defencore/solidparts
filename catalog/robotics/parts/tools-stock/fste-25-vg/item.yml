@@ -1,0 +1,9 @@
+name: "Nonrotating spring plunger"
+source: "Purchased"
+standard: "Schmalz FSTE G1/4-AG 25 VG · 10.01.02.00570"
+family: "robot-stock"
+description: "Use the M20 × 1.5 mount and supplied nut pair. Adjust all four unloaded heights together."
+application: "Used in Four-cup panel lifter. Transfer a smooth 300 × 220 mm acrylic panel from a stack to a jig. All four lips must seal inside the outline."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["Schmalz FSTE G1/4-AG 25 VG · 10.01.02.00570", "vacuum", "EOAT", "sheet transfer", "Schmalz", "вакуумний захват", "присоски"]
+variants: [{"id": "default", "options": {}, "specs": {"Stroke": "25 mm", "Height": "86 mm"}, "seat": {"Cup": "G1/4 male", "Vacuum": "G1/8 female"}}]

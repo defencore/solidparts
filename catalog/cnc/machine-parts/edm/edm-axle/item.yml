@@ -1,0 +1,9 @@
+name: "Capstan spindle"
+source: "Custom"
+standard: "Ø8 × 91 steel blank"
+family: "machine-stock"
+description: "Align the milled flat to the capstan lock screw and leave 11 mm inside the coupling."
+application: "Used in XY wire EDM with measured pay-off tension. Check travel and workholding for small conductive coupons."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["Ø8 × 91 steel blank"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "Ø8 × 91 steel blank"}, "seat": {"Diameter": "8 mm", "Flat": "0.5 mm deep × 6 mm long, centred 17 mm from the roller end"}}]

@@ -1,0 +1,10 @@
+name: "HGR15 profile rail · 400 mm"
+source: "Purchased"
+standard: "HIWIN HGR15R · H · 400 mm"
+family: "machine-stock"
+description: "Order cut to size, 20 mm from each end to the first hole. Align the Y pair at 270 mm centers."
+application: "Used in Fixed-bridge XYZ mill. Face and pocket flat polymer parts or tooling boards."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["HIWIN HGR15R · H · 400 mm", "HIWIN HGR15R4000H (5-001920), cut to 400 mm, E1/E2 20 mm"]
+order: "HIWIN HGR15R4000H (5-001920), cut to 400 mm, E1/E2 20 mm"
+variants: [{"id": "default", "options": {}, "specs": {"Mounting": "Ø4.5 through, Ø7.5 × 5.3 counterbore", "Section": "15 × 15 mm", "Pattern": "7 holes on 60 mm pitch, E1 = E2 = 20 mm"}, "seat": {}}]

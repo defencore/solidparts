@@ -1,0 +1,9 @@
+name: "Double-disc shaft coupling"
+source: "Purchased"
+standard: "STEPPERONLINE MP1926-5-8"
+family: "machine-stock"
+description: "Connect each Ø5 motor shaft to the Ø8 bearing journal. Confirm hub insertion before tightening."
+application: "Used in XY wire EDM with measured pay-off tension. Check travel and workholding for small conductive coupons."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["STEPPERONLINE MP1926-5-8"]
+variants: [{"id": "default", "options": {}, "specs": {"Envelope": "Ø19 × 26 mm", "Rated torque": "1 N·m"}, "seat": {"Bores": "Ø5 and Ø8 mm"}}]

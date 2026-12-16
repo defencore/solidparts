@@ -1,0 +1,9 @@
+name: "Spindle carrier"
+source: "Custom"
+standard: "176 × 20 × 240 mm · 6082-T6"
+family: "machine-stock"
+description: "Drill to suit four Z sliders and counterbore the two M6 clamp holes on 60 mm centers from the back before assembly."
+application: "Used in Fixed-bridge XYZ mill. Face and pocket flat polymer parts or tooling boards."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["176 × 20 × 240 mm · 6082-T6"]
+variants: [{"id": "default", "options": {}, "specs": {"Blank": "176 × 20 × 240 mm · 6082-T6"}, "seat": {"Installation": "Drill to suit four Z sliders and counterbore the two M6 clamp holes on 60 mm centers from the back before assembly."}}]

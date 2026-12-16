@@ -1,0 +1,9 @@
+name: "Motorized horizontal cantilever"
+source: "Purchased"
+standard: "Zaber LC40C0300-KM04"
+family: "robot-stock"
+description: "Order the 300 mm unit with matching external-controller motor kit, coupling and limit switch. Supply power and a compatible controller."
+application: "Used in Cantilever inspection lance. Insert an inspection camera into a deep tote from a service opening. Route its lead along the moving beam and provide a return loop."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["Zaber LC40C0300-KM04", "Cartesian robot", "лінійний модуль", "cantilever", "телескопічна вісь", "інспекція"]
+variants: [{"id": "default", "options": {}, "specs": {"Stroke": "300 mm", "Beam length": "550 mm"}, "seat": {"Base fixing": "M4 on 25 mm grid", "Output interface": "M4 end pad at 25 mm pitch"}}]

@@ -1,0 +1,9 @@
+name: "Hinge packer"
+source: "Custom"
+standard: "Aluminium · 14 × 40 × 4.5 mm"
+family: "machine-stock"
+description: "Fit one packer at each fixed hinge leaf."
+application: "Used in Enclosed Cartesian printer · 180 mm. Print small sensor carriers and snap-fit covers in a compact cabinet."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["Aluminium · 14 × 40 × 4.5 mm"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "Aluminium · 14 × 40 × 4.5 mm"}, "seat": {}}]

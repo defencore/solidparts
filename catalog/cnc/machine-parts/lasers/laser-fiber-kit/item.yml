@@ -1,0 +1,9 @@
+name: "Festo direct motor mounting kit"
+source: "Purchased"
+standard: "Festo EAMM-A-T46-60P"
+family: "machine-stock"
+description: "Order one 4824833 axial coupling kit per ELGC axis to match the unkeyed servo shaft."
+application: "Used in Fiber sheet cutting portal. Reserve space for a certified enclosed commercial sheet metal cutter and check its mechanical travel against fixtures."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["Festo EAMM-A-T46-60P"]
+variants: [{"id": "default", "options": {}, "specs": {"Article": "4824833", "Length": "47 mm"}, "seat": {"Axis": "T46", "Servo": "60P"}}]

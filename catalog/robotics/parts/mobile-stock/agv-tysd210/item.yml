@@ -1,0 +1,9 @@
+name: "Twin differential steering unit"
+source: "Purchased"
+standard: "Tongyi TYSD210-SM15030BA-24"
+family: "robot-stock"
+description: "Complete unit with steering motor, traction motor, encoder and tyre set. Check controller and connector options at order."
+application: "Used in Split-tread steering carriage. Package a low-profile twin-wheel steering drive below a pallet shuttle with passive support wheels."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["Tongyi TYSD210-SM15030BA-24", "AGV", "AMR", "steer drive", "swerve", "Tongyi", "кермове колесо", "візок", "поворотний привід"]
+variants: [{"id": "default", "options": {}, "specs": {"Rolling diameter": "210 mm", "Height over floor": "260 mm"}, "seat": {"Upper pilot": "Ø200 mm", "Crown": "12 × M10, verify clocking and circle"}}]

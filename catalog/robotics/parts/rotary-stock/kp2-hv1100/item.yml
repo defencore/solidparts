@@ -1,0 +1,9 @@
+name: "Two-axis cradle positioner"
+source: "Purchased"
+standard: "KUKA KP2-HV 1100 HW"
+family: "robot-stock"
+description: "Request the 800 mm faceplate and coordinate both servo axes with the robot controller."
+application: "Used in Servo tilt and turn positioner. Tilt a circular lid toward a sealing robot, trace an arc around the flange, then tip away for interior access."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["KUKA KP2-HV 1100 HW", "rotary tilting", "external axis", "двовісний позиціонер", "нахил", "поворот"]
+variants: [{"id": "default", "options": {}, "specs": {"Tilt example": "−35° to +65°", "Table rotation": "−90° to +90°"}, "seat": {"Tilt axis elevation": "865 mm", "Face elevation": "1,085 mm", "Face diameter": "800 mm"}}]

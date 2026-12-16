@@ -2,6 +2,8 @@ import {Euler, Group, Mesh, MeshStandardMaterial, Quaternion, Vector3} from 'thr
 import {balancerMotion} from './balancer'
 import {doorMotion, initialPedalAngle, springMotion} from './doorMotion'
 import {kinematicMotion} from './kinematic'
+import {cycleMotion} from './robotCycle'
+import {robotModuleMotion} from './robotModules'
 import type {Result,Variant} from './model'
 
 const rad = Math.PI/180
@@ -17,6 +19,9 @@ const turningBody: Record<string,string> = {
 // The canvas passes a degree slider through the same radians interface as
 // the gear previews. Prismatic controls display millimetres instead.
 export function motionRange(id: string, v: Variant) {
+  if (v.specs['Cycle steps']) return {min:0,max:100,home:0,
+    speed:100/Math.max(6,Number(v.specs['Cycle steps'])*1.7),label:'Operating cycle',unit:'%'}
+  if (v.specs['Rotary axes']) return {min:0,max:360,home:0,speed:45,label:'Cycle angle'}
   if (mountedBearing(id) || id.endsWith('-stepper') || turningBody[id])
     return {min:0,max:360,home:mountedBearing(id) ? collarHome : 0,speed:45,label:'Shaft angle'}
   switch(id) {
@@ -53,16 +58,22 @@ function cardan(group: Group, v: Variant) {
   const outputPose = (q:number) => new Quaternion().setFromEuler(
     new Euler(0,bend,Math.atan2(Math.sin(q), Math.cos(bend)*Math.cos(q)),'YXZ'))
   const baseCross = crossPose(home).invert(), baseOut = outputPose(home).invert()
+  const inputParts = group.children.filter(m => m !== fork && m.name.startsWith('Input '))
+  const outputParts = group.children.filter(m => m !== out && m.name.startsWith('Output '))
   return (a:number) => {
     fork.rotation.z = a
     cross.quaternion.copy(crossPose(home+a)).multiply(baseCross)
     out.quaternion.copy(outputPose(home+a)).multiply(baseOut)
+    for (const part of inputParts) part.quaternion.copy(fork.quaternion)
+    for (const part of outputParts) part.quaternion.copy(out.quaternion)
   }
 }
 
 export function machineMotion(model: Group, result: Result) {
   const {item,variant:v} = result
   const id = item.id
+  if (item.operation) return cycleMotion(model,item.operation)
+  if (item.robotAxes) return robotModuleMotion(model,result)
   if (item.family === 'stepper' || turningBody[id]) {
     const rotor = model.getObjectByName(turningBody[id] || 'Rotor')
     if (!rotor) return
@@ -83,12 +94,14 @@ export function machineMotion(model: Group, result: Result) {
   }
   if (mountedBearing(id)) {
     const inner = model.getObjectByName('Inner ring')
-    const balls = model.children.filter(m => m.name.startsWith('Ball '))
-    if (!inner || !balls.length) return
+    const locks = model.children.filter(m => m.name.startsWith('Lock screw '))
+    const orbit = model.children.filter(m => m.name === 'Cage' || m.name.startsWith('Ball '))
+    if (!inner || !orbit.length) return
     const ratio = .5*(1-parseFloat(v.specs['Ball diameter'])/parseFloat(v.specs['Pitch diameter']))
     return (angle:number) => {
       inner.rotation.z = angle - collarHome*rad
-      for (const ball of balls) ball.rotation.z = inner.rotation.z * ratio
+      for (const screw of locks) screw.rotation.z = inner.rotation.z
+      for (const part of orbit) part.rotation.z = inner.rotation.z * ratio
     }
   }
   if (id === 'panel-push-button') {

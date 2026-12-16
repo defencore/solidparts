@@ -1,0 +1,9 @@
+name: "Lever thrust spacer"
+source: "Custom"
+standard: "Bronze · Ø9 × 4.1"
+family: "machine-stock"
+description: "Place between the lever and plate. Verify the lever swings freely after seating the shoulder."
+application: "Used in Four-axis immersion wire EDM. Straight and tapered wire paths through conductive stock. Check generator, gap control and flushing separately."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["Bronze · Ø9 × 4.1"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "Bronze · Ø9 × 4.1"}, "seat": {"Bore": "Ø5.1 mm"}}]

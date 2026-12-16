@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { ArrowUpRight, Check, ChevronDown, ChevronRight, Download, Link2, Network, SlidersHorizontal } from 'lucide-react'
 import { CustomForm, supportsCustom, type Design } from './Custom'
+import { RobotBuild } from './RobotBuild'
 import { Save, Select } from './Browse'
 import ParameterGuide from './ParameterGuide'
 import ShaftSelector from './ShaftSelector'
@@ -165,7 +166,7 @@ function DriveSpeed({variant, rpm, setRpm}: Pick<Result,'variant'> & {rpm: strin
 function Tree({item,items,dimensions}: {item: Part,items: Part[],dimensions: Values}) {
   return <ul>{item.bom?.map(row => {
     const child = getItem(items, row.item)!
-    const chosen = matchingVariant(child, dimensions)
+    const chosen = child.variants.find(v=>v.id===row.variant) ?? matchingVariant(child, dimensions)
     return <li key={row.code}>
       <a href={href(route(child,chosen))}>
         <img src={child.image} alt=""/>
@@ -192,7 +193,7 @@ function Related({data, item, variant, mates}: Result & {data: Catalog, mates: R
   </section>
 }
 
-export default function Details({data, item, variant, kit, change, saved, toggleSave, params, design}: Shared & Result & {design:Design}) {
+export default function Details({data, item, variant, kit, inside = false, change, saved, toggleSave, params, design}: Shared & Result & {design:Design}) {
   const [copied, setCopied] = useState(false)
   const [copyFail, setCopyFail] = useState(false)
   const [rpm, setRpm] = useState('60')
@@ -209,10 +210,11 @@ export default function Details({data, item, variant, kit, change, saved, toggle
   const spring = item.family === 'spring'
   const bearingSize = bearing ? Object.fromEntries(bearingKeys.map(key => [key,variant.specs[key]])) : {}
   const drive = isDrive(item)
+  const interactive = !!(item.operation || item.robotAxes) && item.source === 'Assembly'
   const gear = item.group === 'motion/gears'
   const settings = driveChoices(item, variant)
   const edit = kit ? variant.kitEdit : variant.edit
-  const model = kit ? variant.kitModel! : variant.model
+  const model = inside ? variant.insideModel! : kit ? variant.kitModel! : variant.model
   const [localEditor,setLocalEditor] = useState(false)
   useEffect(() => {
     if (!['127.0.0.1','localhost','[::1]'].includes(location.hostname)) return
@@ -222,11 +224,12 @@ export default function Details({data, item, variant, kit, change, saved, toggle
   },[variant.id])
   const origin = import.meta.env.SOLIDPARTS_ORIGIN
   const onPages = location.hostname === new URL(origin).hostname
-  const published = !custom && (onPages || (variant.published && location.protocol === 'http:'))
+  const published = !custom && (onPages || (!inside && variant.published && location.protocol === 'http:'))
   const editor = published ? solidcraft(model,false,origin) : solidcraft(model,localEditor)
+  const purchasedUnit = item.operation && item.bom?.length===1 ? getItem(data.items,item.bom[0].item)?.standard : null
   const standard = custom && variant.specs['Helix angle'] ?
     item.standard.replace(/\d+°/,variant.specs['Helix angle']) : variant.specs.Standard || item.standard
-  const filename = item.id + '-' + variant.id + (variant.mount ? '-' + variant.mount : '')
+  const filename = item.id + '-' + variant.id + (variant.mount ? '-' + variant.mount : '') + (inside ? '-inside' : '')
   const choose = (result: Result) => {
     change(route(result.item, result.variant, kit), true)
     setCopied(false)
@@ -252,16 +255,19 @@ export default function Details({data, item, variant, kit, change, saved, toggle
       <ChevronRight/>{item.name}
     </div>
     <div className="title-row">
-      <div><h1>{item.name}</h1><div className="meta">{ready && item.standard && <span>{standard}</span>}<span>{custom ? 'Custom configuration' : item.source}</span>{ready && <span>{describe(variant) || 'Native model'}</span>}</div></div>
+      <div><h1>{item.name}</h1><div className="meta">{ready && item.standard && <span>{purchasedUnit || standard}</span>}<span>{custom ? 'Custom configuration' : item.source}</span>{ready && <span>{item.operation ? variant.specs['Moving axes']+' moving '+(item.operation.axes.length===1 ? 'axis' : 'axes') : describe(variant) || 'Native model'}</span>}</div></div>
       {ready && <div className="tools">
         <button className="button subtle" onClick={copyLink}>{copied ? <Check/> : <Link2/>}{copied ? 'Copied' : 'Copy link'}</button>
-        <Save saved={saved.includes(ref(item,variant,kit))} name={item.name} toggle={() => toggleSave({item, variant, kit})}/>
+        <Save saved={saved.includes(ref(item,variant,kit,inside))} name={item.name} toggle={() => toggleSave({item, variant, kit, inside})}/>
       </div>}
     </div>
     {copyFail && ready && <input className="copy-fallback" readOnly value={location.href} onFocus={e => e.target.select()} aria-label="Configuration link"/>}
     <div className="detail-grid">
       {ready ? <Suspense fallback={<div className="viewer"><img src={item.image} alt={item.name}/></div>}>
-        <Viewer item={item} variant={variant}/>
+        <Viewer item={item} variant={variant} parts={data.items} inside={inside} toggleInside={()=>{
+          change({...params,inside:inside ? '' : 'yes'},true)
+          setCopied(false)
+        }}/>
       </Suspense> : <div className="viewer custom-reference" aria-busy={design.busy}>
         <img src={item.image} alt={item.name+' reference'}/>
         <span className="model-label">Reference model</span>
@@ -299,7 +305,10 @@ export default function Details({data, item, variant, kit, change, saved, toggle
               </select><ChevronDown/>
             </span>
           </label>}
-          <TypeButtons item={item} parts={family} select={selectPart}/>
+          {interactive ? <details key={item.id} className="matches">
+            <summary>Other mechanisms in this group ({family.length})</summary>
+            <TypeButtons item={item} parts={family} select={selectPart}/>
+          </details> : <TypeButtons item={item} parts={family} select={selectPart}/>}
         </>}
         {bearing && <div className="dimension-fields bearing-fields">
           {bearingKeys.map((key,i) => {
@@ -364,24 +373,50 @@ export default function Details({data, item, variant, kit, change, saved, toggle
             Test strip for Ø{variant.options.Diameter} screws <ChevronRight/>
           </a>
         </div>}
+        {interactive && <div className="cycle-summary">
+          {item.machine && <div className="machine-summary">
+            <strong>{item.machine.application}</strong>
+            <p>{item.machine.area}</p>
+            <p>{item.machine.drive}</p>
+            {item.machine.views?.Brake ?
+              <p>Choose <b>Full assembly → Brake</b> to adjust preload. <b>Threading</b> pauses the feed and opens the pads. Choose <b>Wire path</b> to trace the wire through both heads. Measure actual tension on the machine.</p> :
+              <p>Choose a subsystem from <b>Full assembly</b> to follow its motion. {variant.insideModel && <><b>Inside</b> hides covers in the preview and the .sc file.</>}</p>}
+            <button type="button" className="text-action" onClick={()=>document.getElementById('build-list')?.scrollIntoView()}>Build steps & parts list ↓</button>
+          </div>}
+          <strong>{item.robotAxes ? 'Coordinated cycle' : 'Operating cycle'}</strong>
+          <p>{item.application}</p>
+          {item.operation ? <p>Drag a moving part in SolidCraft or use <b>Assemble → Drive Joints</b>. Try <b>{item.operation.axes.find(a=>!a.driver)?.name}</b> first.</p> :
+          <p>{variant.specs['Rotary axes']} rotary axes · {variant.specs['Frame sequence']}</p>}
+        </div>}
         {variant.kitModel && <label className="kit">
           <input type="checkbox" checked={kit} onChange={e => change(route(item, variant, e.target.checked),true)}/> {plastic ? 'Include pilot tool' : 'Include seat tool'}
+        </label>}
+        {variant.insideModel && <label className="kit">
+          <input type="checkbox" checked={inside} onChange={e=>{
+            change({...params,inside:e.target.checked ? 'yes' : ''},true)
+            setCopied(false)
+          }}/> Hide covers in preview and .sc file
         </label>}
         {kit && <p className="hint">{plastic ?
           'Set Grip to the cover thickness, then edit PilotDiameter. Reveal CUT TOOL - Pilot hole and subtract it from the boss.' :
           'The cutting body is hidden in the .sc file. Reveal it in SolidCraft to cut the host part.'}</p>}
         <div className="downloads">
           <a className="button primary" href={model} download={filename + (kit ? '-with-seat' : '') + '.sc'}><Download/>Download .sc</a>
-          {variant.printModel && <a className="button subtle" href={variant.printModel} download={filename + '.stl'}><Download/>Download .stl</a>}
           {editor ? <a className="button subtle" target="_blank" rel="noreferrer" href={editor}>Open in SolidCraft <ArrowUpRight/></a> :
             <><button className="button subtle" disabled>Open in SolidCraft <ArrowUpRight/></button>
               <div className="custom-note">Local model · To open directly, start the local editor. You can also download the file and use File → Open.</div></>}
         </div>
-        <NativeControls edit={edit}/>
+        {item.operation ? <div className="native-controls">
+          <strong><SlidersHorizontal/>Edit in SolidCraft</strong>
+          {item.machine?.views?.Brake && <div>In <b>Parameters → Named</b>, set <code>BrakeTurns</code> from 0 to 5. Each turn advances the spring seat 0.8 mm. Stop the feed and set <code>Threading = 1</code> to open the pads. Set it back to <code>0</code> before feeding. Preview settings are local. Enter the same values in the downloaded file.</div>}
+          {item.operation.flex?.length ?
+            <div>Set <code>Cycle</code> to 0–100 to update the belt spans and wire angle at each pose. For free dragging, open the <b>Inside</b> file with <code>Cycle = −1</code>. That file hides the flexible spans because they update only with Cycle.</div> :
+            <div>Keep <code>Cycle = −1</code> for manual movement or play <b>Operating cycle</b>. Set it to 0–100 to hold a pose. See the drive map below.</div>}
+        </div> : <NativeControls edit={edit}/>}
         </>}
       </section>
     </div>
-    {ready && !custom && item.bom && <section className="panel tree">
+    {ready && !custom && !interactive && item.bom && <section className="panel tree">
       <h2><Network/> Project tree</h2>
       <div className="tree-root"><code>{item.standard}</code> {item.name}</div>
       <Tree item={item} items={data.items} dimensions={{...variant.options,...variant.specs}}/>
@@ -390,7 +425,7 @@ export default function Details({data, item, variant, kit, change, saved, toggle
       <section className="panel">
         <h2>About this {item.source === 'Assembly' ? 'assembly' : 'part'}</h2>
         <p>{item.description}</p>
-        {item.application && <p>{item.application}</p>}
+        {!interactive && item.application && <p>{item.application}</p>}
         {item.principle && <p>{item.principle}</p>}
         {edit && <ParameterGuide item={item} edit={edit} variant={variant}/>}
         {!!Object.keys(variant.seat).length && <>
@@ -401,10 +436,12 @@ export default function Details({data, item, variant, kit, change, saved, toggle
       <section className="panel">
         <h2>Specifications</h2><Specs values={item.id === 'hex-shaft' ?
           {'Across flats':variant.options.Diameter, Length:variant.options.Length, ...variant.specs} :
-          {...variant.options,...variant.specs}}/>
+          {...item.order && {'Order reference':item.order},...variant.options,...variant.specs}}/>
+        {item.quote && <p className="hint">Request a quotation and an interface drawing from the supplier. This model reserves installation space.</p>}
         <p className="hint">Nominal geometry for CAD layouts. Verify tolerances and fit before manufacture.</p>
       </section>
     </div>}
+    {ready && interactive && <RobotBuild key={item.id} item={item} items={data.items}/>}
     <Related item={item} variant={variant} data={data} mates={mates}/>
   </div>
 }

@@ -1,0 +1,9 @@
+name: "Polymer filament"
+source: "Purchased"
+standard: "Ø1.75 mm thermoplastic"
+family: "robot-stock"
+description: "The short segment is a sample of a continuous feed from a spool. Choose polymer to suit the substrate."
+application: "Used in Dual-drive filament printhead. Mount a direct-drive printhead on a small Cartesian robot for conformal bead deposition on curved parts."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["Ø1.75 mm thermoplastic", "E3D", "Revo", "3D printing", "extruder", "3D друк", "екструдер"]
+variants: [{"id": "default", "options": {}, "specs": {"Diameter": "1.75 mm"}, "seat": {"Feed path": "1.75 mm extruder"}}]

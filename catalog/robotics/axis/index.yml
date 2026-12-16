@@ -1,0 +1,17 @@
+name: "Linear axes & gantries"
+description: "Powered slides, Cartesian robots and transfer axes for automation cells."
+items:
+  - screw-pick-gantry/item.yml
+  - screw-scan-gantry/item.yml
+  - screw-xyz-dispensing/item.yml
+  - xy-theta-alignment/item.yml
+  - fixture-xz-inserter/item.yml
+  - lift-rotate-nest/item.yml
+  - lift-transfer-nest/item.yml
+  - radial-seam-stage/item.yml
+  - micro-xy-probe/item.yml
+  - belt-cartesian-palletizer/item.yml
+  - quad-tool-bridge/item.yml
+  - belt-xy-router/item.yml
+  - extendable-inspection-lance/item.yml
+  - robot-seventh-axis/item.yml

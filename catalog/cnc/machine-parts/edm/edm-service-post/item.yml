@@ -1,0 +1,9 @@
+name: "Bed support post"
+source: "Custom"
+standard: "28 mm square stainless bar × 450 mm"
+family: "machine-stock"
+description: "Match all four posts. Tap both ends M8 on center."
+application: "Used in XY wire EDM with measured pay-off tension. Check travel and workholding for small conductive coupons."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["28 mm square stainless bar × 450 mm"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "28 mm square stainless bar × 450 mm"}, "seat": {"Tap": "M8 × 18 deep"}}]

@@ -1,0 +1,9 @@
+name: "Vertical servo positioner"
+source: "Purchased"
+standard: "KUKA KP1-V500"
+family: "robot-stock"
+description: "Specify the vertical floor unit without a turning-range-limited energy supply for this continuous cycle."
+application: "Used in Vertical fixture turntable. Keep a robot camera fixed while presenting the four sides of a valve body for inspection."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["KUKA KP1-V500", "rotary indexer", "four station", "поворотний стіл", "зовнішня вісь", "позиціонер"]
+variants: [{"id": "default", "options": {}, "specs": {"Process": "Four 90° indexes with an inspection dwell after each index", "Axis": "Vertical servo"}, "seat": {"Face height": "705 mm", "Through passage": "60 mm", "Nest": "Centered above the vertical datum"}}]

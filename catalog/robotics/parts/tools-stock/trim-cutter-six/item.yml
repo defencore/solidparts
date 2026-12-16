@@ -1,0 +1,9 @@
+name: "Two-flute end mill"
+source: "Purchased"
+standard: "Ø6 × 16 mm · 6 mm shank"
+family: "robot-stock"
+description: "A 47 mm long cutter is shown with 30 mm free projection. Match speed rating to the spindle."
+application: "Used in ER16 trimming spindle. Mount on a rigid Cartesian robot for trimming thermoformed plastic. Check the swept nut against raised edges."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["Ø6 × 16 mm · 6 mm shank", "AMB", "milling", "routing", "обрізка", "фрезерний шпиндель", "ER16"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "Ø6 × 16 mm · 6 mm shank"}, "seat": {"Shank": "Ø6 mm"}}]

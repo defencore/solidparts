@@ -1,0 +1,9 @@
+name: "Straightener miniature bearing"
+source: "Purchased"
+standard: "EZO 693ZZ"
+family: "machine-stock"
+description: "Fit one shielded bearing to each grooved wheel. Clamp the inner ring only."
+application: "Used in XY wire EDM with measured pay-off tension. Check travel and workholding for small conductive coupons."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["EZO 693ZZ"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "EZO 693ZZ"}, "seat": {"Size": "3 × 8 × 4 mm"}}]

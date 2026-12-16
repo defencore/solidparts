@@ -1,0 +1,9 @@
+name: "Water system base plate"
+source: "Custom"
+standard: "585 × 310 × 18 mm"
+family: "machine-stock"
+description: "Drill all four support seats in one setup. Add external diagonal bracing and anchor to a rigid cabinet."
+application: "Used in XY wire EDM with measured pay-off tension. Check travel and workholding for small conductive coupons."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["585 × 310 × 18 mm"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "585 × 310 × 18 mm"}, "seat": {"Grid": "555 × 280 mm"}}]

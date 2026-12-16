@@ -1,0 +1,9 @@
+name: "Radial air chuck MHS3-50D"
+source: "Purchased"
+standard: "SMC MHS3-50D"
+family: "robot-stock"
+description: "Double acting, master jaws included. Match the rear mounting pattern and pneumatic option."
+application: "Used in Three-jaw bearing loader. Center a Ø16 mm bearing outer race before placing it in a press nest."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["SMC MHS3-50D", "MHS3-50D", "SMC", "centric gripper", "external", "трикулачковий", "центрування"]
+variants: [{"id": "default", "options": {}, "specs": {"Body diameter": "70 mm", "Stroke per jaw": "6 mm", "Jaws": "3"}, "seat": {"Mount": "3 × M6, Ø62 mm pitch circle", "Finger interface": "2 × M5, 14 mm centers"}}]

@@ -1,0 +1,10 @@
+name: "Wire brake compression spring"
+source: "Purchased"
+standard: "Stainless spring · 0.8 × 8 × 20 mm"
+family: "machine-stock"
+description: "Request a spring with matched end seats and a measured rate. Measure solid height and verify reserve at full release."
+application: "Used in Four-axis immersion wire EDM. Straight and tapered wire paths through conductive stock. Check generator, gap control and flushing separately."
+principle: "Request a supplier drawing and quotation for this interface. Dimensions are space allowances for integration."
+keywords: ["Stainless spring · 0.8 × 8 × 20 mm"]
+quote: true
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "Stainless spring · 0.8 × 8 × 20 mm"}, "seat": {"Free": "20 mm", "Outside": "8 mm", "Turns": "8 turns", "Wire": "Ø0.8 mm"}}]

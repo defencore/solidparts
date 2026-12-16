@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -17,6 +18,14 @@ CLI = os.getenv("SOLIDCRAFT_CLI") or shutil.which("solidcraft-cli") or (
 )
 # Camera angles are azimuth, elevation and clockwise roll, in degrees.
 ANGLES = {
+    "wire-edm": (-64, 18, 0),
+    "edm-wire-feed": (-78, 15, 0),
+    **{s: (-68, 26, 0) for s in ("edm-tool-lower-plate", "edm-tool-upper-plate", "edm-tool-jig",
+                                "edm-tool-sheave", "edm-take-reel", "edm-take-pinion", "edm-tool-lever")},
+    **{s: (32, -56, 0) for s in ('edm-guide','edm-guide-sleeve','edm-die-retainer',
+                                  'edm-contact-adapter','edm-guide-adapter')},
+    "printer-enclosed-mini": (-68, 16, 0),
+    "printer-enclosed-large": (-85, 17, 0),
     "inductive-sensor": (42, 27, -38),
     "temperature-cartridge": (40, -30, -40),
     "optical-fork": (-66, 30, 0),
@@ -267,10 +276,22 @@ def render(source, folder, renderer):
     slug = source.parent.name
     print(f"Rendering {slug}", flush=True)
     mesh = folder / slug
-    subprocess.run([CLI, "run", source, "--quiet", "--out", mesh.with_suffix(".obj")], check=True)
+    robot = "robotics" in source.parts
+    machine = "machines" in source.parts
+    tolerance = ["--chord", ".28" if machine else ".09"] if machine or robot or "machine-parts" in source.parts else []
+    if slug.startswith("printer-open-"):
+        tolerance = ["--chord", ".09"]
+        # Separate the build plate and nozzle for the catalog thumbnail.
+        tolerance.extend(["--param", "Cycle=77"])
+    subprocess.run([CLI, "run", source, "--quiet", *tolerance, "--out", mesh.with_suffix(".obj")], check=True)
     width = RESOLUTION.get(slug, 720)
     size = width * 2
-    angles = ANGLES.get(slug, (40, 35, 0))
+    angles = ANGLES.get(slug, (-60, 27, 0) if machine else (40, 35, 0))
+    if robot:
+        group = source.parents[1].name.removesuffix('-stock')
+        angles = {"robots": (-62, 23, 0), "grippers": (-65, 25, 0),
+                  "axis": (-57, 37, 0), "mobile": (-60, 22, 0),
+                  "joint-motors": (-65, 54, 0)}.get(group, (-62, 32, 0))
     raw = mesh.with_suffix(".rgba")
     subprocess.run([renderer, mesh, *map(str, angles), str(size), raw], check=True)
     result = mesh.with_suffix(".webp")
@@ -288,6 +309,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("items", nargs="*", help="Item directory name(s). Default: all parts")
     args = parser.parse_args()
+    # An assembly's portable model.sc can be absent on a fresh checkout.
+    if not args.items or any(path.parent.name in args.items and (
+            not path.with_name('model.sc').exists() or path.with_name('linked.sc').exists() or
+            path.is_relative_to(ROOT / 'catalog/robotics') or path.is_relative_to(ROOT / 'catalog/cnc'))
+            for path in (ROOT / 'catalog').rglob('item.yml')):
+        subprocess.run([sys.executable, ROOT / 'tools/cad/linked_models.py'], check=True)
     models = {}
     for item in (ROOT / "catalog").rglob("item.yml"):
         options = sorted(item.parent.glob("*.sc"))

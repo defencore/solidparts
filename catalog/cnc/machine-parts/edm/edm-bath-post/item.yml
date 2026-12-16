@@ -1,0 +1,9 @@
+name: "Undercounter support column"
+source: "Custom"
+standard: "32 mm square stainless bar × 450 mm"
+family: "machine-stock"
+description: "Machine all four supports together. Tap M8 at both ends."
+application: "Used in Four-axis immersion wire EDM. Straight and tapered wire paths through conductive stock. Check generator, gap control and flushing separately."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["32 mm square stainless bar × 450 mm"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "32 mm square stainless bar × 450 mm"}, "seat": {"Tap": "M8 × 18 mm"}}]

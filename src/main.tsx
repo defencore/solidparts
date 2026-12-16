@@ -1,14 +1,11 @@
 import { createRoot } from 'react-dom/client'
 import App from './App'
+import { initialCatalog } from './catalogData'
 import './styles.css'
 import './details.css'
 
 const root = createRoot(document.getElementById('root')!)
-fetch('./data/catalog.json')
-  .then(response => {
-    if (!response.ok) throw new Error('Could not load catalog')
-    return response.json()
-  })
+initialCatalog()
   .then(data => root.render(<App data={data} />))
   .catch(() => root.render(<div className="initial" role="alert">
     <h1>Library unavailable</h1>

@@ -1,0 +1,9 @@
+name: "Brake lever shoulder pin"
+source: "Custom"
+standard: "316L · Ø9 × 29"
+family: "machine-stock"
+description: "Polish the journal and cut an M4 end. Seat the shoulder on the plate without clamping the lever."
+application: "Used in Four-axis immersion wire EDM. Straight and tapered wire paths through conductive stock. Check generator, gap control and flushing separately."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["316L · Ø9 × 29"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "316L · Ø9 × 29"}, "seat": {"Journal": "Ø5 × 20 mm", "Thread": "M4 × 7"}}]

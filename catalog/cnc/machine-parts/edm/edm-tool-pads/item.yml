@@ -1,0 +1,10 @@
+name: "Replaceable friction pad"
+source: "Purchased"
+standard: "Wet friction lining · 2 × 8 × 8"
+family: "machine-stock"
+description: "Bond one pad per jaw. Condition the pair in the working fluid, then measure pulling force and inspect the wire for scoring."
+application: "Used in Four-axis immersion wire EDM. Straight and tapered wire paths through conductive stock. Check generator, gap control and flushing separately."
+principle: "Request a supplier drawing and quotation for this interface. Dimensions are space allowances for integration."
+keywords: ["Wet friction lining · 2 × 8 × 8"]
+quote: true
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "Wet friction lining · 2 × 8 × 8"}, "seat": {"Gap": "0.30 mm at the seated position", "Face": "8 × 8 mm"}}]

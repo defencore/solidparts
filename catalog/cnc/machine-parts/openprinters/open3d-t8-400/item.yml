@@ -1,0 +1,10 @@
+name: "Tr8×8 lead screw and nut · 400 mm"
+source: "Purchased"
+standard: "RM Components RM9244-02"
+family: "machine-stock"
+description: "Use the full 400 mm screw with its supplied brass nut. Confirm the flange layout before machining the cleats."
+application: "Used in Open gantry FFF printer · 350. Print wide fixtures on a bed that stays still in XY. The open sides give access to the lift and belt drives."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["RM Components RM9244-02"]
+order: "RM Components RM9244-02"
+variants: [{"id": "default", "options": {}, "specs": {"Lead": "8 mm/turn", "Pitch": "2 mm", "Starts": "4"}, "seat": {"Coupler": "8 mm"}}]

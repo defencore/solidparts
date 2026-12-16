@@ -1,0 +1,9 @@
+name: "Bell-mouth inlet liner"
+source: "Custom"
+standard: "PTFE · Ø4 × 8 mm"
+family: "machine-stock"
+description: "Polish both entry tapers. Check wire travel at both edges of the supply pack."
+application: "Used in Four-axis immersion wire EDM. Straight and tapered wire paths through conductive stock. Check generator, gap control and flushing separately."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["PTFE · Ø4 × 8 mm"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "PTFE · Ø4 × 8 mm"}, "seat": {"Throat": "Ø1.6 mm × 1.5 mm"}}]

@@ -1,0 +1,10 @@
+name: "2GT 20T toothed idler · Ø3"
+source: "Purchased"
+standard: "RobotDigg IP2GT-20T3B-7-T"
+family: "machine-stock"
+description: "Buy the version supplied with bearings. Secure the inner races on the 3 mm pin and shim to centre the belt. The bearing insert is represented by a single sleeve."
+application: "Used in Enclosed Cartesian printer · 180 mm. Print small sensor carriers and snap-fit covers in a compact cabinet."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["RobotDigg IP2GT-20T3B-7-T"]
+order: "RobotDigg IP2GT-20T3B-7-T"
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "RobotDigg IP2GT-20T3B-7-T"}, "seat": {"Pin": "Ø3 mm", "Belt": "2GT · 6 mm"}}]

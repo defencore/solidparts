@@ -7,7 +7,7 @@ import { driveMotion } from '../src/drive.ts'
 import { driveSpeed, isDrive } from '../src/model.ts'
 import { readFileSync } from 'node:fs'
 
-const {items} = JSON.parse(readFileSync('dist/data/catalog.json'))
+const {items} = JSON.parse(readFileSync('dist/data/library.json'))
 const base = 'http://127.0.0.1:' + (process.env.PORT || '4173') + '/api/designs/'
 const cases = {
   'spur-gear':[1.75,29,12.5,9.25],

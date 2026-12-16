@@ -1,0 +1,33 @@
+name: "CNC mills · parts"
+description: "Components and mounting geometry for cnc mills."
+items:
+  - mill-base/item.yml
+  - mill-bridge/item.yml
+  - mill-column-261/item.yml
+  - mill-table/item.yml
+  - mill-hgr15-400/item.yml
+  - mill-hgh15/item.yml
+  - mill-sfu1605-400/item.yml
+  - mill-bk12/item.yml
+  - mill-bf12/item.yml
+  - mill-coupling/item.yml
+  - mill-nut-seat/item.yml
+  - mill-motor-seat/item.yml
+  - mill-saddle/item.yml
+  - mill-hgr15-500/item.yml
+  - mill-sfu1605-500/item.yml
+  - mill-hgr15-300/item.yml
+  - mill-sfu1605-300/item.yml
+  - mill-head/item.yml
+  - mill-amb-1050/item.yml
+  - mill-clamp43/item.yml
+  - mill-blank/item.yml
+  - mill-chip-pan/item.yml
+  - mill-apron/item.yml
+  - mill-hose-guide/item.yml
+  - mill-chip-elbow/item.yml
+  - mill-aero-21/item.yml
+  - mill-column-351/item.yml
+  - mill-shaft-blank/item.yml
+  - mill-column-471/item.yml
+  - mill-boss-blank/item.yml

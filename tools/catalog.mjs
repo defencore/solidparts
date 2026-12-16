@@ -4,14 +4,32 @@ import { copyFile, mkdir, readFile, realpath, readdir, writeFile, rm } from 'nod
 import { basename, dirname, join, relative, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { parse } from 'yaml'
-import { unzipSync } from 'fflate'
-import { hash, inParallel, mesh, pruneGeometry, thumbnail } from './meshes.mjs'
+import { strToU8, unzipSync, zipSync } from 'fflate'
+import { meshKeys, inParallel, mesh, pruneGeometry, thumbnail } from './meshes.mjs'
+import { shareGeometry } from './shared-geometry.mjs'
+import { addCardImages } from './card-images.mjs'
+import { cardCatalog } from './cards.mjs'
 import { addMountJobs } from './shaft-mounts.mjs'
+import { inspectionViews } from './machine-views.mjs'
 
 const id = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
-// Production writes directly into the site instead of staging a second copy for Vite.
-const output = resolve(process.argv.includes('--dist') ? 'dist/data' : 'public/data')
+// The dev server and production preview share one generated catalog.
+const output = resolve('dist/data')
 const ensure = (condition, file, message) => assert(condition, file + ': ' + message)
+
+// A second static entry point for ?open=. Only visibility differs. Keep the
+// bodies, drives and original study intact so users can show the covers again.
+export function driveView(bytes, covers) {
+  const files = unzipSync(bytes)
+  const doc = JSON.parse(new TextDecoder().decode(files['document.json']))
+  const names = new Set(doc.features.flatMap(feature => feature.body_names || []))
+  for (const name of covers) ensure(names.has(name),doc.name,'Missing cover '+name)
+  doc.visibility ??= {}
+  doc.visibility.hidden_bodies = [...new Set([...(doc.visibility.hidden_bodies || []),...covers])]
+  // Preserve signed zero in the exported motion tracks and joint frames.
+  files['document.json'] = strToU8(JSON.stringify(doc,(_,v)=>Object.is(v,-0) ? JSON.rawJSON('-0') : v))
+  return zipSync(files,{mtime:new Date(1980,0,1),level:9})
+}
 
 async function inside(dir, child) {
   ensure(typeof child === 'string' && child, dir, 'Expected a relative path')
@@ -31,7 +49,7 @@ function record(values, file) {
 // Describe the controls in the actual download, including files with an optional
 // seat cutter. Skip internal dimensions and calculated outputs.
 export function editing(doc) {
-  const params = doc.params.filter(p => !p.model)
+  const params = (doc.params || []).filter(p => !p.model)
   const favorites = new Set(doc.favorites || [])
   const inputs = new Set(doc.configs?.columns.map(c => c.param))
   const names = params.filter(p => (!favorites.size || favorites.has(p.name)) &&
@@ -56,6 +74,14 @@ export function validateBom(items) {
     const seen = new Set()
     for (const row of item.bom || []) {
       ensure(byId.has(row.item), item.id, 'Unknown component ' + row.item)
+      if (item.operation || item.group?.startsWith('robotics/') || row.variant != null) {
+        const stock = byId.get(row.item)
+        const fabrication = stock.source === 'Custom' && stock.family === 'robot-stock'
+        const motor = stock.source === 'Assembly' && stock.family === 'stepper'
+        const module = item.family === 'machine' && ['Custom','Assembly'].includes(stock.source)
+        ensure((stock.source === 'Purchased' || fabrication || motor || module) && stock.variants.some(v => v.id === row.variant),
+          item.id, 'Missing component or size ' + row.item + ' / ' + row.variant)
+      }
       ensure(Number.isInteger(row.quantity) && row.quantity > 0, item.id, 'Invalid component quantity')
       ensure(/^[A-Z][A-Z0-9]*\.\d{2}\.\d{2}\.\d{3}$/.test(row.code) && !seen.has(row.code), item.id, 'Invalid or repeated designation ' + row.code)
       seen.add(row.code)
@@ -64,6 +90,25 @@ export function validateBom(items) {
     complete.add(item.id)
   }
   items.forEach(item => walk(item))
+}
+
+// SolidParts 1.0.5 reads data/catalog.json. Sync can add at most 256 families,
+// and the expanded menu exceeds SolidCraft's plugin manifest limit. Keep the
+// installed library intact and let the website use the full index.
+export function pluginCatalog({ groups, items, featured }) {
+  // Version 1.0.5 imports only standalone designs, including every kit and seat.
+  const supported = items.filter(item => !item.linkedDesign && !item.hasEmbeddedResources &&
+    !/^(robotics|cnc\/(machines|machine-parts))(\/|$)/.test(item.group))
+  validateBom(supported)
+  const ids = new Set(supported.map(item => item.id))
+  const used = new Set(supported.map(item => item.group))
+  // collect() visits parents before children. Retain every occupied ancestor.
+  for (const group of groups.toReversed()) if (used.has(group.id)) used.add(group.parent)
+  return {
+    groups: groups.filter(group => used.has(group.id)),
+    items: supported,
+    featured: featured.filter(id => ids.has(id))
+  }
 }
 
 export async function collect(root = 'catalog') {
@@ -84,17 +129,27 @@ export async function collect(root = 'catalog') {
     ensure(id.test(key) && !items.some(item => item.id === key), file, 'Item folder must be a unique lowercase slug')
     const data = await read(file)
     const names = await readdir(dir)
+    if (names.includes('linked.sc') || names.includes('module.links')) {
+      ensure(names.includes('model.sc'), file, 'Run npm run models to assemble the download')
+    }
     ensure((await readFile(await inside(dir, 'README.md'), 'utf8')).trim(), file, 'Empty README.md')
     const base = 'data/' + key + '/'
     const out = join(output, key)
     const saved = new Map()
+    let hasEmbeddedResources = false
     async function save(model) {
       const path = await inside(dir, model)
       if (saved.has(path)) return saved.get(path)
       ensure(path.endsWith('.sc'), path, 'Expected a .sc file')
       const bytes = await readFile(path)
-      const files = unzipSync(bytes, { filter: f => f.name === 'document.json' || f.name === 'container.json' })
+      const files = unzipSync(bytes, { filter({ name }) {
+        if (name === 'document.json' || name === 'container.json') return true
+        hasEmbeddedResources = true
+        return false
+      } })
       const doc = JSON.parse(new TextDecoder().decode(files['document.json']))
+      ensure(!doc.linked_bodies_left_out, path, 'The download must include all linked bodies')
+      if (data.machine) data.machine.views = inspectionViews(key,group,doc)
       ensure(files['container.json'] && doc.format?.startsWith('solidcraft/') && doc.features?.length, path, 'Invalid SolidCraft model')
       const local = relative(dir, path)
       ensure(/^[\w./ -]+$/.test(local), file, 'Use URL-safe model paths')
@@ -102,21 +157,16 @@ export async function collect(root = 'catalog') {
         await mkdir(dirname(join(out, local)), { recursive: true })
         await copyFile(path, join(out, local))
       })
-      const asset = { path, url: base + local, hash: hash(bytes), edit: editing(doc) }
+      const asset = { path, url: base + local, ...meshKeys(bytes), edit: editing(doc) }
+      if (data.operation?.covers?.length) {
+        asset.insideModel = base + 'inside.sc'
+        jobs.push(async () => {
+          await mkdir(out, {recursive:true})
+          await writeFile(join(out,'inside.sc'),driveView(await readFile(path),data.operation.covers))
+        })
+      }
       saved.set(path, asset)
       return asset
-    }
-    async function printable(model) {
-      const path = await inside(dir, model)
-      const local = relative(dir, path)
-      ensure(/^[\w/-]+\.stl$/.test(local), path, 'Expected a local binary STL')
-      const bytes = await readFile(path)
-      ensure(bytes.length > 84 && bytes.length === 84 + bytes.readUInt32LE(80)*50, path, 'Invalid STL triangle count')
-      jobs.push(async () => {
-        await mkdir(dirname(join(out, local)), {recursive:true})
-        await copyFile(path, join(out, local))
-      })
-      return base + local
     }
     const model = data.model || (names.includes('model.sc') ? 'model.sc' : names.find(n => n.endsWith('.sc')))
     const defaultFile = await save(model)
@@ -131,6 +181,9 @@ export async function collect(root = 'catalog') {
     const choices = new Set()
     for (const config of data.variants || [{ id: 'default' }]) {
       ensure(id.test(config.id) && !variants.some(v => v.id === config.id), file, 'Invalid or duplicate variant ' + config.id)
+      for (const field of Object.keys(config)) {
+        if (field.endsWith('Model')) ensure(['kitModel', 'seatModel'].includes(field), file, 'Unsupported model field ' + field)
+      }
       const options = record(config.options || {}, file)
       const signature = JSON.stringify(Object.entries(options).sort())
       ensure(!choices.has(signature), file, 'Duplicate set of options for ' + config.id)
@@ -139,20 +192,21 @@ export async function collect(root = 'catalog') {
       const asset = await save(config.model || (variants.length ? 'variants/' + config.id + '.sc' : model))
       const preview = asset.hash + '.bin'
       jobs.push(async () => {
-        const source = await mesh(asset.path, asset.hash)
+        const source = await mesh(asset.path, asset)
         await mkdir(out, { recursive: true })
         await copyFile(source, join(out, preview), constants.COPYFILE_FICLONE)
       })
       const kit = config.kitModel && await save(config.kitModel)
       variants.push({ id: config.id, options, specs: record(config.specs || {}, file), seat: record(config.seat || {}, file),
-        printModel: config.printModel ? await printable(config.printModel) : undefined,
         seatModel: config.seatModel ? (await save(config.seatModel)).url : undefined,
         kitModel: kit?.url, kitEdit: kit?.edit, edit: asset.edit,
-        model: asset.url, preview: base + preview })
+        model: asset.url, insideModel: asset.insideModel, preview: base + preview })
     }
     ensure(variants.length, file, 'No variants')
     ensure(['Custom', 'Purchased', 'Assembly'].includes(data.source || 'Custom'), file, 'Invalid source')
-    items.push({ source: 'Custom', standard: '', keywords: [], ...data, id: key, group, image: base + image, variants })
+    items.push({ source: 'Custom', standard: '', keywords: [], ...data, id: key, group, image: base + image,
+      ...(names.includes('linked.sc') && { linkedDesign: true }),
+      ...(hasEmbeddedResources && { hasEmbeddedResources }), variants })
   }
 
   async function visit(file, parent) {
@@ -192,9 +246,17 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) 
       if (v.shafts) v.mountsPublished = v.published && JSON.stringify(v.shafts) === JSON.stringify(live.shafts)
     }
   } catch (error) { if (error.code !== 'ENOENT') throw error }
+  // The plugin uses the preview name to check the native archive. Only the
+  // website needs the extra geometry references used by the 3D viewer.
+  const plugin = JSON.stringify(pluginCatalog(catalog))
   await rm(output, { recursive: true, force: true })
   await inParallel(jobs)
-  await writeFile(join(output, 'catalog.json'), JSON.stringify(catalog))
-  await pruneGeometry(catalog.items.flatMap(i => i.variants.map(v => v.preview)))
+  const variants = catalog.items.flatMap(item => item.variants)
+  const [reuse] = await Promise.all([shareGeometry(output, variants), addCardImages(output,catalog.items)])
+  console.log(`Reused geometry in ${reuse.count} previews with ${reuse.packs} shared files, saving ${reuse.saved} bytes.`)
+  await writeFile(join(output, 'cards.json'), JSON.stringify(cardCatalog(catalog)))
+  await writeFile(join(output, 'library.json'), JSON.stringify(catalog))
+  await writeFile(join(output, 'catalog.json'), plugin)
+  await pruneGeometry(variants.map(v => v.preview))
   console.log('Built ' + catalog.items.length + ' parts, ' + catalog.items.reduce((sum, i) => sum + i.variants.length, 0) + ' configurations.')
 }

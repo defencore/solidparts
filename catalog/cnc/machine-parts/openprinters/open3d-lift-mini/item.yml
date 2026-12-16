@@ -1,0 +1,9 @@
+name: "Z lift cleat · mini"
+source: "Custom"
+standard: "86 × 54 × 40 mm billet"
+family: "machine-stock"
+description: "Make one mirrored pair. Machine the nut bore and 16 mm bolt circle relative to the rail mounting face. Use the rear lip to carry the X profile."
+application: "Used in Compact moving-bed FFF printer · 160. Print small brackets and prototype fittings. Leave space ahead of and behind the frame for bed cables."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["86 × 54 × 40 mm billet"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "86 × 54 × 40 mm billet"}, "seat": {}}]

@@ -1,0 +1,17 @@
+name: "Rotary axes & positioners"
+description: "Rotary actuators, positioners and indexing mechanisms for tools and workpieces."
+items:
+  - tilt-turn-table/item.yml
+  - drop-arm-positioner/item.yml
+  - fixture-dial/item.yml
+  - station-changer/item.yml
+  - cantilever-headstock/item.yml
+  - bridge-trunnion/item.yml
+  - twin-trunnion-carousel/item.yml
+  - barrel-fixture-exchange/item.yml
+  - dual-tilt-exchange/item.yml
+  - pipe-roller-bed/item.yml
+  - strain-wave-wrist/item.yml
+  - optical-index-stage/item.yml
+  - vane-tool-inverter/item.yml
+  - rack-pinion-transfer/item.yml

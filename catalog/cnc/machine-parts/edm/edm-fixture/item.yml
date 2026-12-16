@@ -1,0 +1,9 @@
+name: "Open wire-cut fixture"
+source: "Custom"
+standard: "245 × 114 × 16 aluminium plate"
+family: "machine-stock"
+description: "Mill the clear window and tap both clamping rails for light test coupons."
+application: "Used in XY wire EDM with measured pay-off tension. Check travel and workholding for small conductive coupons."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["245 × 114 × 16 aluminium plate"]
+variants: [{"id": "default", "options": {}, "specs": {"Clear window": "92 × 80 mm", "Work plane": "194 mm above Z datum"}, "seat": {"Clamp holes": "M6 on X ±54 mm with 32 mm spacing", "Riser": "Four Ø6.6 holes on 25 × 50 mm"}}]

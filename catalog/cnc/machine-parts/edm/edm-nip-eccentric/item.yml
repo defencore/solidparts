@@ -1,0 +1,9 @@
+name: "Nip pressure eccentric"
+source: "Custom"
+standard: "Ø12 × 16 bronze blank"
+family: "machine-stock"
+description: "Set the Ø8 stud at the leftmost eccentric position for zero squeeze. Rotate to bring the compliant roller towards the capstan. Check traction and wire roundness before locking."
+application: "Used in XY wire EDM with measured pay-off tension. Check travel and workholding for small conductive coupons."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["Ø12 × 16 bronze blank"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "Ø12 × 16 bronze blank"}, "seat": {"Eccentricity": "0.50 mm", "Stud": "Ø8 mm"}}]

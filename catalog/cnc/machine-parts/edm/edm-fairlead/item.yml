@@ -1,0 +1,9 @@
+name: "Bell-mouth wire fairlead"
+source: "Custom"
+standard: "Ø12 × 10 polished ceramic"
+family: "machine-stock"
+description: "Polish both flares through the throat. Secure at the measured pitch without edge loading."
+application: "Used in XY wire EDM with measured pay-off tension. Check travel and workholding for small conductive coupons."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["Ø12 × 10 polished ceramic"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "Ø12 × 10 polished ceramic"}, "seat": {"Bore": "Ø0.8 mm", "Entry and exit": "90° cones with 1 mm straight throat"}}]

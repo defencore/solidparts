@@ -1,0 +1,9 @@
+name: "Ram mounting plate"
+source: "Purchased"
+standard: "Zaber AP266"
+family: "robot-stock"
+description: "Join the quad carriage and the stationary Z drive with the matching factory screws. The plate is shown as a mounting envelope."
+application: "Used in XYZ belt palletizing portal. Carry cartons between a pickup point and a pallet grid. Attach the vacuum array to the lower end of the moving ram."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["Zaber AP266", "Cartesian robot", "лінійний модуль", "cartesian gantry", "палетизатор", "портальний робот"]
+variants: [{"id": "default", "options": {}, "specs": {"Thickness": "6 mm"}, "seat": {"Footprint": "152 × 96 mm"}}]

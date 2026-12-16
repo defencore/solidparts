@@ -1,0 +1,11 @@
+name: "ER16 trimming spindle"
+standard: "IND.05.11.000"
+source: "Assembly"
+family: "robot-cell"
+description: "A bearing-supported rotor drives an ER16 tool from a fixed 43 mm clamping neck."
+application: "Mount on a rigid Cartesian robot for trimming thermoformed plastic. Check the swept nut against raised edges."
+principle: "Clamp only the 43 mm collar in a split mount and fit a matched collet. Set tool length from the actual assembly. The animation is a single slowed revolution. The motor shell and flute relief are approximate. Provide a rigid carriage, speed control, enclosure and chip extraction. Hide the motor shell to see the rotor, shaft and cooling impeller rotating with the tool. Rotor and fan dimensions illustrate the working principle."
+bom: [{"item": "fme-1050-p", "variant": "default", "note": "Specify the ER16 version with integrated 43 mm clamping collar.", "quantity": 1, "code": "IND.05.11.001"}, {"item": "er16-collet-six", "variant": "default", "note": "Seat in the retaining nut before mounting to the spindle. Collet slots and taper are simplified.", "quantity": 1, "code": "IND.05.11.002"}, {"item": "trim-cutter-six", "variant": "default", "note": "A 47 mm long cutter is shown with 30 mm free projection. Match speed rating to the spindle.", "quantity": 1, "code": "IND.05.11.003"}]
+keywords: ["AMB", "milling", "routing", "обрізка", "фрезерний шпиндель", "ER16", "робот", "робототехніка", "industrial robotics", "AMB 1050 FME-P 230 V · 06082701", "ER16 · 6 mm", "Ø6 × 16 mm · 6 mm shank"]
+operation: {"axes": [{"name": "Collet rotation", "axis": [0, 0, 1], "origin": [0, 0, 195], "values": [0, 90, 180, 270, 360], "kind": "revolute", "parent": "base", "key": "spin", "bodies": ["Rotor", "Impeller", "Nut", "Collet", "Cutter"], "component": "Input 1 - Collet rotation"}], "covers": ["Windings", "Fan casing", "Front bearing", "Clamping neck"], "phases": ["Quarter turn", "Half turn", "Three quarters", "Full turn"]}
+variants: [{"id": "default", "options": {}, "specs": {"Cycle steps": "4", "Moving axes": "1", "Spindle": "1050 W", "Tool": "Ø6 mm two-flute cutter", "Example projection": "30 mm", "Drive": "Electric"}, "seat": {"Clamp": "Ø43 mm Euro neck", "Chuck": "ER16", "Shank": "6 mm"}}]

@@ -1,0 +1,9 @@
+name: "Mast camera bracket blank"
+source: "Custom"
+standard: "Aluminium 220 × 136 × 45 mm"
+family: "robot-stock"
+description: "Mill a 4 mm base with a 104 mm wide upright. Transfer the column drilling and add the two camera holes."
+application: "Used in Telescoping inventory camera mast. Inspect barcodes or bin occupancy in two shelf rows 450 mm apart from a stationary indoor inventory robot."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["Aluminium 220 × 136 × 45 mm", "AMR", "camera mast", "stereo vision", "LINAK", "RealSense", "камера", "сканер", "щогла"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "Aluminium 220 × 136 × 45 mm"}, "seat": {"Optical axis": "21 mm above base top", "Back plate": "4 mm thick"}}]

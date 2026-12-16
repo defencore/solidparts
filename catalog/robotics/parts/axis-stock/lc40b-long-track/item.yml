@@ -1,0 +1,9 @@
+name: "Long dual-carriage belt axis"
+source: "Purchased"
+standard: "Zaber LC40B1500-N2-KM01"
+family: "robot-stock"
+description: "Specify two carriages and the X-NMS23 motor kit. The common plate fixes the usable carriage spacing."
+application: "Used in Seventh axis for a lightweight arm. Relocate a small inspection arm between fixtures 1.2 m apart. Move the arm to a folded travel pose before transferring."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["Zaber LC40B1500-N2-KM01", "Cartesian robot", "лінійний модуль", "external axis", "robot track", "сьома вісь", "рейка робота"]
+variants: [{"id": "default", "options": {}, "specs": {"Rail length": "1,652 mm", "Carriage pitch here": "150 mm"}, "seat": {"Carriage": "M4 on 50 × 25 mm centers"}}]

@@ -1,0 +1,15 @@
+name: "Mobile robot drives"
+description: "Traction, steering and payload transfer for autonomous platforms."
+items:
+  - amr-wheel-hanger/item.yml
+  - amr-differential-axle/item.yml
+  - amr-skid-cradle/item.yml
+  - amr-rocker-bogie/item.yml
+  - agv-steer-pod/item.yml
+  - agv-dual-steer/item.yml
+  - agv-crab-bridge/item.yml
+  - amr-rack-exchange/item.yml
+  - amr-tote-roller/item.yml
+  - amr-elevating-roller/item.yml
+  - agv-cart-latch/item.yml
+  - amr-inventory-mast/item.yml

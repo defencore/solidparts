@@ -1,0 +1,9 @@
+name: "Lift and transfer top module"
+source: "Purchased"
+standard: "ROEQ TR1000 Auto · 200s3000"
+family: "robot-stock"
+description: "Order the automatic-height conveyor for MiR600 or MiR1350 with its robot mounting kit."
+application: "Used in Variable-height pallet conveyor. Exchange a rigid 1000 × 800 mm pallet between conveyors at 563 mm and 803 mm using a MiR1350 or MiR600."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["ROEQ TR1000 Auto · 200s3000", "MiR1350", "MiR600", "ROEQ", "TR1000", "pallet", "роликовий конвеєр", "палетний підйомник"]
+variants: [{"id": "default", "options": {}, "specs": {"Lift": "240 mm", "Transfer bed": "1320 × 1066 mm"}, "seat": {"Envelope": "1435 × 1097 mm"}}]

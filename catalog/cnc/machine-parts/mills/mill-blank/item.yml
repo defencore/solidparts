@@ -1,0 +1,9 @@
+name: "Four-hole setup blank"
+source: "Custom"
+standard: "240 × 180 × 12 mm · POM"
+family: "machine-stock"
+description: "Drill Ø6.6 on a 200 × 150 mm rectangle and recess Ø11 × 7 mm to keep the screw heads below the surface."
+application: "Used in Fixed-bridge XYZ mill. Face and pocket flat polymer parts or tooling boards."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["240 × 180 × 12 mm · POM"]
+variants: [{"id": "default", "options": {}, "specs": {"Blank": "240 × 180 × 12 mm · POM"}, "seat": {"Installation": "Drill Ø6.6 on a 200 × 150 mm rectangle and recess Ø11 × 7 mm to keep the screw heads below the surface."}}]

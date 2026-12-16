@@ -1,0 +1,9 @@
+name: "Stereo depth camera"
+source: "Purchased"
+standard: "RealSense D435i"
+family: "robot-stock"
+description: "Centre the camera on the vertical face. Keep USB connector and lens windows clear."
+application: "Used in Telescoping inventory camera mast. Inspect barcodes or bin occupancy in two shelf rows 450 mm apart from a stationary indoor inventory robot."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["RealSense D435i", "AMR", "camera mast", "stereo vision", "LINAK", "RealSense", "камера", "сканер", "щогла"]
+variants: [{"id": "default", "options": {}, "specs": {"Nominal envelope": "90 × 25 × 25 mm"}, "seat": {"Rear mount": "2 × M3 at 50 mm centres, maximum 3 mm insertion"}}]

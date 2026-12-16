@@ -4,7 +4,7 @@ import { href, isDrive, route, type Catalog } from '../src/model'
 test('every drive size loads its matching native file and interactive preview', async ({page, request}) => {
   test.setTimeout(360000)
   await page.setViewportSize({width:1024,height:768})
-  const catalog: Catalog = await (await request.get('./data/catalog.json')).json()
+  const catalog: Catalog = await (await request.get('./data/library.json')).json()
   const errors: string[] = []
   page.on('pageerror', error => errors.push(error.message))
   page.on('console', msg => {

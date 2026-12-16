@@ -1,0 +1,9 @@
+name: "Contact sleeve"
+source: "Custom"
+standard: "PEEK Ø8.2 × 28 mm"
+family: "machine-stock"
+description: "Bore through the sleeve at the wire axis. Retain and seal both ends with the matched contact holder."
+application: "Used in XY wire EDM with measured pay-off tension. Check travel and workholding for small conductive coupons."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["PEEK Ø8.2 × 28 mm"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "PEEK Ø8.2 × 28 mm"}, "seat": {"Bore": "Ø7 mm with Ø3 wire window"}}]

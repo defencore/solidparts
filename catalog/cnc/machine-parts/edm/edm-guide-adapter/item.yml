@@ -1,0 +1,9 @@
+name: "Diamond guide adapter"
+source: "Custom"
+standard: "Ø16 × 40 stainless blank"
+family: "machine-stock"
+description: "Bore the pilot to the matched sleeve and tap for the flush retainer. Reverse the lower adapter."
+application: "Used in Wire EDM feed with a load roller. Integrate the short-run wire path and tension sensor with a separate work stage."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["Ø16 × 40 stainless blank"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "Ø16 × 40 stainless blank"}, "seat": {"Shank": "Ø16 × 40 mm", "Seat": "Ø10 × 10 recess behind M12 × 0.5 ring"}}]

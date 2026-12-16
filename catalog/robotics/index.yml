@@ -1,0 +1,11 @@
+name: Robotics
+description: Choose a mechanism for a robot cell or a mobile platform. Inspect the working cycle, mounting interfaces and parts list.
+groups:
+  - robots/index.yml
+  - grippers/index.yml
+  - robot-drives/index.yml
+  - axis/index.yml
+  - mobile/index.yml
+  - tools/index.yml
+  - modules/index.yml
+  - parts/index.yml

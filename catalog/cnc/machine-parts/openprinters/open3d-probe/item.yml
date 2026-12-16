@@ -1,0 +1,10 @@
+name: "Retractable bed probe"
+source: "Purchased"
+standard: "ANTCLABS BLTouch Smart V3.1"
+family: "machine-stock"
+description: "Install with the supplied mounting screws. The model shows a stowed pin 3 mm above the nozzle. Check deployment and calibrate the trigger point before homing."
+application: "Used in Compact moving-bed FFF printer · 160. Print small brackets and prototype fittings. Leave space ahead of and behind the frame for bed cables."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["ANTCLABS BLTouch Smart V3.1"]
+order: "ANTCLABS BLTouch Smart V3.1"
+variants: [{"id": "default", "options": {}, "specs": {"Offset from nozzle": "X 0, Y −60 mm"}, "seat": {"Mount": "2 × Ø3.2 mm on 18 mm centers"}}]

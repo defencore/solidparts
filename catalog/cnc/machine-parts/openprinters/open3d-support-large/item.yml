@@ -1,0 +1,9 @@
+name: "Build plate support · large"
+source: "Custom"
+standard: "360 × 360 × 6 mm aluminum"
+family: "machine-stock"
+description: "Cut out the center, retain the four leveling seats and tap four M4 holes for the lift cleats."
+application: "Used in Open gantry FFF printer · 350. Print wide fixtures on a bed that stays still in XY. The open sides give access to the lift and belt drives."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["360 × 360 × 6 mm aluminum"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "360 × 360 × 6 mm aluminum"}, "seat": {}}]

@@ -1,0 +1,9 @@
+name: "Electric milling motor"
+source: "Purchased"
+standard: "AMB 1050 FME-P 230 V · 06082701"
+family: "robot-stock"
+description: "Specify the ER16 version with integrated 43 mm clamping collar."
+application: "Used in ER16 trimming spindle. Mount on a rigid Cartesian robot for trimming thermoformed plastic. Check the swept nut against raised edges."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["AMB 1050 FME-P 230 V · 06082701", "AMB", "milling", "routing", "обрізка", "фрезерний шпиндель", "ER16"]
+variants: [{"id": "default", "options": {}, "specs": {"Motor": "1050 W"}, "seat": {"Clamp": "43 mm"}}]

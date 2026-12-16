@@ -1,0 +1,9 @@
+name: "Festo 60P servo with multi-turn encoder"
+source: "Purchased"
+standard: "Festo EMMT-AS-60-S-LS-RM"
+family: "machine-stock"
+description: "Specify the 5242197 short body with no brake or shaft key. Confirm controller, cables and torque requirements before purchase."
+application: "Used in Fiber sheet cutting portal. Reserve space for a certified enclosed commercial sheet metal cutter and check its mechanical travel against fixtures."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["Festo EMMT-AS-60-S-LS-RM"]
+variants: [{"id": "default", "options": {}, "specs": {"Article": "5242197", "Length": "144.5 mm including shaft"}, "seat": {"Flange": "62 × 62 mm · 4 × Ø4.3 on Ø70", "Shaft": "Ø14 × 30 mm"}}]

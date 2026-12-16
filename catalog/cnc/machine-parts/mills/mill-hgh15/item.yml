@@ -1,0 +1,10 @@
+name: "Square guide carriage"
+source: "Purchased"
+standard: "HIWIN HGH15CAZAH"
+family: "machine-stock"
+description: "Fit four blocks per axis on paired H-grade rails. Set carriage centers 80 mm apart on each rail."
+application: "Used in Fixed-bridge XYZ mill. Face and pocket flat polymer parts or tooling boards."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["HIWIN HGH15CAZAH", "HIWIN HGH15CAZAH (5-001624)"]
+order: "HIWIN HGH15CAZAH (5-001624)"
+variants: [{"id": "default", "options": {}, "specs": {"Height": "28 mm including rail", "Fixing": "4 × M4 × 5 deep on 26 × 26 mm", "Envelope": "61.4 × 34 mm, 39.4 mm steel body", "Preload": "ZA"}, "seat": {}}]

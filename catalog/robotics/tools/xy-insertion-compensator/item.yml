@@ -1,0 +1,11 @@
+name: "Floating assembly wrist"
+standard: "IND.05.07.000"
+source: "Assembly"
+family: "robot-cell"
+description: "Two lateral degrees of freedom and a small rotation let a tooling plate follow a lead-in chamfer."
+application: "Insert a keyed connector into a fixture when the gripped housing has small lateral and yaw errors."
+principle: "Install the compensation unit between the robot and the connector gripper. Unlock during alignment, unload the springs after insertion and center before locking. The two guided slides illustrate the available compliance. The actual centering springs, lock and output fastener pattern require the manufacturer drawing."
+bom: [{"item": "age-xy-050", "variant": "default", "note": "Use the purchased unit with integrated return springs. Select the gripper adapter for the actual tooling.", "quantity": 1, "code": "IND.05.07.001"}]
+keywords: ["SCHUNK", "XY compensation", "insertion", "компенсатор", "встановлення роз’ємів", "робот", "робототехніка", "industrial robotics", "SCHUNK AGE-XY-050 · 324450"]
+operation: {"axes": [{"name": "Lateral X", "axis": [1, 0, 0], "origin": [0, 0, 18], "values": [0, 1.8, 1.8, 1.8, 1.8, 0], "kind": "slider", "parent": "base", "key": "x", "bodies": ["X carrier"], "component": "Input 1 - Lateral X"}, {"name": "Lateral Y", "axis": [0, 1, 0], "origin": [0, 0, 26], "values": [0, 0, 0, -1.2, -1.2, 0], "kind": "slider", "parent": "x", "key": "y", "bodies": ["Y carrier", "Bearing"], "component": "Input 2 - Lateral Y"}, {"name": "Yaw correction", "axis": [0, 0, 1], "origin": [0, 0, 36], "values": [0, 0, 7, 7, 7, 0], "kind": "revolute", "parent": "y", "key": "yaw", "bodies": ["Bearing hub", "Output plate"], "component": "Input 3 - Yaw correction"}], "covers": [], "phases": ["Locate feature", "Correct yaw", "Follow lead in", "Seat connector", "Unload"]}
+variants: [{"id": "default", "options": {}, "specs": {"Cycle steps": "5", "Moving axes": "3", "Housing": "Ø65 × 48 mm", "Lateral compliance": "±2.5 mm", "Rotation allowance": "±12°", "Example offset": "1.8 × 1.2 mm and 7°"}, "seat": {"Robot side": "ISO 9409-1-50-4-M6", "Tool side": "AGE-XY-050 tool adapter", "Lock": "Pneumatic"}}]

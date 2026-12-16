@@ -1,0 +1,9 @@
+name: "Parallel finger unit MHZL2-20D"
+source: "Purchased"
+standard: "SMC MHZL2-20D"
+family: "robot-stock"
+description: "Order the standard double-acting version with mounting threads in the opening direction."
+application: "Used in Undercut flange lifter. Lift a tray insert with a 7 mm neck and a 12 mm head. The hooks clear the head when open and seat below it."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["SMC MHZL2-20D", "MHZL2-20D", "undercut", "undercut fingers", "гачковий захват", "підхоплення"]
+variants: [{"id": "default", "options": {}, "specs": {"Total closing travel": "22 mm", "Body width": "46 mm"}, "seat": {"Rear mount": "2 × M5, 22 mm centers", "Attachment threads": "2 × M4 on 10 mm centers per finger"}}]

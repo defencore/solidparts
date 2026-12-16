@@ -1,0 +1,9 @@
+name: "640 mm printer cabinet skins"
+source: "Custom"
+standard: "3 mm sheet set · 640 mm square cap"
+family: "machine-stock"
+description: "Cut three 640 × 600 side and rear sheets and two 640 mm squares. Bore the top feed and the rear loom passage. Fit grommets and leave cable slack for the full stroke."
+application: "Used in Enclosed Cartesian printer · 350 mm. Keep large parts stationary in XY when printing long ducts, enclosures and panel fixtures."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["3 mm sheet set · 640 mm square cap"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "3 mm sheet set · 640 mm square cap"}, "seat": {"Top feed": "Ø10 mm, 25 mm forward of centre", "Rear exit": "Ø20 at Z42 mm"}}]

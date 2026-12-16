@@ -1,0 +1,17 @@
+name: "Industrial grippers"
+description: "Pneumatic gripping units with guided jaw motion and tooling interfaces."
+items:
+  - bearing-chuck/item.yml
+  - square-chuck/item.yml
+  - cable-chuck/item.yml
+  - bore-expander/item.yml
+  - angular-tab-grip/item.yml
+  - fold-away-grip/item.yml
+  - rack-grip/item.yml
+  - toggle-grip/item.yml
+  - relay-picker/item.yml
+  - flange-fork/item.yml
+  - thin-tray-pick/item.yml
+  - wide-case-grip/item.yml
+  - index-grip/item.yml
+  - seal-installer/item.yml

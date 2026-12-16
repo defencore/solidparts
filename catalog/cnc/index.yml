@@ -1,6 +1,8 @@
 name: CNC & 3D printing
-description: Build a gantry, mount a motor or set up the print head of a desktop machine.
+description: Explore complete machine assemblies, inspect their drives or choose components for your own build.
 groups:
+  - machines/index.yml
+  - machine-parts/index.yml
   - steppers/index.yml
   - rails/index.yml
   - fittings/index.yml

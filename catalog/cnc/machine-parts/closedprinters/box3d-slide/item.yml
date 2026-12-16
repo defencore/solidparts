@@ -1,0 +1,9 @@
+name: "Twin MGN12H bed yoke"
+source: "Custom"
+standard: "EN AW-6082 T6 · 39 × 98 × 42 mm"
+family: "machine-stock"
+description: "Counterbore from the inside face for the carriage screws. Face the upper pad after milling the nut pocket."
+application: "Used in Enclosed Cartesian printer · 180 mm. Print small sensor carriers and snap-fit covers in a compact cabinet."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["EN AW-6082 T6 · 39 × 98 × 42 mm"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "EN AW-6082 T6 · 39 × 98 × 42 mm"}, "seat": {}}]

@@ -1,14 +1,14 @@
-"""Generate and verify native pilot-hole test strips and printable binary STL copies."""
+"""Generate and verify native pilot-hole test strips for SolidCraft."""
 from hashlib import sha256
 import json
 import math
 from pathlib import Path
-import struct
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 from hardware import CATALOG, mm, profile
 from motion import Part, run
+from native_format import original_format
 
 
 ROOT = CATALOG / 'self-tapping' / 'pilot-test-strip'
@@ -68,7 +68,7 @@ def write_native(source, destination):
         for r in table['rows']
     }
     with ZipFile(destination, 'w') as archive:
-        archive.writestr(ZipInfo('document.json'), json.dumps(doc, separators=(',', ':'), sort_keys=True),
+        archive.writestr(ZipInfo('document.json'), json.dumps(original_format(doc), separators=(',', ':'), sort_keys=True),
                          compress_type=ZIP_DEFLATED)
         archive.writestr(ZipInfo('container.json'), container, compress_type=ZIP_DEFLATED)
 
@@ -88,23 +88,8 @@ def check_shape(measure, inspection, d, depth, offset=0):
         assert abs(hole['countersink']['angle_deg'] - 90) < .001
 
 
-def check_print(path):
-    # A closed, consistently wound STL has exactly one reverse for each directed edge.
-    data = path.read_bytes()
-    count, = struct.unpack_from('<I', data, 80)
-    assert len(data) == 84 + 50*count and count > 0
-    edges = set()
-    for tri in struct.iter_unpack('<12fH', data[84:]):
-        a, b, c = tri[3:6], tri[6:9], tri[9:12]
-        for u, v in [(a, b), (b, c), (c, a)]:
-            assert u != v and (u, v) not in edges
-            edges.add((u, v))
-    assert all((v, u) in edges for u, v in edges)
-
-
 def main():
     (ROOT / 'variants').mkdir(parents=True, exist_ok=True)
-    (ROOT / 'print').mkdir(exist_ok=True)
     with TemporaryDirectory() as folder:
         source = Path(folder) / 'Pilot test strip.sc'
         run(design().steps, '--save', source)
@@ -116,15 +101,13 @@ def main():
             run(p.steps, '--in', source, '--save', raw)
             path = ROOT / ('model.sc' if d == DEFAULT else f'variants/{key}.sc')
             write_native(raw, path)
-            stl = ROOT / 'print' / f'{key}.stl'
             checks = Part()
             checks.add('config.table')
             checks.add('inspect.measure')
             checks.add('inspect.holes')
-            table, measure, holes = run(checks.steps, '--in', path, '--chord', '0.01', '--out', stl)
+            table, measure, holes = run(checks.steps, '--in', path)
             assert table['matches'] and table['active'] == mm(d) and len(table['rows']) == len(SIZES)
             check_shape(measure, holes, d, 4*d)
-            check_print(stl)
             edits = Part()
             edits.add('parameters.change', changes={'Depth': mm(4*d+1), 'HoleOffset': '0.05 mm'})
             edits.add('inspect.measure')
@@ -132,7 +115,7 @@ def main():
             response, changed, holes = run(edits.steps, '--in', path)
             assert not response['errors']
             check_shape(changed, holes, d, 4*d+1, .05)
-            print('Checked', path.name, stl.name, flush=True)
+            print('Checked', path.name, flush=True)
 
 
 if __name__ == '__main__':

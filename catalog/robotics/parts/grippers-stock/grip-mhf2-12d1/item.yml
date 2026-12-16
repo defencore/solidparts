@@ -1,0 +1,9 @@
+name: "Low-profile air gripper"
+source: "Purchased"
+standard: "SMC MHF2-12D1"
+family: "robot-stock"
+description: "Double-acting long version. Use the rear face or the supplied dedicated mounting screws."
+application: "Used in Low-profile tray clamp. Grip the outside of a 12 mm wide carrier from a shallow feeder tray where tall fingers would hit the cover."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["SMC MHF2-12D1", "MHF2-12D1", "low profile", "flat gripper", "низькопрофільний захват", "касета"]
+variants: [{"id": "default", "options": {}, "specs": {"Stroke": "24 mm", "Bore": "12 mm"}, "seat": {"Rear mount": "2 × M4, 58 mm centers, 10 mm deep", "Location": "Ø3 mm seats, 42 mm centers", "Ports": "2 × M5"}}]

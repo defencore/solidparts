@@ -1,0 +1,9 @@
+name: "Gantry shaft coupling"
+source: "Purchased"
+standard: "STEPPERONLINE MP1926-5-8"
+family: "machine-stock"
+description: "Locate the compliant coupler above the upper bearing. Allow a 2 mm gap between the shaft ends."
+application: "Used in Four-axis immersion wire EDM. Straight and tapered wire paths through conductive stock. Check generator, gap control and flushing separately."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["STEPPERONLINE MP1926-5-8"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "STEPPERONLINE MP1926-5-8"}, "seat": {"Ends": "Ø8 and Ø5", "Envelope": "Ø19 × 26 mm"}}]

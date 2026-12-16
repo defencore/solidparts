@@ -1,0 +1,9 @@
+name: "Brake preload thumbscrew"
+source: "Custom"
+standard: "M5 × 0.8 · Ø12 head"
+family: "machine-stock"
+description: "Knurl the rim and mark one reference dot. Turn inward to compress the spring. The stop collar is fitted after threading the screw through the block."
+application: "Used in Four-axis immersion wire EDM. Straight and tapered wire paths through conductive stock. Check generator, gap control and flushing separately."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["M5 × 0.8 · Ø12 head"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "M5 × 0.8 · Ø12 head"}, "seat": {"Lead": "0.8 mm per turn", "Travel": "4 mm over five turns"}}]

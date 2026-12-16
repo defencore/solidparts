@@ -1,0 +1,10 @@
+name: "Silicone heater · 300 mm"
+source: "Purchased"
+standard: "HTA3D CC-Silicona300x300-24V"
+family: "machine-stock"
+description: "Center the heater on the underside of the plate. The 2 mm pad represents the installation space. Verify the sensor and cable exit separately."
+application: "Used in Open gantry FFF printer · 350. Print wide fixtures on a bed that stays still in XY. The open sides give access to the lift and belt drives."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["HTA3D CC-Silicona300x300-24V"]
+order: "HTA3D CC-Silicona300x300-24V"
+variants: [{"id": "default", "options": {}, "specs": {"Pad": "300 × 300 mm", "Rating": "24 V, 300 W", "Sensor": "100K B3950 NTC"}, "seat": {"Mount": "Adhesive"}}]

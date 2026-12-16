@@ -1,0 +1,9 @@
+name: "Direct drive extrusion kit"
+source: "Purchased"
+standard: "E3D Revo Hemera XS · 24 V · 1.75 mm"
+family: "robot-stock"
+description: "Select the complete direct-drive kit with heater, nozzle, fan and supplied M3 T-nuts."
+application: "Used in Dual-drive filament printhead. Mount a direct-drive printhead on a small Cartesian robot for conformal bead deposition on curved parts."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["E3D Revo Hemera XS · 24 V · 1.75 mm", "E3D", "Revo", "3D printing", "extruder", "3D друк", "екструдер"]
+variants: [{"id": "default", "options": {}, "specs": {"Nozzle": "0.4 mm"}, "seat": {"Mount": "M3 T-nuts"}}]

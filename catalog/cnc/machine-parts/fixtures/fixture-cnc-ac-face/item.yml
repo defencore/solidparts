@@ -1,0 +1,9 @@
+name: "A/C trunnion plate"
+source: "Custom"
+standard: "6082 · Ø130 × 36 mm"
+family: "machine-stock"
+description: "Turn the locating pilot, counterbore the servo screws to 23 mm and tap four M6 fixture holes 16 mm deep."
+application: "Used in A/C tilting rotary table. Locate small parts for multi-face milling or evaluate the clearance of a compact five-axis machine."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["6082 · Ø130 × 36 mm"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "6082 · Ø130 × 36 mm"}, "seat": {}}]

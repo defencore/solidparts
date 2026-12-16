@@ -1,0 +1,9 @@
+name: "Cycloidal disc"
+source: "Custom"
+standard: "POM Ø72 × 8"
+family: "robot-stock"
+description: "Machine the profile about the Ø26 bore. Offset the cutter to the outside and finish the bearing seat to suit the purchased race."
+application: "Used in Cycloidal joint · 11∶1. Build a bench prototype of a low-speed camera pan joint or an encoder test axis. The single disc is unbalanced. Add an external support for cantilever loads."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["POM Ø72 × 8", "cycloidal reducer", "cycloid", "eccentric", "NEMA17", "циклоїдальний редуктор", "привід суглоба"]
+variants: [{"id": "default", "options": {}, "specs": {"Operation": "Custom machining"}, "seat": {}}]

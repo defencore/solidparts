@@ -1,0 +1,9 @@
+name: "Switched electric latch actuator"
+source: "Purchased"
+standard: "Actuonix L12-30-50-12-S"
+family: "robot-stock"
+description: "Select the rod eye. Align the rear and front eyes on the guide centreline."
+application: "Used in Retractable cart coupling pin. Engage a light parts cart at a fixed-height docking point behind a small indoor towing robot."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["Actuonix L12-30-50-12-S", "AGV", "tugger", "tow pin", "Actuonix", "drawbar", "тягач", "зчіпний механізм", "буксирування"]
+variants: [{"id": "default", "options": {}, "specs": {"Stroke": "30 mm", "Supply": "12 V DC"}, "seat": {"Eye centres": "82–112 mm", "Pivot": "Ø4.25 mm"}}]

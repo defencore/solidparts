@@ -1,0 +1,9 @@
+name: "Indexing example shaft"
+source: "Custom"
+standard: "Ø24 × 165 mm · POM"
+family: "machine-stock"
+description: "Center drill the right end to suit the live point. Grip 20 mm in the jaws. The longitudinal flat identifies the initial angular datum."
+application: "Used in Four-axis indexing mill. Index a shaft for flats, cross holes and features on opposite faces."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["Ø24 × 165 mm · POM"]
+variants: [{"id": "default", "options": {}, "specs": {"Blank": "Ø24 × 165 mm · POM"}, "seat": {"Installation": "Center drill the right end to suit the live point. Grip 20 mm in the jaws. The longitudinal flat identifies the initial angular datum."}}]

@@ -1,0 +1,11 @@
+name: "Pneumatic tool exchange coupling"
+standard: "IND.05.04.000"
+source: "Assembly"
+family: "robot-cell"
+description: "A wrist-side pilot seats into the tool plate and six service passages meet at the parting plane."
+application: "Exchange a vacuum end effector and a gauging probe at a fixed tool rack."
+principle: "Mount the master with its original cover and supplied screws. Locate the tool plate by its Ø25 recess. The axial movement represents the robot approaching a supported tool, viewed in wrist coordinates. The actuator stays inside the master. The lock balls and seals are omitted. Provide the rack, valve and positive lock confirmation before lifting."
+bom: [{"item": "qc11-master", "variant": "default", "note": "Attach the master to a compatible robot adapter with the supplied mounting set.", "quantity": 1, "code": "IND.05.04.001"}, {"item": "qc11-tool", "variant": "default", "note": "One receiver per tool. Locate the tool with the central register and manufacturer dowel pattern.", "quantity": 1, "code": "IND.05.04.002"}]
+keywords: ["automatic tool changer", "ATI", "швидкозміна", "заміна інструменту", "робот", "робототехніка", "industrial robotics", "ATI 9120-011M-000-000", "ATI 9120-011T-000-000"]
+operation: {"axes": [{"name": "Docking approach", "axis": [0, 0, 1], "origin": [0, 0, 47.5], "values": [0, -20, -32, -32, -18, 0], "kind": "slider", "parent": "base", "key": "tool", "bodies": ["Receiver"], "component": "Input 1 - Docking approach"}], "covers": [], "phases": ["Align pilot", "Seat plates", "Coupled", "Undock", "Clear rack"]}
+variants: [{"id": "default", "options": {}, "specs": {"Cycle steps": "5", "Moving axes": "1", "Coupled height": "36.1 mm", "Pilot reach": "12.5 mm", "Approach shown": "32 mm", "Utilities": "6 pneumatic passages"}, "seat": {"Master": "4 × M3 on Ø40 mm, Ø45 boss", "Tool": "4 × M5 on Ø40 mm, Ø25 recess", "Pneumatic ports": "M5"}}]

@@ -1,0 +1,10 @@
+name: "Octopus V1.1 controller and six drivers"
+source: "Purchased"
+standard: "BIGTREETECH Octopus V1.1 F446 + 6 × TMC2209"
+family: "machine-stock"
+description: "Select the six-driver bundle for X, Y1, Y2, Z1, Z2 and E. The CAD box reserves space for a ventilated enclosure. Source the 24 V supply, cooling, endstops, harness and protected heater control separately."
+application: "Used in Enclosed Cartesian printer · 180 mm. Print small sensor carriers and snap-fit covers in a compact cabinet."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["BIGTREETECH Octopus V1.1 F446 + 6 × TMC2209"]
+order: "BIGTREETECH Octopus V1.1 F446 + 6 × TMC2209"
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "BIGTREETECH Octopus V1.1 F446 + 6 × TMC2209"}, "seat": {"Enclosure allowance": "210 × 70 × 180 mm", "Harness": "Rear port, Ø20 mm"}}]

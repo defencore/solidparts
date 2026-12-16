@@ -1,0 +1,9 @@
+name: "Side rail riser"
+source: "Custom"
+standard: "Aluminium tube 100 × 80 × 5 · 560 mm"
+family: "machine-stock"
+description: "Face both risers as a pair. Drill the six holes through each wall. Place the channel slots on the 40 mm transverse spacing."
+application: "Used in Diode wood engraving portal. Lay out a compact enclosed wood engraver or cutter for signs and thin craft stock."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["Aluminium tube 100 × 80 × 5 · 560 mm"]
+variants: [{"id": "default", "options": {}, "specs": {"Length": "560 mm", "Section": "100 × 80 × 5 mm"}, "seat": {"Hole grid": "Ø6.6 · 40 × 240 mm"}}]

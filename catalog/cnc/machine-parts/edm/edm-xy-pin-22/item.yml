@@ -1,0 +1,9 @@
+name: "Idler shoulder stud · 22 offset"
+source: "Custom"
+standard: "316L · Ø5 bar"
+family: "machine-stock"
+description: "Secure the M3 end in the carrier. Support the inner race on the integral spacer. Confirm clearance under the head."
+application: "Used in Four-axis immersion wire EDM. Straight and tapered wire paths through conductive stock. Check generator, gap control and flushing separately."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["316L · Ø5 bar"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "316L · Ø5 bar"}, "seat": {"Offset": "22 mm from carrier to centre", "Journal": "Ø3 × 9.5 mm"}}]

@@ -1,0 +1,9 @@
+name: "Upper coaxial flushing nozzle"
+source: "Custom"
+standard: "PEEK · Ø26 × 74 mm with side boss"
+family: "machine-stock"
+description: "Seal the Ø16 guide pilot. Match the concentric outlet to the part thickness and confirm equal jet alignment with the process supplier."
+application: "Used in XY wire EDM with measured pay-off tension. Check travel and workholding for small conductive coupons."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["PEEK · Ø26 × 74 mm with side boss"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "PEEK · Ø26 × 74 mm with side boss"}, "seat": {"Inlet": "Ø6 via radial boss", "Exit": "Ø5 on X0 Y0", "Tip": "Z206 mm"}}]

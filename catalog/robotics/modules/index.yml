@@ -1,0 +1,23 @@
+name: "Modular robot arms"
+description: "Serial T8 mechanisms with two to four rotary axes and native motion studies."
+items:
+  - pan-tilt-head/item.yml
+  - radial-index-head/item.yml
+  - offset-roll-head/item.yml
+  - down-facing-turret/item.yml
+  - compact-orientation-wrist/item.yml
+  - elevation-boom/item.yml
+  - spherical-scan-boom/item.yml
+  - counterface-boom/item.yml
+  - planar-transfer-arm/item.yml
+  - planar-tilt-arm/item.yml
+  - side-spindle-arm/item.yml
+  - inverted-planar-arm/item.yml
+  - offset-elbow-lift/item.yml
+  - offset-scan-wrist/item.yml
+  - cross-axis-lift/item.yml
+  - dual-pitch-positioner/item.yml
+  - elevating-roll-wrist/item.yml
+  - planar-roll-wrist/item.yml
+  - offset-pitch-arm/item.yml
+  - two-plane-transfer/item.yml

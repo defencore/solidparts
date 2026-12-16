@@ -1,0 +1,9 @@
+name: "Magnetic gripper"
+source: "Purchased"
+standard: "SMC MHM-32D"
+family: "robot-stock"
+description: "Order the assembled head. The piston and magnet shown through the section are captive."
+application: "Used in Switchable magnetic blank picker. Lift a perforated steel stamping where vacuum cups cannot maintain a seal."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["SMC MHM-32D", "MHM", "magnetic gripper", "магнітний захват", "штампування"]
+variants: [{"id": "default", "options": {}, "specs": {"Bore": "32 mm"}, "seat": {"Mount": "4 × M5 on 38 mm square"}}]

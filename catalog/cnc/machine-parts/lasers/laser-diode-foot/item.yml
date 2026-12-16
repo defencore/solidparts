@@ -1,0 +1,9 @@
+name: "Belt gantry adapter plate"
+source: "Custom"
+standard: "Aluminium 98 × 74 × 12 mm"
+family: "machine-stock"
+description: "Recess the M4 heads from above and M6 heads from below."
+application: "Used in Diode wood engraving portal. Lay out a compact enclosed wood engraver or cutter for signs and thin craft stock."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["Aluminium 98 × 74 × 12 mm"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "Aluminium 98 × 74 × 12 mm"}, "seat": {"Saddle": "25 × 50 mm", "Beam": "82 × 40 mm"}}]

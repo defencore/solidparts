@@ -1,0 +1,9 @@
+name: "Glass metering syringe"
+source: "Purchased"
+standard: "Tecan XC 5 mL · 20729936"
+family: "robot-stock"
+description: "Couple the glass barrel to the center valve port and the plunger to the drive carriage."
+application: "Used in Positive-displacement dosing module. Feed a traversing dispensing tip on an automated fill station. A 30 mm metering stroke displaces 5 mL nominally."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["Tecan XC 5 mL · 20729936", "Tecan", "liquid handling", "syringe pump", "дозатор", "шприцевий насос"]
+variants: [{"id": "default", "options": {}, "specs": {"Capacity": "5 mL"}, "seat": {"Valve": "1/4-28"}}]

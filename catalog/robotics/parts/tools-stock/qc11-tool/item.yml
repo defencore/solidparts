@@ -1,0 +1,9 @@
+name: "Interchangeable tool plate"
+source: "Purchased"
+standard: "ATI 9120-011T-000-000"
+family: "robot-stock"
+description: "One receiver per tool. Locate the tool with the central register and manufacturer dowel pattern."
+application: "Used in Pneumatic tool exchange coupling. Exchange a vacuum end effector and a gauging probe at a fixed tool rack."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["ATI 9120-011T-000-000", "automatic tool changer", "ATI", "швидкозміна", "заміна інструменту"]
+variants: [{"id": "default", "options": {}, "specs": {"Stack height": "20.6 mm"}, "seat": {"Bolt circle": "4 × M5 on Ø40 mm"}}]

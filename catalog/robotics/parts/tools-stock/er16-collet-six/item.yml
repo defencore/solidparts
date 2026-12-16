@@ -1,0 +1,9 @@
+name: "Spring collet"
+source: "Purchased"
+standard: "ER16 · 6 mm"
+family: "robot-stock"
+description: "Seat in the retaining nut before mounting to the spindle. Collet slots and taper are simplified."
+application: "Used in ER16 trimming spindle. Mount on a rigid Cartesian robot for trimming thermoformed plastic. Check the swept nut against raised edges."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["ER16 · 6 mm", "AMB", "milling", "routing", "обрізка", "фрезерний шпиндель", "ER16"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "ER16 · 6 mm"}, "seat": {"Bore": "Ø6 mm"}}]

@@ -7,7 +7,7 @@ async function editorUrl(page: Page, path: string) {
   const link = page.getByRole('link',{name:'Open in SolidCraft',exact:true})
   const location = new URL(page.url())
   const model = new URL(path,location).href
-  const data = await (await page.request.get('./data/catalog.json')).json()
+  const data = await (await page.request.get('./data/library.json')).json()
   const published = data.items.some((item:{variants:{model:string,kitModel?:string,published?:boolean}[]}) =>
     item.variants.some(v=>v.published && (path === v.model || path === v.kitModel)))
   if (location.protocol === 'http:' && published) {
@@ -27,7 +27,7 @@ test('browse, search and configure a matching screw and cutter', async ({page}, 
   const errors: string[] = []
   page.on('pageerror', error => errors.push(error.message))
   await page.goto('./')
-  const {items} = await (await page.request.get('./data/catalog.json')).json()
+  const {items} = await (await page.request.get('./data/library.json')).json()
   await expect(page.locator('.part')).toHaveCount(items.length)
   await page.waitForLoadState('networkidle')
   if (!process.env.CI) await page.screenshot({path:testInfo.outputPath('catalog.png')})
@@ -75,6 +75,21 @@ test('browse, search and configure a matching screw and cutter', async ({page}, 
   expect(errors).toEqual([])
 })
 
+test('every pilot strip has a single native download matching the editor', async ({page}) => {
+  await page.goto('./#part=pilot-test-strip')
+  const diameter = page.getByRole('combobox', {name:'Diameter', exact:true})
+  const download = page.locator('.downloads a[download]')
+  for (const size of [2, 2.5, 3, 3.5, 4]) {
+    await diameter.selectOption(size + ' mm')
+    const file = size === 3 ? 'model.sc' : 'variants/d' + String(size).replace('.', 'p') + '.sc'
+    const path = 'data/pilot-test-strip/' + file
+    await expect(download).toHaveCount(1)
+    await expect(download).toHaveAttribute('href', path)
+    await expect(download).toHaveAttribute('download', /\.sc$/)
+    await editorUrl(page, path)
+  }
+})
+
 test('old screw bookmarks and kits of the same size stay independent', async ({page}) => {
   await page.addInitScript(() => {
     localStorage.setItem('solidparts-saved', JSON.stringify(['socket-head-cap/m8-30']))
@@ -91,6 +106,23 @@ test('old screw bookmarks and kits of the same size stay independent', async ({p
   await expect(kit.locator('a')).toHaveAttribute('href','#part=socket-head-cap&size=m8-30&kit=yes')
   await kit.getByRole('button',{name:'Unsave Socket head cap screw'}).click()
   await expect(page.locator('.part a')).toHaveAttribute('href','#part=socket-head-cap&size=m8-30')
+})
+
+test('saved and recent assemblies reopen the selected inside file', async ({page}) => {
+  await page.goto('./#part=cable-chuck')
+  const covers = page.getByLabel('Hide covers in preview and .sc file')
+  const save = page.getByRole('button',{name:'Save Through-bore connector gripper',exact:true})
+  await save.click()
+  await covers.check()
+  await save.click()
+  for (const name of ['Recently viewed','Saved parts']) {
+    await page.getByRole('link',{name}).click()
+    await page.reload()
+    await expect(page.locator('.part')).toHaveCount(name === 'Saved parts' ? 2 : 1)
+    await page.locator('.part a').filter({hasText:'Inside'}).click()
+    await expect(covers).toBeChecked()
+    await expect(page.getByRole('link',{name:'Download .sc'})).toHaveAttribute('href','data/cable-chuck/inside.sc')
+  }
 })
 
 test('dark theme, groups, deep links and subassemblies', async ({page}, testInfo) => {
@@ -386,6 +418,8 @@ test('differential shaft profiles change the download, diagram and matching stoc
   await page.getByRole('link',{name:/Four-pinion bevel differential/}).click()
   const mount = page.getByRole('region',{name:'Shaft mounting'})
   const download = page.getByRole('link',{name:'Download .sc',exact:true})
+  const angle = page.locator('.motion input[type=range]')
+  await angle.fill('45')
   for (const [title,profile,stock] of [
     ['Round','round','round'],['D-hole','d','d'],['Hex-hole','hex','hex'],
     ['Internal key hole','keyed','keyed'],['External key hole','external','keyed'],
@@ -395,6 +429,7 @@ test('differential shaft profiles change the download, diagram and matching stoc
     await expect(button).toHaveAttribute('aria-pressed','true')
     await expect(mount.getByRole('img',{name:new RegExp(title + ' section')})).toBeVisible()
     await expect(download).toHaveAttribute('href','data/four-pinion-differential/mounts/m2/both-'+profile+'-12.sc')
+    await expect(angle).toHaveValue('45')
     await expect(mount.getByRole('link',{name:/Matching shaft/})).toHaveAttribute('href','#part='+stock+'-shaft&size=d12-50')
   }
   await expect(mount).toContainText('Hub key 4 mm × 2.3 mm')

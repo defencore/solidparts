@@ -1,0 +1,9 @@
+name: "Spindle end cap"
+source: "Custom"
+standard: "C45 · Ø39 × 5 mm"
+family: "machine-stock"
+description: "Seat on the pulley hub with a 0.4 mm gap to the shaft end."
+application: "Used in A-axis chuck and live center. Set up small shafts for cross holes or flats on a mill with a 25 mm fixture grid."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["C45 · Ø39 × 5 mm"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "C45 · Ø39 × 5 mm"}, "seat": {}}]

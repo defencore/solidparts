@@ -1,0 +1,9 @@
+name: "Replaceable polishing restrictor"
+source: "Custom"
+standard: "Ø12 × 7 mm PP"
+family: "machine-stock"
+description: "Start with a pilot bore and qualify the final restrictor against measured flow through the resin. A bore alone does not regulate pressure."
+application: "Used in Four-axis immersion wire EDM. Straight and tapered wire paths through conductive stock. Check generator, gap control and flushing separately."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["Ø12 × 7 mm PP"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "Ø12 × 7 mm PP"}, "seat": {"Bore": "Ø3 mm pilot"}}]

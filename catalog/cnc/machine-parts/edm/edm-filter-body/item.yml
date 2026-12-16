@@ -1,0 +1,9 @@
+name: "Pentek cartridge housing"
+source: "Purchased"
+standard: "Pentair 150067 · Standard 10"
+family: "machine-stock"
+description: "Use two complete housings with their seals, caps and support brackets. Allow front access for bowl withdrawal. Confirm cap tapping and matching adapters."
+application: "Used in Four-axis immersion wire EDM. Straight and tapered wire paths through conductive stock. Check generator, gap control and flushing separately."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["Pentair 150067 · Standard 10"]
+variants: [{"id": "default", "options": {}, "specs": {"Overall": "Ø130 × 311 mm"}, "seat": {"Inlet and outlet": "¾ NPT", "Center spacing": "158 mm"}}]

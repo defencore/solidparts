@@ -162,6 +162,19 @@ variants:
       Screw size: "M4"
       Radial clearance: "0.25 mm"
       Stack height: "20 mm"
+  - id: m4-10
+    options:
+      Screw size: "M4"
+      Length: "10 mm"
+    specs:
+      Bore: "4.5 mm"
+      Outside diameter: "8 mm"
+      Wall: "1.75 mm"
+      Material: "Aluminum"
+    seat:
+      Screw size: "M4"
+      Radial clearance: "0.25 mm"
+      Stack height: "10 mm"
   - id: m5-12
     options:
       Screw size: "M5"

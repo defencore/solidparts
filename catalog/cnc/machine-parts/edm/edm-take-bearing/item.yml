@@ -1,0 +1,9 @@
+name: "Sealed waste spool bearing"
+source: "Purchased"
+standard: "SKF 61800-2RS1 · 10 × 19 × 5"
+family: "machine-stock"
+description: "Seat the two sealed bearings from opposite ends of the reel. Apply the clamping force to the inner rings."
+application: "Used in Four-axis immersion wire EDM. Straight and tapered wire paths through conductive stock. Check generator, gap control and flushing separately."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["SKF 61800-2RS1 · 10 × 19 × 5"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "SKF 61800-2RS1 · 10 × 19 × 5"}, "seat": {"Journal": "Ø10", "Outer seat": "Ø19 × 5 mm"}}]

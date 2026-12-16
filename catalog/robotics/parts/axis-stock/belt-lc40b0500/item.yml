@@ -1,0 +1,9 @@
+name: "Powered LC40B0500 belt axis"
+source: "Purchased"
+standard: "Zaber LC40B0500 with NMS23-E08P1T3A"
+family: "robot-stock"
+description: "Each drive line requires one motor, AC183 coupling and AP187 sensor bracket. Order the matching gantry fastener set K0068."
+application: "Used in Dual-drive XY sorting portal. Position a small part sorter above three parallel conveyor lanes. Attach a short lifting gripper to the cross carriage."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["Zaber LC40B0500 with NMS23-E08P1T3A", "Cartesian robot", "лінійний модуль", "belt gantry", "ремінний портал", "сортування"]
+variants: [{"id": "default", "options": {}, "specs": {"Rail length": "652 mm", "Carriages": "1"}, "seat": {"Base": "40 mm extrusion with 8 mm T-slots", "Carriage": "M4 on 50 × 25 mm centers"}}]

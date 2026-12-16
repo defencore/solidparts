@@ -1,0 +1,10 @@
+name: "Duet 3 controller · six axes"
+source: "Purchased"
+standard: "Duet 3 Mainboard 6HC"
+family: "machine-stock"
+description: "Use five channels on the mini or all six on the large printer. The model shows board and component clearance. Allow for insulated mounts, homing sensors, heater interfaces, cables and a separately sized supply."
+application: "Used in Compact moving-bed FFF printer · 160. Print small brackets and prototype fittings. Leave space ahead of and behind the frame for bed cables."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["Duet 3 Mainboard 6HC"]
+order: "Duet 3 Mainboard 6HC"
+variants: [{"id": "default", "options": {}, "specs": {"PCB": "140 × 134 mm", "Drivers": "6"}, "seat": {"Location": "Outside left sill"}}]

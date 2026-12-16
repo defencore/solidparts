@@ -1,0 +1,9 @@
+name: "Tray support stand"
+source: "Purchased"
+standard: "Steel conveyor stand with 640 × 76 mm ledge at 385 mm"
+family: "robot-stock"
+description: "Order a pair of fixed stands or height-adjustable conveyor rails set to the same level. Anchor to the floor."
+application: "Used in Under-run rack pickup. Collect an 800 mm wide tray from a stationary rack using a MiR250. Lift the base above the ledges before driving out."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["Steel conveyor stand with 640 × 76 mm ledge at 385 mm", "AMR", "MiR250", "ROEQ", "lift", "pallet exchange", "підйомник", "стелаж"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "Steel conveyor stand with 640 × 76 mm ledge at 385 mm"}, "seat": {"Anchor holes": "Four Ø13 holes per stand, centres at ±176 and ±274 mm"}}]

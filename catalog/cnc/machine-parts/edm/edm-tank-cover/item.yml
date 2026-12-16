@@ -1,0 +1,9 @@
+name: "Vented reservoir cover"
+source: "Custom"
+standard: "260 × 274 × 5 PP"
+family: "machine-stock"
+description: "Keep the vent clear. Provide split grommets around the removable pipes and probes."
+application: "Used in Four-axis immersion wire EDM. Straight and tapered wire paths through conductive stock. Check generator, gap control and flushing separately."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["260 × 274 × 5 PP"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "260 × 274 × 5 PP"}, "seat": {"Vent": "Ø12 mm"}}]

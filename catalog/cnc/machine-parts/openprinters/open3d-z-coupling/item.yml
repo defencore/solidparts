@@ -1,0 +1,10 @@
+name: "Flexible motor coupling · 5 to 8 mm"
+source: "Purchased"
+standard: "Maker Store HARD-COUP-5X8"
+family: "machine-stock"
+description: "Fit with 8 mm shaft engagement at each end. Includes two M5 set screws. Slots illustrate the flexure zone."
+application: "Used in Compact moving-bed FFF printer · 160. Print small brackets and prototype fittings. Leave space ahead of and behind the frame for bed cables."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["Maker Store HARD-COUP-5X8"]
+order: "Maker Store HARD-COUP-5X8"
+variants: [{"id": "default", "options": {}, "specs": {"Outside": "Ø20 × 25 mm"}, "seat": {"Motor": "5 mm", "Screw": "8 mm"}}]

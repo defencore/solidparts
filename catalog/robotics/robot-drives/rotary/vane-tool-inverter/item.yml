@@ -1,0 +1,11 @@
+name: "Pneumatic vane tool inverter"
+standard: "IND.04.13.000"
+source: "Assembly"
+family: "robot-cell"
+description: "A double-acting rotary vane sweeps a keyed shaft between two end positions. The drive body stays fixed on the robot bracket."
+application: "Flip a lightweight inspection mirror from its parked side to the reverse face of a camera mount."
+principle: "Clamp the keyed output hub near the bearing. Supply a directional valve, metered air lines, end sensors and a balanced mirror bracket. Use the mechanical end settings for positioning. Mid-sweep samples are transit positions. The body and ports are schematic. Check actual end-stop energy, side load and mounting dimensions before use. Apply the 0 to 180 degree sweep at Pneumatic vane. Air acts across the radial blade against the fixed divider. The hub and keyed shaft turn together. Hide Vane case, Bearing cover. Internal shapes and drive layouts illustrate the operating principle only. Confirm the production design with the supplier."
+bom: [{"item": "dsr-16-180", "variant": "default", "note": "Procure the double-acting keyed shaft unit with the matching bracket and line fittings.", "quantity": 1, "code": "IND.04.13.001"}]
+keywords: ["vane motor", "flip unit", "пневмоповоротник", "лопатевий привод", "робот", "робототехніка", "industrial robotics", "Festo DSR-16-180-P · 11910"]
+operation: {"axes": [{"name": "Pneumatic vane", "axis": [1, 0, 0], "origin": [0, 0, 33], "values": [0, 0, 90, 180, 180, 90, 0], "kind": "revolute", "parent": "base", "key": "rotor", "bodies": ["Vane hub"], "component": "Input 1 - Pneumatic vane"}, {"name": "Vane shaft", "axis": [1, 0, 0], "origin": [0, 0, 33], "values": [0, 0, 90, 180, 180, 90, 0], "kind": "revolute", "parent": "base", "key": "flip", "bodies": ["Output", "Parallel key"], "driver": "rotor", "ratio": 1.0, "component": "Follower 2 - Vane shaft"}], "covers": ["Vane case", "Bearing cover"], "phases": ["Park", "Start inversion", "Reach stop", "Inspect", "Return", "Park"]}
+variants: [{"id": "default", "options": {}, "specs": {"Cycle steps": "6", "Moving axes": "2", "Sweep": "180° out and back", "Actuation": "Double-acting compressed air"}, "seat": {"Output": "Ø10 mm shaft", "Key": "3 × 3 × 18 mm", "Shaft end": "M3", "Body": "Side bracket, verify pitch on drawing"}}]

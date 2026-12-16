@@ -1,0 +1,10 @@
+name: "R/T indexed robot tube"
+source: "Purchased"
+standard: "PM-2200"
+description: "Aluminum link with four radial rows of indexing holes spaced at 25 mm."
+application: "Engage the first and last stations with the two clamp pins. Clock the distal adapter in 90° increments."
+principle: "Choose the stock length first. TubeID sets the inside diameter. The indexed extensions are 175 and 325 mm. These are mounting envelopes. Threads, small alignment features, kit screws, internal drives and cabling are omitted."
+keywords: ["HEBI", "T8-16+", "robot joint", "модуль робота"]
+variants:
+  - {"id": "150", "options": {"Length": "150 mm"}, "specs": {"Diameter": "32 mm", "Inside diameter": "29 mm", "Index pitch": "25 mm", "Order code": "PM-2200-01"}}
+  - {"id": "300", "options": {"Length": "300 mm"}, "specs": {"Diameter": "32 mm", "Inside diameter": "29 mm", "Index pitch": "25 mm", "Order code": "PM-2200-02"}}

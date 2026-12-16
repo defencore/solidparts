@@ -1,0 +1,9 @@
+name: "Replaceable clamp die MHW2-20D1"
+source: "Custom"
+standard: "Aluminum bar, 8 × 12 × 24 mm"
+family: "robot-stock"
+description: "Drill two Ø4.5 mm clearance holes 12 mm apart. Sink the heads 4.5 mm from the contact face. Install with both arms open."
+application: "Used in Rack-driven turnover jaws. Capture a narrow edge on a molded tote in a loading cell. The 18 mm example edge meets the removable pads near parallel."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["Aluminum bar, 8 × 12 × 24 mm", "MHW2-20D1", "SMC", "angular gripper", "swing jaws", "пневмозахват", "кутовий захват", "кліщі"]
+variants: [{"id": "default", "options": {}, "specs": {"Thickness": "8 mm", "Width": "12 mm", "Height": "24 mm"}, "seat": {"Fastener": "M4 × 8 mm", "First center from end": "6 mm"}}]

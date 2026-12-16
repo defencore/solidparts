@@ -1,0 +1,9 @@
+name: "Flush flow trim needle"
+source: "Custom"
+standard: "Ø14 mm brass blank"
+family: "machine-stock"
+description: "Fit a sealed stem and lockable trim at each nozzle branch. Qualify trim settings using measured flows."
+application: "Used in XY wire EDM with measured pay-off tension. Check travel and workholding for small conductive coupons."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["Ø14 mm brass blank"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "Ø14 mm brass blank"}, "seat": {"Seat": "Ø5 mm valve boss, 5 mm tapered tip"}}]

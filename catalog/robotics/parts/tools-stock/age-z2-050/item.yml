@@ -1,0 +1,9 @@
+name: "Spring return Z compensation unit"
+source: "Purchased"
+standard: "SCHUNK AGE-Z 2-050-1 · 324453"
+family: "robot-stock"
+description: "Use the locking version. Payload, moment and return force depend on the attached tooling."
+application: "Used in Axial seating compensator. Seat a plastic lid on a varying stack height. The example uses 6 mm of the available 8 mm travel."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["SCHUNK AGE-Z 2-050-1 · 324453", "SCHUNK", "compliance", "Z compensation", "осьовий компенсатор", "посадка кришки"]
+variants: [{"id": "default", "options": {}, "specs": {"Travel": "8 mm"}, "seat": {"Mount": "ISO 9409-1-50-4-M6"}}]

@@ -1,0 +1,24 @@
+name: "Linear axes & gantries · parts"
+description: "Components and mounting geometry for linear axes & gantries."
+items:
+  - stage-lsq300b-e01t3a/item.yml
+  - ap200-pair/item.yml
+  - ab151-angle/item.yml
+  - stage-lsq075a-e01t3a/item.yml
+  - stage-x-lsq150b/item.yml
+  - stage-x-lsq075a/item.yml
+  - stage-x-rsw60a/item.yml
+  - stage-x-vsr40a/item.yml
+  - stage-x-lsq300b/item.yml
+  - stage-x-lsm050a/item.yml
+  - belt-lc40b0750-n2/item.yml
+  - guide-lc40g0800-n2/item.yml
+  - ap246-plate/item.yml
+  - ap266-plate/item.yml
+  - lc40c-braked/item.yml
+  - belt-lc40b0650-n2/item.yml
+  - guide-lc40g0700-n2/item.yml
+  - belt-lc40b0500/item.yml
+  - lc40c-access/item.yml
+  - lc40b-long-track/item.yml
+  - lc40-carrier-blank/item.yml

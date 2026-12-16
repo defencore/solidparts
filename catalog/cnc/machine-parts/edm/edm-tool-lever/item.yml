@@ -1,0 +1,9 @@
+name: "Brake release lever"
+source: "Custom"
+standard: "PEEK · 14 × 28 × 57"
+family: "machine-stock"
+description: "Ream the pivot. Press the exposed tab away from the wire to thread the brake. Keep the pad face parallel to the wire."
+application: "Used in Four-axis immersion wire EDM. Straight and tapered wire paths through conductive stock. Check generator, gap control and flushing separately."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["PEEK · 14 × 28 × 57"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "PEEK · 14 × 28 × 57"}, "seat": {"Pivot": "Ø5.05 mm", "Arms": "20 mm at the pad, 40 mm at the plunger"}}]

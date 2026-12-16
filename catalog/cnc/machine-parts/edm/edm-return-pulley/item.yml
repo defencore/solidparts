@@ -1,0 +1,9 @@
+name: "Wire return pulley"
+source: "Custom"
+standard: "Ø50 pitch pulley"
+family: "machine-stock"
+description: "Match the guide and dancer wheels. Seat two shielded bearings in each pulley."
+application: "Used in XY wire EDM with measured pay-off tension. Check travel and workholding for small conductive coupons."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["Ø50 pitch pulley"]
+variants: [{"id": "default", "options": {}, "specs": {"Pitch": "Ø50 mm at the wire", "Face width": "14 mm", "Groove": "Ø49.75 root × 0.45 mm wide on Y0"}, "seat": {"Axle": "Ø8 mm", "Bearing pockets": "Two Ø16 × 5 mm"}}]

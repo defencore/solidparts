@@ -1,0 +1,9 @@
+name: "Rail spacing bar"
+source: "Custom"
+standard: "316L · 346 × 20 × 30"
+family: "machine-stock"
+description: "Face all four to match. Tap M4 × 12 on the ends and dowel after squaring."
+application: "Used in Four-axis immersion wire EDM. Straight and tapered wire paths through conductive stock. Check generator, gap control and flushing separately."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["316L · 346 × 20 × 30"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "316L · 346 × 20 × 30"}, "seat": {"End": "Two M4 on 22 mm centres"}}]

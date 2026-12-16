@@ -1,6 +1,7 @@
 import { useState } from 'react'
+import { cardImage, cardSizes, fallbackImage } from './cardImage'
 import { ArrowDownWideNarrow, ArrowRight, Bookmark, ChevronDown, ChevronLeft, ChevronRight, Clock3, LayoutGrid, List, SearchX, SlidersHorizontal, X } from 'lucide-react'
-import { bearingFilters, bearingKeys, byNumber, describe, driveGroups, filterNames, filterValue, getItem, href, inGroup, ref, route, sizes } from './model'
+import { bearingFilters, bearingKeys, byNumber, cardLabels, describe, driveGroups, filterNames, filterValue, getItem, href, inGroup, ref, robotSupply, route, sizes } from './model'
 import type { Catalog, Part, Result } from './model'
 import type { Shared } from './App'
 
@@ -104,18 +105,11 @@ export function Select({label, value, choices, onSelect, placeholder}: {
 }
 
 export function PartMeta({part}: {part: Part}) {
-  const bores = part.family === 'bearing' ? part.variants.map(v => parseFloat(v.specs.Bore)) :
-    part.group === 'motion/shaft-supports' ? part.variants.map(v => parseFloat(v.options.Bore)) :
-    part.family === 'retaining-ring' ? part.variants.map(v => parseFloat(Object.values(v.options)[0])) : []
-  return <div className="meta">
-    <span>{part.standard || part.source}</span>
-    {!!bores.length && <span>{part.variants[0].options['Ring size'] ? 'E' : 'Ø'}{Math.min(...bores)}–{Math.max(...bores)} mm</span>}
-    <span>{part.variants.length} {part.variants.length === 1 ? 'size' : 'sizes'}</span>
-  </div>
+  return <div className="meta">{cardLabels(part).map((label,i) => <span key={i}>{label}</span>)}</div>
 }
 
-export default function Browse({data, params, saved, toggleSave, change, results, layout, setLayout}:
-  Shared & {results: Result[], layout: string, setLayout: (layout: string) => void}) {
+export default function Browse({data, params, saved, toggleSave, change, results, layout, setLayout, loadLibrary, loadError}:
+  Shared & {results: Result[], layout: string, setLayout: (layout: string) => void, loadLibrary: () => void, loadError: React.ReactNode}) {
   const [expanded, setExpanded] = useState(false)
   const group = data.groups.find(g => g.id === params.group)
   const children = data.groups.filter(g => g.parent === group?.id)
@@ -135,7 +129,10 @@ export default function Browse({data, params, saved, toggleSave, change, results
   const list = [...results]
   if (params.sort === 'az') list.sort((a,b) => byNumber(a.item.name, b.item.name))
   if (params.sort === 'za') list.sort((a,b) => byNumber(b.item.name, a.item.name))
-  if (params.sort === 'size') list.sort((a,b) => b.item.variants.length - a.item.variants.length)
+  if (params.sort === 'size') {
+    const countSizes = (p: Part) => p.card?.sizes ?? p.variants.length
+    list.sort((a,b) => countSizes(b.item) - countSizes(a.item))
+  }
   const scoped = data.items.filter(i => inGroup(i, params.group))
   const sizesFor = (key: string) => sizes(scoped
     .flatMap(p => p.variants.map(v => filterValue(p, v, key))).filter((value): value is string => !!value))
@@ -147,6 +144,31 @@ export default function Browse({data, params, saved, toggleSave, change, results
         <ChevronRight/>{group.name}
       </div>
       <p>{group.description}</p>
+      {(group.id === 'cnc' || group.id === 'cnc/printing') && <div className="fastener-links">
+        <a className="text-action" href={href({group:'cnc/machines'})}>All machine builds <ArrowRight/></a>
+        <a className="text-action" href={href({group:'cnc/machines/openprinters'})}>Open 3D printers <ArrowRight/></a>
+        <a className="text-action" href={href({group:'cnc/machines/closedprinters'})}>Enclosed 3D printers <ArrowRight/></a>
+      </div>}
+      {group.id.startsWith('cnc/machine') && <div className="fastener-links">
+        {group.id.startsWith('cnc/machines') ?
+          <a className="text-action" href={href({group:group.id.replace('machines','machine-parts')})}>Matching components <ArrowRight/></a> :
+          <a className="text-action" href={href({group:group.id.replace('machine-parts','machines')})}>Machine builds <ArrowRight/></a>}
+        {group.id.endsWith('/mills') && <a className="text-action" href={href({group:'cnc/machines/fixtures'})}>Linear & rotary stages <ArrowRight/></a>}
+        {group.id.endsWith('/fixtures') && <a className="text-action" href={href({group:'cnc/machines/mills'})}>CNC mills <ArrowRight/></a>}
+      </div>}
+      {group.id === 'robotics' && <div className="fastener-links">
+        <a className="text-action" href={href({group:group.id,supply:'Build from parts'})}>
+          Build from parts ({scoped.filter(p=>robotSupply(p)==='Build from parts').length}) <ArrowRight/>
+        </a>
+        {['Assembly','Purchased','Custom'].map(source => <a className="text-action" key={source}
+          href={href({group:group.id,source})}>
+          {scoped.filter(p=>p.source===source).length} {source==='Assembly' ? 'animated mechanisms' : source==='Purchased' ? 'stock components' : 'machined components'} <ArrowRight/>
+        </a>)}
+      </div>}
+      {group.id === 'robotics/robot-drives' && <div className="fastener-links">
+        <a className="text-action" href={href({part:'cycloidal-actuator'})}>Inside a cycloidal joint <ArrowRight/></a>
+        <a className="text-action" href={href({group:'robotics/mobile'})}>Mobile drives <ArrowRight/></a>
+      </div>}
       {group.id === 'fastening/screws' &&
         <a className="text-action" href={href({group:'fastening/set-screws'})}>Socket set screws <ArrowRight/></a>}
       {group.id === 'motion/springs' && !params.q && <div className="fastener-links">
@@ -173,7 +195,11 @@ export default function Browse({data, params, saved, toggleSave, change, results
       <h1>{title}<span>{results.length}</span></h1>
       <div className="tools">
         {!isCollection && <button className={'button subtle' + (filters ? ' on' : '')} aria-expanded={filters}
-          onClick={() => count ? reset() : setExpanded(!expanded)}>
+          onClick={() => {
+            if (count) return reset()
+            if (!expanded && data.cards) loadLibrary()
+            setExpanded(!expanded)
+          }}>
           {count ? <X/> : <SlidersHorizontal/>} {count ? 'Clear filters (' + count + ')' : 'Filters'}
         </button>}
         <div className="sort button subtle">
@@ -191,7 +217,8 @@ export default function Browse({data, params, saved, toggleSave, change, results
         </div>
       </div>
     </div>
-    {filters && !isCollection && <div className="filters">
+    {filters && data.cards && (loadError || <span role="status">Loading filters…</span>)}
+    {filters && !data.cards && !isCollection && <div className="filters">
       {filterNames.map(key => {
         const values = sizesFor(key)
         const label = key === 'groove' ? 'Groove diameter' : key === 'wire' ? 'Wire diameter' :
@@ -203,23 +230,29 @@ export default function Browse({data, params, saved, toggleSave, change, results
       })}
     </div>}
     {!!list.length && <div className={'parts ' + layout}>
-      {list.map(({item,variant,kit},i) => {
+      {list.map(({item,variant,kit,inside},i) => {
         const info = isCollection || params.q || count
-        const key = ref(item,variant,kit)
+        const key = ref(item,variant,kit,inside)
+        // Reuse the full render already requested by the initial hero.
+        const compact = item.cardWidth && (group || info || data.featured[0] !== item.id)
         return <article className="part" key={key}>
-          <a href={href(route(item, variant, kit))}>
-            <div className="product"><img src={item.image} alt="" loading={i < 8 ? 'eager' : 'lazy'}/></div>
+          <a href={href(route(item, variant, kit, inside))}>
+            <div className="product"><img src={item.image} alt="" loading={i < 8 ? 'eager' : 'lazy'}
+              srcSet={compact ? `${cardImage(item)} 320w, ${item.image} ${item.cardWidth}w` : undefined}
+              sizes={compact ? layout === 'list' ? '88px' : cardSizes : undefined}
+              onError={compact ? e => fallbackImage(e.currentTarget,item) : undefined}/></div>
             <div className="part-copy">
               <h2>{item.name}</h2>
-              {info && (describe(variant) || kit) ? <div className="meta">
+              {info && (describe(variant) || kit || inside) ? <div className="meta">
                 <span>{item.standard || item.source}</span>
                 {describe(variant) && <span>{describe(variant)}</span>}
+                {inside && <span>Inside</span>}
                 {kit && <span>{item.family === 'plastic-screw' ? 'With pilot tool' : 'With seat tool'}</span>}
               </div> : <PartMeta part={item}/>}
             </div>
             {layout === 'list' && <><div className="list-desc">{item.description}</div><span className="source">{item.source}</span></>}
           </a>
-          <Save saved={saved.includes(key)} name={item.name} toggle={() => toggleSave({item, variant, kit})}/>
+          <Save saved={saved.includes(key)} name={item.name} toggle={() => toggleSave({item, variant, kit, inside})}/>
         </article>
       })}
     </div>}

@@ -1,0 +1,9 @@
+name: "Pipe idler bed"
+source: "Purchased"
+standard: "ESAB GK05I"
+family: "robot-stock"
+description: "Install the matched passive roller bed parallel to the drive bed."
+application: "Used in Powered pipe turning rolls. Keep the weld seam under a stationary robot torch while rotating a cylindrical shell about its longitudinal axis."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["ESAB GK05I", "pipe rotator", "welding rolls", "роликовий обертач", "трубний кантувач"]
+variants: [{"id": "default", "options": {}, "specs": {"Rollers": "2 × Ø250 mm", "Tread": "Polyurethane"}, "seat": {"Support": "Level bed with adjustable wheel centers"}}]

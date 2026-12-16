@@ -1,0 +1,9 @@
+name: "A/C drive upright"
+source: "Custom"
+standard: "6082 · 13 × 144 × 193 mm"
+family: "machine-stock"
+description: "Bore Ø108.4 for the actuator body and tap six M5 holes."
+application: "Used in A/C tilting rotary table. Locate small parts for multi-face milling or evaluate the clearance of a compact five-axis machine."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["6082 · 13 × 144 × 193 mm"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "6082 · 13 × 144 × 193 mm"}, "seat": {}}]

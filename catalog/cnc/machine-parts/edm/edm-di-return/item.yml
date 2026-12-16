@@ -1,0 +1,9 @@
+name: "Polishing return"
+source: "Custom"
+standard: "PP Ø16 × 3 tubing"
+family: "machine-stock"
+description: "Join the resin outlet to the vented clean compartment. Confirm actual flow with a low-flow meter and avoid siphoning."
+application: "Used in Four-axis immersion wire EDM. Straight and tapered wire paths through conductive stock. Check generator, gap control and flushing separately."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["PP Ø16 × 3 tubing"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "PP Ø16 × 3 tubing"}, "seat": {"Bore": "10 mm"}}]

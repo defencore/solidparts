@@ -1,0 +1,9 @@
+name: "Motor-driven conveyor roller"
+source: "Purchased"
+standard: "Interroll RollerDrive EC5000 · Ø50 · 24 V · EL 450"
+family: "robot-stock"
+description: "Specify plain tube, RL 440 mm, installation length 450 mm, M8 female end. Include the cable-end fastener kit."
+application: "Used in Reversible tote transfer bed. Centre a 400 × 300 mm returnable bin before carrying it between two same-height packing stations."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["Interroll RollerDrive EC5000 · Ø50 · 24 V · EL 450", "AMR", "Interroll", "EC5000", "conveyor", "ролик", "переміщення контейнерів"]
+variants: [{"id": "default", "options": {}, "specs": {"Tube": "Ø50 × 440 mm"}, "seat": {"Frame opening": "450 mm"}}]

@@ -1,0 +1,9 @@
+name: "Spherical spring follower"
+source: "Custom"
+standard: "316L · Ø10 × 13"
+family: "machine-stock"
+description: "Polish the spherical nose and assemble the pilot into the spring. Check central contact throughout lever travel."
+application: "Used in Four-axis immersion wire EDM. Straight and tapered wire paths through conductive stock. Check generator, gap control and flushing separately."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["316L · Ø10 × 13"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "316L · Ø10 × 13"}, "seat": {"Pilot": "Ø4 × 5 mm", "Nose": "R3 mm"}}]

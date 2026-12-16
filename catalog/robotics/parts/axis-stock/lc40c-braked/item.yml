@@ -1,0 +1,9 @@
+name: "Short braked vertical cantilever"
+source: "Purchased"
+standard: "Zaber LC40C0100-KM04B"
+family: "robot-stock"
+description: "Use the NMS23-BE08P1T10A brake motor kit, AC183 and AP265. Keep the 350 mm moving beam clear at both ends."
+application: "Used in XYZ belt palletizing portal. Carry cartons between a pickup point and a pallet grid. Attach the vacuum array to the lower end of the moving ram."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["Zaber LC40C0100-KM04B", "Cartesian robot", "лінійний модуль", "cartesian gantry", "палетизатор", "портальний робот"]
+variants: [{"id": "default", "options": {}, "specs": {"Stroke": "100 mm", "Beam length": "350 mm"}, "seat": {"Tool": "M4 on 25 mm grid"}}]

@@ -9,7 +9,13 @@ export default defineConfig({
   define: { 'import.meta.env.SOLIDPARTS_ORIGIN': JSON.stringify(catalogOrigin) },
   plugins: [react(), {
     name:'solidparts-local-designs',
-    configureServer(server) { server.middlewares.use(designs).use(editor) },
+    configureServer(server) {
+      server.middlewares.use(designs).use(editor).use((req, _res, next) => {
+        // Serve the same generated files as preview without copying them to public/.
+        if (req.url?.startsWith('/data/')) req.url = '/dist' + req.url
+        next()
+      })
+    },
     configurePreviewServer(server) { server.middlewares.use(designs).use(editor) }
   }],
   server: { cors: { origin: 'https://app.solidcraft.io' } },

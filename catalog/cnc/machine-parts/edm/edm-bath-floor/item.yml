@@ -1,0 +1,9 @@
+name: "Water service plinth"
+source: "Custom"
+standard: "740 × 468 × 18 mm tooling plate"
+family: "machine-stock"
+description: "Anchor the full base on a rigid, diagonally braced service cabinet. Clear both pump foot seals below the reservoir."
+application: "Used in Four-axis immersion wire EDM. Straight and tapered wire paths through conductive stock. Check generator, gap control and flushing separately."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["740 × 468 × 18 mm tooling plate"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "740 × 468 × 18 mm tooling plate"}, "seat": {"Mount": "Four Ø11 on 603 × 424 mm centers"}}]

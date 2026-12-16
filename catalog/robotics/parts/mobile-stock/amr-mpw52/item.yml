@@ -1,0 +1,9 @@
+name: "Integrated AMR wheel motor"
+source: "Purchased"
+standard: "ElectroCraft MPW52-300, Ø150, face mount, 9:1"
+family: "robot-stock"
+description: "Select wheel 0 with differential encoder, no brake. Provide a motor drive per wheel."
+application: "Used in Bolt-on AMR traction wheel. Retrofit a driven side wheel under a line-following material cart. Mirror the hanger on the opposite rail and provide caster support."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["ElectroCraft MPW52-300, Ø150, face mount, 9:1", "AMR", "AGV", "ElectroCraft", "MPW52", "мотор-колесо", "тяговий привід", "шасі", "мобільний робот"]
+variants: [{"id": "default", "options": {}, "specs": {"Wheel": "Ø150 × 34.5 mm", "Reduction": "9:1"}, "seat": {"Motor clearance": "Ø54 mm minimum in carrier", "Flange": "7 × M4 on Ø62 mm, 45° pitch"}}]

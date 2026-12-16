@@ -1,0 +1,9 @@
+name: "Worm rotary axis with through aperture"
+source: "Purchased"
+standard: "Zaber X-RSW60A"
+family: "robot-stock"
+description: "Install the indexer using the factory fixing set. Keep its motor transverse to the supporting slide. Route cables off the fixed housing."
+application: "Used in XYθ fiducial alignment table. Register a small printed circuit carrier to two fiducials before a separate robot places a connector."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["Zaber X-RSW60A", "Cartesian robot", "лінійний модуль", "XY theta", "юстування", "орієнтація"]
+variants: [{"id": "default", "options": {}, "specs": {"Rotation": "Continuous", "Turntable": "Ø60 mm", "Clear bore": "30 mm"}, "seat": {"Base": "50 × 50 mm", "Table": "4 × M4, 25 × 25 mm"}}]

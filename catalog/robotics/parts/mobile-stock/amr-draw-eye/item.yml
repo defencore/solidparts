@@ -1,0 +1,9 @@
+name: "Flat tow eye blank"
+source: "Custom"
+standard: "Steel flat 40 × 92 × 12 mm"
+family: "robot-stock"
+description: "Machine the Ø40 head, Ø20 eye and 30 mm wide tongue. Fit the tongue to the cart at the specified height."
+application: "Used in Retractable cart coupling pin. Engage a light parts cart at a fixed-height docking point behind a small indoor towing robot."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["Steel flat 40 × 92 × 12 mm", "AGV", "tugger", "tow pin", "Actuonix", "drawbar", "тягач", "зчіпний механізм", "буксирування"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "Steel flat 40 × 92 × 12 mm"}, "seat": {"Cart holes": "2 × Ø8.5 at 41 and 61 mm from eye"}}]

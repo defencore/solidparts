@@ -1,0 +1,9 @@
+name: "Flat suction cup with nipple"
+source: "Purchased"
+standard: "Schmalz SUF 80 NBR-55 G1/4-IG · 10.01.01.14064"
+family: "robot-stock"
+description: "One cup per post. Allow Ø87.1 mm for each loaded lip."
+application: "Used in Four-cup panel lifter. Transfer a smooth 300 × 220 mm acrylic panel from a stack to a jig. All four lips must seal inside the outline."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["Schmalz SUF 80 NBR-55 G1/4-IG · 10.01.01.14064", "vacuum", "EOAT", "sheet transfer", "Schmalz", "вакуумний захват", "присоски"]
+variants: [{"id": "default", "options": {}, "specs": {"Height": "34.9 mm", "Lip": "Ø80 mm"}, "seat": {"Port": "G1/4 female"}}]

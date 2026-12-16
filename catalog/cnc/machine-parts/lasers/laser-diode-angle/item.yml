@@ -1,0 +1,9 @@
+name: "DIODE head carrier"
+source: "Custom"
+standard: "6061-T6 · 70 × 89 × 114 mm blank"
+family: "machine-stock"
+description: "Machine both legs to 6 mm. Transfer the carriage pattern from the CAD model. Verify the head interface before drilling."
+application: "Used in Diode wood engraving portal. Lay out a compact enclosed wood engraver or cutter for signs and thin craft stock."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["6061-T6 · 70 × 89 × 114 mm blank"]
+variants: [{"id": "default", "options": {}, "specs": {"Plate width": "70 mm", "Thickness": "6 mm"}, "seat": {"Head": "4 × Ø4.5 on 36 × 40 mm", "Carriage rows": "1 × 50 × 25 mm"}}]

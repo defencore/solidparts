@@ -1,0 +1,9 @@
+name: "Point bearing spacer"
+source: "Custom"
+standard: "C45 · Ø16 × 35 mm"
+family: "machine-stock"
+description: "Finish the Ø12.1 bore and grind both faces parallel."
+application: "Used in A-axis chuck and live center. Set up small shafts for cross holes or flats on a mill with a 25 mm fixture grid."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["C45 · Ø16 × 35 mm"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "C45 · Ø16 × 35 mm"}, "seat": {}}]

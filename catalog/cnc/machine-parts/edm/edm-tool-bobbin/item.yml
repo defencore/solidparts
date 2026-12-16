@@ -1,0 +1,9 @@
+name: "Short-run wire supply bobbin"
+source: "Custom"
+standard: "POM-C · Ø55 × 12"
+family: "machine-stock"
+description: "Machine the 625 seats from the two faces. Deburr the threading eye. Install after tightening the lower saddle screws."
+application: "Used in Four-axis immersion wire EDM. Straight and tapered wire paths through conductive stock. Check generator, gap control and flushing separately."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["POM-C · Ø55 × 12"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "POM-C · Ø55 × 12"}, "seat": {"Channel": "6 mm wide, Ø42 barrel", "Pocket": "Two Ø16 × 5 mm"}}]

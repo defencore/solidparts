@@ -1,0 +1,6 @@
+name: "Milling stages"
+description: "Linear feed, fourth-axis indexing and two-axis tilting tables."
+items:
+  - mill-sfu1605-stage/item.yml
+  - mill-a-indexer/item.yml
+  - mill-ac-trunnion/item.yml

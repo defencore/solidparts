@@ -1,0 +1,9 @@
+name: "AC Brass 900 wire on transfer reel"
+source: "Purchased"
+standard: "GF AC Brass 900 · 950-302-120"
+family: "machine-stock"
+description: "Order Ø0.25 mm brass wire on a 5 kg P5 delivery spool. Transfer a partial winding onto the K100 before installation."
+application: "Used in XY wire EDM with measured pay-off tension. Check travel and workholding for small conductive coupons."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["GF AC Brass 900 · 950-302-120"]
+variants: [{"id": "default", "options": {}, "specs": {"Installed reel": "K100", "Wire": "Ø0.25 mm"}, "seat": {"Delivery": "P5 does not fit the K100 spindle"}}]

@@ -1,0 +1,9 @@
+name: "Controls fan"
+source: "Purchased"
+standard: "Rittal SK 3237.100"
+family: "machine-stock"
+description: "Ventilate only the isolated controls bay. Confirm cabinet heat load, available power and installation clearances."
+application: "Used in Diode wood engraving portal. Lay out a compact enclosed wood engraver or cutter for signs and thin craft stock."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["Rittal SK 3237.100"]
+variants: [{"id": "default", "options": {}, "specs": {"Face": "116.5 × 116.5 mm", "Projection": "16 mm"}, "seat": {"Panel opening": "92 × 92 mm"}}]

@@ -1,0 +1,10 @@
+name: "Sacrificial bed slat"
+source: "Purchased"
+standard: "OEM replaceable slat · 2 × 50 × 600 mm"
+family: "machine-stock"
+description: "Use matched replacement slats across the cassette. The model shows the nominal contact envelope."
+application: "Used in Fiber sheet cutting portal. Reserve space for a certified enclosed commercial sheet metal cutter and check its mechanical travel against fixtures."
+principle: "Request a supplier drawing and quotation for this interface. Dimensions are space allowances for integration."
+keywords: ["OEM replaceable slat · 2 × 50 × 600 mm"]
+quote: true
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "OEM replaceable slat · 2 × 50 × 600 mm"}, "seat": {"Length": "600 mm", "Support spacing": "50 mm"}}]

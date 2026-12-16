@@ -1,0 +1,10 @@
+name: "Silicone heater · 100 mm"
+source: "Purchased"
+standard: "HTA3D CC-Silicona100x100-24V"
+family: "machine-stock"
+description: "Center the heater on the underside of the plate. The 2 mm pad represents the installation space. Verify the sensor and cable exit separately."
+application: "Used in Compact moving-bed FFF printer · 160. Print small brackets and prototype fittings. Leave space ahead of and behind the frame for bed cables."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["HTA3D CC-Silicona100x100-24V"]
+order: "HTA3D CC-Silicona100x100-24V"
+variants: [{"id": "default", "options": {}, "specs": {"Pad": "100 × 100 mm", "Rating": "24 V, 60 W", "Sensor": "100K B3950 NTC"}, "seat": {"Mount": "Adhesive"}}]

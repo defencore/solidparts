@@ -1,0 +1,9 @@
+name: "Build plate support · mini"
+source: "Custom"
+standard: "170 × 170 × 6 mm aluminum"
+family: "machine-stock"
+description: "Transfer the four saddle holes and drill the leveling pattern before fitting the bed."
+application: "Used in Compact moving-bed FFF printer · 160. Print small brackets and prototype fittings. Leave space ahead of and behind the frame for bed cables."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["170 × 170 × 6 mm aluminum"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "170 × 170 × 6 mm aluminum"}, "seat": {}}]

@@ -1,0 +1,10 @@
+name: "2GT 20T drive pulley · Ø5"
+source: "Purchased"
+standard: "RobotDigg GT2-20T-5B-6"
+family: "machine-stock"
+description: "Set the centre of each 6 mm belt 18 mm from the motor face. Tighten on the shaft flat."
+application: "Used in Enclosed Cartesian printer · 180 mm. Print small sensor carriers and snap-fit covers in a compact cabinet."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["RobotDigg GT2-20T-5B-6"]
+order: "RobotDigg GT2-20T-5B-6"
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "RobotDigg GT2-20T-5B-6"}, "seat": {"Bore": "5 mm", "Pitch travel": "40 mm per turn"}}]

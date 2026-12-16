@@ -1,0 +1,9 @@
+name: "Load roller inner race spacer"
+source: "Custom"
+standard: "Ø11 × 4 stainless blank"
+family: "machine-stock"
+description: "Match the axial separation of the two inner races and confirm free rotation after tightening."
+application: "Used in XY wire EDM with measured pay-off tension. Check travel and workholding for small conductive coupons."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["Ø11 × 4 stainless blank"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "Ø11 × 4 stainless blank"}, "seat": {"Bore": "Ø8.1 mm", "Outside": "Ø10.8 mm"}}]

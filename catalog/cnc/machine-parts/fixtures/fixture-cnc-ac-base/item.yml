@@ -1,0 +1,9 @@
+name: "A/C fixture base"
+source: "Custom"
+standard: "6082 · 440 × 184 × 16 mm"
+family: "machine-stock"
+description: "Drill the grid and recess the upright screws from below."
+application: "Used in A/C tilting rotary table. Locate small parts for multi-face milling or evaluate the clearance of a compact five-axis machine."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["6082 · 440 × 184 × 16 mm"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "6082 · 440 × 184 × 16 mm"}, "seat": {}}]

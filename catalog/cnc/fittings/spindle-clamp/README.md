@@ -1,10 +1,10 @@
 # Split spindle clamp
 
-A split circular clamp with four rear mounting holes and an opposed pair of pinch ears.
+A split circular clamp with four rear mounting holes and a removable steel socket head screw across the ears.
 
 Check spindle position and carriage clearance on the Z axis of a CNC router.
 
-Bore locates the spindle. The pinch bolt passes through the clearance ear and threads into the other. The bolt is omitted.
+Bore locates the spindle. The screw seats against the clearance ear and threads into the other. Hide Pinch screw to inspect both holes. EarSpan sets the default screw length in 5 mm increments.
 
 ## Edit in SolidCraft
 

@@ -1,0 +1,9 @@
+name: "M6 modular fixture plate"
+source: "Custom"
+standard: "500 × 220 × 20 mm · 6082-T6"
+family: "machine-stock"
+description: "Indicate parallel to Y. Tap M6 × 1 to 15 mm depth on selected 25 mm grid points. Rotary fixture centers are X ±100 and ±200, Y ±75."
+application: "Used in Fixed-bridge XYZ mill. Face and pocket flat polymer parts or tooling boards."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["500 × 220 × 20 mm · 6082-T6"]
+variants: [{"id": "default", "options": {}, "specs": {"Blank": "500 × 220 × 20 mm · 6082-T6"}, "seat": {"Installation": "Indicate parallel to Y. Tap M6 × 1 to 15 mm depth on selected 25 mm grid points. Rotary fixture centers are X ±100 and ±200, Y ±75."}}]

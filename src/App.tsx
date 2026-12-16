@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { BookOpen, Bookmark, ChevronDown, ChevronRight, Clock3, Github, LayoutGrid, Menu, Moon, Search, Sun, X } from 'lucide-react'
-import { createIndex, getItem, href, inGroup, mountedVariant, ref, resolve, route, search } from './model'
+import { createCatalogQuery, getItem, href, inGroup, mountedVariant, ref, resolve, route } from './model'
 import type { Catalog, Params, Result } from './model'
 import Browse from './Browse'
 import Details from './Details'
 import { customCard, useDesign } from './Custom'
+import { fullCatalog, needsLibrary } from './catalogData'
+import { cardImage, fallbackImage } from './cardImage'
 
 function useStored<T,>(name: string, initial: T) {
   const key = 'solidparts-' + name
@@ -15,10 +17,22 @@ function useStored<T,>(name: string, initial: T) {
   return [state, update] as const
 }
 
-const parseHash = () => Object.fromEntries(new URLSearchParams(location.hash.slice(1)))
+const parseHash = () => {
+  const params = Object.fromEntries(new URLSearchParams(location.hash.slice(1)))
+  const moved:Record<string,string> = {
+    'robotics/arms':'robotics/robots', 'robotics/hands':'robotics/grippers',
+    'robotics/motion':'robotics/axis',
+    'robotics/legs':'robotics/mobile', 'robotics/link-parts':'robotics/parts', 'robotics/drive-parts':'robotics/parts',
+  }
+  if (Object.hasOwn(moved,params.group)) params.group = moved[params.group]
+  return params
+}
 
 function Sidebar({data, selected, close}: {data: Catalog, selected: string, close: () => void}) {
-  const [hidden, setHidden] = useState<string[]>([])
+  const [hidden, setHidden] = useState<string[]>(['robotics/parts','cnc/machine-parts'])
+  useEffect(()=>{
+    if (selected) setHidden(prev=>prev.filter(id=>!selected.startsWith(id+'/')))
+  },[selected])
   const roots = data.groups.filter(g => !g.parent).map(g => g.id)
   const collapsed = roots.every(id => hidden.includes(id))
   function tree(parent: string, depth = 0): React.ReactNode {
@@ -29,7 +43,7 @@ function Sidebar({data, selected, close}: {data: Catalog, selected: string, clos
       return <div className={depth ? 'branch' : 'category'} key={group.id}>
         <div className={'category-row' + (selected === group.id ? ' selected' : '')}>
           <a href={href({group: group.id})} title={group.description} onClick={close}>
-            {depth === 0 && <img alt="" src={parts[0].image} />}
+            {depth === 0 && <img alt="" src={cardImage(parts[0])} onError={e => fallbackImage(e.currentTarget,parts[0])}/>}
             <span>{group.name}</span>
             {!nested && <small>{parts.length}</small>}
           </a>
@@ -96,6 +110,8 @@ function Guide() {
     <p>Open a <a href="#group=motion%2Flead-screws">lead screw</a> to find its nut under the same thread designation. On a belt, guide shaft or grooved pin, the matching part link follows the selected size.</p>
     <h2>Transfer a mounting seat</h2>
     <p>On a screw, select “Include seat tool” before downloading. Insert both bodies, then reveal <strong>CUT TOOL - Mounting seat</strong>. Set <strong>ThroughDepth</strong> to suit your host. Use <strong>Combine → Cut</strong> with only the tool as the cutter. Remove the tool from the finished assembly. The seat creates clearance geometry. Add a tapped hole separately if required.</p>
+    <h2>Robot subsystems</h2>
+    <p>Choose a <a href="#group=robotics&source=Assembly">working assembly</a> and press Play. For industrial models, choose a cycle step and open <b>Axes</b> to inspect the relative position of each joint. Choose <b>Inside</b> to hide the covers in the .sc file. Try dragging a jaw on the <a href="#part=cable-chuck&inside=yes">pneumatic chuck</a> in SolidCraft. Leave <b>Cycle</b> at −1 for manual movement. The parts list identifies stock sizes and machined parts.</p>
     <h2>Explore assemblies</h2>
     <p>The <a href="#part=pivot-lever">pivot lever</a> includes a movable subassembly. Follow the project tree to open individual components. Choose an eye pitch to see the matching arm in the project tree.</p>
     <h2>Contribute a part</h2>
@@ -112,33 +128,58 @@ export interface Shared {
   change: (next: Params, replace?: boolean) => void
 }
 
-export default function App({data}: {data: Catalog}) {
+export default function App({data:initial}: {data: Catalog}) {
+  const [data, setData] = useState(initial)
   const [params, setParams] = useState(parseHash)
+  const waiting = !!data.cards && needsLibrary(params)
+  const [failed, setFailed] = useState(false)
+  const submitted = useRef<Params | null>(null)
+  function loadLibrary() {
+    setFailed(false)
+    fullCatalog().then(setData, () => setFailed(true))
+  }
+  useEffect(() => {
+    if (waiting) loadLibrary()
+  }, [waiting])
   const [dark, setDark] = useState(document.documentElement.dataset.theme === 'dark')
   const [menu, setMenu] = useState(false)
   const [saved, setSaved] = useStored<string[]>('saved', [])
   const [recent, setRecent] = useStored<string[]>('recent', [])
   const [layout, setLayout] = useStored('layout', 'grid')
   const searchBox = useRef<HTMLInputElement>(null)
-  const index = useMemo(() => createIndex(data), [data])
-  const item = getItem(data.items, params.part)
-  const design = useDesign(item,params.size)
+  const findParts = useMemo(() => createCatalogQuery(data), [data])
+  const item = data.cards ? undefined : getItem(data.items, params.part)
+  const design = useDesign(item,item && params.size)
   const variant = useMemo(() => item && (design.variant || mountedVariant(
     item.variants.find(v => v.id === params.size) || item.variants[0], params.mode === 'custom' ? '' : params.mount
   )), [item,design.variant,params.size,params.mode,params.mount])
   const kit = !!variant?.kitModel && params.kit === 'yes'
+  const inside = !!variant?.insideModel && params.inside === 'yes'
   const selected = item?.group || params.view || params.group || ''
+  // Keep typing, changing sizes and toggling bookmarks from rebuilding the category tree.
+  const sidebar = useMemo(() => <Sidebar data={data} selected={selected} close={() => setMenu(false)}/>, [data, selected])
   const collection = params.view === 'saved' ? saved : params.view === 'recent' ? recent : null
-  const results = useMemo(() => collection ?
-    collection.map(key => resolve(data.items, key) || customCard(data.items,key)).filter(r => !!r) : search(index, params), [params, index, data, collection])
+  const results = useMemo(() => {
+    if (waiting || (!params.q && (params.part || params.view === 'guide'))) return []
+    if (collection) return collection.map(key => resolve(data.items, key) || customCard(data.items,key)).filter(r => !!r)
+    return findParts(params)
+  }, [params, findParts, data, collection, waiting])
+  useEffect(() => {
+    if (submitted.current !== params || waiting) return
+    submitted.current = null
+    if (results.length) {
+      location.hash = href(route(results[0].item, results[0].variant))
+      searchBox.current?.blur()
+    }
+  }, [params, waiting, results])
   const change = (next: Params, replace = false) => {
     if (replace) {
       history.replaceState(null, '', href(next))
       setParams(parseHash())
     } else location.hash = href(next)
   }
-  const toggleSave = ({item,variant,kit}: Result) => {
-    const key = ref(item, variant, kit)
+  const toggleSave = ({item,variant,kit,inside}: Result) => {
+    const key = ref(item, variant, kit, inside)
     setSaved(prev => prev.includes(key) ? prev.filter(k => k !== key) : [key, ...prev])
   }
   useEffect(() => {
@@ -157,11 +198,11 @@ export default function App({data}: {data: Catalog}) {
   }, [])
   useEffect(() => {
     if (item && variant && params.mode !== 'custom' && (!design.code || design.variant)) {
-      const key = ref(item, variant, kit)
+      const key = ref(item, variant, kit, inside)
       setRecent(prev => [key, ...prev.filter(k => !k.startsWith(item.id + '/'))].slice(0, 16))
     }
     document.title = (item ? item.name + ' — ' : '') + 'SolidParts · SolidCraft library'
-  }, [item, variant, kit, setRecent, params.mode, design.code, design.variant])
+  }, [item, variant, kit, inside, setRecent, params.mode, design.code, design.variant])
   useEffect(() => {
     const theme = dark ? 'dark' : 'light'
     document.documentElement.dataset.theme = theme
@@ -169,6 +210,7 @@ export default function App({data}: {data: Catalog}) {
   }, [dark])
 
   const shared = {data, params, saved, toggleSave, change}
+  const loadError = failed && <div role="alert">Could not load configurations. <button className="button subtle" onClick={loadLibrary}>Try again</button></div>
   const query = (q: string) => {
     const url = href(params.group ? {...params, q} : {q})
     if (params.q && !params.part) history.replaceState(null, '', url)
@@ -187,7 +229,8 @@ export default function App({data}: {data: Catalog}) {
           value={params.part ? '' : params.q || ''} onChange={e => query(e.target.value)}
           onKeyDown={e => {
             if (e.key === 'Escape') { if (params.q && !params.part) query(''); e.currentTarget.blur() }
-            if (e.key === 'Enter' && params.q && results.length) {
+            if (e.key === 'Enter' && params.q && waiting) submitted.current = params
+            else if (e.key === 'Enter' && params.q && results.length) {
               change(route(results[0].item, results[0].variant))
               e.currentTarget.blur()
             }
@@ -210,12 +253,14 @@ export default function App({data}: {data: Catalog}) {
     </header>
     <div className={'shell' + (menu ? ' menu-open' : '')}>
       {menu && <button aria-label="Dismiss navigation" className="scrim" onClick={() => setMenu(false)}/>}
-      <Sidebar data={data} selected={selected} close={() => setMenu(false)}/>
+      {sidebar}
       <main>
-        {item && variant ? <Details {...shared} item={item} variant={variant} kit={kit} design={design}/> :
+        {waiting && loadError}
+        {waiting ? !failed && <div className="initial" role="status">Loading configurations…</div> :
+        item && variant ? <Details {...shared} item={item} variant={variant} kit={kit} inside={inside} design={design}/> :
         params.part ? <div className="empty"><h2>Part unavailable</h2><a href="#">Browse all parts</a></div> :
         params.view === 'guide' ? <Guide/> :
-        <Browse {...shared} results={results} layout={layout} setLayout={setLayout} />}
+        <Browse {...shared} results={results} layout={layout} setLayout={setLayout} loadLibrary={loadLibrary} loadError={loadError} />}
       </main>
     </div>
   </>

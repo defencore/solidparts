@@ -1,0 +1,9 @@
+name: "Eccentric"
+source: "Custom"
+standard: "Steel Ø10 × 11.5"
+family: "robot-stock"
+description: "Wire-cut the D bore 1.5 mm off center. Set the flat 2.01 mm from the motor center."
+application: "Used in Cycloidal joint · 11∶1. Build a bench prototype of a low-speed camera pan joint or an encoder test axis. The single disc is unbalanced. Add an external support for cantilever loads."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["Steel Ø10 × 11.5", "cycloidal reducer", "cycloid", "eccentric", "NEMA17", "циклоїдальний редуктор", "привід суглоба"]
+variants: [{"id": "default", "options": {}, "specs": {"Operation": "Custom machining"}, "seat": {}}]

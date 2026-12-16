@@ -3,13 +3,14 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "catalog": "node tools/catalog.mjs",
+    "models": "python3 tools/cad/linked_models.py",
+    "catalog": "npm run models && node tools/catalog.mjs",
     "dev": "npm run catalog && vite",
-    "build": "tsc --noEmit && vite build && node tools/catalog.mjs --dist",
+    "build": "npm run models && tsc --noEmit && vite build && node tools/catalog.mjs",
     "preview": "vite preview",
-    "test": "node --test tests/*.test.mjs",
+    "test": "npm run models && python3 tools/cad/test_native_links.py && node --test tests/*.test.mjs",
     "test:ui": "playwright test",
-    "meshes": "node tools/meshes.mjs",
+    "meshes": "npm run models && node tools/meshes.mjs",
     "editor": "node tools/install-editor.mjs",
     "published": "node tools/published.mjs",
     "test:generator": "node tools/check-generator.mjs"

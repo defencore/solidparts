@@ -1,10 +1,10 @@
 # Chain connecting link
 
-Two grooved pins on an outer plate with a separate cover plate for a single-strand chain.
+Two grooved pins on an outer plate carry a removable cover and a forked spring clip.
 
 Match the pitch, pin diameter and distance between plates to the two inner links.
 
-The cover seats over the pin ends. The retaining clip is omitted to expose both grooves.
+The spring arms seat in both pin grooves to retain the cover. Hide Spring clip to inspect the grooves. Pitch scales the clip thickness and PinDiameter sets both seats.
 
 ## Edit in SolidCraft
 

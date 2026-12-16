@@ -1,0 +1,9 @@
+name: "Fixed tension transducer mount"
+source: "Custom"
+standard: "48 × 34 × 36 mm aluminium blank"
+family: "machine-stock"
+description: "Register the pin with its measuring direction vertical. Clamp the mount to the spine and route the signal through the rear clearance."
+application: "Used in XY wire EDM with measured pay-off tension. Check travel and workholding for small conductive coupons."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["48 × 34 × 36 mm aluminium blank"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "48 × 34 × 36 mm aluminium blank"}, "seat": {"Pin": "Ø16 through on X−75 Z346 mm", "Flange": "M3 on 24 mm centres", "Frame": "Four M5 on 34 × 22 mm centres"}}]

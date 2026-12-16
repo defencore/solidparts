@@ -1,0 +1,9 @@
+name: "Wire brake anvil"
+source: "Custom"
+standard: "316L · 14.85 × 16 × 10"
+family: "machine-stock"
+description: "Grind the pad land parallel to the through wire. Align with the inlet wheel at neutral."
+application: "Used in Four-axis immersion wire EDM. Straight and tapered wire paths through conductive stock. Check generator, gap control and flushing separately."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["316L · 14.85 × 16 × 10"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "316L · 14.85 × 16 × 10"}, "seat": {"Fasteners": "Two rear M3 taps at 7 mm pitch"}}]

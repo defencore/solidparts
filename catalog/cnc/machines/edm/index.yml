@@ -1,0 +1,7 @@
+name: "Wire EDM"
+description: "Inspect wire brakes, take-up drives, independent XY/UV heads, table feeds and water circuits."
+items:
+  - wire-edm/item.yml
+  - edm-wire-feed/item.yml
+  - wire-edm-xy/item.yml
+  - edm-dancer-feed/item.yml

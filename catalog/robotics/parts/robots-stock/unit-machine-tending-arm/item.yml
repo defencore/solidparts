@@ -1,0 +1,9 @@
+name: "Compact articulated manipulator"
+source: "Purchased"
+standard: "ABB IRB 120-3/0.6"
+family: "robot-stock"
+description: "Use the complete servo manipulator assembly with its factory reducers and drives. Link centers define the motion. Motor covers and castings are simplified."
+application: "Used in Spherical-wrist machine loader. Reach horizontally into a machine vise, withdraw, then reorient the flange toward a pack-out tray."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["ABB IRB 120-3/0.6", "industrial robot", "промисловий робот", "маніпулятор", "ABB IRB 120-3/0.6", "articulated", "6R", "обслуговування верстатів", "завантажувач"]
+variants: [{"id": "default", "options": {}, "specs": {"Arm chain": "Z · Y · Y · X · Y · X", "Shoulder height": "290 mm", "Upper arm": "270 mm", "Elbow rise": "70 mm", "Wrist center at start": "X 302 · Y 0 · Z 630 mm", "Tool projection": "72 mm"}, "seat": {"Base": "4 × M10 on a 150 mm square", "Tool face": "4 × M5 on Ø31.5, Ø20 register"}}]

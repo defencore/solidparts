@@ -1,0 +1,9 @@
+name: "Outer bearing retainer"
+source: "Custom"
+standard: "C45 · Ø73 × 3 mm"
+family: "machine-stock"
+description: "Retain only the outer race. Tap four M4 holes in the housing."
+application: "Used in A-axis chuck and live center. Set up small shafts for cross holes or flats on a mill with a 25 mm fixture grid."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["C45 · Ø73 × 3 mm"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "C45 · Ø73 × 3 mm"}, "seat": {}}]

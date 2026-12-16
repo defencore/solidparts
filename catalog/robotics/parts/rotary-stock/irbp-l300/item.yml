@@ -1,0 +1,9 @@
+name: "Long-span fixture positioner"
+source: "Purchased"
+standard: "ABB IRBP L-300"
+family: "robot-stock"
+description: "Specify the 1,250 mm installation with both uprights, the matched tailstock, drive and base beam."
+application: "Used in Headstock and tailstock rotator. Rotate a 1,250 mm fixture carrying a tubular frame so a robot can dress both longitudinal seams."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["ABB IRBP L-300", "trunnion", "tailstock", "turning jig", "бабка", "кантувач", "рама"]
+variants: [{"id": "default", "options": {}, "specs": {"Operation": "Half-turn between seams", "Output": "One powered spindle and one follower"}, "seat": {"Face gap": "1,250 mm", "Axis height": "950 mm", "Fixture ends": "X = ±625 mm"}}]

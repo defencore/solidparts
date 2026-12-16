@@ -1,0 +1,9 @@
+name: "Immersion tank and skimming box"
+source: "Custom"
+standard: "Welded 316L · 570 × 370 × 250 mm plus outlet trough"
+family: "machine-stock"
+description: "Weld the work supports before machining their seating faces together. Passivate the welds and leak-test before mounting the motion system. Fit retaining stops at the bed."
+application: "Used in Four-axis immersion wire EDM. Straight and tapered wire paths through conductive stock. Check generator, gap control and flushing separately."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["Welded 316L · 570 × 370 × 250 mm plus outlet trough"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "Welded 316L · 570 × 370 × 250 mm plus outlet trough"}, "seat": {"Cavity": "550 × 350 × 240 mm", "Datum": "Clear floor Z0. Support pads Z153", "Return": "70 mm spillway at Z197. Seal drain and both rinse inlets.", "Level": "197 mm static at the lip. Measure rise at maximum return flow."}}]

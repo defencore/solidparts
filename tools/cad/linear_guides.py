@@ -186,19 +186,42 @@ def dovetail(dims):
              BaseHeight='BaseWidth*0.15', FlankHeight='BaseWidth*0.17', Height='BaseWidth*0.5',
              Neck='BaseWidth*0.16', Crown='Neck+FlankHeight*tan(30 deg)', Top='BaseHeight+FlankHeight',
              PitchX='BaseWidth*0.78', PitchY='BaseWidth*0.48', MountHole='BaseWidth*0.1',
-             MountDepth='BaseWidth*0.115', FootPitch='BaseWidth*0.80', FootHole='BaseWidth*0.105')
-    travel(p)
+             MountDepth='BaseWidth*0.115', FootPitch='BaseWidth*0.80', FootHole='BaseWidth*0.105',
+             GibBack='Crown+2*Clearance+BaseWidth*0.04', Adjuster='BaseWidth*0.075',
+             StopDiameter='BaseWidth*0.1', StopCenter='Length/2-StopDiameter')
+    travel(p, '1.5*StopDiameter')
     section(p, 'Bed', '-Length/2', 'Length', [
         ['-BaseWidth/2', 0], ['BaseWidth/2', 0], ['BaseWidth/2', 'BaseHeight'], ['Neck', 'BaseHeight'],
         ['Crown', 'Top'], ['-Crown', 'Top'], ['-Neck', 'BaseHeight'], ['-BaseWidth/2', 'BaseHeight']])
     foot_holes(p, 'Bed')
     section(p, 'Carriage', 'Offset-BlockLength/2', 'BlockLength', [
         ['-BlockWidth/2', 'BaseHeight+Clearance'], ['-Neck-2*Clearance', 'BaseHeight+Clearance'],
-        ['-Crown-2*Clearance', 'Top+Clearance'], ['Crown+2*Clearance', 'Top+Clearance'],
-        ['Neck+2*Clearance', 'BaseHeight+Clearance'], ['BlockWidth/2', 'BaseHeight+Clearance'],
+        ['-Crown-2*Clearance', 'Top+Clearance'], ['GibBack', 'Top+Clearance'],
+        ['GibBack', 'BaseHeight+Clearance'], ['BlockWidth/2', 'BaseHeight+Clearance'],
         ['BlockWidth/2', 'Height-BaseWidth*0.04'], ['BlockWidth/2-BaseWidth*0.04', 'Height'],
         ['-BlockWidth/2+BaseWidth*0.04', 'Height'], ['-BlockWidth/2', 'Height-BaseWidth*0.04']])
     mounts(p)
+    # The inclined face bears on the way, the three flat tips on its back.
+    section(p, 'Side gib', 'Offset-BlockLength/2+Clearance', 'BlockLength-2*Clearance', [
+        ['Neck+2*Clearance', 'BaseHeight+Clearance'], ['GibBack', 'BaseHeight+Clearance'],
+        ['GibBack', 'Top+Clearance'], ['Crown+2*Clearance', 'Top+Clearance']])
+    for i, x in enumerate(('Offset-PitchX/2','Offset','Offset+PitchX/2'),1):
+        screw = f'Gib screw {i}'
+        z = '(Top+BaseHeight)/2+Clearance'
+        p.add('solid.cylinder',name=screw+' tap',axis='Y',operation='cut',targets=['Carriage'],
+              base=[x,'GibBack-1 mm',z],diameter='Adjuster',height='BlockWidth/2-GibBack+2 mm')
+        p.add('solid.cylinder',name=screw,axis='Y',operation='new',body_name=screw,
+              base=[x,'GibBack',z],diameter='Adjuster',height='BlockWidth/2-GibBack')
+        box(p,screw,[x+'-Adjuster','BlockWidth/2-Adjuster/5',z+'-Adjuster/10'],
+            '2*Adjuster','Adjuster','Adjuster/5','cut',screw+' slot')
+        p.finish(screw,'#444f5b')
+    for end, x in [('Front','-StopCenter'),('Rear','StopCenter')]:
+        pin = end+' stop pin'
+        hole(p,'Bed',pin+' seat',x,0,'BaseHeight','StopDiameter','Top')
+        p.add('solid.cylinder',name=pin,operation='new',body_name=pin,base=[x,0,'BaseHeight'],
+              diameter='StopDiameter',height='FlankHeight+StopDiameter*.8')
+        p.finish(pin,'#444f5b')
+    p.finish('Side gib',CHROME)
     p.finish('Bed', STEEL)
     p.finish('Carriage', BRONZE)
     return p
@@ -208,7 +231,7 @@ GUIDES = {
     'miniature-linear-guide': (miniature, dict(miniature_rows()), 4),
     'supported-round-guide': (supported, dict(basic_rows('Diameter', 'D', [12, 8, 10, 16, 20])), 4),
     'twin-rod-slide': (twin, dict(twin_rows()), 7),
-    'dovetail-slide': (dovetail, dict(basic_rows('BaseWidth', 'W', [30, 20, 40, 50])), 2)
+    'dovetail-slide': (dovetail, dict(basic_rows('BaseWidth', 'W', [30, 20, 40, 50])), 8)
 }
 
 
@@ -224,7 +247,7 @@ def dimensions(shape, d):
         spacing = d['ShaftSpacing']
         return (spacing+diameter*2, diameter*2.5, length-diameter*4.6, diameter*1.7, spacing*.6, diameter*.34)
     width = d['BaseWidth']
-    return (width, width*.5, length-width*1.15, width*.78, width*.48, width*.1)
+    return (width, width*.5, length-width*1.45, width*.78, width*.48, width*.1)
 
 
 def variant(shape, code, d):
@@ -236,7 +259,8 @@ def variant(shape, code, d):
         material = 'Steel and polymer'
     elif shape == dovetail:
         options = {'Base width': mm(width)}
-        seat = {'Foot hole': mm(width*.105), 'Mounting row spacing': mm(width*.8)}
+        seat = {'Foot hole': mm(width*.105), 'Mounting row spacing': mm(width*.8),
+                'Stop pin diameter': mm(width*.1), 'Gib screw diameter': mm(width*.075)}
         material = 'Steel and bronze'
     else:
         options = {'Shaft diameter': mm(d['Diameter'])}

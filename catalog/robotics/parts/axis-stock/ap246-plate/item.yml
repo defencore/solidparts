@@ -1,0 +1,9 @@
+name: "Quad carriage deck"
+source: "Purchased"
+standard: "Zaber AP246"
+family: "robot-stock"
+description: "Use the 16 M4 deck holes over the four carriage patterns. The cable guide extension and secondary mount holes are omitted."
+application: "Used in XYZ belt palletizing portal. Carry cartons between a pickup point and a pallet grid. Attach the vacuum array to the lower end of the moving ram."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["Zaber AP246", "Cartesian robot", "лінійний модуль", "cartesian gantry", "палетизатор", "портальний робот"]
+variants: [{"id": "default", "options": {}, "specs": {"Main deck": "190 × 220 × 6.4 mm"}, "seat": {"Guide centers": "125 mm"}}]

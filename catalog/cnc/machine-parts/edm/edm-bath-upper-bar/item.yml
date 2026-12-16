@@ -1,0 +1,9 @@
+name: "Upper crossflow spray bar"
+source: "Custom"
+standard: "PP Ø16 × 238 mm with two sealed end plugs"
+family: "machine-stock"
+description: "Drill nine Ø1.5 jets on 25 mm centers and close the ends after deburring. Restrain the inlet in its wall gland."
+application: "Used in Four-axis immersion wire EDM. Straight and tapered wire paths through conductive stock. Check generator, gap control and flushing separately."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["PP Ø16 × 238 mm with two sealed end plugs"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "PP Ø16 × 238 mm with two sealed end plugs"}, "seat": {"Rise": "4 mm over 157 mm", "Aim": "Z186 at Y0", "Header": "Ø10 through gallery with 4 mm plugs"}}]

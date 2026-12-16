@@ -1,9 +1,9 @@
 name: "Single universal joint"
 standard: "Metric"
 source: "Assembly"
-description: "Two steel forks joined by a cross with perpendicular trunnions and separate shaft seats."
+description: "Two rotating forks share a cross with four trunnions. Each fork carries two closed bearing cups, split retaining rings and a slotted shaft screw."
 application: "Set JointAngle from −20° to +20° for the shaft bend. Turn InputAngle to rotate the input fork, rock the cross and follow the changing output speed."
-principle: "The two forks pivot about perpendicular pins. Length measures the aligned assembly. The layout omits bearing caps, pin retainers and set screws."
+principle: "The pins pivot inside the cups while the snap rings restrain the cup ends. Hide a ring and cup to inspect the pin. Length measures the aligned assembly. The M4 locking threads use nominal cylinders."
 keywords: ["U-joint", "U-joints", "Cardan", "Hooke joint", "universal joints", "cardan shaft", "карданний шарнір", "карданна передача", "кардан", "хрестовина"]
 variants:
   - {"id": "s8-10-30-60-5-0p1", "options": {"Input bore": "8 mm", "Output bore": "10 mm"}, "specs": {"Straight length": "60 mm", "Yoke diameter": "30 mm", "Trunnion diameter": "5 mm", "Diametral play": "0.1 mm", "Material": "Steel"}, "seat": {"Socket depth": "17.1 mm", "Set screws": "2 × M4", "Initial joint angle": "15°"}}

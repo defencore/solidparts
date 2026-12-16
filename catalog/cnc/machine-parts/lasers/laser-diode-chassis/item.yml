@@ -1,0 +1,10 @@
+name: "DIODE laser cell enclosure"
+source: "Purchased"
+standard: "OEM enclosure package · 910 × 760 mm pan"
+family: "machine-stock"
+description: "Specify the complete cabinet, closed covers, rated glazing, protective controls and utility bay. Verify supplier mounting drawings."
+application: "Used in Diode wood engraving portal. Lay out a compact enclosed wood engraver or cutter for signs and thin craft stock."
+principle: "Request a supplier drawing and quotation for this interface. Dimensions are space allowances for integration."
+keywords: ["OEM enclosure package · 910 × 760 mm pan"]
+quote: true
+variants: [{"id": "default", "options": {}, "specs": {"Pan": "910 × 760 mm", "Height": "306 mm"}, "seat": {"Duct allowance": "Ø100 mm", "Rear utility bay": "145 mm projection"}}]

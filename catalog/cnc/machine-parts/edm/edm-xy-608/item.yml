@@ -1,0 +1,9 @@
+name: "Transmission shaft bearing"
+source: "Purchased"
+standard: "S608-2RS · 8 × 22 × 7"
+family: "machine-stock"
+description: "Specify a corrosion-resistant sealed unit approved for the dielectric. Float the dry upper outer race."
+application: "Used in Four-axis immersion wire EDM. Straight and tapered wire paths through conductive stock. Check generator, gap control and flushing separately."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["S608-2RS · 8 × 22 × 7"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "S608-2RS · 8 × 22 × 7"}, "seat": {"Journal": "Ø8 mm", "Pocket": "Ø22 × 7 mm"}}]

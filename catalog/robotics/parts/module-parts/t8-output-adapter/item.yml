@@ -1,0 +1,9 @@
+name: "T8 output tube adapter kit"
+source: "Purchased"
+standard: "A-2218-01"
+description: "Output flange adapter with integral tube socket shown in the clamped position."
+application: "Mount on the driving flange with supplied M5×10 screws. Lock the indexed tube using the supplied pin, cap and four M5×16 screws."
+principle: "TubeOD is the installed tube diameter. The tube axis sits 23 mm over the output face. These are mounting envelopes. Threads, small alignment features, kit screws, internal drives and cabling are omitted."
+keywords: ["HEBI", "T8-16+", "robot joint", "модуль робота"]
+variants:
+  - {"id": "default", "options": {}, "specs": {"Tube seat": "32 mm", "Axis height": "23 mm"}}

@@ -1,0 +1,10 @@
+name: "Gates PowerGrip 20T bearing idler"
+source: "Purchased"
+standard: "Gates G2GT-I-20-6"
+family: "machine-stock"
+description: "The toothed idler includes two bearings. Check the supplied bearing stack width and shim the inner races only."
+application: "Used in Compact moving-bed FFF printer · 160. Print small brackets and prototype fittings. Leave space ahead of and behind the frame for bed cables."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["Gates G2GT-I-20-6"]
+order: "Gates G2GT-I-20-6"
+variants: [{"id": "default", "options": {}, "specs": {"Teeth": "20", "Bearings": "2 included, simplified races"}, "seat": {"Axle": "5 mm", "Belt": "6 mm"}}]

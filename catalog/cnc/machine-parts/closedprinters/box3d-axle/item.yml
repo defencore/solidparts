@@ -1,0 +1,9 @@
+name: "Removable spool axle"
+source: "Custom"
+standard: "Ø8 h6 × 104 mm steel"
+family: "machine-stock"
+description: "Cut and deburr ground rod, then retain its ends in the supports with removable clips."
+application: "Used in Enclosed Cartesian printer · 180 mm. Print small sensor carriers and snap-fit covers in a compact cabinet."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["Ø8 h6 × 104 mm steel"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "Ø8 h6 × 104 mm steel"}, "seat": {"Span": "84 mm between cheeks"}}]

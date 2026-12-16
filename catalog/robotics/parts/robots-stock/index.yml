@@ -1,0 +1,16 @@
+name: "Industrial robots · parts"
+description: "Components and mounting geometry for industrial robots."
+items:
+  - unit-scara-feed/item.yml
+  - unit-inverted-scara/item.yml
+  - unit-orbit-crossunder/item.yml
+  - unit-machine-tending-arm/item.yml
+  - unit-micro-loading-arm/item.yml
+  - megp-long-slide/item.yml
+  - unit-offset-elbow-scan/item.yml
+  - unit-opposed-handoff/item.yml
+  - unit-pallet-layer-arm/item.yml
+  - unit-bench-level-pick/item.yml
+  - unit-seven-axis-inspection/item.yml
+  - unit-wafer-turnover/item.yml
+  - unit-dual-wafer-swap/item.yml

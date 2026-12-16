@@ -1,0 +1,9 @@
+name: "Flat runner tote"
+source: "Purchased"
+standard: "Industrial 400 × 300 mm tote, flat bottom"
+family: "robot-stock"
+description: "Use a stiff, continuous base. Select height for the payload and travel envelope."
+application: "Used in Reversible tote transfer bed. Centre a 400 × 300 mm returnable bin before carrying it between two same-height packing stations."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["Industrial 400 × 300 mm tote, flat bottom", "AMR", "Interroll", "EC5000", "conveyor", "ролик", "переміщення контейнерів"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "Industrial 400 × 300 mm tote, flat bottom"}, "seat": {"Footprint": "400 × 300 mm"}}]

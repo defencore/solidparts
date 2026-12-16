@@ -1,0 +1,9 @@
+name: "Bridge support post"
+source: "Custom"
+standard: "Aluminium 76 × 80 × 229 mm"
+family: "machine-stock"
+description: "Pocket each upright from below. Leave the 15 mm upper pad and maintain the 40 mm cross-slot spacing. Vendor base anchors are omitted."
+application: "Used in CO₂ acrylic and wood XY station. Size an enclosed two-axis station for laser-compatible PMMA or wood. Exclude PVC and unidentified plastics."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["Aluminium 76 × 80 × 229 mm"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "Aluminium 76 × 80 × 229 mm"}, "seat": {"Top": "4 × Ø6.6 on 36 × 40 mm"}}]

@@ -1,0 +1,9 @@
+name: "Moving bed backing plate"
+source: "Custom"
+standard: "Aluminium 660 × 450 × 8 mm"
+family: "machine-stock"
+description: "Drill the two saddle patterns and recess the screw heads flush. Check the supported mass including the workpiece."
+application: "Used in CO₂ acrylic and wood XY station. Size an enclosed two-axis station for laser-compatible PMMA or wood. Exclude PVC and unidentified plastics."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["Aluminium 660 × 450 × 8 mm"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "Aluminium 660 × 450 × 8 mm"}, "seat": {"Saddles": "2 × 25 × 50 mm at 490 mm spacing"}}]

@@ -1,0 +1,9 @@
+name: "Wire cut drain pan"
+source: "Custom"
+standard: "316L · 160 × 184 × 30 mm"
+family: "machine-stock"
+description: "Keep a 3 mm clearance below the entire fixture stroke. Seal the jet inlet and cartridge. Fit a removable strainer above the outlet."
+application: "Used in XY wire EDM with measured pay-off tension. Check travel and workholding for small conductive coupons."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["316L · 160 × 184 × 30 mm"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "316L · 160 × 184 × 30 mm"}, "seat": {"Drain": "Ø24 at X−78 Y−80", "Mount": "2 × Ø4.5 on 36 mm centers"}}]

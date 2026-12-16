@@ -1,0 +1,9 @@
+name: "Slotted bridge beam"
+source: "Custom"
+standard: "700 × 220 × 78 mm · tooling plate"
+family: "machine-stock"
+description: "Face the rail lands and mill the screw channel. Bore the Ø15 access wells from the top and finish the Ø9 clearance holes from underneath."
+application: "Used in Fixed-bridge XYZ mill. Face and pocket flat polymer parts or tooling boards."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["700 × 220 × 78 mm · tooling plate"]
+variants: [{"id": "default", "options": {}, "specs": {"Blank": "700 × 220 × 78 mm · tooling plate"}, "seat": {"Installation": "Face the rail lands and mill the screw channel. Bore the Ø15 access wells from the top and finish the Ø9 clearance holes from underneath."}}]

@@ -1,0 +1,8 @@
+name: "Robot joint reducers · parts"
+description: "Components and mounting geometry for robot joint reducers."
+items:
+  - cycloid-back/item.yml
+  - cycloid-cam/item.yml
+  - cycloid-disc/item.yml
+  - cycloid-carrier/item.yml
+  - cycloid-bridge/item.yml

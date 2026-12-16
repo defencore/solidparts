@@ -1,0 +1,9 @@
+name: "Collector base and chip pan"
+source: "Custom"
+standard: "4 mm welded aluminum"
+family: "machine-stock"
+description: "Fit to a fully supported bench. Align the four Ø11 holes to the bed. Anchor through both layers with bench-specific M10 fixings. Keep the right shelf clear for the extractor."
+application: "Used in Fixed-bridge XYZ mill. Face and pocket flat polymer parts or tooling boards."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["4 mm welded aluminum"]
+variants: [{"id": "default", "options": {}, "specs": {"Stock": "4 mm welded aluminum"}, "seat": {}}]

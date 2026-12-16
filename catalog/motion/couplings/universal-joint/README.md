@@ -1,10 +1,10 @@
 # Single universal joint
 
-Two steel forks joined by a cross with perpendicular trunnions and separate shaft seats.
+Two rotating forks share a cross with four trunnions. Each fork carries two closed bearing cups, split retaining rings and a slotted shaft screw.
 
 Set JointAngle from −20° to +20° for the shaft bend. Turn InputAngle to rotate the input fork, rock the cross and follow the changing output speed.
 
-The two forks pivot about perpendicular pins. Length measures the aligned assembly. The layout omits bearing caps, pin retainers and set screws.
+The pins pivot inside the cups while the snap rings restrain the cup ends. Hide a ring and cup to inspect the pin. Length measures the aligned assembly. The M4 locking threads use nominal cylinders.
 
 ## Edit in SolidCraft
 

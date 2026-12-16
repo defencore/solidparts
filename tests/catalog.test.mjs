@@ -1,13 +1,22 @@
 import assert from 'node:assert/strict'
-import { copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import { createHash } from 'node:crypto'
+import { copyFile, mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
-import { strFromU8, unzipSync } from 'fflate'
-import { collect, validateBom } from '../tools/catalog.mjs'
-import { hash } from '../tools/meshes.mjs'
+import { strFromU8, unzipSync, zipSync } from 'fflate'
+import { collect, pluginCatalog, validateBom } from '../tools/catalog.mjs'
 
 const row = (item, code = 'DEMO.01.00.001') => ({ item, code, quantity: 1 })
+
+test('catalog models are exclusively native SolidCraft files', async () => {
+  const metadata = new Set(['.gitignore', '.DS_Store', 'index.yml', 'item.yml', 'README.md', 'mount.json',
+    'module.links', 'variants.links', 'render.webp', 'render.png', 'render.jpg'])
+  for (const entry of await readdir('catalog', { recursive: true, withFileTypes: true })) {
+    if (!entry.isFile() || metadata.has(entry.name)) continue
+    assert.ok(entry.name.endsWith('.sc'), 'Expected a SolidCraft file at ' + join(entry.parentPath, entry.name))
+  }
+})
 
 test('a shared component can occur in multiple branches, but not in a cycle', () => {
   const items = [
@@ -31,7 +40,7 @@ test('invalid components, quantities and designations fail validation', () => {
   assert.throws(() => check([row('pin'), row('pin')]), /Invalid or repeated designation/)
 })
 
-test('collect rejects ambiguous options and models outside the part folder', async t => {
+async function washerFixture(t) {
   const root = await mkdtemp(join(tmpdir(), 'solidparts-'))
   t.after(() => rm(root, { recursive: true, force: true }))
   const dir = join(root, 'washer')
@@ -43,6 +52,11 @@ test('collect rejects ambiguous options and models outside the part folder', asy
     await writeFile(join(dir, 'item.yml'), JSON.stringify({ name: 'Washer', description: 'Test', ...options }))
     return collect(root)
   }
+  return { root, dir, check }
+}
+
+test('collect rejects ambiguous options and models outside the part folder', async t => {
+  const { root, dir, check } = await washerFixture(t)
   const first = { id: 'a', options: { Size: 6, Finish: 'Steel' } }
   await assert.rejects(check({ variants: [first, { id: 'b', options: { Finish: 'Steel', Size: '6' } }] }),
     /Duplicate set of options/)
@@ -50,6 +64,28 @@ test('collect rejects ambiguous options and models outside the part folder', asy
     /Inconsistent option names/)
   await copyFile(join(dir, 'model.sc'), join(root, 'other.sc'))
   await assert.rejects(check({ model: '../other.sc' }), /Path must stay within its directory/)
+  await copyFile(join(dir, 'model.sc'), join(dir, 'other.bin'))
+  await assert.rejects(check({ model: 'other.bin' }), /Expected a .sc file/)
+  await assert.rejects(check({ variants: [{ ...first, extraModel: 'other.bin' }] }), /Unsupported model field/)
+})
+
+test('linked designs and families with embedded resources stay in the website index only', async t => {
+  const { dir, check } = await washerFixture(t)
+  const files = unzipSync(await readFile(join(dir, 'model.sc')))
+  await writeFile(join(dir, 'embedded.sc'), zipSync({ ...files, 'resources/part.bin': new Uint8Array([1, 2]) }))
+  assert.equal(pluginCatalog((await check({})).catalog).items.length, 1)
+  for (const field of ['model', 'kitModel', 'seatModel']) {
+    const { catalog } = await check({ variants: [
+      { id: 'a', options: { Size: 6 } },
+      { id: 'b', options: { Size: 8 }, model: 'model.sc', [field]: 'embedded.sc' },
+    ] })
+    assert.equal(catalog.items[0].variants[1][field], 'data/washer/embedded.sc')
+    assert.deepEqual(pluginCatalog(catalog).items, [], field)
+  }
+  await copyFile(join(dir, 'model.sc'), join(dir, 'linked.sc'))
+  const { catalog: linked } = await check({})
+  assert.equal(linked.items.length, 1)
+  assert.deepEqual(pluginCatalog(linked).items, [])
 })
 
 function parameters(bytes) {
@@ -66,6 +102,57 @@ function parameters(bytes) {
 
 // Only read the source catalog. The queued rendering jobs require the SolidCraft CLI.
 const { catalog } = await collect()
+
+test('compact cards preserve browsing, default links, bookmarks, size sorting and featured dimensions', async () => {
+  const {cardCatalog} = await import('../tools/cards.mjs')
+  const {cardLabels, href, ref, robotSupply, route} = await import('../src/model.ts')
+  const encoded = JSON.stringify(cardCatalog(catalog))
+  const cards = JSON.parse(encoded)
+  assert.equal(cards.cards,true)
+  assert.deepEqual(cards.groups,catalog.groups)
+  assert.deepEqual(cards.featured,catalog.featured)
+  assert.equal(cards.items.length,catalog.items.length)
+  assert.ok(encoded.length < JSON.stringify(catalog).length / 4)
+  for (const [i,card] of cards.items.entries()) {
+    const part = catalog.items[i]
+    for (const key of ['id','group','name','source','standard','image','description','cardWidth'])
+      assert.equal(card[key],part[key],part.id + ' ' + key)
+    assert.equal(href(route(card)),href(route(part)))
+    assert.equal(ref(card,card.variants[0]),ref(part,part.variants[0]))
+    assert.equal(card.card.sizes,part.variants.length)
+    assert.equal(robotSupply(card),robotSupply(part))
+    assert.deepEqual(cardLabels(card),cardLabels(part),part.id)
+    const {id,options,specs,seat} = part.variants[0]
+    assert.deepEqual(card.variants,[catalog.featured.includes(part.id) ? {id,options,specs,seat} : {id}])
+    assert.ok(!part.card, 'Generating cards must not change the full catalog')
+  }
+  const labels = id => cardLabels(cards.items.find(p => p.id === id))
+  assert.match(labels('ball-bearing')[1],/^Ø.+–.+ mm$/)
+  assert.match(labels('e-clip')[1],/^E.+–.+ mm$/)
+  assert.deepEqual(labels('machine-tending-arm'),['Complete unit','6 inputs'])
+})
+
+test('the 1.0.5 plugin index keeps its parts and assets while the website includes the new assemblies', () => {
+  const plugin = pluginCatalog(catalog)
+  const ids = new Set(plugin.items.map(item => item.id))
+  const groups = new Set(plugin.groups.map(group => group.id))
+  assert.equal(ids.size, 500)
+  assert.equal(plugin.items.flatMap(item => item.variants).length, 3902)
+  assert.ok(ids.has('socket-head-cap') && ids.has('nema17-stepper'))
+  for (const key of ['machine-tending-arm', 'wire-edm-xy', 'edm-roll-bearing']) {
+    assert.ok(catalog.items.some(item => item.id === key))
+    assert.ok(!ids.has(key))
+  }
+  for (const item of plugin.items) {
+    assert.ok(groups.has(item.group), item.id)
+    assert.equal(item, catalog.items.find(entry => entry.id === item.id))
+  }
+  for (const group of plugin.groups) {
+    assert.ok(!group.parent || groups.has(group.parent), group.id)
+    assert.ok(plugin.items.some(item => item.group === group.id || item.group.startsWith(group.id + '/')), group.id)
+  }
+  for (const key of plugin.featured) assert.ok(ids.has(key), key)
+})
 
 test('pivot assemblies link to matching component designations and sizes', () => {
   const items = new Map(catalog.items.map(item => [item.id, item]))
@@ -94,7 +181,9 @@ test('previews reference the exact downloads and screw kits match the selected s
     }
     for (const variant of item.variants) {
       const model = await read(variant.model)
-      assert.equal(variant.preview, base + hash(model) + '.bin', variant.model)
+      // solidparts-plugin/tools/catalog.py checks this independently on a sparse checkout.
+      const fingerprint = createHash('sha256').update('obj-v5').update(model).digest('hex').slice(0,20)
+      assert.equal(variant.preview, base + fingerprint + '.bin', variant.model)
       if (item.family !== 'screw' && item.family !== 'plastic-screw') continue
       const kit = parameters(await read(variant.kitModel))
       const seat = parameters(await read(variant.seatModel))
@@ -162,6 +251,22 @@ test('search resolves the requested configuration and excludes impossible length
     assert.equal(hit.variant.id, variant, q)
   }
   assert.deepEqual(search(index, {q:'ISO 4762 M3x50'}), [])
+})
+
+test('browsing preserves search order and default sizes before and after the first query', async () => {
+  const {createCatalogQuery, createIndex, search, ref} = await import('../src/model.ts')
+  const index = createIndex(catalog)
+  let reads = 0
+  const find = createCatalogQuery({...catalog, get groups() { reads++; return catalog.groups }})
+  const keys = results => results.map(({item, variant}) => ref(item, variant))
+  const compare = params => assert.deepEqual(keys(find(params)), keys(search(index, params)), JSON.stringify(params))
+  compare({})
+  for (const {id} of catalog.groups) compare({group:id})
+  assert.equal(reads, 0)
+  compare({group:'fastening/screws', thread:'M6', length:'30 mm'})
+  compare({q:'ISO 4762 M8×30'})
+  compare({})
+  assert.equal(reads, 1)
 })
 
 test('every part is discoverable under its subgroup and parent category', async () => {

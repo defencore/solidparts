@@ -1,0 +1,9 @@
+name: "Low-profile mobile lifter"
+source: "Purchased"
+standard: "ROEQ TML200 · 277a1000"
+family: "robot-stock"
+description: "Order the MiR250 version with integration hardware, controller and cargo detection."
+application: "Used in Under-run rack pickup. Collect an 800 mm wide tray from a stationary rack using a MiR250. Lift the base above the ledges before driving out."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["ROEQ TML200 · 277a1000", "AMR", "MiR250", "ROEQ", "lift", "pallet exchange", "підйомник", "стелаж"]
+variants: [{"id": "default", "options": {}, "specs": {"Lift": "40 mm", "Lifting surface": "655 × 495 mm"}, "seat": {"Robot": "MiR250", "Base": "820 × 560 mm"}}]

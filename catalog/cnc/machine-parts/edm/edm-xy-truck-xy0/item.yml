@@ -1,0 +1,9 @@
+name: "XY left rail truck"
+source: "Custom"
+standard: "Acetal · 40 × 46 × 52"
+family: "machine-stock"
+description: "Press the two H bushings into the through bore. Set the paired idler pin seats normal to the belt planes."
+application: "Used in Four-axis immersion wire EDM. Straight and tapered wire paths through conductive stock. Check generator, gap control and flushing separately."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["Acetal · 40 × 46 × 52"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "Acetal · 40 × 46 × 52"}, "seat": {"Shafts": "Ø12 on 30 mm pitch", "Bushes": "2 × 20 mm"}}]

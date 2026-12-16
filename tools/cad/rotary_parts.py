@@ -5,7 +5,7 @@ import sys
 from component import build
 from couplings import lock
 from hardware import mm
-from motion import BLACK, CHROME, STEEL, Part
+from motion import BLACK, CHROME, ROOT, STEEL, Part, run
 from reducers import inline_reducer, right_angle_reducer, seat_planets, verify_reducer
 from shafts import KEYWAYS
 from special_bearings import polymer
@@ -25,7 +25,8 @@ def hub(p, end, base, diameter, length, screw, plate=None):
         p.cylinder(end + ' plate', 'Outside', 'PlateThickness', plate, 'join', targets=[body])
     p.cylinder(end + ' seat', end + 'Bore', length + ' + 2 mm', f'({base}) - 1 mm',
                'cut', targets=[body])
-    lock(p, end + ' lock', diameter + '/2', screw)
+    if screw is not None:
+        lock(p, end + ' lock', diameter + '/2', screw)
     return body
 
 
@@ -33,7 +34,9 @@ def universal_joint(d):
     # Both yokes locate on the same origin. Only the driven yoke pivots around Y.
     p = Part(**d, Offset='Outside * 0.43', Socket='Length / 2 - Offset',
              EarWidth='Outside * 0.38', EarWall='Outside * 0.15', ForkGap='Outside * 0.58',
-             CrossSpan='ForkGap + 1.90 * EarWall')
+             CrossSpan='ForkGap + 1.40 * EarWall', CupOutside='Outside*0.238',
+             CupLength='EarWall*0.80', RingWidth='EarWall*0.12',
+             RingOutside='CupOutside+Outside*0.02')
     p.add('parameters.add', name='JointAngle', unit='deg', expression='15 deg', favorite=True)
     p.add('parameters.add', name='InputAngle', unit='deg', expression='5 deg')
     # The lug axes stay perpendicular. Evaluate the small phase correction
@@ -45,9 +48,18 @@ def universal_joint(d):
     p.add('parameters.add', name='OutputAngle', unit='deg',
           expression='InputAngle + atan((1 - cos(Bend))*sin(InputAngle)*cos(InputAngle) / '
                      '(cos(Bend)*cos(InputAngle)^2 + sin(InputAngle)^2))')
+    yokes = [[body] for body in HUBS]
+    caps, clips, screws = [], [], []
     for i, (end, base, bottom) in enumerate([('Input', '-Length/2', '-Offset'),
                                              ('Output', 'Offset', 0)]):
-        body = hub(p, end, base, 'Outside', 'Socket', base + ' + Socket/2')
+        body = hub(p, end, base, 'Outside', 'Socket', None)
+        level = base+' + Socket/2'
+        # Use the major diameter of the M4 thread around the installed screw.
+        p.add('solid.cylinder',name=end+' lock',axis='Y',diameter=4,operation='cut',
+              targets=[body],base=[0,0,level],height='Outside/2+1 mm')
+        z = (1 if i else -1) * (d['Length']/4+.215*d['Outside'])
+        p.add('solid.thread',name=end+' tap',face=[2,.35*d['Outside'],z],
+              designation='M4',modeled=False)
         axis = 'XY'[i]
         # A turned tip is tangent to the two straight sides of each lug.
         for j, edge in enumerate(['-ForkGap/2-EarWall', 'ForkGap/2'], 1):
@@ -61,7 +73,44 @@ def universal_joint(d):
         origin = [0, 0, 0]
         origin[i] = '-Outside/2'
         p.add('solid.cylinder', name=end + ' pivots', axis=axis, base=origin, height='Outside',
-              diameter='PinDiameter + Clearance', operation='cut', targets=[body])
+              diameter='CupOutside', operation='cut', targets=[body])
+        for side, expr in [('low','-'),('high','')]:
+            def point(distance):
+                base = [0,0,0]
+                base[i] = expr+'(ForkGap/2+'+distance+')'
+                return base
+            cup = end+' '+side+' cup'
+            clip = end+' '+side+' ring'
+            caps.append(cup)
+            clips.append(clip)
+            yokes[i].extend([cup,clip])
+            low = side=='low'
+            p.add('solid.cylinder',name=cup,body_name=cup,axis=axis,diameter='CupOutside',
+                  base=point('CupLength' if low else '0 mm'),height='CupLength')
+            p.add('solid.cylinder',name=cup+' bore',operation='cut',targets=[cup],axis=axis,
+                  diameter='PinDiameter+Clearance',base=point('EarWall*0.74' if low else '-1 mm'),
+                  height='EarWall*0.74+1 mm')
+            edge = 'CupLength+RingWidth' if low else 'CupLength'
+            p.add('solid.cylinder',name=clip+' groove',axis=axis,diameter='RingOutside',
+                  base=point(edge),height='RingWidth',operation='cut',targets=[body])
+            p.add('solid.cylinder',name=clip,body_name=clip,axis=axis,
+                  base=point(edge),height='RingWidth',diameter='RingOutside')
+            p.add('solid.cylinder',name=clip+' opening',axis=axis,
+                  base=point(edge+('+1 mm' if low else '-1 mm')),height='RingWidth+2 mm',
+                  diameter='CupOutside*0.79',operation='cut',targets=[clip])
+            corner = point(edge+('+1 mm' if low else '-1 mm'))
+            corner[1-i] = '-EarWall/9'
+            span = ['EarWall*2/9']*2
+            span[i]='RingWidth+2 mm'
+            p.add('solid.box',name=clip+' split',corner=corner,length=span[0],width=span[1],
+                  height='EarWidth',operation='cut',targets=[clip])
+        screw = end+' set screw'
+        screws.append(screw)
+        yokes[i].append(screw)
+        p.add('solid.cylinder',name=screw,body_name=screw,axis='Y',diameter=3.95,
+              base=[0,end+'Bore/2',level],height='(Outside-'+end+'Bore)/2-0.5 mm')
+        p.add('solid.box',name=screw+' slot',corner=[-3,'Outside/2-1.3 mm',level+'-0.35 mm'],
+              length=6,width=2,height=.7,operation='cut',targets=[screw])
     p.cylinder('Cross center', 'Outside * 0.38', 'Outside * 0.25', '-Outside/8', body_name='Cross')
     for i, axis in enumerate('XY'):
         origin = [0, 0, 0]
@@ -69,12 +118,25 @@ def universal_joint(d):
         p.add('solid.cylinder', name=axis + ' trunnions', axis=axis, base=origin, height='CrossSpan',
               diameter='PinDiameter', operation='join', targets=['Cross'])
     p.add('solid.move', name='Cross tilt', bodies=['Cross'], axis=[1,0,0], angle='CrossAngle')
-    p.add('solid.move', name='Input rotation', bodies=['Input hub','Cross'], axis=[0,0,1], angle='InputAngle')
-    p.add('solid.move', name='Driven rotation', bodies=['Output hub'], axis=[0,0,1], angle='OutputAngle')
-    p.add('solid.move', name='Articulation', bodies=['Output hub'], axis=[0,1,0], angle='Bend')
+    p.add('solid.move', name='Input rotation', bodies=yokes[0]+['Cross'], axis=[0,0,1], angle='InputAngle')
+    p.add('solid.move', name='Driven rotation', bodies=yokes[1], axis=[0,0,1], angle='OutputAngle')
+    p.add('solid.move', name='Articulation', bodies=yokes[1], axis=[0,1,0], angle='Bend')
     p.finish(HUBS, STEEL)
+    p.finish(caps, CHROME)
+    p.finish(clips+screws, BLACK)
     p.finish('Cross', '#b88945')
     return p
+
+
+def verify_universal_joint():
+    """Check both bend limits, including a phase with nonzero cross tilt."""
+    for path in (ROOT / 'couplings' / 'universal-joint').rglob('*.sc'):
+        p = Part()
+        for bend, phase in [(15, 5), (-20, 0), (20, 45), (20, 90)]:
+            p.add('parameters.change', changes={'JointAngle': f'{bend} deg', 'InputAngle': f'{phase} deg'})
+            p.add('inspect.interference')
+        results = run(p.steps, '--in', path)
+        assert all(not edit['errors'] for edit in results[::2]), path
 
 
 def sector(p, body, name, direction, half_angle, inner, bottom, height, count):
@@ -213,7 +275,7 @@ def couplings(build):
     build(group, 'universal-joint', 'Single universal joint', universal_joint,
           [dict(InputBore=a, OutputBore=b, Outside=od, Length=2*od, PinDiameter=od/6, Clearance=.1)
            for a, b, od, _ in PAIRS],
-          options=SEATS, source='Assembly', bodies=3,
+          options=SEATS, source='Assembly', bodies=13,
           specs={'Straight length': 'Length', 'Yoke diameter': 'Outside', 'Trunnion diameter': 'PinDiameter',
                  'Diametral play': 'Clearance', 'Material': 'Steel'},
           seat={'Socket depth': lambda d: mm(d['Length']/2 - .43*d['Outside']), 'Set screws': '2 × M4',
@@ -221,10 +283,10 @@ def couplings(build):
           notes={'InputAngle': TURN,
                  'JointAngle': 'Output shaft tilt, limited to ±20 deg. Set to 0 deg for alignment.',
                  'Length': 'Distance between the socket ends with the shafts in line.',
-                 'Clearance': 'Added to each trunnion diameter to form the pivot bore.'},
-          description='Two steel forks joined by a cross with perpendicular trunnions and separate shaft seats.',
+                 'Clearance': 'Diametral running clearance between each trunnion and its cup.'},
+          description='Two rotating forks share a cross with four trunnions. Each fork carries two closed bearing cups, split retaining rings and a slotted shaft screw.',
           application='Set JointAngle from −20° to +20° for the shaft bend. Turn InputAngle to rotate the input fork, rock the cross and follow the changing output speed.',
-          principle='The two forks pivot about perpendicular pins. Length measures the aligned assembly. The layout omits bearing caps, pin retainers and set screws.',
+          principle='The pins pivot inside the cups while the snap rings restrain the cup ends. Hide a ring and cup to inspect the pin. Length measures the aligned assembly. The M4 locking threads use nominal cylinders.',
           keywords=['U-joint', 'U-joints', 'Cardan', 'Hooke joint', 'universal joints', 'cardan shaft',
                     'карданний шарнір', 'карданна передача', 'кардан', 'хрестовина'])
     build(group, 'jaw-coupling', 'Jaw coupling', jaw_coupling,
@@ -402,6 +464,8 @@ if __name__ == '__main__':
     def generate(group, slug, *args, **kwargs):
         if not selected or slug in selected:
             build(group, slug, *args, **kwargs)
+            if slug == 'universal-joint':
+                verify_universal_joint()
             if slug == 'inline-speed-reducer':
                 seat_planets()
             if group == 'motion/reducers':

@@ -1,0 +1,9 @@
+name: "Stepper mounting plate"
+source: "Custom"
+standard: "Steel · 10 × 66 × 62 mm"
+family: "machine-stock"
+description: "Bore Ø38.3 through for the register. Tap the flange pattern and both M5 mounting holes from the bottom face."
+application: "Used in Fixed-bridge XYZ mill. Face and pocket flat polymer parts or tooling boards."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["Steel · 10 × 66 × 62 mm"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "Steel · 10 × 66 × 62 mm"}, "seat": {"Flange": "4 × M5 on 47.14 mm square", "Foot": "2 × M5 on 24 mm centers", "Axis": "31 mm above foot"}}]

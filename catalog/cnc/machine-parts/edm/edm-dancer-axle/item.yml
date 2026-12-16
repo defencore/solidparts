@@ -1,0 +1,10 @@
+name: "Instrumented tension roller pin"
+source: "Purchased"
+standard: "Cantilever load pin · 0–50 N radial"
+family: "machine-stock"
+description: "Request a calibrated cantilever load pin and matched bridge amplifier. Confirm bending span, deflection, thermal drift and mechanical overload limit."
+application: "Used in XY wire EDM with measured pay-off tension. Check travel and workholding for small conductive coupons."
+principle: "The measuring direction is keyed by two flange screws. Tare the supported pulley before applying tension. Request the supplier calibration for this load plane."
+keywords: ["Cantilever load pin · 0–50 N radial"]
+quote: true
+variants: [{"id": "default", "options": {}, "specs": {"Measured direction": "+Z at Y0", "Requested range": "0 to 50 N radial"}, "seat": {"Shoulder": "Ø11 at Y7", "Journal": "Ø8 × 14 mm", "Mount": "Ø30 flange and Ø16 pilot, axial lead"}}]

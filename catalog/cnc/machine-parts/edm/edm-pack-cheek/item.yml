@@ -1,0 +1,9 @@
+name: "K100 removable winding cheek"
+source: "Custom"
+standard: "POM · Ø92 × 4 mm"
+family: "machine-stock"
+description: "Fit over a removable-flange Ø63 barrel. Stack 41, 4, 12 clear, 4 and 19 mm front to back. Break sharp edges toward wire."
+application: "Used in XY wire EDM with measured pay-off tension. Check travel and workholding for small conductive coupons."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["POM · Ø92 × 4 mm"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "POM · Ø92 × 4 mm"}, "seat": {"Bore": "Ø63.2 mm", "Width": "4 mm"}}]

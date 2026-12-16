@@ -1,0 +1,9 @@
+name: "Festo 1000 mm X ball screw axis"
+source: "Purchased"
+standard: "Festo ELGC-BS-KF-80-1000-16P"
+family: "machine-stock"
+description: "Order 8061505 with integral screw, spindle bearings and recirculating guide. Support the full axis on the bridge plate."
+application: "Used in Fiber sheet cutting portal. Reserve space for a certified enclosed commercial sheet metal cutter and check its mechanical travel against fixtures."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["Festo ELGC-BS-KF-80-1000-16P"]
+variants: [{"id": "default", "options": {}, "specs": {"Article": "8061505", "Travel": "1000 mm", "Envelope": "1198.5 × 80 × 96 mm", "Lead": "16 mm"}, "seat": {"Saddle": "106 × 78 mm · 4 × M6 on 73 × 63 mm", "Mounting blocks": "EAHF at 93 mm centers"}}]

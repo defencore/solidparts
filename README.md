@@ -14,18 +14,97 @@ For example, the ISO 4762 M6 × 30 row starts with 24 mm of thread. To extend it
 
 Search by standard and size, for example `ISO 4014 M6x30`. The ISO 4014 bolt starts with 18 mm of thread in that size. For ISO 7379 shoulder screws, adjust `ShoulderLength` for the moving parts and `ThreadLength` for the reduced end. The shoulder always stays smooth. On ISO 4026–4029 set screws, choose the point shape first. Full thread covers the straight section between the point and the socket bevel.
 
-For a self-tapping screw, choose the diameter and under-head length. Print the matching test strip to compare three pilot holes in the intended material. On a screw with **Include pilot tool**, set `Grip` to the cover thickness and edit `PilotDiameter` after testing. Check `PilotDepth` before subtracting the hidden cutter. Export a new STL if you edit the strip.
+For a self-tapping screw, choose the diameter and under-head length. Print the matching test strip to compare three pilot holes in the intended material. On a screw with **Include pilot tool**, set `Grip` to the cover thickness and edit `PilotDiameter` after testing. Check `PilotDepth` before subtracting the hidden cutter. Save the adjusted strip as a new SolidCraft `.sc` file.
+
+## Move a robot mechanism in SolidCraft
+
+Open **Robotics** and select an application such as machine loading, gripping, dispensing or mobile transport. **Build from parts** lists assemblies that combine multiple components. A **Complete unit** is purchased as one item. Select any row in the mechanical parts list to open that part in the matching size, or download the CSV.
+
+1. Select **Inside** where available. Both **Open in SolidCraft** and **Download .sc** will then use the same file with the covers hidden. All parts remain in the model. Restore their visibility in the browser to see the exterior.
+2. Drag a moving part near its edge or choose **Assemble → Drive Joints**. Use the input names from the drive map. In a component's properties, check which bodies move together, what the input drives and which assembly parts it uses.
+3. For example, move **Pneumatic piston** by 3 mm in the [connector gripper](catalog/robotics/grippers/cable-chuck/README.md). The three slots guide the pins inwards by 3 mm each. In the [cycloidal joint](catalog/robotics/robot-drives/joint-motors/cycloidal-actuator/README.md), turn **Motor shaft** by 360° for a reverse output of 32.73°.
+4. Leave **Cycle = -1** for free movement and **Operating cycle** playback. In **Parameters → Named**, set **Cycle** from 0 to 100 to hold a pose. Return to **-1** to move from that pose. To return home, set **0** followed by **-1**.
+5. Modular arms have separate J1, J2 and subsequent drives. A turn carries the downstream stages with it. Manual offsets add to the position set by **DriveAngle**. Reopen the starting model for the original **Coordinated cycle**.
+
+These are nominal mechanical layouts. The example limits cover the programmed motion. Independently positioned axes may collide. Internal drives of commercial equipment illustrate the kinematics. Some castings and mounting details are approximate, and materials are for display. Check supplier drawings, loads, fit, cable routing and end stops before manufacture. The studies prescribe motion and do not simulate contact forces or prove performance.
+
+Rebuild one model with `python3 tools/cad/cell.py grippers cable-chuck` or omit the last argument for the group. The builder reopens each assembly, tests every input with Drive Joints, tests a point drag and checks forward kinematics against the motion study. Set `CELL_FULL=1` to check interference at every study frame. Explicit builds run these checks even when the model is cached. If you edited a generated `.sc` locally, the builder stops before replacing it. Save your edits separately and update the source before rebuilding. Run `npm run catalog` to refresh local previews.
+
+## Machine assemblies
+
+In **CNC & 3D printing → Machines & stages**, compare the XY lasers, CNC mills, wire EDM, open and enclosed printers. Open a linear stage, A indexer, A/C table or wire feed separately to inspect the transmission. Use **Axes** and **Inside** where available. The same manual controls and **Cycle** settings as above apply in SolidCraft.
+
+Select a subsystem from **Full assembly** to isolate it in the preview. The selection keeps upstream motion and leaves the downloaded assembly complete. **Inside** also changes cover visibility in the downloaded file.
+
+On the four-axis EDM, select **Wire path** to follow the wire from **Pay-off** on the lower carriage through **Brake** and **Wire guides** to the powered **Take-up** above. The separate wire brake fixture uses the same two heads. In **Brake**, turn on **Threading** to pause the preview and separate the pads. Close them before restarting. **BrakeTurns** adjusts preload from 0 to 5 turns at 0.8 mm per turn. The readout gives compressed spring length. Check actual tension with a gauge on wetted wire as the reel diameters change.
+
+The downloaded file opens at the design settings. Use **Parameters → Named** in SolidCraft to set **BrakeTurns** and **Threading** (1 open, 0 seated). Set **Cycle** from 0 to 100 to rebuild the wire and belt spans with the XY and UV guide positions. For independent rigid joint tests, use the **Inside** file with **Cycle = -1**. It hides the variable spans. The linked reel angles assume the two winding radii shown in the model.
+
+The moving-table XY version uses **Straightening**, **Tension**, **Wire guides** and **Wire pickup**. Its measuring roller requires a calibrated load pin and an external pay-off controller. Both machines have **Water circuit**, **Filtration** and **Pump** views for the flushing loop.
+
+The XY machine and its standalone feed share the 693ZZ and 688ZZ bearings, motor spacers, screws and couplings from [EDM parts](catalog/cnc/machine-parts/edm). Edit each part's `model.sc` there and rebuild both assemblies with `python3 tools/cad/cell.py edm wire-edm-xy edm-dancer-feed`. The builder reads the stock geometry once and checks the number of placements against the parts list. Each assembly stores one definition per part and native copies with individual positions and joint assignments. The resulting downloads work offline. The importer supports single bodies made of coaxial Y-axis cylinders and rejects unsupported features.
+
+**Build steps & parts list** links each row to a specific model and size. Search by order code, component name or mounting detail and copy a purchase reference from the row. **Buy** lists purchased items, **Make** lists fabricated parts and **Quote** flags interfaces needing a supplier drawing and price. Filters count lines. Quantities include any nested rotary stage. **Build** links to that stage and is excluded from the piece total.
+
+**Parts CSV** preserves assembly references and placement notes. **Buy CSV** combines purchases with the same catalog part, variant and order reference. Different rail cuts and screw lengths stay separate. Bearings supplied inside a support appear in its mounting details and are included in the support quantity. Confirm the end machining for each ball screw and the hole offsets for each rail. **Download build ZIP** collects both lists, the native assembly, available inside views, build notes and component files in the browser from static catalog assets.
+
+The designs describe mechanical integration and example travel. Source packages, electrical controls, tools, service connections and safeguards require project-specific selection. Verify dimensions and independent travel, loads and clearances with the equipment suppliers before making parts.
+
+To regenerate a group, run `CELL_FULL=1 CELL_EXACT=1 python3 tools/cad/cell.py mills`. The other group names are `fixtures`, `lasers`, `edm`, `openprinters` and `closedprinters`. Regenerate the mills after changing their fixtures. Exact checks sample the programmed motion, including endpoints and intermediate positions. Run `python3 tools/render.py` with the changed item IDs, then `npm run catalog`.
 
 ## Run locally
 
-Use Node.js 24 with npm and the SolidCraft CLI. Put `solidcraft-cli` on your `PATH` or set `SOLIDCRAFT_CLI` to the executable's full path. On macOS the build also checks `/Applications/SolidCraft.app/Contents/MacOS/solidcraft-cli`.
+Use Node.js 24 with npm, Python 3.12 or later and the SolidCraft CLI (0.65.0 in CI). Put `solidcraft-cli` on your `PATH` or set `SOLIDCRAFT_CLI` to the executable's full path. On macOS the build also checks `/Applications/SolidCraft.app/Contents/MacOS/solidcraft-cli`.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-`npm run dev` prepares `public/data/` from [catalog/index.yml](catalog/index.yml). After editing catalog files, run `npm run catalog` and reload the development page. For deployment, `npm run build` writes the catalog directly to `dist/data/` so a clean build needs only one copy of the site. The first run exports meshes with SolidCraft. Set `MESH_WORKERS=1` for serial exports when temporary space is limited. Later runs reuse matching files in `.cache/geometry/`. The preview exporter stores coordinate and triangle index differences before compression and checks that decoding restores the OBJ exactly. The viewer also accepts older plain OBJ exports. Successful catalog builds remove obsolete preview hashes. Temporary OBJ and MTL exports are discarded even when conversion fails.
+`npm run dev` and `npm run build` both generate `dist/data/` from [catalog/index.yml](catalog/index.yml). Both servers expose this directory at `/data/`. After editing catalog files, run `npm run catalog` and reload the development page. The first run exports meshes with SolidCraft. Set `MESH_WORKERS=1` for serial exports when temporary space is limited. Later runs reuse matching files in `.cache/geometry/`. The exporter compresses coordinate and triangle index differences and verifies that decoding restores the OBJ exactly. The viewer reads packed triangles directly and supports older plain OBJ exports. Successful catalog builds remove obsolete preview hashes. Temporary OBJ and MTL exports are discarded even when conversion fails.
+
+The website uses `data/cards.json` for browsing, sorting and saving default sizes. Opening a part, searching, expanding filters or visiting saved or recent parts loads `data/library.json` once. Direct links to these views skip the cards request. If the card index is missing, the app falls back to the full library.
+
+ImageMagick 6 or 7 with WebP support enables 320 px thumbnails during the build. For renders of at least 12 KiB, the build keeps a thumbnail if it saves at least 25% and the source is wider than 320 px. The original render remains available for high-density displays, featured models and fallback.
+
+The SolidParts 1.0.5 plugin and its Sync client read `data/catalog.json`, which retains the original catalog while the new Robotics and CNC machine branches exceed the plugin's menu and update limits. Both indexes use the same native files and preview URLs. The plugin verifies preview names against the first 20 hex digits of SHA-256 over `obj-v5` followed by the native file bytes. Change the private geometry cache revision independently of that public fingerprint.
+
+### Shared preview geometry
+
+The website build compares the packed coordinate, normal and triangle index streams exported by SolidCraft. For assemblies it keeps each body's starting values, name and material local and shares identical ranges of the remaining data. For single solids it finds matching sections across sizes. Repeated ranges within a preview can refer to their first occurrence.
+
+The build groups shared ranges by the previews that use them. Each preview can request up to three shared files of at least 8 KiB each after compression. If the combined size on a first visit would grow by more than 1% plus 512 bytes, the preview stays standalone. The build checks that every compact preview reproduces the original decompressed bytes.
+
+In the website catalog, `geometry` lists the preview revision followed by its shared file IDs. The viewer fetches the files in parallel, caches up to 16 MiB of shared data and restores the mesh before animation. Each moving body has independent vertex buffers. Publish the complete `dist/` tree together, including `data/_geometry/`. The source mesh cache, custom previews, editable downloads and plugin index keep their existing formats.
+
+The viewer reads the packed columns directly. It indexes each body's vertices by the pair of OBJ position and normal indices so sharp edges stay sharp. A 16-bit index holds up to 65,535 distinct pairs per body. Larger bodies use 32-bit indices. For packed columns of 2 MiB or more, a worker decodes the mesh and transfers its buffers to the viewer. The same decoder runs inline if workers are unavailable.
+
+A separate in-memory cache holds up to 16 decoded static previews with a 24 MiB buffer budget, evicting the least recently used entries first. Each view receives private arrays for animation. Custom designs bypass this cache. Returning to the catalog releases the current scene and controls. The renderer and room lighting stay available for 30 seconds to speed up the next view.
+
+In chain drives the viewer batches identical link copies after fitting the camera and computing their individual motion. Each instance retains its own transform. Links with different materials or independent child objects stay separate.
+
+### Shared parts and nested assemblies
+
+`npm run models` builds portable `.sc` downloads beside their sources. The test, catalog, mesh and site builds run this step automatically. The first build after checkout can take several minutes. Unchanged inputs reuse local results. A conflicting edit to a generated file stops the build. Save the edit separately and update the source before regenerating. All catalog designs, size options and cutters use SolidCraft's native `.sc` format. Preview data is for the browser only.
+
+For new assemblies in any branch of `catalog/`:
+
+1. Insert the exact catalog size with SolidCraft **Insert Design**. Reuse the same design for each placement. Reference a child assembly's `linked.sc` directly when nesting. Use relative links within `catalog/`.
+2. Save the assembly as `linked.sc` with linked bodies omitted. For the CLI use `component.insert_design` with `reuse: true` and `structure: true` for subassemblies. Use `file.save` with `linked_bodies: false`, `cache: false` and `preview: false`. Repeated occurrences share one definition.
+3. Run `npm run models -- --update-ignore` to refresh [the list of generated files](catalog/.gitignore). Include that list, the part record, the render and the assembly source in Git. Keep the bill of materials synchronized with the selected variants and quantities. Run `npm test` and `npm run build`.
+4. After editing a referenced part, use **Update Links** and save the affected assemblies from the innermost outward. Missing, cyclic, external and stale links fail the build. The downloaded model embeds the linked bodies and can reopen without the source tree.
+
+For T8 arms, `module.links` holds the motion history and references to bodies in the [module parts](catalog/robotics/parts/module-parts) library. Run `python3 tools/cad/robot_modules.py <item-id>` after changing a layout. For CNC and robotics, the [CAD scripts](tools/cad) generate the assemblies and their individual stock parts from shared definitions. The four- and five-axis mills reuse the rotary fixtures, and both XY EDM layouts share the wire feed. Their portable files retain editable history and motion. [format90.json](tools/cad/format90.json) preserves the original file format for unchanged older designs, identified by the hash of the complete native document.
+
+### Shared size tables
+
+A family keeps its default `model.sc` and any additional master designs in Git. The internal `variants.links` file stores configuration rows and parameter overrides. Sizes with different feature histories retain their native document data, compressed together per family. The builder checks master and document hashes before making each standalone `.sc`. A changed master requires review of the affected sizes.
+
+1. Run `npm run models` before editing. Update the family generator or edit the native files, including every affected size, seat and kit.
+2. Run `python3 tools/cad/variant_sources.py --pack catalog/fastening/screws/socket-head-cap` with the folder of the changed family. Packing requires the complete family and checks that every reconstructed file matches the original bytes.
+3. Run `npm run models -- --update-ignore`, then `npm test` and `npm run build`. Track the sources, masters, `variants.links` and `catalog/.gitignore`. For a newly packed family, remove only verified generated files from the Git index with `git rm --cached`. Keep them on disk for local use.
+
+The plugin release workflow restores sizes with `python3 -I -B tools/cad/variant_sources.py --restore catalog` in a clean checkout. Keep the helper's reviewed SHA-256 in the plugin workflow in sync when changing that script. The plugin checks the resulting archive fingerprints against the published catalog. Version 1.0.5 supports standalone native documents with no additional embedded resources. If any size, kit or seat includes extra resources, the entire family stays in the website index only.
 
 ### Local model generation
 
@@ -63,14 +142,14 @@ npx playwright install chromium --only-shell
 npm run test:ui
 ```
 
-`npm test` checks catalog records and native files without running SolidCraft. The build type-checks the app and writes the static site to `dist/`. Playwright checks every drive size, custom links, mounting tools and invalid input. With the optional editor installed, it also loads native files in SolidCraft Web. Playwright starts a preview of that build at `http://127.0.0.1:4173/`. Set `TEST_BASE_URL` to test an existing deployment instead.
+`npm test` reconstructs generated models, opens a nested bearing assembly offline with SolidCraft and checks the catalog records and native files. The build type-checks the app and writes the static site to `dist/`. Playwright checks every drive size, custom links, mounting tools and invalid input. With the optional editor installed, it also loads native files in SolidCraft Web. Playwright starts a preview of that build at `http://127.0.0.1:4173/`. Set `TEST_BASE_URL` to test an existing deployment instead.
 
 For a native build and preview check across all configurable families, run `npm run test:generator` with the preview running. Pass one or more family IDs after `--` to limit the check. This command targets loopback only.
 
 ## Adding a part
 
 1. Create a part folder under its functional group and subgroup, such as `catalog/sealing/rotary/rotary-shaft-seal`. Its name becomes the global part ID. Use lowercase letters and digits separated by single hyphens.
-2. Add `model.sc`, a nonempty `README.md` explaining placement and dimensions, and `item.yml`. Include `render.webp`, `render.png` or `render.jpg` for the catalog card, or let the CLI generate a snapshot.
+2. Add `model.sc` or a [linked assembly source](#shared-parts-and-nested-assemblies), a nonempty `README.md` explaining placement and dimensions, and `item.yml`. Include `render.webp`, `render.png` or `render.jpg` for the catalog card, or let the CLI generate a snapshot.
 3. List the relative path to `item.yml` in the parent index's `items` list. For example, the [washers index](catalog/fastening/washers/index.yml) lists `flat-washer/item.yml`. Register new categories under `groups` in their parent index. Each index needs a name and description.
 4. Run the checks above and open each size. Commit the catalog sources, including the native files. The build regenerates the site assets.
 
@@ -121,7 +200,7 @@ The [rotor](catalog/mechanisms/levers/pivot-rotor/item.yml) lists its own arm an
 
 ## Publishing and direct links
 
-[GitHub Actions](.github/workflows/pages.yml) validates the source catalog, exports previews with SolidCraft 0.63.0, builds the frontend and runs Chromium tests. Pull requests stop after testing. A push to `main` or a manual run on `main` also deploys the static `dist/` artifact to GitHub Pages. The repository's Pages source must be **GitHub Actions**. The custom domain is `solidparts.io`. Keep the repository Pages domain setting and [CNAME](public/CNAME) in sync.
+[GitHub Actions](.github/workflows/pages.yml) validates the source catalog, exports previews with SolidCraft 0.65.0, builds the frontend and runs Chromium tests. Pull requests stop after testing. A push to `main` or a manual run on `main` also deploys the static `dist/` artifact to GitHub Pages. The repository's Pages source must be **GitHub Actions**. The custom domain is `solidparts.io`. Keep the repository Pages domain setting and [CNAME](public/CNAME) in sync.
 
 The browser passes the encoded absolute HTTPS file URL to SolidCraft. The local preview and `npm run published` read the production hostname from [CNAME](public/CNAME). After deployment the workflow checks the homepage, the catalog and a native archive with cross-origin access for SolidCraft. The optional local editor can open files on its own HTTP origin.
 
@@ -133,7 +212,7 @@ Hash links preserve the chosen variant, including the optional `&kit=yes` flag. 
 - Add `keywords`, `application` and `principle` to the item record. Use `family: screw` and a unique `head` label to offer another screw style in the shared configurator.
 - The native generators live in [tools/cad](tools/cad). To test a cut and check the resulting assembly for each of the four M6 screw heads, run `python3 tools/cad/screws.py --check-fit`. See the [lever example](catalog/mechanisms/levers/pivot-lever/README.md) for a complete host plate and working joint.
 - Source images are renders of the original geometry. To update a high-resolution card after editing a model, run `python3 tools/render.py socket-head-cap` with the SolidCraft CLI, a C++20 compiler and ImageMagick 7. Omit the ID to rebuild all images. If the folder has no image, the regular site build uses a transparent SolidCraft snapshot.
-- The site loads the catalog once and filters locally. It fetches a compressed mesh only for the selected configuration. The mesh contains exported normals and appearance colors. Manufacturing data and feature history stay in the native file.
+- The site searches and filters locally after loading the full catalog. It fetches the selected configuration's compressed mesh and any shared geometry missing from the cache. The mesh contains exported normals and appearance colors. Manufacturing data and feature history stay in the native file.
 
 ## Bearings and bushings
 

@@ -1,0 +1,11 @@
+name: "Axial seating compensator"
+standard: "IND.05.12.000"
+source: "Assembly"
+family: "robot-cell"
+description: "A guided tool plate takes up height error during a vertical seating operation. A pneumatic lock holds it for transfer."
+application: "Seat a plastic lid on a varying stack height. The example uses 6 mm of the available 8 mm travel."
+principle: "Fit between robot and lid tooling. Release the lock for the seating move, unload, then relock. Independent guide columns show the axial degree of freedom. The internal spring and locking piston are omitted. Verify the tool-side adapter and lock sequence for the selected hardware."
+bom: [{"item": "age-z2-050", "variant": "default", "note": "Use the locking version. Payload, moment and return force depend on the attached tooling.", "quantity": 1, "code": "IND.05.12.001"}]
+keywords: ["SCHUNK", "compliance", "Z compensation", "осьовий компенсатор", "посадка кришки", "робот", "робототехніка", "industrial robotics", "SCHUNK AGE-Z 2-050-1 · 324453"]
+operation: {"axes": [{"name": "Axial compliance", "axis": [0, 0, 1], "origin": [0, 0, 42], "values": [0, 0, -2, -6, 0, 0], "kind": "slider", "parent": "base", "key": "z", "bodies": ["Center guide", "Guide 1", "Guide 2", "Guide 3", "Guide 4", "Tool plate"], "component": "Input 1 - Axial compliance"}], "covers": ["Housing"], "phases": ["Unlock", "Preload", "Seat lid", "Unload", "Lock"]}
+variants: [{"id": "default", "options": {}, "specs": {"Cycle steps": "5", "Moving axes": "1", "Envelope": "64 × 64 × 53 mm", "Available stroke": "8 mm", "Example compression": "6 mm", "Return": "Spring"}, "seat": {"Robot side": "ISO 9409-1-50-4-M6", "Tool side": "AGE-Z 2 size 50 adapter", "Lock": "Compressed air"}}]

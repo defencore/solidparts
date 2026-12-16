@@ -1,0 +1,9 @@
+name: "Rack exchange tray"
+source: "Purchased"
+standard: "Flat-bottom industrial tray 800 × 600 × 112 mm"
+family: "robot-stock"
+description: "Select a rigid tray rated for support both along the outer ledges and under the centre."
+application: "Used in Under-run rack pickup. Collect an 800 mm wide tray from a stationary rack using a MiR250. Lift the base above the ledges before driving out."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["Flat-bottom industrial tray 800 × 600 × 112 mm", "AMR", "MiR250", "ROEQ", "lift", "pallet exchange", "підйомник", "стелаж"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "Flat-bottom industrial tray 800 × 600 × 112 mm"}, "seat": {"Orientation": "800 mm across travel"}}]

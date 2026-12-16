@@ -3,11 +3,10 @@ source: Custom
 description: A printable strip with three bosses for testing self-tapping screws in plastic. Choose the outside diameter measured over the screw threads.
 application: Print the flat base down with your intended material and wall settings. Start with the largest hole. Leave space below the tip and check the boss for cracks.
 principle: The clipped corner marks the smallest hole. From that end, the bores are 80%, 82.5% and 85% of the screw diameter. Each has a 45° entry chamfer and a solid floor.
-keywords: [pilot holes, test coupon, calibration, self tapping, 3D print, PLA, PETG, FDM, plastic, boss, STL, саморіз, саморізи, шуруп, пробник, калібрування, тестова планка, отвори, 3д друк]
+keywords: [pilot holes, test coupon, calibration, self tapping, 3D print, PLA, PETG, FDM, plastic, boss, саморіз, саморізи, шуруп, пробник, калібрування, тестова планка, отвори, 3д друк]
 variants:
   - id: d3
     options: {Diameter: "3 mm"}
-    printModel: print/d3.stl
     specs:
       Clipped end (80%): "2.4 mm"
       Middle (82.5%): "2.475 mm"
@@ -21,7 +20,6 @@ variants:
       Material: Printed plastic
   - id: d2
     options: {Diameter: "2 mm"}
-    printModel: print/d2.stl
     specs:
       Clipped end (80%): "1.6 mm"
       Middle (82.5%): "1.65 mm"
@@ -35,7 +33,6 @@ variants:
       Material: Printed plastic
   - id: d2p5
     options: {Diameter: "2.5 mm"}
-    printModel: print/d2p5.stl
     specs:
       Clipped end (80%): "2 mm"
       Middle (82.5%): "2.0625 mm"
@@ -49,7 +46,6 @@ variants:
       Material: Printed plastic
   - id: d3p5
     options: {Diameter: "3.5 mm"}
-    printModel: print/d3p5.stl
     specs:
       Clipped end (80%): "2.8 mm"
       Middle (82.5%): "2.8875 mm"
@@ -63,7 +59,6 @@ variants:
       Material: Printed plastic
   - id: d4
     options: {Diameter: "4 mm"}
-    printModel: print/d4.stl
     specs:
       Clipped end (80%): "3.2 mm"
       Middle (82.5%): "3.3 mm"

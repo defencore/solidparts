@@ -1,0 +1,15 @@
+name: "Industrial robots"
+description: "Articulated and horizontal arms for transfer, loading and palletizing."
+items:
+  - scara-feed/item.yml
+  - inverted-scara/item.yml
+  - orbit-crossunder/item.yml
+  - machine-tending-arm/item.yml
+  - micro-loading-arm/item.yml
+  - offset-elbow-scan/item.yml
+  - opposed-handoff/item.yml
+  - pallet-layer-arm/item.yml
+  - bench-level-pick/item.yml
+  - seven-axis-inspection/item.yml
+  - wafer-turnover/item.yml
+  - dual-wafer-swap/item.yml

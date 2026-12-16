@@ -1,0 +1,9 @@
+name: "Sliding vise jaw"
+source: "Custom"
+standard: "316L bar · 40 × 84 × 16 mm"
+family: "machine-stock"
+description: "Snug the jaw against the blank with the horizontal screw, then lock both slot bolts."
+application: "Used in Four-axis immersion wire EDM. Straight and tapered wire paths through conductive stock. Check generator, gap control and flushing separately."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["316L bar · 40 × 84 × 16 mm"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "316L bar · 40 × 84 × 16 mm"}, "seat": {"Bolt": "2 × M6 on 56 mm centers", "Adjustment": "18 mm slots"}}]

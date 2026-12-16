@@ -84,7 +84,56 @@ export function splitDeltas(bytes) {
   return result
 }
 
+// Face columns contain matching vertex and normal indices. Most corners reuse
+// the previous normal at that vertex. Predict the next unused normal for a
+// new vertex, and store the exact difference, including at hard edges.
+export function predictNormals(bytes, restore = false) {
+  if (bytes[0] !== (restore ? 2 : 1)) return bytes
+  if (bytes.length < streamStart) throw new Error('Missing mesh delta offsets')
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.length)
+  const tagsEnd = view.getUint32(1,true)
+  const vertices = view.getUint32(25,true), normals = view.getUint32(29,true)
+  if (tagsEnd < streamStart || tagsEnd > vertices || vertices > normals || normals > bytes.length)
+    throw new Error('Invalid mesh delta offsets')
+  // Each vertex requires at least one record tag. Bound the table by the
+  // input length even for corrupt indices. Only the final column changes.
+  const previous = new Int32Array(tagsEnd - streamStart + 1)
+  const out = new Uint8Array(normals + 5 * (normals - vertices))
+  out.set(bytes.subarray(0,normals))
+  out[0] = restore ? 1 : 2
+  const faces = {pos:vertices, end:normals}, residuals = {pos:normals, end:bytes.length}
+  let written = normals, vertex = 0, normal = 0, highest = 0
+  function read(column) {
+    let value = 0, shift = 0, digit
+    do {
+      if (column.pos >= column.end || shift > 28) throw new Error('Invalid face delta')
+      digit = bytes[column.pos++]
+      value |= (digit & 127) << shift
+      shift += 7
+    } while (digit & 128)
+    return (value >>> 1) ^ -(value & 1)
+  }
+  while (faces.pos < faces.end) {
+    vertex += read(faces)
+    const delta = read(residuals)
+    const prediction = previous[vertex] || highest + 1
+    const index = (restore ? prediction : normal) + delta
+    const difference = index - (restore ? normal : prediction)
+    normal = previous[vertex] = index
+    highest = Math.max(highest,index)
+    let value = (difference << 1) ^ (difference >> 31)
+    while (value > 127) {
+      out[written++] = value | 128
+      value >>>= 7
+    }
+    out[written++] = value
+  }
+  if (residuals.pos !== residuals.end) throw new Error('Unexpected normal delta data')
+  return out.subarray(0,written)
+}
+
 export function joinDeltas(bytes) {
+  if (bytes[0] === 2) bytes = predictNormals(bytes,true)
   if (bytes[0] !== 1) return bytes
   if (bytes.length < streamStart) throw new Error('Missing mesh delta offsets')
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.length)

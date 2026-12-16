@@ -1,0 +1,9 @@
+name: "Twin horizontal fixture carousel"
+source: "Purchased"
+standard: "KUKA KP3-V2H500-2"
+family: "robot-stock"
+description: "Specify 1,600 mm face spacing and 950 mm insert height with two rotary fixture modules."
+application: "Used in Twin trunnion carousel. Clock long crossmembers for a welding robot, then swap the entire fixture to an adjacent handling station."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["KUKA KP3-V2H500-2", "V2H", "twin trunnion", "карусель", "двомісний позиціонер"]
+variants: [{"id": "default", "options": {}, "specs": {"Change axis": "Vertical Z", "Independent roll axes": "Two horizontal spindles"}, "seat": {"Face spacing": "1,600 mm", "Insert height": "950 mm", "Layout station pitch": "1,500 mm"}}]

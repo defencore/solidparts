@@ -1,0 +1,9 @@
+name: "Horizontal cantilever servo unit"
+source: "Purchased"
+standard: "KUKA KP1-H500-2"
+family: "robot-stock"
+description: "Select the 840 mm load-center option and a fixture interface matching the delivered spindle."
+application: "Used in Cantilever spindle positioner. Present three faces of a small pump housing for robotic deflashing with access to the free end."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["KUKA KP1-H500-2", "robot headstock", "horizontal axis", "консольний позиціонер", "горизонтальна вісь"]
+variants: [{"id": "default", "options": {}, "specs": {"Operation": "Three presentation angles", "Drive": "Horizontal servo spindle"}, "seat": {"Axis height": "840 mm", "Support": "Single end", "Reference face": "X = 0 mm"}}]

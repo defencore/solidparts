@@ -1,0 +1,9 @@
+name: "Stepped diamond die sleeve"
+source: "Custom"
+standard: "Stainless blank · Ø10 × 10"
+family: "machine-stock"
+description: "Finish the die recess and outer pilot in one setup. Lap the face to the measured insert thickness. Check seating and free wire passage after tightening."
+application: "Used in XY wire EDM with measured pay-off tension. Check travel and workholding for small conductive coupons."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["Stainless blank · Ø10 × 10"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "Stainless blank · Ø10 × 10"}, "seat": {"Pilot": "Ø10 × 10 mm", "Die seat": "Ø6 × 2 mm on the jet end", "Through bore": "Ø3 mm"}}]

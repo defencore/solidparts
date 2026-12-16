@@ -305,3 +305,73 @@ body:has(.expanded) { overflow:hidden }
 @media (min-width:761px) {
   .detail-grid .viewer:not(.expanded) { position:sticky; top:calc(var(--head) + 18px); max-height:calc(100vh - var(--head) - 40px) }
 }
+
+/* Assembly playback and sourcing */
+.viewer-switch { position:absolute; top:13px; left:13px; display:flex; padding:3px; border:1px solid var(--line); border-radius:10px; background:var(--panel) }
+.viewer-switch button { display:flex; align-items:center; gap:6px; padding:7px 11px; font-size:13px; font-weight:600; color:var(--soft); border-radius:7px }
+.viewer-switch button[aria-pressed=true] { background:var(--tint); color:var(--accent) }
+.viewer-switch svg { width:15px; height:15px }
+.viewer-switch:has(select) { max-width:calc(100% - 76px) }
+.viewer-switch button { white-space:nowrap }
+.viewer-switch select { min-width:0; max-width:164px; border:0; border-left:1px solid var(--line); padding:0 6px; font-size:13px; background:var(--panel); color:var(--ink); font-weight:600; cursor:pointer; text-overflow:ellipsis }
+@media (max-width:520px) {
+  .viewer-switch:has(select) button { padding:7px 5px; font-size:12px }
+  .viewer-switch select { font-size:12px }
+}
+.axis-readings { position:absolute; z-index:1; left:13px; top:56px; color:var(--ink); background:var(--panel); border:1px solid var(--line); padding:9px 12px; border-radius:10px; box-shadow:0 5px 20px #142c4915; max-width:calc(100% - 26px); max-height:calc(100% - 176px); overflow:auto }
+.axis-readings div { display:flex; align-items:center; justify-content:space-between; gap:22px; padding:5px 0; font-size:12px; line-height:1.4 }
+.axis-readings strong { font-variant-numeric:tabular-nums; color:var(--accent); white-space:nowrap }
+.cycle-stage { position:absolute; left:13px; bottom:59px; max-width:calc(100% - 26px) }
+.cycle-stage select { font-size:12px; font-weight:600; background:var(--panel); color:var(--ink); padding:6px 10px; border:1px solid var(--line); border-radius:8px; max-width:100%; cursor:pointer }
+.brake-controls { position:absolute; left:13px; bottom:59px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:3px 14px; align-items:center; width:min(365px,calc(100% - 26px)); padding:7px 10px; border:1px solid var(--line); border-radius:10px; background:var(--panel); color:var(--text); font-size:12px; font-weight:600; font-variant-numeric:tabular-nums }
+.brake-controls strong { margin-left:4px; color:var(--accent) }
+.brake-controls output { color:var(--soft); text-align:right }
+.brake-controls input { width:100%; min-width:0; height:26px; margin:0; cursor:pointer; accent-color:var(--accent) }
+.brake-controls button { gap:7px; background:var(--surface); color:var(--text); border-radius:6px; height:27px; padding:0 7px }
+.brake-controls button::after { content:""; width:21px; height:12px; border-radius:8px; background:radial-gradient(circle at 6px center,var(--panel) 3.5px,transparent 4px) var(--soft) }
+.brake-controls button[aria-pressed=true] { color:var(--accent); background:var(--tint) }
+.brake-controls button[aria-pressed=true]::after { background-color:var(--accent); transform:rotate(180deg) }
+.viewer:has(.brake-controls) canvas { height:calc(100% - 68px) }
+.viewer:has(.brake-controls) .axis-readings { max-height:calc(100% - 190px) }
+.motion :disabled { cursor:not-allowed; opacity:.5 }
+.cycle-summary { background:var(--surface); border-radius:10px; padding:14px }
+.cycle-summary p { font-size:13px; margin-top:7px; line-height:1.5 }
+.cycle-summary p:last-child { color:var(--soft) }
+.viewer:has(.cycle-stage,.brake-controls) .motion span { min-width:55px }
+.dimension-fields:empty { display:none }
+.robot-build { margin-top:22px }
+.robot-build .row { gap:12px; flex-wrap:wrap }
+.robot-build .row svg { flex-shrink:0 }
+.robot-rows { margin-top:18px }
+.part-line { display:flex; align-items:center; border-top:1px solid var(--line) }
+.robot-rows a { flex:1; min-width:0; overflow-wrap:anywhere; display:grid; grid-template-columns:54px 1fr 1.45fr auto 18px; align-items:center; padding:12px 8px; gap:14px; font-size:14px; line-height:1.5 }
+.robot-rows .order-ref { color:var(--accent); margin:3px 0; font-weight:600 }
+.order-copy { display:grid; place-items:center; padding:10px; border-radius:7px }
+.order-copy:hover { background:var(--tint) }
+.robot-rows a:hover { background:var(--tint); color:var(--accent) }
+.robot-rows img { height:48px; width:100%; object-fit:contain }
+.robot-rows small,.robot-rows span { display:block; font-size:13px; color:var(--soft) }
+.robot-rows b { font-variant-numeric:tabular-nums; white-space:nowrap }
+.robot-rows svg { width:16px; color:var(--accent) }
+@media(max-width:780px) {
+  .robot-rows a { grid-template-columns:42px 1fr auto 16px; gap:6px 10px; padding:10px 0 }
+  .robot-rows span { grid-area:2/2/3/5 }
+}
+.drive-map details { border-top:1px solid var(--line); padding:10px 0 }
+.drive-map details:last-of-type { border-bottom:1px solid var(--line) }
+.drive-map summary { cursor:pointer; font-weight:600; line-height:1.5 }
+.drive-map summary span { color:var(--soft); font-weight:450; font-variant-numeric:tabular-nums; margin-left:8px; white-space:nowrap }
+.drive-map details p { border-left:2px solid var(--line); padding-left:12px; margin:10px 0 0 5px }
+.drive-map details p b { color:var(--ink); font-weight:600 }
+
+.machine-summary { margin-bottom:12px; padding-bottom:12px; border-bottom:1px solid var(--line) }
+.machine-summary button { margin-top:10px }
+#build-list { scroll-margin-top:85px }
+.build-steps { padding-left:22px; margin:0; max-width:90ch; font-size:14px; line-height:1.6 }
+.build-steps li+li { margin-top:6px }
+.build-steps li::marker { color:var(--accent); font-weight:600 }
+.build-tools { margin-top:20px }
+.build-tools input { width:245px; max-width:100%; padding:10px 12px; color:inherit; background:var(--surface); border:1px solid var(--line); border-radius:9px; font:inherit; font-size:14px }
+.build-filter { display:inline-flex; flex-wrap:wrap; padding:4px; background:var(--surface); border:1px solid var(--line); border-radius:10px }
+.build-filter button { padding:7px 12px; font-size:13px; font-weight:600; border-radius:7px; color:var(--soft) }
+.build-filter button[aria-pressed=true] { background:#1964ed; color:white }

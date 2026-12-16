@@ -1,0 +1,10 @@
+name: "Brass EDM wire, 0.30 mm"
+source: "Purchased"
+standard: "CuZn · Ø0.30 mm"
+family: "machine-stock"
+description: "Transfer a short, evenly wound length to the lower bobbin. Confirm residual curl, wet sliding drag and usable take-up capacity before cutting."
+application: "Used in Four-axis immersion wire EDM. Straight and tapered wire paths through conductive stock. Check generator, gap control and flushing separately."
+principle: "Request a supplier drawing and quotation for this interface. Dimensions are space allowances for integration."
+keywords: ["CuZn · Ø0.30 mm"]
+quote: true
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "CuZn · Ø0.30 mm"}, "seat": {"Section": "Ø0.30 mm", "Winding": "Ø49.7 pack on a Ø42 core, 6 mm channel"}}]

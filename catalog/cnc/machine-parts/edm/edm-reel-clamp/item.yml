@@ -1,0 +1,9 @@
+name: "K100 face clamp"
+source: "Custom"
+standard: "Ø28 × 10 steel blank"
+family: "machine-stock"
+description: "Square both faces to the Ø16 bore. Locate the spool between paired collars and secure with radial M4 screws."
+application: "Used in XY wire EDM with measured pay-off tension. Check travel and workholding for small conductive coupons."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["Ø28 × 10 steel blank"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "Ø28 × 10 steel blank"}, "seat": {"Clamp span": "100 mm", "Bore": "Ø16 mm"}}]

@@ -1,0 +1,5 @@
+name: "Open 3D printers"
+description: "Moving beds and overhead bridges with accessible extrusion and feed systems."
+items:
+  - printer-open-mini/item.yml
+  - printer-open-large/item.yml

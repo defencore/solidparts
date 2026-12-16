@@ -1,0 +1,4 @@
+name: "Robot joint reducers"
+description: "Motorized robot joints with fabrication models for the housing, transmission and tool flange."
+items:
+  - cycloidal-actuator/item.yml

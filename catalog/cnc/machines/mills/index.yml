@@ -1,0 +1,6 @@
+name: "CNC mills"
+description: "Three linear axes with optional indexing and tilting workholding."
+items:
+  - cnc-mill-3/item.yml
+  - cnc-mill-4/item.yml
+  - cnc-mill-5/item.yml

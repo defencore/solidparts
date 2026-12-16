@@ -1,0 +1,9 @@
+name: "Flanged reel journal"
+source: "Custom"
+standard: "Stainless steel · Ø36 × 33"
+family: "machine-stock"
+description: "Turn the journal and rear shoulder in one setup. Tap M5 × 11 axially and recess the four M3 mounting screws."
+application: "Used in Four-axis immersion wire EDM. Straight and tapered wire paths through conductive stock. Check generator, gap control and flushing separately."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["Stainless steel · Ø36 × 33"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "Stainless steel · Ø36 × 33"}, "seat": {"Journal": "Ø10 × 25.5 mm", "Mount": "4 × Ø3.4 on 22 × 18 mm, Ø6 × 3.2 counterbores"}}]

@@ -1,0 +1,11 @@
+name: "Reciprocating slot finisher"
+standard: "IND.05.14.000"
+source: "Assembly"
+family: "robot-cell"
+description: "A pneumatic file slides along its own axis while a compliant joint permits a small lateral deflection."
+application: "Finish the parallel walls of an injection-molded slot where a rotary burr would round the inside corners."
+principle: "Bolt the side flat to a matching plate and connect separate air supplies for drive and compliance. Fit the flat file with a 5 mm shank. The study slows two reciprocations and shows a small tool lean. The compliance mechanism, hose ends and file teeth are simplified. Confirm file reach and mounting datums with the supplier."
+bom: [{"item": "crt12-file", "variant": "default", "note": "Specify the 5 mm chuck. The rectangular file in the standard set is shown. Replacement reference 3710-50-1459.", "quantity": 1, "code": "IND.05.14.001"}]
+keywords: ["ATI", "filing", "reciprocating tool", "пневмонапилок", "обробка пазів", "робот", "робототехніка", "industrial robotics", "ATI 9150-CRT-12-5"]
+operation: {"axes": [{"name": "Radial float", "axis": [1, 0, 0], "origin": [0, 0, 11.1], "values": [0, 0.9, 0.9, 0.9, 0], "kind": "revolute", "parent": "base", "key": "lean", "bodies": ["Cylinder", "Nose", "Nose guide"], "component": "Input 1 - Radial float"}, {"name": "File stroke", "axis": [0, 0, 1], "origin": [0, 0, 246.3], "values": [0, 5, 0, 5, 0], "kind": "slider", "parent": "lean", "key": "stroke", "bodies": ["Slider", "Chuck", "File shank", "Flat file"], "component": "Input 2 - File stroke"}], "covers": ["Cylinder", "Nose", "Nose guide"], "phases": ["Advance", "Return", "Advance under load", "Unload"]}
+variants: [{"id": "default", "options": {}, "specs": {"Cycle steps": "4", "Moving axes": "2", "Stroke": "5 mm", "Shown deflection": "0.9°", "Housing OD": "109.2 mm", "Chuck travel from housing": "127.6–132.6 mm"}, "seat": {"Side mount": "4 × M6, depth 9 mm", "File shank": "Ø5 mm, insertion 18 mm", "Hoses": "10 mm drive and 4 mm compliance"}}]

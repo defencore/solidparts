@@ -1,0 +1,9 @@
+name: "Flat point centring and lock screw"
+source: "Purchased"
+standard: "ISO 4026 M4 × 6"
+family: "machine-stock"
+description: "Use eight opposed adjusters at the dies, four radial locks at the spool collars and one on the capstan shaft flat."
+application: "Used in XY wire EDM with measured pay-off tension. Check travel and workholding for small conductive coupons."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["ISO 4026 M4 × 6"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "ISO 4026 M4 × 6"}, "seat": {"Die travel": "±0.20 mm nominal radial adjustment"}}]

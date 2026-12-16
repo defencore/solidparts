@@ -1,0 +1,9 @@
+name: "Table end deflector"
+source: "Custom"
+standard: "396 × 25 × 3 mm · aluminum"
+family: "machine-stock"
+description: "Fit one strip at each Y table end. Keep the lower edges at Z−28 and check clearance above end bearings."
+application: "Used in Fixed-bridge XYZ mill. Face and pocket flat polymer parts or tooling boards."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["396 × 25 × 3 mm · aluminum"]
+variants: [{"id": "default", "options": {}, "specs": {"Stock": "396 × 25 × 3 mm · aluminum"}, "seat": {}}]

@@ -1,0 +1,9 @@
+name: "Hollow stepper table package"
+source: "Purchased"
+standard: "Oriental Motor DG130R-ARAC2-3"
+family: "robot-stock"
+description: "Specify the 130 mm cross-roller table package. Add a home sensor and a nest separately."
+application: "Used in Hollow optical indexing stage. Index a small connector tray in 60° increments above a fixed inspection window while a robot sorts parts."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["Oriental Motor DG130R-ARAC2-3", "hollow rotary actuator", "inspection dial", "stepper", "індексатор", "поворотна платформа"]
+variants: [{"id": "default", "options": {}, "specs": {"Index spacing": "60°", "Stations": "Six stops per revolution"}, "seat": {"Mounting flange": "130 mm square", "Base holes": "4 × Ø9 on 110 mm square", "Tool holes": "6 × M5, depth 8 mm", "Center opening": "Ø62 mm"}}]

@@ -27,6 +27,38 @@ function MotionGuide({item,variant}: {item:Part,variant:Variant}) {
 export default function ParameterGuide({item, variant, edit}: {item:Part, variant:Variant, edit:EditControls}) {
   const {names, rows, thread} = edit
   if (!names.length) return null
+  if (item.operation) {
+    const {axes,covers} = item.operation
+    const inputs = axes.filter(a=>!a.driver)
+    const show = (n:number) => Number(n.toFixed(4))
+    const unit = (a:typeof axes[number]) => a.kind==='slider' ? ' mm' : '°'
+    return <section className="parameter-guide drive-map">
+      <h3>Drive map in SolidCraft</h3>
+      <p>With <code>Cycle = -1</code>, drag a moving part near its edge or select an input under <b>Assemble → Drive Joints</b>. Each input carries its attached stages. Linked parts follow automatically.</p>
+      {!!covers?.length && <p>Use <b>Inside</b> before opening the file to see through the housing. You can show the hidden parts again in the SolidCraft browser.</p>}
+      {inputs.map(a=>{
+        const followers = axes.filter(b=>b.driver===a.key)
+        const stages = axes.filter(b=>b.parent===a.key && !b.driver)
+        const low = Math.min(...a.values), high = Math.max(...a.values)
+        const end = Math.abs(low)>high ? low : high
+        const trial = a.kind==='revolute' && Math.abs(end)>=360 ? Math.sign(end)*360 : end/2
+        return <details key={a.key} open={inputs.length===1}>
+          <summary>{a.name} <span>{show(low)} to {show(high)}{unit(a)}</span></summary>
+          <p><b>Try {show(trial)}{unit(a)}</b> from home. {a.bodies.join(', ')}.</p>
+          {followers.map(b=><p key={b.key}><b>{b.name} · {show(trial*b.ratio!)}{unit(b)}</b><br/>{b.bodies.join(', ')}</p>)}
+          {stages.length>0 && <p>Also carries {stages.map(b=>b.name).join(', ')}.</p>}
+        </details>
+      })}
+      <p>In <b>Parameters → Named</b>, set <code>Cycle</code> to 0–100 to lock a pose. Set it to <code>-1</code> to resume dragging. For home, enter <code>0</code> then <code>-1</code>.</p>
+      <p>Limits cover the example motion. Check clearance when moving inputs independently. Internal drives are simplified.</p>
+    </section>
+  }
+  if (item.robotAxes && item.source==='Assembly') return <section className="parameter-guide">
+    <h3>Drive map in SolidCraft</h3>
+    <p>Drag the flange near its rim or use <b>Assemble → Drive Joints</b>. An upstream motor carries all stages mounted on it.</p>
+    <dl>{item.robotAxes.map((axis,i)=><div key={i}><dt>{axis.name}</dt><dd>{axis.drives}</dd></div>)}</dl>
+    <p>Manual changes add to the position set by <code>DriveAngle</code>. Reopen the starting model to restore the original coordinated cycle.</p>
+  </section>
   const plastic = item.family === 'plastic-screw'
   const point = item.family === 'set-screw'
   const datum = point ? 'socket face' : item.id === 'cross-raised-countersunk' ? 'head rim below the crown' :
@@ -35,7 +67,7 @@ export default function ParameterGuide({item, variant, edit}: {item:Part, varian
   const example = point ? thread?.length : Math.floor(parseFloat(variant.options.Length) / 2) + ' mm'
   return <section className="parameter-guide">
     <h3>How to edit parameters</h3>
-    <p>{rows > 1 && <>Choose a size in <b>Config Table</b> first. Switching rows resets the listed dimensions. </>}
+    <p>{rows > 1 && <>Choose a size in <b>Config Table</b> first. Switching rows restores the preset values. </>}
       In SolidCraft, open <b>Parameters → Named{thread && ' → Key Parameters'}</b> and edit the <b>Expression</b> column.</p>
     <MotionGuide item={item} variant={variant}/>
     {thread ? <>
@@ -132,7 +164,7 @@ export default function ParameterGuide({item, variant, edit}: {item:Part, varian
         {names.includes('Slot') && <> <code>Slot</code> sets the installed split width. Check the actual fit separately.</>}
       </p>}
       {item.family === 'nut' && <p>Choose the matching thread size first. <code>Width</code> sets the {item.id === 't-slot-nut' ? 'width of the square foot' : 'distance across the flats'} and <code>Height</code> sets the overall height.{names.includes('HexHeight') && <> <code>HexHeight</code> sets the height of the wrench flats.</>}</p>}
-      {item.id === 'pilot-test-strip' && <p>Set <code>Nominal</code> to the screw diameter. <code>HoleOffset</code> adds the same amount to all three diameters. Adjust <code>Depth</code> and <code>Floor</code>, then export a new STL for your print.</p>}
+      {item.id === 'pilot-test-strip' && <p>Set <code>Nominal</code> to the screw diameter. <code>HoleOffset</code> adds the same amount to all three diameters. Adjust <code>Depth</code> and <code>Floor</code>, then save your changes as a new <code>.sc</code> file.</p>}
       {drive && <p>
         {names.includes('Ratio') && <>Use a supported <code>Ratio</code> as a number{edit.ratios?.length ? <>, for example <code>{edit.ratios[0]}</code> for {edit.ratios[0]}:1</> : null}. </>}
         {names.includes('Module') && <><code>Module</code> changes tooth size and pitch diameters. </>}

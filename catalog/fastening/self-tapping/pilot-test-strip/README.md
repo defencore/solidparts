@@ -1,6 +1,6 @@
 # Pilot hole test strip
 
-Print the strip in the same material and at the same layer height, wall count and orientation as the intended bosses. The supplied STL uses millimetres. Place its flat base on the print bed with the three open holes facing up.
+Print the strip in the same material and at the same layer height, wall count and orientation as the intended bosses. The editable SolidCraft model uses millimetres. Place its flat base on the print bed with the three open holes facing up.
 
 Choose **Diameter** by measuring across the crests of the self-tapping screw. Start counting at the clipped corner. The bore diameters increase from **80%** to **82.5%** and **85%** of the screw diameter. Each hole has a 45° lead-in and a closed floor. The boss outside diameter is 2.25 times the screw diameter.
 
@@ -23,8 +23,8 @@ Choose a screw diameter in **Config Table** first. Under **Parameters**, adjust 
 - `Floor` sets the common base thickness. The default is 1.6 mm.
 - `HoleOffset` shifts all three pilot diameters equally. Keep the bores above zero and below `Nominal`. A value of 0.05 mm increases each diameter by 0.05 mm.
 
-Export an STL from the edited model to print your changes. The catalog STL keeps the original dimensions for its selected size.
+Save a copy as a SolidCraft `.sc` file to keep the edited dimensions.
 
 ## Regenerate
 
-From the repository root, run `python3 tools/cad/pilot_test_strip.py` and `python3 tools/render.py pilot-test-strip`. The generator checks all three bores after switching configurations and editing parameters. It verifies that each binary STL has a closed mesh.
+From the repository root, run `python3 tools/cad/pilot_test_strip.py` and `python3 tools/render.py pilot-test-strip`. The generator checks all three bores after switching configurations and editing parameters. It verifies that each model has a single closed solid.

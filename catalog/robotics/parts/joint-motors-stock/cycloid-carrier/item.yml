@@ -1,0 +1,9 @@
+name: "Output carrier"
+source: "Custom"
+standard: "Aluminium Ø56 × 17"
+family: "robot-stock"
+description: "Turn the Ø40 journal concentric to the hub. Tap the four front holes M4."
+application: "Used in Cycloidal joint · 11∶1. Build a bench prototype of a low-speed camera pan joint or an encoder test axis. The single disc is unbalanced. Add an external support for cantilever loads."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["Aluminium Ø56 × 17", "cycloidal reducer", "cycloid", "eccentric", "NEMA17", "циклоїдальний редуктор", "привід суглоба"]
+variants: [{"id": "default", "options": {}, "specs": {"Operation": "Custom machining"}, "seat": {}}]

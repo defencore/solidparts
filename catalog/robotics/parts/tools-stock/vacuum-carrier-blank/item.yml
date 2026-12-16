@@ -1,0 +1,9 @@
+name: "Vacuum head plate stock"
+source: "Custom"
+standard: "EN AW-6082 T6 · 220 × 170 × 10 mm"
+family: "robot-stock"
+description: "Buy a rectangular blank. Machine the four post holes, central wrist pattern and two reliefs to the included model."
+application: "Used in Four-cup panel lifter. Transfer a smooth 300 × 220 mm acrylic panel from a stack to a jig. All four lips must seal inside the outline."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["EN AW-6082 T6 · 220 × 170 × 10 mm", "vacuum", "EOAT", "sheet transfer", "Schmalz", "вакуумний захват", "присоски"]
+variants: [{"id": "default", "options": {}, "specs": {"Finished size": "220 × 170 × 10 mm"}, "seat": {"Wrist": "ISO 9409-1-50-4-M6"}}]

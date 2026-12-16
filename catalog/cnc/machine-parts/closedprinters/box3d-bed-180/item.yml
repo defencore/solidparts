@@ -1,0 +1,9 @@
+name: "200 mm magnetic bed plate"
+source: "Custom"
+standard: "Cast tooling plate · 200 × 200 × 6 mm"
+family: "machine-stock"
+description: "Machine the four blind taps in the aluminium plate. Fit insulating washers, a magnetic surface and a trimmed PEI spring sheet. Locate the separate heater centrally underneath and check its lead exit before bonding."
+application: "Used in Enclosed Cartesian printer · 180 mm. Print small sensor carriers and snap-fit covers in a compact cabinet."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["Cast tooling plate · 200 × 200 × 6 mm"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "Cast tooling plate · 200 × 200 × 6 mm"}, "seat": {"Height": "10 mm over cradle", "Mount": "4 × M4 on 174 mm square"}}]

@@ -1,0 +1,10 @@
+name: "Two-port filter differential monitor"
+source: "Purchased"
+standard: "Differential transmitter with remote taps"
+family: "machine-stock"
+description: "Use compatible impulse lines across the particle housing. Confirm port, gauge range and change limit against pump and filter data."
+application: "Used in Four-axis immersion wire EDM. Straight and tapered wire paths through conductive stock. Check generator, gap control and flushing separately."
+principle: "Request a supplier drawing and quotation for this interface. Dimensions are space allowances for integration."
+keywords: ["Differential transmitter with remote taps"]
+quote: true
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "Differential transmitter with remote taps"}, "seat": {"Span": "Upstream and filtrate headers", "Display": "Remote high differential alarm"}}]

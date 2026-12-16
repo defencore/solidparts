@@ -1,0 +1,9 @@
+name: "Indexer fixture plate"
+source: "Custom"
+standard: "6082 · 440 × 184 × 16 mm"
+family: "machine-stock"
+description: "Counterbore the upright fasteners from below."
+application: "Used in A-axis chuck and live center. Set up small shafts for cross holes or flats on a mill with a 25 mm fixture grid."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["6082 · 440 × 184 × 16 mm"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "6082 · 440 × 184 × 16 mm"}, "seat": {}}]

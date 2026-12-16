@@ -1,0 +1,9 @@
+name: "Split Euro neck clamp"
+source: "Custom"
+standard: "80 × 88 × 19 mm · 6082-T6"
+family: "machine-stock"
+description: "Bore Ø43.05 before cutting the 2 mm slit. Tap the right ear M5. Center the 19 mm band on the 24 mm neck."
+application: "Used in Fixed-bridge XYZ mill. Face and pocket flat polymer parts or tooling boards."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["80 × 88 × 19 mm · 6082-T6"]
+variants: [{"id": "default", "options": {}, "specs": {"Blank": "80 × 88 × 19 mm · 6082-T6"}, "seat": {"Installation": "Bore Ø43.05 before cutting the 2 mm slit. Tap the right ear M5. Center the 19 mm band on the 24 mm neck."}}]

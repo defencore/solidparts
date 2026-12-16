@@ -16,8 +16,9 @@ export interface Variant {
   specs: Values
   seat: Values
   model: string
+  insideModel?: string
   preview: string
-  printModel?: string
+  geometry?: string[] // Main preview revision followed by shared geometry pack IDs.
   seatModel?: string
   kitModel?: string
   published?: boolean
@@ -38,18 +39,26 @@ export interface Part {
   group: string
   name: string
   standard: string
+  order?: string
+  quote?: boolean
   description: string
   source: 'Custom' | 'Purchased' | 'Assembly'
   image: string
+  cardWidth?: number
+  card?: {sizes:number, labels:string[], supply?:string}
   keywords: string[]
   family?: string
   head?: string
   principle?: string
   application?: string
   variants: Variant[]
-  bom?: {item: string, code: string, quantity: number}[]
+  bom?: {item: string, code: string, quantity: number, variant?: string, note?: string, order?: string}[]
+  machine?: {area:string, drive:string, application:string, steps:string[], views?:Record<string,string[]>}
+  operation?: import('./robotCycle').Operation
+  robotAxes?: import('./robotModules').RobotAxis[]
 }
 export interface Catalog {
+  cards?: true
   items: Part[]
   groups: Group[]
   featured: string[]
@@ -58,6 +67,7 @@ export interface Result {
   item: Part
   variant: Variant
   kit?: boolean
+  inside?: boolean
 }
 export type Params = Record<string, string>
 export const byNumber = new Intl.Collator('en', { numeric: true, sensitivity: 'base' }).compare
@@ -216,20 +226,22 @@ export function driveSizes(item: Part, variant: Variant, key: string) {
 }
 export const inGroup = (p: Part, group: string) => !group || p.group === group || p.group.startsWith(group + '/')
 // The two-segment form also covers bookmarks saved before kits were tracked.
-export const ref = (p: Part, v: Variant, kit = false) => p.id + '/' + v.id +
-  (v.mount ? '/' + v.mount : kit && v.kitModel ? '/kit' : '')
+export const ref = (p: Part, v: Variant, kit = false, inside = false) => p.id + '/' + v.id +
+  (inside && v.insideModel ? '/inside' : v.mount ? '/' + v.mount : kit && v.kitModel ? '/kit' : '')
 export const getItem = (items: Part[], key: string) => items.find(p => p.id === key)
 export function resolve(items: Part[], key: string): Result | undefined {
   const [part, size, extra] = key.split('/')
   const item = getItem(items, part)
   const variant = item?.variants.find(v => v.id === size)
-  if (item && variant) return {item, variant:mountedVariant(variant,extra), kit: extra === 'kit' && !!variant.kitModel}
+  if (item && variant) return {item, variant:mountedVariant(variant,extra),
+    kit: extra === 'kit' && !!variant.kitModel, inside: extra === 'inside' && !!variant.insideModel}
 }
 export const href = (params: Params) => '#' + new URLSearchParams(
   Object.entries(params).filter(([, value]) => value)
 ).toString()
-export const route = (p: Part, v: Variant = p.variants[0], kit = false) =>
-  ({part: p.id, size: v.id, kit: kit && v.kitModel ? 'yes' : '', mount:v.mount || ''})
+export const route = (p: Part, v: Variant = p.variants[0], kit = false, inside = false) =>
+  ({part: p.id, size: v.id, kit: kit && v.kitModel ? 'yes' : '', mount:v.mount || '',
+    inside: inside && v.insideModel ? 'yes' : ''})
 export function solidcraft(path:string, localEditor=false, base=window.location.href) {
   const url = new URL(path, base)
   if (localEditor && url.origin === new URL(base).origin) {
@@ -272,9 +284,36 @@ export function matchingVariant(item: Part, preferred: Values, changed?: string)
 }
 
 export const bearingFilters = ['bore','outside','width']
-export const filterNames = ['source', 'standard', 'thread', 'diameter', 'length', ...bearingFilters, 'groove', 'wire', 'material', 'module', 'ratio', 'pitch', 'motor', 'cutout', 'wall', 'fan', 'hose', 'tube', 'package']
+export function robotSupply(p: Part) {
+  if (p.card) return p.card.supply
+  if (!(p.operation || p.robotAxes) || !p.bom?.length) return
+  return p.bom.length === 1 && p.bom[0].quantity === 1 ? 'Complete unit' : 'Build from parts'
+}
+
+// Both the compact index and the full catalog use these exact card labels.
+export function cardLabels(part: Part) {
+  if (part.card) return part.card.labels
+  if (part.machine) return [part.machine.application, part.machine.area]
+  const supply = robotSupply(part)
+  const inputs = part.operation?.axes.filter(a=>!a.driver).length || part.robotAxes?.length
+  if (supply && inputs) return [supply, inputs + (inputs === 1 ? ' input' : ' inputs')]
+  const bores = part.family === 'bearing' ? part.variants.map(v => parseFloat(v.specs.Bore)) :
+    part.group === 'motion/shaft-supports' ? part.variants.map(v => parseFloat(v.options.Bore)) :
+    part.family === 'retaining-ring' ? part.variants.map(v => parseFloat(Object.values(v.options)[0])) : []
+  const labels = [part.standard || part.source]
+  if (bores.length) {
+    const prefix = part.variants[0].options['Ring size'] ? 'E' : 'Ø'
+    labels.push(prefix + Math.min(...bores) + '–' + Math.max(...bores) + ' mm')
+  }
+  labels.push(part.variants.length + (part.variants.length === 1 ? ' size' : ' sizes'))
+  return labels
+}
+
+export const filterNames = ['source', 'supply', 'inputs', 'standard', 'thread', 'diameter', 'length', ...bearingFilters, 'groove', 'wire', 'material', 'module', 'ratio', 'pitch', 'motor', 'cutout', 'wall', 'fan', 'hose', 'tube', 'package']
 export const filterValue = (p: Part, v: Variant, key: string) => {
   if (key === 'source') return p.source
+  if (key === 'supply') return robotSupply(p)
+  if (key === 'inputs') return (p.operation?.axes.filter(a=>!a.driver) || p.robotAxes)?.length.toString()
   if (key === 'standard') return p.standard
   if (key === 'motor') return v.options.Motor
   if (key === 'cutout') return v.options['Panel hole'] || v.seat['Panel hole']
@@ -301,7 +340,7 @@ export const filterValue = (p: Part, v: Variant, key: string) => {
 const foldUnits = (s: string) => s.normalize('NFC').toLowerCase().replace(/['’ʼ]/g, '')
   .replace(/(?<!\p{L})(?:nema|нема)[\s-]*(?=\d)/gu,'nema')
   .replace(/\bdin\s*35(?=\s*[×xх]\s*7[.,]5)/g,'din rail 35')
-  .replace(/\b(sk|shf|kp|kfl)[\s-]+(?=\d)/g,'$1')
+  .replace(/\b(sk|shf|kp|kfl|bk|bf|hgr|hgh|mgnr?|sfnu|sfu)[\s-]+(?=\d)/g,'$1')
   .replace(/(?<![\p{L}\d])[тt]\s*8\s*(?:lead|хід|x|х|×)\s*([248])\b(?:\s*(?:ø|⌀|d)\s*8\b)?(?:\s*l\s*(?=\d))?/gu,'t8 $1 ')
   .replace(/(?<![\p{L}\d])[тt]\s*8\b/gu,'t8')
   .replace(/\b(nu|hk|axk|lmf?|ge|ucfl|f)\s*[-‐‑–]?\s*(\d+)\s*(uu|es|e|zz|2z|2rs)?\b/g, '$1$2$3 ')
@@ -349,6 +388,20 @@ const fanSide = (v: Variant) => parseFloat(v.options['Fan size'] || v.options.Wi
 const fanModel = (id: string) => id === 'axial-fan' || id === 'radial-blower'
 
 const groupTerms: Record<string,string> = {
+  'cnc/machines/lasers':'лазерний гравер гравіювання різак лазер різання laser engraver graver cutter',
+  'cnc/machines/mills':'фрезер фрезерний верстат фрезерування milling machine',
+  'cnc/machines/fixtures':'поворотний стіл ділильна головка лінійна вісь вузол фрезер',
+  'cnc/machines/edm':'дротяний електроерозійний електроерозійна різка натяг подача дроту проволки',
+  'cnc/machines/openprinters':'відкритий 3д принтер 3d printer друк',
+  'cnc/machines/closedprinters':'закритий 3д принтер 3d printer друк',
+  'robotics/grippers':'robot gripper fingers захват затискач захоплювач пальці пневматичний',
+  'robotics/robots':'industrial robot arm manipulator маніпулятор промисловий робот',
+  'robotics/mobile':'mobile robot agv amr шасі мобільний робот колесо',
+  'robotics/axis':'cartesian linear axis gantry лінійна вісь портал декартовий',
+  'robotics/tools':'robot end effector робочий орган оснастка інструмент',
+  'robotics/modules':'robot arm manipulator маніпулятор робототехніка',
+  'robotics/robot-drives/rotary':'robot positioner wrist позиціонер поворотний привід зап’ястя',
+  'robotics/robot-drives/joint-motors':'robot gearbox передача робототехніка редуктор',
   'cnc/sensors':'датчики чпу чпк автоматизація',
   'cnc/locating':'базування фіксатори верстат оснащення',
   'cnc/tooling':'оснастка оснащення верстата чпу чпк',
@@ -402,10 +455,26 @@ const groupTerms: Record<string,string> = {
   'sealing/static':'ущільнення ущільнювачі прокладки',
 }
 
+// Browsing uses catalog order and the first configuration of each part. Only
+// normalize every size and designation when a search or filter needs them.
+export function createCatalogQuery(catalog: Catalog) {
+  let index: ReturnType<typeof createIndex> | undefined
+  return (params: Params): Result[] => {
+    if (params.q || filterNames.some(key => params[key])) {
+      index ??= createIndex(catalog)
+      return search(index, params)
+    }
+    return catalog.items.filter(item => inGroup(item, params.group))
+      .map(item => ({item, variant:item.variants[0]}))
+  }
+}
+
 export function createIndex({items, groups}: Catalog) {
   return items.map(item => {
     const names = groups.filter(g => inGroup(item, g.id)).map(g => g.name)
-    const title = normalize([item.name, item.standard, ...item.keywords, item.head, item.id].join(' '))
+    const title = normalize([item.name, item.standard, item.order, ...item.keywords, item.head, item.id].join(' '))
+    const stock = item.family === 'machine-stock'
+    const reference = stock ? normalize([item.standard,item.order].join(' ')) : ''
     const aliases = item.family === 'bearing' ? 'підшипник підшипники підшипників вальниця вальниці' :
       item.family === 'retaining-ring' ? 'retaining ring circlip snap rings стопорне кільце стопорні кільця стопорних кілець стопорное кольцо' +
         (item.id.endsWith('e-clip') ? ' eclip е подібні е кільця е образное' : '') :
@@ -425,7 +494,9 @@ export function createIndex({items, groups}: Catalog) {
       item.group === 'motion/gear-drives' ? 'зубчасті передачі зубчаста передача' :
       item.group === 'motion/belt-drives' ? 'пасова передача пасові передачі ремінна передача пас ремінь' :
       item.group === 'motion/chain-drives' ? 'ланцюгова передача ланцюгові передачі ланцюг зірочки' : ''
-    const common = normalize([title, item.source, ...names, aliases, groupTerms[item.group],
+    const common = normalize([title, item.source, ...names, aliases, groupTerms[item.group.replace('cnc/machine-parts/', 'cnc/machines/')],
+      item.machine && item.id.endsWith('-mini') ? 'малий маленький компактний small' : '',
+      item.machine && item.id.endsWith('-large') ? 'великий великоформатний large' : '',
       item.id === 'linear-bearing-block' ? 'лінійні підшипники підшипників' : '',
       item.id === 'kfl-flange-unit' ? 'flanged bearings фланцеві підшипники фланцевих підшипників' : ''].join(' '))
     const variants = item.variants.map(variant => ({
@@ -437,9 +508,9 @@ export function createIndex({items, groups}: Catalog) {
         item.family === 'bearing' ? bearingEnvelope(variant) : '', variant.specs['Shoulder diameter'],
         variant.options['Ring size'] && 'E' + variant.options['Ring size'],
         variant.specs.Drive, variant.specs.Material].join(' ')),
-      specs: normalize(Object.values(variant.specs).join(' ')),
+      specs: normalize([...Object.values(variant.specs),...(stock ? Object.values(variant.seat) : [])].join(' ')),
     }))
-    return {item, name:normalize(item.name), title, common, variants}
+    return {item, name:normalize(item.name), title, common, variants, reference}
   })
 }
 
@@ -448,21 +519,30 @@ export function search(index: ReturnType<typeof createIndex>, params: Params): R
   const tokens = query.split(/\s+/).filter(Boolean)
   const size = fastenerSize(params.q || '')
   const envelope = foldUnits(params.q || '').match(/(?<![\p{L}\d.])(\d+(?:\.\d+)?)\s*[xх×]\s*(\d+(?:\.\d+)?)(?:\s*[xх×]\s*(\d+(?:\.\d+)?))?/u)
+  const screwLead = foldUnits(params.q || '').match(/\b(tr\d+|t8)\s*(?:[xх×]\s*)?(\d+)\b/u)
   const filters = filterNames.filter(key => params[key])
   const flangeBearing = tokens.some(t => t === 'flange' || t === 'flanged') &&
     tokens.some(t => t === 'bearing' || t === 'bearings') && !tokens.includes('plain')
   const hits = (where: string, token: string) => token === 'led' || token === 'dc' || /^([mмzp]?\d+(\.\d+)?(:\d+(\.\d+)?)?)$/.test(token) ?
     where.split(' ').includes(token) : where.includes(token)
   const list = []
-  for (const {item, name, title, common, variants} of index) {
+  for (const {item, name, title, common, variants, reference} of index) {
     if (!inGroup(item, params.group)) continue
+    // A printer can list several unrelated lengths and step counts. Match
+    // a lead-screw designation as one unit, and a work envelope in XYZ order.
+    if ((item.machine || item.family==='machine-stock') && screwLead &&
+        (!(' '+title+' ').includes(' '+screwLead[1]+' '+screwLead[2]+' ') ||
+          tokens.some(t=>/^\d+(?:\.\d+)?$/.test(t) && !hits(title,t)))) continue
     if (flangeBearing && item.family !== 'bearing' && item.id !== 'kfl-flange-unit') continue
     const terms = tokens.filter(term => !hits(common, term))
     // An ordered three-dimensional query must not match a two-dimensional
     // part just because the first and last numbers happen to be identical.
     const indicator = item.id === 'through-hole-led' || item.id === 'led-panel-clip'
     const ledSize = indicator && terms.length === 1 && item.variants.some(v => normalize(v.options.Diameter) === terms[0])
-    const checkSize = ledSize ? (v: Variant) => normalize(v.options.Diameter) === terms[0] :
+    const checkSize = item.machine && envelope ? () => {
+      const dims = item.machine!.area.match(/\d+(?:\.\d+)?/g) || []
+      return envelope.slice(1).every((n,i)=>!n || Number(dims[i])===Number(n))
+    } : ledSize ? (v: Variant) => normalize(v.options.Diameter) === terms[0] :
       fanModel(item.id) && envelope ? (v: Variant) =>
         Number(envelope[1]) === fanSide(v) &&
         (envelope[3] ? fanSide(v) === Number(envelope[2]) && Number(envelope[3]) === parseFloat(v.options.Depth)
@@ -485,9 +565,14 @@ export function search(index: ReturnType<typeof createIndex>, params: Params): R
     if (match) {
       // A shielded 608ZZ and a flanged F608ZZ share a suffix, not a designation.
       const number = match.variant.options['Bearing number']
-      const designation = number && tokens.includes(normalize(number))
+      const designation = number && (' '+query+' ').includes(' '+normalize(number)+' ')
+      // Prefer the exact catalog size over a fixed machine component that
+      // happens to use it. An order code can still select the supplier part.
+      const standardSize = inGroup(item,'fastening') && tokens.some(t=>/^(?:iso|din)\d/.test(t) && hits(title,t))
+      const direct = designation || standardSize && exact
+      const order = query && reference && tokens.every(t=>hits(reference,t))
       list.push({item, variant: match.variant, score: tokens.filter(t => hits(title, t)).length * 2 +
-        Number(!!exact) + (designation ? 2 : 0) + (name === query ? 2 : 0)})
+        Number(!!exact) + (name === query ? 2 : 0) + (direct ? tokens.length*2+3 : order ? 3 : 0)})
     }
   }
   return list.sort((a, b) => b.score - a.score)

@@ -1,0 +1,10 @@
+name: "40 mm PWM part fan"
+source: "Purchased"
+standard: "Noctua NF-A4x10 24V PWM"
+family: "machine-stock"
+description: "Mount with the pads fitted. Blow into the plenum. Keep the separate Hemera heatsink fan supplied with the extrusion kit."
+application: "Used in Compact moving-bed FFF printer · 160. Print small brackets and prototype fittings. Leave space ahead of and behind the frame for bed cables."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["Noctua NF-A4x10 24V PWM"]
+order: "Noctua NF-A4x10 24V PWM"
+variants: [{"id": "default", "options": {}, "specs": {"Frame with pads": "40 × 40 × 12 mm"}, "seat": {"Pattern": "32 mm square"}}]

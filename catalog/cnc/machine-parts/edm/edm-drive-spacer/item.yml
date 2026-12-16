@@ -1,0 +1,9 @@
+name: "Motor stand-off tube"
+source: "Custom"
+standard: "Ø8 aluminium round bar"
+family: "machine-stock"
+description: "Face twelve spacers to matching lengths for three four-post mounts."
+application: "Used in XY wire EDM with measured pay-off tension. Check travel and workholding for small conductive coupons."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["Ø8 aluminium round bar"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "Ø8 aluminium round bar"}, "seat": {"Tube": "Ø8 × 40 mm with a Ø3.4 through hole"}}]

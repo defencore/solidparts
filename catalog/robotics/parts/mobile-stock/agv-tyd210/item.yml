@@ -1,0 +1,9 @@
+name: "Horizontal servo steering drive"
+source: "Purchased"
+standard: "Tongyi TYD210, 48 V, 0.75 kW, 27:1"
+family: "robot-stock"
+description: "Complete unit with steering motor, traction motor, encoder and tyre set. Check controller and connector options at order."
+application: "Used in Steerable AGV traction pod. Use one pod at the steering end of a three-wheel tug with two passive rear wheels."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["Tongyi TYD210, 48 V, 0.75 kW, 27:1", "AGV", "AMR", "steer drive", "swerve", "Tongyi", "кермове колесо", "візок", "поворотний привід"]
+variants: [{"id": "default", "options": {}, "specs": {"Rolling diameter": "210 mm", "Height over floor": "275 mm"}, "seat": {"Upper pilot": "Ø228 mm", "Crown": "8 × M8, verify clocking and circle"}}]

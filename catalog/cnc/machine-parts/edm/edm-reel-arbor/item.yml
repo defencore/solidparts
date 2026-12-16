@@ -1,0 +1,9 @@
+name: "K100 reel spindle"
+source: "Custom"
+standard: "Ø16 × 150 steel blank"
+family: "machine-stock"
+description: "Turn the bearing journal and fit removable end stops to retain each spool."
+application: "Used in XY wire EDM with measured pay-off tension. Check travel and workholding for small conductive coupons."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["Ø16 × 150 steel blank"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "Ø16 × 150 steel blank"}, "seat": {"Reel": "Ø15.98 mm nominal", "Bearing and coupling": "Ø8 × 28 mm"}}]

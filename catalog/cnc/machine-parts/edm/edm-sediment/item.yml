@@ -1,0 +1,9 @@
+name: "Sediment cartridge"
+source: "Purchased"
+standard: "Pentek P1 · 155225-43"
+family: "machine-stock"
+description: "Full flow after the strainer. Monitor differential pressure. Check the rating against actual particulate loading."
+application: "Used in Four-axis immersion wire EDM. Straight and tapered wire paths through conductive stock. Check generator, gap control and flushing separately."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["Pentek P1 · 155225-43"]
+variants: [{"id": "default", "options": {}, "specs": {"Nominal filtration": "1 µm", "Size": "Ø60.5 × 251 mm"}, "seat": {}}]

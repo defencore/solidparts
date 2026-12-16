@@ -1,0 +1,9 @@
+name: "K100 transfer and collection spool"
+source: "Purchased"
+standard: "bedra K100 · DIN 100"
+family: "machine-stock"
+description: "Specify removable-flange K100 reels for supply and collection. Confirm disassembly and barrel diameter before ordering the spacer set."
+application: "Used in XY wire EDM with measured pay-off tension. Check travel and workholding for small conductive coupons."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["bedra K100 · DIN 100"]
+variants: [{"id": "default", "options": {}, "specs": {"Overall": "Ø100 × 100 mm", "Winding width": "80 mm bare, 12 mm with inserts"}, "seat": {"Bore": "Ø16 mm", "Core": "Ø63 mm"}}]

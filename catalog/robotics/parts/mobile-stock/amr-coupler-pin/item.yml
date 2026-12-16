@@ -1,0 +1,9 @@
+name: "Draw pin stock"
+source: "Custom"
+standard: "Ground Ø16 × 73 mm steel pin"
+family: "robot-stock"
+description: "Slot the upper 14 mm to 9.6 mm and cross-drill Ø4.5 at 7 mm below the top. Deburr the guide end."
+application: "Used in Retractable cart coupling pin. Engage a light parts cart at a fixed-height docking point behind a small indoor towing robot."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["Ground Ø16 × 73 mm steel pin", "AGV", "tugger", "tow pin", "Actuonix", "drawbar", "тягач", "зчіпний механізм", "буксирування"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "Ground Ø16 × 73 mm steel pin"}, "seat": {"Guide": "Ø16.4 through both cheeks"}}]

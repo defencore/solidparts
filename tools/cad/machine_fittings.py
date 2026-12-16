@@ -1,11 +1,13 @@
 """Parametric extrusion and machine mounts. Run machine_fittings.py [slug ...]."""
+import json
+import subprocess
 import sys
 from math import isclose
 
 from component import build
 from enclosure_parts import box, drill
 from hardware import hexagon, mm, profile
-from motion import CHROME, ROOT, STEEL, Part, run
+from motion import CHROME, CLI, ROOT, STEEL, Part, run
 from threaded_parts import designation, thread
 
 GROUP = 'cnc/fittings'
@@ -59,7 +61,9 @@ def gusset(d):
 def spindle(d):
     p = Part(**d, Outer='Bore + 2*Wall', Reach='Outer/2 + Foot - Wall/2',
              Width='MountPitch + 2*Edge', BoltLine='Outer/2 + Bolt',
-             EarTop='BoltLine + 1.3*Bolt', BoltClearance='Bolt * 1.1')
+             EarTop='BoltLine + 1.3*Bolt', BoltClearance='Bolt * 1.1',
+             ScrewLength='floor((EarSpan-2 mm)/(5 mm))*5 mm',
+             ScrewHead='1.5*Bolt+1 mm', KeySize='Bolt-1 mm')
     p.cylinder('Collar', 'Outer', 'Height', body_name='Clamp')
     box(p, 'Clamp', ['-Width/2', '-Reach', 0], 'Width', 'Foot', 'Height', 'Flat mounting base')
     box(p, 'Clamp', ['-EarSpan/2', 'Bore/2', 0], 'EarSpan', 'EarTop - Bore/2', 'Height', 'Clamp ears')
@@ -77,6 +81,18 @@ def spindle(d):
     p.add('solid.thread', name='Pinch bolt thread', modeled=True, tip='both',
           face=[-d['EarSpan']/4, bolt_y + d['Bolt']/2, d['Height']/2])
     p.finish('Clamp', '#a7b5c6', material='Aluminum')
+    p.add('solid.cylinder',name='Pinch shank',body_name='Pinch screw',axis='X',
+          base=['EarSpan/2-ScrewLength','BoltLine','Height/2'],diameter='Bolt',height='ScrewLength')
+    p.add('solid.cylinder',name='Socket head',targets=['Pinch screw'],operation='join',axis='X',
+          base=['EarSpan/2','BoltLine','Height/2'],diameter='ScrewHead',height='Bolt')
+    p.steps.extend(profile('Hex key',[
+        [f'BoltLine+({y})*KeySize/sqrt(3)',f'Height/2+({z})*KeySize/2']
+        for y,z in [(1,0),(.5,1),(-.5,1),(-1,0),(-.5,-1),(.5,-1)]
+    ],'YZ','EarSpan/2+Bolt/2'))
+    p.add('solid.extrude',name='Hex recess',operation='cut',targets=['Pinch screw'],distance='Bolt')
+    p.add('solid.thread',name='Screw thread',modeled=True,tip='start',
+          face=[d['Gap']/4,bolt_y+d['Bolt']/2,d['Height']/2])
+    p.finish('Pinch screw','#3f4958')
     return p
 
 
@@ -98,6 +114,21 @@ def motor(d):
     return p
 
 
+def check_engagement(path, d):
+    # The shared run() helper rejects even native, intentional thread contact.
+    # Require exactly one screw engagement and reject every other contact.
+    query = json.dumps({'commands':[dict(command='inspect.interference',params={})]})
+    result, = json.loads(subprocess.check_output([CLI,'run','-','--in',path,'--results'],
+                                               input=query,text=True))
+    assert not any(result[k] for k in ('unchecked','pairs_not_checked','budget_exceeded','truncated')), path
+    designation = f"M{d['Bolt']}"
+    assert all(hit['intent']==f'intended: thread engagement ({designation})'
+               for hit in result['interferences']), result
+    joint, = result['thread_engagements']
+    engagement = (d['EarSpan']-2)//5*5 - (d['EarSpan']+d['Gap'])/2
+    assert joint['designation']==designation and isclose(joint['engagement_length_mm'],engagement,abs_tol=.001), joint
+
+
 def check(slug, rows):
     folder = ROOT.parent / GROUP / slug
     for path in [folder / 'model.sc', *sorted((folder / 'variants').glob('*.sc'))]:
@@ -107,7 +138,13 @@ def check(slug, rows):
         p.add('model.threads')
         table, result, threads = run(p.steps, '--in', path)
         d = rows[next(i for i, row in enumerate(table['rows']) if row['name'] == table['active'])]
-        body, = result['bodies']
+        if slug == 'spindle-clamp':
+            body = next(b for b in result['bodies'] if b['name']=='Clamp')
+            screw = next(b for b in result['bodies'] if b['name']=='Pinch screw')
+            assert isclose(screw['bbox']['max'][0],d['EarSpan']/2+d['Bolt'],abs_tol=.001)
+            check_engagement(path,d)
+        else:
+            body, = result['bodies']
         box = body['bbox']
         if slug == 'eccentric-spacer':
             assert d['Journal'] > d['Bore'] + 2*d['Offset']
@@ -138,7 +175,10 @@ def check(slug, rows):
         for a, b, dim in zip(box['min'], box['max'], dims):
             assert isclose(b-a, dim, abs_tol=.001), (path, box, dims)
         if slug in ('hammer-nut', 'spindle-clamp'):
-            t, = threads['threads']
+            t, = [t for t in threads['threads'] if t['internal']]
+            if slug == 'spindle-clamp':
+                screw, = [t for t in threads['threads'] if not t['internal']]
+                assert screw['designation'] == t['designation']
             major = d.get('Nominal') or d['Bolt']
             extent = dims[2] if slug == 'hammer-nut' else (d['EarSpan'] - d['Gap'])/2
             assert t['internal'] and t['designation'] == f'M{major:g}', path
@@ -197,16 +237,18 @@ if __name__ == '__main__':
              (52, 8, 24, 10, 84, 12, 5.5, 8, 5, 2, 24),
              (80, 10, 34, 14, 120, 18, 6.6, 10, 6, 3, 32)],
             options={'Bore': 'Bore', 'Band height': 'Height'},
-            specs={'Material': 'Aluminum', 'Wall': 'Wall', 'Split gap': 'Gap',
-                   'Pinch bolt': lambda d: f"M{d['Bolt']}"},
+            source='Assembly',bodies=2,
+            specs={'Material': 'Aluminum and steel', 'Wall': 'Wall', 'Split gap': 'Gap',
+                   'Pinch bolt': lambda d: f"M{d['Bolt']} × {(d['EarSpan']-2)//5*5} mm",
+                   'Hex key': lambda d: mm(d['Bolt']-1)},
             seat={'Hole diameter': 'MountHole', 'Hole spacing': 'MountPitch', 'Row spacing': 'RowPitch',
                   'Axis from base': lambda d: mm((d['Bore'] + d['Wall'])/2 + d['Foot'])},
             notes={'Bore': 'Unclamped spindle diameter. Leave space on each side for both mounting rows.',
                    'Gap': 'Radial split between the two clamping ears.',
                    'Bolt': 'Pinch screw nominal diameter. One ear is tapped, the opposite ear has clearance.'},
-            description='A split circular clamp with four rear mounting holes and an opposed pair of pinch ears.',
+            description='A split circular clamp with four rear mounting holes and a removable steel socket head screw across the ears.',
             application='Check spindle position and carriage clearance on the Z axis of a CNC router.',
-            principle='Bore locates the spindle. The pinch bolt passes through the clearance ear and threads into the other. The bolt is omitted.',
+            principle='Bore locates the spindle. The screw seats against the clearance ear and threads into the other. Hide Pinch screw to inspect both holes. EarSpan sets the default screw length in 5 mm increments.',
             keywords=['CNC', 'router', 'spindle mount', 'motor holder', 'шпиндель', 'кріплення шпинделя', 'хомут'])
     fitting('stepper-bracket', 'Stepper motor bracket', motor,
             'Width Depth AxisHeight Wall Pilot Pitch MotorHole FootPitch SlotLength SlotWidth',

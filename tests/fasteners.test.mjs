@@ -111,38 +111,25 @@ test('self-tapping screws, pilot tools and kits match the same printable trial s
   }
 })
 
-test('binary STL trial holes match the native strip, smallest at the clipped corner', async () => {
+test('each native calibration strip has three blind pilots from the clipped end', async () => {
   for (const d of [2, 2.5, 3, 3.5, 4]) {
     const v = matchingVariant(strip, { Diameter: d + ' mm' })
     const part = await parameters(strip, v.model)
     assert.equal(part.Nominal, d + ' mm')
     assert.equal(part.Depth, v.specs['Hole depth'])
     assert.equal(part.Floor, v.specs.Floor)
-    assert.equal(v.printModel, 'data/pilot-test-strip/print/' + v.id + '.stl')
-    const stl = await source(strip, v.printModel)
-    assert.equal(stl.length, 84 + stl.readUInt32LE(80) * 50)
-    const bores = [Infinity, Infinity, Infinity]
-    let corner = Infinity, bottom = Infinity, top = -Infinity
-    for (let i = 84; i < stl.length; i += 50) {
-      for (let j = i + 12; j < i + 48; j += 12) {
-        const x = stl.readFloatLE(j), y = stl.readFloatLE(j + 4), z = stl.readFloatLE(j + 8)
-        corner = Math.min(corner, x + y)
-        bottom = Math.min(bottom, z)
-        top = Math.max(top, z)
-        // Above the floor, the nearest vertices to each axis lie on the pilot wall.
-        if (z <= parseFloat(part.Floor) + 1e-5) continue
-        for (const k of [0, 1, 2]) {
-          bores[k] = Math.min(bores[k], 2 * Math.hypot(x - (k - 1) * 3 * d, y))
-        }
-      }
-    }
-    assert.equal(corner, -5 * d)
-    assert.equal(bottom, 0)
-    checkSize(top, v.specs.Height, v.printModel)
+    checkSize(parseFloat(part.Depth) + parseFloat(part.Floor), v.specs.Height, v.model)
+    const {features} = JSON.parse(strFromU8(unzipSync(await source(strip, v.model))['document.json']))
+    assert.equal(features.find(f=>f.name==='Base').extent.distance,'Floor')
+    const bores = features.filter(f=>f.operation==='cut' && f.type==='cylinder')
+    assert.equal(bores.length,3)
     const labels = ['Clipped end (80%)', 'Middle (82.5%)', 'Far end (85%)']
-    labels.forEach((label, i) => {
-      checkSize([0.8, 0.825, 0.85][i] * d, v.specs[label], v.model)
-      checkSize(bores[i], v.specs[label], v.printModel)
+    bores.forEach((bore, i) => {
+      const ratio = [0.8, 0.825, 0.85][i]
+      assert.deepEqual(bore.base,[(i-1)*3 + ' * Nominal', 0, 'Floor'])
+      assert.equal(bore.height,'Depth + 1 mm')
+      assert.equal(bore.radius,'((' + ratio + ' * Nominal + HoleOffset)) / 2')
+      checkSize(ratio*d, v.specs[labels[i]], v.model)
     })
   }
 })

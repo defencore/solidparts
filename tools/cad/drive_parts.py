@@ -1,4 +1,5 @@
-"""Standalone belt and chain components. Run python3 tools/cad/drive_parts.py."""
+"""Standalone belt and chain components. Run drive_parts.py [chain-connecting-link]."""
+import argparse
 from math import pi, radians, sin, tan
 
 from belt_drives import BELT, belt_path
@@ -162,7 +163,9 @@ def obround(p, name, first, last, width, start, thickness, **kwargs):
 
 
 def link(d):
-    p = Part(**d, Eye='Pitch*0.8', PinLength='InsideGap + 2*PlateThickness + 0.12*Pitch')
+    p = Part(**d, Eye='Pitch*0.8', PinLength='InsideGap + 2*PlateThickness + 0.12*Pitch',
+             ClipThickness='Pitch*0.036', ClipCenter='PinLength-0.055*Pitch',
+             SeatDiameter='PinDiameter-0.039*Pitch', SpringGap='SeatDiameter-0.05*Pitch')
     for name, z in [('Pin plate', 0), ('Cover', 'InsideGap + PlateThickness')]:
         obround(p, name, 0, 'Pitch', 'Eye', z, 'PlateThickness', body_name=name)
     for index, x in enumerate([0, 'Pitch'], 1):
@@ -171,7 +174,18 @@ def link(d):
         p.add('solid.cylinder', name=f'Pin {index}', operation='join', targets=['Pin plate'],
               diameter='PinDiameter', height='PinLength', base=[x, 0, 0])
         p.add('solid.torus', name=f'Clip groove {index}', operation='cut', targets=['Pin plate'],
-              major='PinDiameter/2', minor='Pitch*0.03', center=[x, 0, 'PinLength - 0.055*Pitch'])
+              major='PinDiameter/2', minor='Pitch*0.03', center=[x, 0, 'ClipCenter'])
+    # Both seats fit inside the toroidal grooves at each face of the clip.
+    # A narrower opening between seats forms the two spring arms.
+    obround(p, 'Clip blank', 0, 'Pitch', '(PinDiameter+0.16*Pitch)',
+            'ClipCenter-ClipThickness/2', 'ClipThickness', body_name='Spring clip')
+    for index,x in enumerate([0,'Pitch'],1):
+        p.add('solid.cylinder', name=f'Clip seat {index}', operation='cut', targets=['Spring clip'],
+              diameter='SeatDiameter', height='Pitch', base=[x,0,'ClipCenter-Pitch/2'])
+    p.add('solid.box', name='Clip fork', operation='cut', targets=['Spring clip'],
+          corner=[0,'-SpringGap/2','ClipCenter-Pitch/2'], length='Pitch*1.5',
+          width='SpringGap', height='Pitch')
+    p.finish('Spring clip','#363f4c')
     p.finish('Cover', '#7b8999')
     p.finish('Pin plate', STEEL)
     return p
@@ -328,7 +342,7 @@ def cord_and_gauge():
           notes={'Deflection': 'Displacement of the center probe, limited to the range from zero to ScaleLength.'})
 
 
-def chains():
+def chains(build=build):
     group, family = 'motion/chain-components', 'chain-component'
     # Pitch, tooth count, and bore. Roller and side-plate proportions match
     # the single-strand chain in chain_drives.py.
@@ -350,13 +364,13 @@ def chains():
                  'RollerDiameter': 'Keep close to 60% of pitch for this pocket profile.'})
     build(group, 'chain-connecting-link', 'Chain connecting link', link,
           [dict(Pitch=p, InsideGap=.72*p, PinDiameter=.29*p, PlateThickness=.095*p) for p in PITCHES],
-          family=family, source='Assembly', bodies=2,
+          family=family, source='Assembly', bodies=3,
           options={'Pitch': 'Pitch', 'Pin diameter': 'PinDiameter'},
           specs={'Plate thickness': 'PlateThickness', 'Plate height': lambda d: mm(.8*d['Pitch']), 'Material': 'Steel'},
-          seat={'Inside gap': 'InsideGap', 'Pin spacing': 'Pitch'},
-          description='Two grooved pins on an outer plate with a separate cover plate for a single-strand chain.',
+          seat={'Inside gap': 'InsideGap', 'Pin spacing': 'Pitch', 'Clip thickness': lambda d: mm(.036*d['Pitch'])},
+          description='Two grooved pins on an outer plate carry a removable cover and a forked spring clip.',
           application='Match the pitch, pin diameter and distance between plates to the two inner links.',
-          principle='The cover seats over the pin ends. The retaining clip is omitted to expose both grooves.',
+          principle='The spring arms seat in both pin grooves to retain the cover. Hide Spring clip to inspect the grooves. Pitch scales the clip thickness and PinDiameter sets both seats.',
           keywords=['roller chain', 'master link', 'chain link', 'замок ланцюга', 'з’єднувальна ланка'])
     build(group, 'chain-tensioner', 'Sliding chain tensioner', tensioner,
           [dict(RollerDiameter=a, RollerWidth=b, SlotWidth=c, Travel=e)
@@ -383,8 +397,18 @@ def chains():
 
 
 if __name__ == '__main__':
-    belts()
-    cord_and_gauge()
-    chains()
-    verify_plates('chain-connecting-link')
-    verify_plates('chain-tensioner')
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('item',nargs='?',choices=['chain-connecting-link'])
+    selected = parser.parse_args().item
+    if selected:
+        def generate(group,slug,*args,**kwargs):
+            if slug == selected:
+                build(group,slug,*args,**kwargs)
+        chains(generate)
+        verify_plates(selected)
+    else:
+        belts()
+        cord_and_gauge()
+        chains()
+        verify_plates('chain-connecting-link')
+        verify_plates('chain-tensioner')

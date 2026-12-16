@@ -1,0 +1,36 @@
+name: "Open 3D printers · parts"
+description: "Components and mounting geometry for open 3d printers."
+items:
+  - open3d-controls/item.yml
+  - open3d-z-seat/item.yml
+  - open3d-z-foot/item.yml
+  - open3d-z-coupling/item.yml
+  - open3d-lift-mini/item.yml
+  - open3d-rail-nut/item.yml
+  - open3d-motor-foot/item.yml
+  - open3d-drive-20t/item.yml
+  - open3d-idler-20t/item.yml
+  - open3d-idler-shim/item.yml
+  - open3d-saddle-mini/item.yml
+  - open3d-gt2-mini/item.yml
+  - open3d-belt-grip/item.yml
+  - open3d-head-mini/item.yml
+  - open3d-part-fan/item.yml
+  - open3d-probe/item.yml
+  - open3d-fan-duct/item.yml
+  - open3d-spool-axle/item.yml
+  - open3d-spool-cap/item.yml
+  - open3d-fairlead/item.yml
+  - open3d-support-mini/item.yml
+  - open3d-heater-mini/item.yml
+  - open3d-bed-mini/item.yml
+  - open3d-mgn12h-420/item.yml
+  - open3d-lift-large/item.yml
+  - open3d-t8-400/item.yml
+  - open3d-mgn12h-500/item.yml
+  - open3d-saddle-large/item.yml
+  - open3d-gt2-large/item.yml
+  - open3d-head-large/item.yml
+  - open3d-support-large/item.yml
+  - open3d-heater-large/item.yml
+  - open3d-bed-large/item.yml

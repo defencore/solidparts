@@ -1,0 +1,10 @@
+name: "M3 rail nut · 6 mm slot"
+source: "Purchased"
+standard: "MISUMI HNTT5-3"
+family: "machine-stock"
+description: "Slide one nut into the top slot for each horizontal guide hole before closing the frame. The assembly shows the first one."
+application: "Used in Compact moving-bed FFF printer · 160. Print small brackets and prototype fittings. Leave space ahead of and behind the frame for bed cables."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["MISUMI HNTT5-3"]
+order: "MISUMI HNTT5-3"
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "MISUMI HNTT5-3"}, "seat": {"Thread": "M3", "Slot": "6 mm"}}]

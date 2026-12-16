@@ -1,0 +1,9 @@
+name: "Vertical slide bracket"
+source: "Purchased"
+standard: "Zaber AB151"
+family: "robot-stock"
+description: "Mount the short axis to the outside face. Hardware included."
+application: "Used in XYZ screw pick-and-place gantry. Transfer IC trays between nests separated by 240 mm in X and 180 mm in Y. Mount a pickup head outboard of the Y bridge."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["Zaber AB151", "Cartesian robot", "лінійний модуль", "gantry", "портал", "pick and place"]
+variants: [{"id": "default", "options": {}, "specs": {"Angle": "90°"}, "seat": {"Mount": "M6 at 25 mm pitch"}}]

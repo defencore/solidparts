@@ -1,0 +1,10 @@
+name: "Slat cassette pan"
+source: "Purchased"
+standard: "OEM debris tray · 1100 × 600 × 40 mm"
+family: "machine-stock"
+description: "Specify the bed assembly with the supplier. Include edge rails and clips for the replaceable supports."
+application: "Used in Fiber sheet cutting portal. Reserve space for a certified enclosed commercial sheet metal cutter and check its mechanical travel against fixtures."
+principle: "Request a supplier drawing and quotation for this interface. Dimensions are space allowances for integration."
+keywords: ["OEM debris tray · 1100 × 600 × 40 mm"]
+quote: true
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "OEM debris tray · 1100 × 600 × 40 mm"}, "seat": {"Support pitch": "50 mm", "Center": "X 0 · Y −97 mm"}}]

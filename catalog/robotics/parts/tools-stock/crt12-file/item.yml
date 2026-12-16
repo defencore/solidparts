@@ -1,0 +1,9 @@
+name: "Pneumatic reciprocating tool"
+source: "Purchased"
+standard: "ATI 9150-CRT-12-5"
+family: "robot-stock"
+description: "Specify the 5 mm chuck. The rectangular file in the standard set is shown. Replacement reference 3710-50-1459."
+application: "Used in Reciprocating slot finisher. Finish the parallel walls of an injection-molded slot where a rotary burr would round the inside corners."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["ATI 9150-CRT-12-5", "ATI", "filing", "reciprocating tool", "пневмонапилок", "обробка пазів"]
+variants: [{"id": "default", "options": {}, "specs": {"Stroke": "5 mm"}, "seat": {"Mount": "4 × M6 on side flat"}}]

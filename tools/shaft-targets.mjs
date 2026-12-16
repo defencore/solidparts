@@ -66,7 +66,15 @@ export function shaftTargets(id, doc, port) {
     const source = features.find(f => f.body_names?.includes(body))
     if (!source) throw new Error(`No shaft body ${body} in ${id}`)
     const target = {body, component:source.component}
-    if (ports[id] === hubs || ['timing-pulley','flange-hub-adapter','shaft-extension-adapter'].includes(id)) {
+    if (id === 'universal-joint') {
+      // Each fork is cut on local Z before drilling its +Y lock and moving
+      // the fork, screw, cups and retaining rings into the articulated pose.
+      const end = port === 'InputBore' ? 'Input' : 'Output'
+      target.index = features.findIndex(f => f.type === 'cylinder' && f.operation === 'cut' &&
+        f.name === end + ' lock' && f.participants?.includes(body))
+      target.lock = features.find(f => f.type === 'cylinder' && f.body_names?.includes(end + ' set screw'))
+      if (target.index < 0 || !target.lock) throw new Error('Missing Cardan lock in ' + body)
+    } else if (ports[id] === hubs || ['timing-pulley','flange-hub-adapter','shaft-extension-adapter'].includes(id)) {
       // The radial locking screw must end at the finished shaft profile.
       target.index = features.findIndex((f,i) => f.type === 'hole' && i > features.indexOf(source))
       if (target.index < 0) throw new Error('Missing radial locking screw in ' + id)

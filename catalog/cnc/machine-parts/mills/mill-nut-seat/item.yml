@@ -1,0 +1,9 @@
+name: "SFNU01605-4 nut carrier"
+source: "Custom"
+standard: "6082-T6 · 35 × 58 × 48 mm"
+family: "machine-stock"
+description: "Bore Ø28.05 at 27 mm below the top datum. Tap six flange holes and four M5 saddle holes."
+application: "Used in Fixed-bridge XYZ mill. Face and pocket flat polymer parts or tooling boards."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["6082-T6 · 35 × 58 × 48 mm"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "6082-T6 · 35 × 58 × 48 mm"}, "seat": {"Plate": "4 × M5 on 16 × 46 mm", "Flange": "6 × M5 on Ø38 PCD"}}]

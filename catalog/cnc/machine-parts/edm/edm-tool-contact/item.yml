@@ -1,0 +1,10 @@
+name: "Wire contact shoe"
+source: "Purchased"
+standard: "Conductive carbide · 11.35 × 9 × 7"
+family: "machine-stock"
+description: "Lap the contact face. Fit an insulated lead with a tag under the front screw, then check sliding contact through the entire stroke."
+application: "Used in Four-axis immersion wire EDM. Straight and tapered wire paths through conductive stock. Check generator, gap control and flushing separately."
+principle: "Request a supplier drawing and quotation for this interface. Dimensions are space allowances for integration."
+keywords: ["Conductive carbide · 11.35 × 9 × 7"]
+quote: true
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "Conductive carbide · 11.35 × 9 × 7"}, "seat": {"Fixing": "Ø3.4 mm", "Surface": "Tangent to Ø0.30 mm"}}]

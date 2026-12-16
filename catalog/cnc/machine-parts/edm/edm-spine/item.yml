@@ -1,0 +1,9 @@
+name: "Wire drive C-frame"
+source: "Custom"
+standard: "270 × 545 × 16 plate"
+family: "machine-stock"
+description: "Mill the 225 × 140 open throat and line-bore the spindle seats."
+application: "Used in XY wire EDM with measured pay-off tension. Check travel and workholding for small conductive coupons."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["270 × 545 × 16 plate"]
+variants: [{"id": "default", "options": {}, "specs": {"Clear throat": "225 × 140 mm"}, "seat": {"Foot": "Three M6 taps at X −185, −90 and 35 on Y 58 mm"}}]

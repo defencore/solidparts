@@ -1,0 +1,9 @@
+name: "Cylindrical carbide burr"
+source: "Purchased"
+standard: "Ø9.5 × 16 mm head · 1/4 inch shank"
+family: "robot-stock"
+description: "Choose the cut and speed rating for the material and motor. Adjust the tip position for the actual stickout."
+application: "Used in Compliant edge deburring spindle. Follow a molded housing perimeter with a small cylindrical burr, allowing for variation in the flash line."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["Ø9.5 × 16 mm head · 1/4 inch shank", "ATI", "deburring", "floating spindle", "зняття задирок", "шпиндель"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "Ø9.5 × 16 mm head · 1/4 inch shank"}, "seat": {"Shank": "Ø6.35 mm"}}]

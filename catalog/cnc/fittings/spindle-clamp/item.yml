@@ -1,11 +1,11 @@
 name: "Split spindle clamp"
 standard: "Metric"
-source: "Purchased"
-description: "A split circular clamp with four rear mounting holes and an opposed pair of pinch ears."
+source: "Assembly"
+description: "A split circular clamp with four rear mounting holes and a removable steel socket head screw across the ears."
 application: "Check spindle position and carriage clearance on the Z axis of a CNC router."
-principle: "Bore locates the spindle. The pinch bolt passes through the clearance ear and threads into the other. The bolt is omitted."
+principle: "Bore locates the spindle. The screw seats against the clearance ear and threads into the other. Hide Pinch screw to inspect both holes. EarSpan sets the default screw length in 5 mm increments."
 keywords: ["CNC", "router", "spindle mount", "motor holder", "шпиндель", "кріплення шпинделя", "хомут"]
 variants:
-  - {"id": "s65-9-30-12-101-16-6p6-9-6-2p5-28", "options": {"Bore": "65 mm", "Band height": "30 mm"}, "specs": {"Material": "Aluminum", "Wall": "9 mm", "Split gap": "2.5 mm", "Pinch bolt": "M6"}, "seat": {"Hole diameter": "6.6 mm", "Hole spacing": "101 mm", "Row spacing": "16 mm", "Axis from base": "49 mm"}}
-  - {"id": "s52-8-24-10-84-12-5p5-8-5-2-24", "options": {"Bore": "52 mm", "Band height": "24 mm"}, "specs": {"Material": "Aluminum", "Wall": "8 mm", "Split gap": "2 mm", "Pinch bolt": "M5"}, "seat": {"Hole diameter": "5.5 mm", "Hole spacing": "84 mm", "Row spacing": "12 mm", "Axis from base": "40 mm"}}
-  - {"id": "s80-10-34-14-120-18-6p6-10-6-3-32", "options": {"Bore": "80 mm", "Band height": "34 mm"}, "specs": {"Material": "Aluminum", "Wall": "10 mm", "Split gap": "3 mm", "Pinch bolt": "M6"}, "seat": {"Hole diameter": "6.6 mm", "Hole spacing": "120 mm", "Row spacing": "18 mm", "Axis from base": "59 mm"}}
+  - {"id": "s65-9-30-12-101-16-6p6-9-6-2p5-28", "options": {"Bore": "65 mm", "Band height": "30 mm"}, "specs": {"Material": "Aluminum and steel", "Wall": "9 mm", "Split gap": "2.5 mm", "Pinch bolt": "M6 × 25 mm", "Hex key": "5 mm"}, "seat": {"Hole diameter": "6.6 mm", "Hole spacing": "101 mm", "Row spacing": "16 mm", "Axis from base": "49 mm"}}
+  - {"id": "s52-8-24-10-84-12-5p5-8-5-2-24", "options": {"Bore": "52 mm", "Band height": "24 mm"}, "specs": {"Material": "Aluminum and steel", "Wall": "8 mm", "Split gap": "2 mm", "Pinch bolt": "M5 × 20 mm", "Hex key": "4 mm"}, "seat": {"Hole diameter": "5.5 mm", "Hole spacing": "84 mm", "Row spacing": "12 mm", "Axis from base": "40 mm"}}
+  - {"id": "s80-10-34-14-120-18-6p6-10-6-3-32", "options": {"Bore": "80 mm", "Band height": "34 mm"}, "specs": {"Material": "Aluminum and steel", "Wall": "10 mm", "Split gap": "3 mm", "Pinch bolt": "M6 × 30 mm", "Hex key": "5 mm"}, "seat": {"Hole diameter": "6.6 mm", "Hole spacing": "120 mm", "Row spacing": "18 mm", "Axis from base": "59 mm"}}

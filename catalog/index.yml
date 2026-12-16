@@ -3,6 +3,7 @@ description: Editable metric components and assemblies for SolidCraft.
 groups:
   - fastening/index.yml
   - motion/index.yml
+  - robotics/index.yml
   - cnc/index.yml
   - sealing/index.yml
   - mechanisms/index.yml
@@ -27,6 +28,33 @@ order:
   - cross-pan-head
   - heat-set-insert
   - nema17-stepper
+  - machine-tending-arm
+  - bearing-chuck
+  - cycloidal-actuator
+  - scara-feed
+  - amr-rocker-bogie
+  - screw-xyz-dispensing
+  - dual-tilt-exchange
+  - panel-vacuum-head
+  - agv-steer-pod
+  - strain-wave-wrist
+  - micro-loading-arm
+  - seal-installer
+  - cnc-mill-3
+  - cnc-mill-4
+  - cnc-mill-5
+  - laser-diode-xy
+  - laser-co2-xy
+  - laser-fiber-xy
+  - wire-edm
+  - edm-wire-feed
+  - printer-open-mini
+  - printer-open-large
+  - printer-enclosed-mini
+  - printer-enclosed-large
+  - mill-sfu1605-stage
+  - mill-a-indexer
+  - mill-ac-trunnion
   - sk-shaft-support
   - geneva-drive
   - v-slot-carriage

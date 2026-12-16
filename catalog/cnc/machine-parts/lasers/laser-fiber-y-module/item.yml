@@ -1,0 +1,9 @@
+name: "Festo 500 mm Y ball screw axis"
+source: "Purchased"
+standard: "Festo ELGC-BS-KF-80-500-16P"
+family: "machine-stock"
+description: "Order two 8061502 axes. Both include the ball screw, spindle bearings, recirculating guide and slide. Coordinate the two external drives as a gantry."
+application: "Used in Fiber sheet cutting portal. Reserve space for a certified enclosed commercial sheet metal cutter and check its mechanical travel against fixtures."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["Festo ELGC-BS-KF-80-500-16P"]
+variants: [{"id": "default", "options": {}, "specs": {"Article": "8061502", "Travel": "500 mm", "Envelope": "698.5 × 80 × 96 mm", "Lead": "16 mm"}, "seat": {"Saddle": "106 × 78 mm · 4 × M6 on 73 × 63 mm", "Mounting blocks": "EAHF at 93 mm centers"}}]

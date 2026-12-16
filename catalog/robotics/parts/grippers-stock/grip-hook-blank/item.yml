@@ -1,0 +1,9 @@
+name: "Flange hook blank"
+source: "Custom"
+standard: "6061-T6 bar, 14 × 12 × 38 mm"
+family: "robot-stock"
+description: "Mill an L profile with a 5 mm shank and 4 mm foot. On the 12 mm centerline drill two Ø4.5 mm holes at 5 and 15 mm from the shank end."
+application: "Used in Undercut flange lifter. Lift a tray insert with a 7 mm neck and a 12 mm head. The hooks clear the head when open and seat below it."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["6061-T6 bar, 14 × 12 × 38 mm", "MHZL2-20D", "undercut", "undercut fingers", "гачковий захват", "підхоплення"]
+variants: [{"id": "default", "options": {}, "specs": {"Projection below finger": "18 mm", "Hook depth": "9 mm"}, "seat": {"Bolt pitch": "10 mm"}}]

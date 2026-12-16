@@ -1,0 +1,9 @@
+name: "Immersion bath support plate"
+source: "Custom"
+standard: "740 × 468 × 12 mm tooling plate"
+family: "machine-stock"
+description: "Surface the tank pad. Bore for the two vertical risers and tap M6 from underneath for the filter bridges."
+application: "Used in Four-axis immersion wire EDM. Straight and tapered wire paths through conductive stock. Check generator, gap control and flushing separately."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["740 × 468 × 12 mm tooling plate"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "740 × 468 × 12 mm tooling plate"}, "seat": {"Grid": "696 × 424 mm on four Ø9 bores"}}]

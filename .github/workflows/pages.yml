@@ -17,7 +17,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 60
     outputs:
       origin: ${{ steps.site.outputs.origin }}
     steps:
@@ -32,19 +32,36 @@ jobs:
         with:
           python-version: '3.12'
       - run: npm ci
-      - run: npm test
       - name: Install the headless SolidCraft CLI
         run: |
-          python -m pip install solidcraft==0.63.0
+          python -m pip install solidcraft==0.65.0
           solidcraft --version
+      - name: Ensure WebP thumbnail support
+        run: |
+          if ! (magick -version 2>/dev/null || convert -version 2>/dev/null) | grep -qi webp; then
+            sudo apt-get update
+            sudo apt-get install -y imagemagick
+          fi
+      - name: Assemble native downloads and test the catalog
+        run: |
+          npm test
+          npm run models -- --update-ignore
+          git diff --exit-code -- catalog
+          # Check every generated download in one pass, including sizes, kits and seats.
+          sed -n 's|^/|catalog/|p' catalog/.gitignore > "$RUNNER_TEMP/generated.txt"
+          git check-ignore --stdin < "$RUNNER_TEMP/generated.txt" > "$RUNNER_TEMP/ignored.txt"
+          diff -u "$RUNNER_TEMP/generated.txt" "$RUNNER_TEMP/ignored.txt"
+        env:
+          SOLIDCRAFT_CLI: solidcraft
       - name: Restore tessellated models
         id: previews
         uses: actions/cache/restore@v4
         with:
           path: .cache/geometry/*.bin
-          key: geometry-0.63-${{ hashFiles('tools/meshes.mjs') }}-${{ hashFiles('catalog/**/*.sc') }}
+          key: geometry-0.65-${{ hashFiles('tools/meshes.mjs', 'src/mesh-deltas.mjs') }}-${{ hashFiles('catalog/**/*.sc') }}
           restore-keys: |
-            geometry-0.63-${{ hashFiles('tools/meshes.mjs') }}-
+            geometry-0.65-${{ hashFiles('tools/meshes.mjs', 'src/mesh-deltas.mjs') }}-
+            geometry-0.65-
             geometry-0.63-
       - name: Compile the library and export native geometry
         run: npm run build
@@ -82,7 +99,7 @@ jobs:
       - name: Publish static files
         uses: actions/deploy-pages@v4
         id: pages
-      - name: Verify the homepage, catalog and SolidCraft download
+      - name: Verify the homepage, both catalogs and SolidCraft download
         env:
           SITE: ${{ needs.build.outputs.origin }}
         run: |
@@ -91,8 +108,12 @@ jobs:
           }
           fetch "$SITE/" --output home.html
           grep -Fq '<title>SolidParts' home.html
+          fetch "$SITE/data/cards.json" --output cards.json
+          jq -e '.cards and (.items | any(.cardWidth > 320))' cards.json
+          fetch "$SITE/data/library.json" --output library.json
+          jq -e '.items | any(.id == "wire-edm-xy")' library.json
           fetch "$SITE/data/catalog.json" --output catalog.json
-          jq -e '.items | length > 0' catalog.json
+          jq -e '.items | any(.id == "socket-head-cap") and all(.id != "wire-edm-xy")' catalog.json
           fetch "$SITE/data/socket-head-cap/model.sc" --output part.sc \
             --header 'Origin: https://app.solidcraft.io' --dump-header headers.txt \
             --proto '=https'

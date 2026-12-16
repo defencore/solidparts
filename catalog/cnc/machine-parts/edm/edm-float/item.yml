@@ -1,0 +1,10 @@
+name: "Reservoir float switch"
+source: "Purchased"
+standard: "Vertical PP reed switch · 150 mm stem"
+family: "machine-stock"
+description: "Specify a compatible level switch and independent low suction protection. Verify trip and reset heights in both chambers."
+application: "Used in Four-axis immersion wire EDM. Straight and tapered wire paths through conductive stock. Check generator, gap control and flushing separately."
+principle: "Request a supplier drawing and quotation for this interface. Dimensions are space allowances for integration."
+keywords: ["Vertical PP reed switch · 150 mm stem"]
+quote: true
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "Vertical PP reed switch · 150 mm stem"}, "seat": {"Bore": "Ø26 at X0 Y145", "Function": "Fill permissive and low-level alarm on the pump side"}}]

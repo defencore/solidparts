@@ -1,0 +1,11 @@
+name: "Orbital finishing head"
+standard: "IND.05.10.000"
+source: "Assembly"
+family: "robot-cell"
+description: "A 2.5 mm eccentric carries a perforated pad. Its floating bearing isolates the pad from direct spindle rotation."
+application: "Sand a flat composite panel with a robot following overlapping passes. Reserve perimeter clearance for the orbit and extraction line."
+principle: "Mount the sander with the quick coupling and route dust extraction to the moving head. Align the disc with the pad holes. The study isolates one orbit with pad orientation held constant to show eccentric motion. Free pad spin varies under load. Housing and dust routing are schematic."
+bom: [{"item": "orbital-sander-kit", "variant": "default", "note": "Use the tool with its standard backing plate and robot-specific mounting kit.", "quantity": 1, "code": "IND.05.10.001"}, {"item": "abrasive-127", "variant": "default", "note": "Match the hole pattern to the actual pad. Select grit for the coating.", "quantity": 1, "code": "IND.05.10.002"}]
+keywords: ["OnRobot", "orbital sander", "orbital", "орбітальне шліфування", "полірування", "робот", "робототехніка", "industrial robotics", "OnRobot Sander · 5 inch backing pad", "Ø127 mm · hook and loop"]
+operation: {"axes": [{"name": "Eccentric drive", "axis": [0, 0, 1], "origin": [0, 0, 152], "values": [0, 90, 180, 270, 360], "kind": "revolute", "parent": "base", "key": "ecc", "bodies": ["Eccentric", "Crank pin"], "component": "Input 1 - Eccentric drive"}, {"name": "Floating pad bearing", "axis": [0, 0, 1], "origin": [2.5, 0, 172], "values": [0, -90, -180, -270, -360], "kind": "revolute", "parent": "ecc", "key": "bearing", "bodies": ["Backing plate", "Foam", "Abrasive"], "component": "Input 2 - Floating pad bearing"}], "covers": ["Skirt"], "phases": ["Quarter orbit", "Half orbit", "Three quarters", "Full orbit"]}
+variants: [{"id": "default", "options": {}, "specs": {"Cycle steps": "4", "Moving axes": "2", "Pad diameter": "127 mm", "Orbit": "Ø5 mm", "Swept diameter": "132 mm", "Backing height": "9.5 mm"}, "seat": {"Mount": "OnRobot Quick Changer with BC50 adapter", "Disc": "127 mm hook and loop, match hole pattern"}}]

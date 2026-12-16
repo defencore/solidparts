@@ -1,0 +1,9 @@
+name: "Reel sensor bracket screw"
+source: "Purchased"
+standard: "ISO 4762 M2.5 × 25"
+family: "machine-stock"
+description: "Secure each sensor support with two screws through the rear web."
+application: "Used in XY wire EDM with measured pay-off tension. Check travel and workholding for small conductive coupons."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["ISO 4762 M2.5 × 25"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "ISO 4762 M2.5 × 25"}, "seat": {"Thread engagement": "9 mm"}}]

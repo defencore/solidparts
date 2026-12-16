@@ -1,0 +1,9 @@
+name: "D stepped transmission shaft"
+source: "Custom"
+standard: "AISI 304 · Ø8 h6 × 293"
+family: "machine-stock"
+description: "Turn the pulley journal concentric with both bearing seats. Grind the Ø8 shoulder and secure the coupling."
+application: "Used in Four-axis immersion wire EDM. Straight and tapered wire paths through conductive stock. Check generator, gap control and flushing separately."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["AISI 304 · Ø8 h6 × 293"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "AISI 304 · Ø8 h6 × 293"}, "seat": {"Root": "Ø8 × 260 mm", "Tip": "Ø5 × 33 mm"}}]

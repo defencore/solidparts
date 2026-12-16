@@ -3,6 +3,34 @@ import { test, expect } from '@playwright/test'
 import { existsSync } from 'node:fs'
 import { encodeRecipe } from '../src/recipes'
 
+test('shared EDM bearings move in both previews and open in standalone SolidCraft assemblies', async ({page,context}) => {
+  test.setTimeout(240000)
+  const hasEditor = existsSync('.cache/solidcraft-web/build.json') && !process.env.TEST_BASE_URL
+  for (const [id,count] of [['edm-dancer-feed',173],['wire-edm-xy',239]] as const) {
+    await page.goto('./#part='+id)
+    const view = page.getByLabel('Inspect assembly')
+    await expect(view).toBeVisible({timeout:30000})
+    await view.selectOption('Straightening')
+    await page.getByRole('button',{name:/^Axes ·/}).click()
+    const first = page.locator('.axis-readings div').filter({hasText:'Y roll 1 spin'}).locator('strong')
+    await expect(first).toHaveText('0°')
+    await page.getByLabel('Cycle step').selectOption('1')
+    await expect(first).toHaveText('160°')
+    const file = 'data/'+id+'/model.sc'
+    await expect(page.getByRole('link',{name:'Download .sc'})).toHaveAttribute('href',file)
+    if (!hasEditor) continue
+    const editor = await context.newPage()
+    await editor.route('**/*', route => new URL(route.request().url()).origin === new URL(page.url()).origin
+      ? route.continue() : route.abort())
+    await editor.goto('/solidcraft/?open='+encodeURIComponent('/'+file))
+    await expect.poll(()=>editor.evaluate(async () => {
+      const cad = (window as unknown as {solidcraft?:{inspect:()=>Promise<{bodies:unknown[]}>}}).solidcraft
+      return (await cad?.inspect())?.bodies?.length
+    }),{timeout:90000}).toBe(count)
+    await editor.close()
+  }
+})
+
 test('the local SolidCraft editor opens custom and catalog models through ?open=', async ({page,context},info) => {
   test.skip(!existsSync('.cache/solidcraft-web/build.json'), 'Install the optional editor with npm run editor')
   test.setTimeout(240000)

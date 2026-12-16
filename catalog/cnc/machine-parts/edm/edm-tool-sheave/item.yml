@@ -1,0 +1,9 @@
+name: "Wire entry sheave"
+source: "Custom"
+standard: "PEEK · Ø21.5 × 5"
+family: "machine-stock"
+description: "Polish edges of the 0.50 mm groove. Indicate the root concentric to the bearing seat."
+application: "Used in Four-axis immersion wire EDM. Straight and tapered wire paths through conductive stock. Check generator, gap control and flushing separately."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["PEEK · Ø21.5 × 5"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "PEEK · Ø21.5 × 5"}, "seat": {"Root": "Ø19.7 mm", "Pitch": "Ø20 mm for 0.30 mm wire", "Bearing": "625-2RS"}}]

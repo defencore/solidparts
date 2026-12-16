@@ -1,0 +1,9 @@
+name: "External O-ring tool set"
+source: "Purchased"
+standard: "ORG 85 compatible, matched three-sector set"
+family: "robot-stock"
+description: "Order a complete application-specific cartridge set with fixing hardware. Specify 34 × 2.5 mm seal, Ø36 mm shoulder and 5 mm stripping stroke. Verify spring clearance with the tooling supplier."
+application: "Used in O-ring expansion and stripping head. Plan installation of a 34 × 2.5 mm seal over a Ø36 mm lead-in onto a piston. Confirm allowable elastomer strain and groove fit on a sample."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["ORG 85 compatible, matched three-sector set", "SCHUNK", "ORG 85", "304120", "seal assembly", "O-ring", "монтаж ущільнень", "розтискач"]
+variants: [{"id": "default", "options": {}, "specs": {"Sectors": "3 × 100°", "Retracted face": "17 mm above the jaws", "Demo sector OD": "32 mm closed"}, "seat": {"Carrier": "ORG 85 A jaws", "Tip ID": "28 mm closed"}}]

@@ -1,0 +1,9 @@
+name: "Programmable three-port pump"
+source: "Purchased"
+standard: "Tecan Cavro XC · 20738291"
+family: "robot-stock"
+description: "Use the polymer non-distribution valve with the serial controller board. Specify the syringe separately."
+application: "Used in Positive-displacement dosing module. Feed a traversing dispensing tip on an automated fill station. A 30 mm metering stroke displaces 5 mL nominally."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["Tecan Cavro XC · 20738291", "Tecan", "liquid handling", "syringe pump", "дозатор", "шприцевий насос"]
+variants: [{"id": "default", "options": {}, "specs": {"Travel": "30 mm"}, "seat": {"Connection": "1/4-28"}}]

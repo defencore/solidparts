@@ -1,0 +1,9 @@
+name: "Indexer timing belt"
+source: "Purchased"
+standard: "Gates PowerGrip HTD 300-3M-09"
+family: "machine-stock"
+description: "Fit a 100-tooth loop over both pulleys."
+application: "Used in A-axis chuck and live center. Set up small shafts for cross holes or flats on a mill with a 25 mm fixture grid."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["Gates PowerGrip HTD 300-3M-09"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "Gates PowerGrip HTD 300-3M-09"}, "seat": {"Pitch": "3 mm", "Width": "9 mm"}}]

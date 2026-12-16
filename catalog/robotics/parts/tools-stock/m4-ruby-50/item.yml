@@ -1,0 +1,9 @@
+name: "Ceramic stylus with ruby tip"
+source: "Purchased"
+standard: "M4 · Ø6 mm ruby · 50 mm length"
+family: "robot-stock"
+description: "Choose a probe-compatible straight stylus. Length is measured to the ball center."
+application: "Used in Touch-trigger datum probe. Locate a cast housing in a machine-tending fixture before loading. Opposed X touches establish the bore center."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["M4 · Ø6 mm ruby · 50 mm length", "Renishaw", "touch probe", "датчик дотику", "вимірювання", "контроль отворів"]
+variants: [{"id": "default", "options": {}, "specs": {"Ball": "Ø6 mm", "Length": "50 mm"}, "seat": {"Mount": "M4"}}]

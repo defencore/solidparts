@@ -1,0 +1,10 @@
+name: "150 mm silicone heater pad"
+source: "Purchased"
+standard: "Keenovo 150-24-0-0-3M-150X150"
+family: "machine-stock"
+description: "Select the 24 V 150 W pad. Check actual heater thickness, sensor, thermal cutoff and strain relief. The model only locates the pad."
+application: "Used in Enclosed Cartesian printer · 180 mm. Print small sensor carriers and snap-fit covers in a compact cabinet."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["Keenovo 150-24-0-0-3M-150X150"]
+order: "Keenovo 150-24-0-0-3M-150X150"
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "Keenovo 150-24-0-0-3M-150X150"}, "seat": {"Footprint": "150 × 150 mm", "Nominal space": "1.5 mm, centred under plate"}}]

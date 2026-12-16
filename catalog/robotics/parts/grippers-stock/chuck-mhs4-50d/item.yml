@@ -1,0 +1,9 @@
+name: "Radial air chuck MHS4-50D"
+source: "Purchased"
+standard: "SMC MHS4-50D"
+family: "robot-stock"
+description: "Double acting, master jaws included. Match the rear mounting pattern and pneumatic option."
+application: "Used in Four-jaw square locator. Orient an 18 mm square terminal block in a wiring fixture."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["SMC MHS4-50D", "MHS4-50D", "SMC", "centric gripper", "external", "чотирикулачковий", "центрування"]
+variants: [{"id": "default", "options": {}, "specs": {"Body diameter": "70 mm", "Stroke per jaw": "6 mm", "Jaws": "4"}, "seat": {"Mount": "4 × M6, 52 × 34 mm, 12 mm deep", "Finger interface": "2 × M5, 14 mm centers"}}]

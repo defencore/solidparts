@@ -1,0 +1,9 @@
+name: "Filter mounting bridge"
+source: "Custom"
+standard: "88 × 76 × 27 mm"
+family: "machine-stock"
+description: "Match drill the supplier bracket to the blank. Drill the deck pattern from below without breaking into the slide mounts."
+application: "Used in Four-axis immersion wire EDM. Straight and tapered wire paths through conductive stock. Check generator, gap control and flushing separately."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["88 × 76 × 27 mm"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "88 × 76 × 27 mm"}, "seat": {"Pattern": "4 × Ø6.6 on 48 mm centers"}}]

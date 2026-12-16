@@ -1,0 +1,9 @@
+name: "Bogie plate blank"
+source: "Custom"
+standard: "6061-T6 flat bar 320 × 92 × 20 mm"
+family: "robot-stock"
+description: "Bore the centre for a Ø16 bush. Cut motor centres 110 mm either side, then drill both bolt patterns."
+application: "Used in Powered walking-beam bogie. Carry both wheels on one side of an indoor mobile platform over a low threshold. Use a matching bogie opposite."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["6061-T6 flat bar 320 × 92 × 20 mm", "AMR", "AGV", "ElectroCraft", "MPW52", "мотор-колесо", "тяговий привід", "шасі", "мобільний робот"]
+variants: [{"id": "default", "options": {}, "specs": {"Stock thickness": "20 mm"}, "seat": {"Motor aperture": "Ø54 and 20 mm cable relief"}}]

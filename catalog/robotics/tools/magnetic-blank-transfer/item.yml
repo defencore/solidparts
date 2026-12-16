@@ -1,0 +1,11 @@
+name: "Switchable magnetic blank picker"
+standard: "IND.05.03.000"
+source: "Assembly"
+family: "robot-cell"
+description: "A double-acting piston moves a permanent magnet toward or away from the pole face. A section through the housing shows the magnetic carriage."
+application: "Lift a perforated steel stamping where vacuum cups cannot maintain a seal."
+principle: "Use the intact commercial head. Mount the four rear holes to a wrist plate and connect the two valve lines. Confirm pickup and release on the intended steel thickness, coating and air gap. The cutaway, internal travel and flux path are illustrative. No force model is implied."
+bom: [{"item": "mhm32d-head", "variant": "default", "note": "Order the assembled head. The piston and magnet shown through the section are captive.", "quantity": 1, "code": "IND.05.03.001"}]
+keywords: ["MHM", "magnetic gripper", "магнітний захват", "штампування", "робот", "робототехніка", "industrial robotics", "SMC MHM-32D"]
+operation: {"axes": [{"name": "Magnet piston", "axis": [0, 0, 1], "origin": [0, 0, 12], "values": [0, 24, 24, 0, 0], "kind": "slider", "parent": "base", "key": "magnet", "bodies": ["Backing", "Seal", "Magnet"], "component": "Input 1 - Magnet piston"}], "covers": ["Cylinder"], "phases": ["Engage magnet", "Hold blank", "Retract magnet", "Blank released"]}
+variants: [{"id": "default", "options": {}, "specs": {"Cycle steps": "4", "Moving axes": "1", "Piston bore": "32 mm", "Envelope": "50 × 50 × 63 mm", "Actuation": "Double-acting air", "Section travel shown": "24 mm"}, "seat": {"Rear pattern": "4 × M5 on 38 mm square", "Pneumatics": "2 × 1/8 ports, specify thread when ordering"}}]

@@ -1,0 +1,9 @@
+name: "Electric long-stroke gripper"
+source: "Purchased"
+standard: "Mecademic MEGP 25LS"
+family: "robot-stock"
+description: "Install the supplied adapter on the Meca500 flange. Fit application fingers to the outer surfaces of the jaw bases."
+application: "Used in Micro loading arm with parallel gripper. Load a small optical component into a horizontal fixture. At pickup the jaw gap changes from 52 to 20 mm before adding the jaw tooling."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["Mecademic MEGP 25LS", "industrial robot", "промисловий робот", "маніпулятор", "Meca500 R4", "articulated", "6R", "обслуговування верстатів", "завантажувач"]
+variants: [{"id": "default", "options": {}, "specs": {"Stroke per jaw": "24 mm", "Body width": "70 mm"}, "seat": {"Finger attachment": "M4 and two Ø1.5 locating pins"}}]

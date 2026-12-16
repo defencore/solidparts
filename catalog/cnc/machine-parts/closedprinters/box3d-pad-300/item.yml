@@ -1,0 +1,10 @@
+name: "300 mm silicone heater pad"
+source: "Purchased"
+standard: "Keenovo Standard Square · 300 × 300 mm · 220 V · 750 W"
+family: "machine-stock"
+description: "This mains heater requires independent, professionally installed power and protection. Never connect it directly to the 24 V controller. Check actual heater thickness, sensor, thermal cutoff and strain relief. The model only locates the pad."
+application: "Used in Enclosed Cartesian printer · 350 mm. Keep large parts stationary in XY when printing long ducts, enclosures and panel fixtures."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["Keenovo Standard Square · 300 × 300 mm · 220 V · 750 W"]
+order: "Keenovo Standard Square · 300 × 300 mm · 220 V · 750 W"
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "Keenovo Standard Square · 300 × 300 mm · 220 V · 750 W"}, "seat": {"Footprint": "300 × 300 mm", "Nominal space": "1.5 mm, centred under plate"}}]

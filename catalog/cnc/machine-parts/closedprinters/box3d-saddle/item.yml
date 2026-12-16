@@ -1,0 +1,9 @@
+name: "Bridge saddle and belt clamp"
+source: "Custom"
+standard: "48 × 51 × 9 mm plate · 16 mm jaw"
+family: "machine-stock"
+description: "Recess the carriage screws and clamp both ends of the open belt below the saddle. Match the final jaw profile and screw size to the belt teeth."
+application: "Used in Enclosed Cartesian printer · 180 mm. Print small sensor carriers and snap-fit covers in a compact cabinet."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["48 × 51 × 9 mm plate · 16 mm jaw"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "48 × 51 × 9 mm plate · 16 mm jaw"}, "seat": {}}]

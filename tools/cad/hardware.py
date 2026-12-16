@@ -357,7 +357,10 @@ def dowels():
 
 def sleeves():
     for d, (bore, outer) in SLEEVES.items():
-        for h in [12, 8, 16, 20]:
+        lengths = [12, 8, 16, 20]
+        if d == 4:
+            lengths.append(10)
+        for h in lengths:
             params = dict(Bore=bore, Outer=outer, Height=h, EdgeBreak=0.2)
             specs = {"Bore": mm(bore), "Outside diameter": mm(outer), "Wall": mm((outer-bore)/2)}
             seat = {"Screw size": f"M{d}", "Radial clearance": mm((bore-d)/2), "Stack height": mm(h)}

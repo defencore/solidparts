@@ -1,0 +1,18 @@
+name: "Rotary axes & positioners · parts"
+description: "Components and mounting geometry for rotary axes & positioners."
+items:
+  - kp2-hv1100/item.yml
+  - kp2-sv1100/item.yml
+  - kp1-v500/item.yml
+  - kp1-v2t500/item.yml
+  - kp1-h500/item.yml
+  - irbp-l300/item.yml
+  - kp3-v2h500/item.yml
+  - kp3-h2h500/item.yml
+  - kp5-v2h2v500/item.yml
+  - roll-gk05d/item.yml
+  - roll-gk05i/item.yml
+  - fha-17c-100/item.yml
+  - dg130r-hollow/item.yml
+  - dsr-16-180/item.yml
+  - msq10a-rotary/item.yml

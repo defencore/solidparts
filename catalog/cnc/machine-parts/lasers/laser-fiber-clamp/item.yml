@@ -1,0 +1,9 @@
+name: "Festo ELGC profile clamp pair"
+source: "Purchased"
+standard: "Festo EAHF-L2-45-P-S"
+family: "machine-stock"
+description: "Provide eleven opposing pairs of blocks with the mounting screws. Use three pairs per Y profile and five on the X bridge. Confirm packaging units."
+application: "Used in Fiber sheet cutting portal. Reserve space for a certified enclosed commercial sheet metal cutter and check its mechanical travel against fixtures."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["Festo EAHF-L2-45-P-S"]
+variants: [{"id": "default", "options": {}, "specs": {"Article": "5184133", "Pair envelope": "19 × 105.6 × 12.2 mm"}, "seat": {"Tapped holes": "2 × M5 at 93 mm centers"}}]

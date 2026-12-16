@@ -1,0 +1,11 @@
+name: "Touch-trigger datum probe"
+standard: "IND.05.05.000"
+source: "Assembly"
+family: "robot-cell"
+description: "A hinged ruby stylus deflects on a bore wall and reseats between touches."
+application: "Locate a cast housing in a machine-tending fixture before loading. Opposed X touches establish the bore center."
+principle: "Fit the matched probe-ready shank, M4 stylus and radio interface. Calibrate the ball center after installation. Deflection is exaggerated for visibility. The hinge and shank are layout references. The actual trigger and deceleration distances must be measured."
+bom: [{"item": "rmp60-probe", "variant": "default", "note": "Fit the compatible radio receiver and system-specific shank separately. Confirm the rear attachment with the supplier.", "quantity": 1, "code": "IND.05.05.001"}, {"item": "m4-ruby-50", "variant": "default", "note": "Choose a probe-compatible straight stylus. Length is measured to the ball center.", "quantity": 1, "code": "IND.05.05.002"}]
+keywords: ["Renishaw", "touch probe", "датчик дотику", "вимірювання", "контроль отворів", "робот", "робототехніка", "industrial robotics", "Renishaw RMP60", "M4 · Ø6 mm ruby · 50 mm length"]
+operation: {"axes": [{"name": "Stylus deflection", "axis": [0, 1, 0], "origin": [0, 0, 70], "values": [0, -6, 0, 6, 0], "kind": "revolute", "parent": "base", "key": "tip", "bodies": ["Trigger seat", "Thread", "Stylet base", "Ceramic", "Ruby"], "component": "Input 1 - Stylus deflection"}], "covers": ["Sensor housing", "Front bezel", "Nose", "Boot"], "phases": ["Touch left wall", "Reseat", "Touch right wall", "Return to center"]}
+variants: [{"id": "default", "options": {}, "specs": {"Cycle steps": "4", "Moving axes": "1", "Body": "Ø63 × 76 mm", "Ball": "Ø6 mm", "Stylus length": "50 mm", "Indicated deflection": "±6°"}, "seat": {"Rear": "Probe-ready shank, select for spindle", "Stylus thread": "M4", "Nominal tip center": "Z = 126 mm"}}]

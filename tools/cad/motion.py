@@ -235,9 +235,14 @@ def validate_size(measure, diameter, height, count):
         assert abs(span - expected) < (.04 if axis < 2 else .001), (axis, span, expected)
 
 
+def cli_env():
+    # CLI already resolved the override. A PyPI launcher must not call itself as its backend.
+    return {k: v for k, v in os.environ.items() if k != 'SOLIDCRAFT_CLI'}
+
+
 def run(commands, *args):
     output = subprocess.check_output([CLI, 'run', '-', '--results', '--param-check', 'strict', *args],
-                                     text=True, input=json.dumps({'commands': commands}))
+                                     text=True, input=json.dumps({'commands': commands}), env=cli_env())
     results = json.loads(output)
     for step, delta in zip(commands, results, strict=True):
         if step['command'].startswith('solid.'):

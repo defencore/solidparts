@@ -1,0 +1,9 @@
+name: "Head alignment jig"
+source: "Custom"
+standard: "Tool plate · 110 × 12 × 305"
+family: "machine-stock"
+description: "Tap eight M4 seats from one datum. Check the die centres with the plate vertical."
+application: "Used in Wire brake and take-up fixture. Bench setup for threading, contact alignment and measuring the drag of a matched pad pair."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["Tool plate · 110 × 12 × 305"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "Tool plate · 110 × 12 × 305"}, "seat": {"Window": "80 × 80 mm"}}]

@@ -1,0 +1,32 @@
+name: "Milling stages · parts"
+description: "Components and mounting geometry for milling stages."
+items:
+  - fixture-cnc-hgr20/item.yml
+  - fixture-cnc-hgh20ca/item.yml
+  - fixture-cnc-sfu1605/item.yml
+  - fixture-cnc-stage-bed/item.yml
+  - fixture-cnc-stage-saddle/item.yml
+  - fixture-cnc-6006-rs/item.yml
+  - fixture-cnc-a-inner/item.yml
+  - fixture-cnc-a-outer/item.yml
+  - fixture-cnc-a-hub/item.yml
+  - fixture-cnc-a-cover/item.yml
+  - fixture-cnc-a-end/item.yml
+  - fixture-cnc-a-chuck/item.yml
+  - fixture-cnc-a-center/item.yml
+  - fixture-cnc-a-point/item.yml
+  - fixture-cnc-a-sleeve/item.yml
+  - fixture-cnc-a-pinion/item.yml
+  - fixture-cnc-a-wheel/item.yml
+  - fixture-cnc-a-loop/item.yml
+  - fixture-cnc-a-base/item.yml
+  - fixture-cnc-a-head/item.yml
+  - fixture-cnc-a-tail/item.yml
+  - fixture-cnc-a-motor/item.yml
+  - fixture-cnc-a-arbor/item.yml
+  - fixture-cnc-ac-base/item.yml
+  - fixture-cnc-ac-support/item.yml
+  - fixture-cnc-ac-drive/item.yml
+  - fixture-cnc-ac-cradle/item.yml
+  - fixture-cnc-ac-face/item.yml
+  - fixture-cnc-ac-journal/item.yml

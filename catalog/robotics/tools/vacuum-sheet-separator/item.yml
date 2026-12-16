@@ -1,0 +1,11 @@
+name: "Vacuum sheet separator"
+standard: "IND.05.02.000"
+source: "Assembly"
+family: "robot-cell"
+description: "A vacuum-actuated piston reaches for the top sheet, seals and retracts to peel up one corner."
+application: "Pick a veneer sheet at a corner before the robot starts a full transfer. Pair with a second pickup when the sheet needs support."
+principle: "Mount vertically above the stack. Connect vacuum to the head and fit the male-thread cup to the rod. Set the stack surface within the 28 mm reach. The study represents the self-reversing lift after the lip seals. Confirm separation with a double-sheet sensor. Port locations and the internal valve are schematic."
+bom: [{"item": "hs-28-32", "variant": "default", "note": "Connect the vacuum port on the head. The cup is a separate order.", "quantity": 1, "code": "IND.05.02.001"}, {"item": "suf-30-nbr", "variant": "default", "note": "Screw the 7.5 mm male thread into the piston rod.", "quantity": 1, "code": "IND.05.02.002"}]
+keywords: ["sheet feeder", "Schmalz", "vacuum", "розділення листів", "вакуумний циліндр", "робот", "робототехніка", "industrial robotics", "Schmalz HS 28-32 G1/8-IG · 10.01.07.00001", "Schmalz SUF 30 NBR-55 G1/8-AG · 10.01.01.14088"]
+operation: {"axes": [{"name": "Vacuum piston", "axis": [0, 0, 1], "origin": [0, 0, 67], "values": [0, 28, 28, 0, 0, 0], "kind": "slider", "parent": "base", "key": "rod", "bodies": ["Piston", "Hollow rod", "Nipple", "Adapter", "Lip"], "component": "Input 1 - Vacuum piston"}], "covers": ["Barrel", "Gland"], "phases": ["Reach sheet", "Seal lip", "Peel away", "Hold sheet", "Vent"]}
+variants: [{"id": "default", "options": {}, "specs": {"Cycle steps": "5", "Moving axes": "1", "Lift stroke": "28 mm", "Cup diameter": "30 mm", "Actuation": "Vacuum and return spring"}, "seat": {"Housing": "Ø50 mm", "Cylinder mount": "M8, check port orientation", "Cup thread": "G1/8", "Hose connection": "G1/8"}}]

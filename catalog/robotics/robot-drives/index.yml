@@ -1,0 +1,5 @@
+name: Robot drives & positioners
+description: Explore a geared robot joint, powered wrists, indexing tables and external robot axes. Use Inside on the cycloidal joint to see the reduction stage.
+groups:
+  - joint-motors/index.yml
+  - rotary/index.yml

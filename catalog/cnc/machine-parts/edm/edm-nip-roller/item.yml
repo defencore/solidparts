@@ -1,0 +1,9 @@
+name: "Pinch wire roller"
+source: "Custom"
+standard: "Ø24 pressure wheel"
+family: "machine-stock"
+description: "Fit a pair of 688ZZ bearings and adjust the stud position for nip preload."
+application: "Used in XY wire EDM with measured pay-off tension. Check travel and workholding for small conductive coupons."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["Ø24 pressure wheel"]
+variants: [{"id": "default", "options": {}, "specs": {"Wire centre radius": "12 mm", "Face width": "14 mm"}, "seat": {"Shaft": "Two Ø16 × 5 bearing seats", "Running OD": "23.75 mm"}}]

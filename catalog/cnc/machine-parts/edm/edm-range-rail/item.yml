@@ -1,0 +1,9 @@
+name: "Reel sensor bracket"
+source: "Custom"
+standard: "4 × 60 × 24 aluminium blank"
+family: "machine-stock"
+description: "Mount the insulated board on the inner face. Route the sensor lead behind the web and leave the winding path clear."
+application: "Used in XY wire EDM with measured pay-off tension. Check travel and workholding for small conductive coupons."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["4 × 60 × 24 aluminium blank"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "4 × 60 × 24 aluminium blank"}, "seat": {"Rear fixing": "Two M2.5 holes on 14 mm centres"}}]

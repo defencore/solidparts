@@ -1,0 +1,9 @@
+name: "20-tooth return idler"
+source: "Purchased"
+standard: "2GT 20T · 3 mm bearing · 6 mm belt"
+family: "machine-stock"
+description: "Select corrosion-resistant hardware with sealed bearings. Match the effective pitch radius of both idlers after measuring the belt."
+application: "Used in Four-axis immersion wire EDM. Straight and tapered wire paths through conductive stock. Check generator, gap control and flushing separately."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["2GT 20T · 3 mm bearing · 6 mm belt"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "2GT 20T · 3 mm bearing · 6 mm belt"}, "seat": {"Pin": "Ø3 mm", "Pitch": "Ø12.732 path", "Flanges": "Ø16 × 9 mm overall"}}]

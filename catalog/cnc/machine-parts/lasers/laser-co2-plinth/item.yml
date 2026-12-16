@@ -1,0 +1,9 @@
+name: "Table rail packing bar"
+source: "Custom"
+standard: "Aluminium flat 80 × 14 × 560 mm"
+family: "machine-stock"
+description: "Finish both bars to equal thickness. Drill each for the two LC40 mounting channels."
+application: "Used in CO₂ acrylic and wood XY station. Size an enclosed two-axis station for laser-compatible PMMA or wood. Exclude PVC and unidentified plastics."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["Aluminium flat 80 × 14 × 560 mm"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "Aluminium flat 80 × 14 × 560 mm"}, "seat": {"Rail centers": "490 mm", "Holes": "6 × Ø6.6 on 40 × 240 mm grid"}}]

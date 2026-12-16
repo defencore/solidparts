@@ -1,0 +1,9 @@
+name: "Closed-runner pallet"
+source: "Purchased"
+standard: "Industrial 1000 × 800 mm pallet with longitudinal skids"
+family: "robot-stock"
+description: "Use uninterrupted runners parallel to X so that the load bridges multiple rollers."
+application: "Used in Variable-height pallet conveyor. Exchange a rigid 1000 × 800 mm pallet between conveyors at 563 mm and 803 mm using a MiR1350 or MiR600."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["Industrial 1000 × 800 mm pallet with longitudinal skids", "MiR1350", "MiR600", "ROEQ", "TR1000", "pallet", "роликовий конвеєр", "палетний підйомник"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "Industrial 1000 × 800 mm pallet with longitudinal skids"}, "seat": {"Runner pitch": "330 mm"}}]

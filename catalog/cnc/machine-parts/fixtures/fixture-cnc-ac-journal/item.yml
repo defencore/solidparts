@@ -1,0 +1,9 @@
+name: "Outboard trunnion journal"
+source: "Custom"
+standard: "C45 · Ø75 × 42 mm"
+family: "machine-stock"
+description: "Turn the Ø30 bearing journal concentric to its flange."
+application: "Used in A/C tilting rotary table. Locate small parts for multi-face milling or evaluate the clearance of a compact five-axis machine."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["C45 · Ø75 × 42 mm"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "C45 · Ø75 × 42 mm"}, "seat": {}}]

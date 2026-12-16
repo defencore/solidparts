@@ -1,0 +1,10 @@
+name: "MGNR12R linear rail · 400 mm"
+source: "Purchased"
+standard: "HIWIN MGNR12R · 400 mm"
+family: "machine-stock"
+description: "Order the rail cut symmetrically. Fit one MGN12H block before removing the transport retainer."
+application: "Used in Enclosed Cartesian printer · 350 mm. Keep large parts stationary in XY when printing long ducts, enclosures and panel fixtures."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["HIWIN MGNR12R · 400 mm"]
+order: "HIWIN MGNR12R · 400 mm"
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "HIWIN MGNR12R · 400 mm"}, "seat": {"Pitch": "25 mm, 12.5 mm from ends", "Counterbores": "Ø6 × 4.5 over Ø3.5 mm"}}]

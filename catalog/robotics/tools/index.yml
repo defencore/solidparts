@@ -1,0 +1,17 @@
+name: "End-of-arm tooling"
+description: "Pickup, fastening, inspection and processing tools for robot wrists."
+items:
+  - panel-vacuum-head/item.yml
+  - vacuum-sheet-separator/item.yml
+  - magnetic-blank-transfer/item.yml
+  - qc11-docking/item.yml
+  - robot-datum-probe/item.yml
+  - metered-liquid-dose/item.yml
+  - xy-insertion-compensator/item.yml
+  - retracting-screwdriver/item.yml
+  - radial-deburring-spindle/item.yml
+  - orbital-finisher/item.yml
+  - er16-trimming-head/item.yml
+  - axial-seat-compensator/item.yml
+  - dual-filament-printhead/item.yml
+  - compliant-air-file/item.yml

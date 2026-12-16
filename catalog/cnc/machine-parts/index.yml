@@ -1,0 +1,9 @@
+name: Machine components
+description: Purchased modules, fabricated plates and fixtures for the machine assemblies. Each component has its own SolidCraft model.
+groups:
+  - lasers/index.yml
+  - mills/index.yml
+  - fixtures/index.yml
+  - edm/index.yml
+  - openprinters/index.yml
+  - closedprinters/index.yml

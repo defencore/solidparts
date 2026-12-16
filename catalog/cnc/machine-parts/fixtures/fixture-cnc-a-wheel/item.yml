@@ -1,0 +1,9 @@
+name: "Indexer timing wheel"
+source: "Purchased"
+standard: "MÄDLER 17028000"
+family: "machine-stock"
+description: "Bore the 80-tooth HTD 3M blank from Ø8 to Ø30 H7 and broach the keyway."
+application: "Used in A-axis chuck and live center. Set up small shafts for cross holes or flats on a mill with a 25 mm fixture grid."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["MÄDLER 17028000"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "MÄDLER 17028000"}, "seat": {"Hub": "Ø45 mm", "Length": "22.2 mm"}}]

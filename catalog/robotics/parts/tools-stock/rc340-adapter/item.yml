@@ -1,0 +1,9 @@
+name: "Style A rear dovetail adapter"
+source: "Purchased"
+standard: "ATI 9005-50-6080"
+family: "robot-stock"
+description: "Use the adapter kit with its supplied alignment hardware. Dovetail form is represented by its mounting envelope."
+application: "Used in Compliant edge deburring spindle. Follow a molded housing perimeter with a small cylindrical burr, allowing for variation in the flash line."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["ATI 9005-50-6080", "ATI", "deburring", "floating spindle", "зняття задирок", "шпиндель"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "ATI 9005-50-6080"}, "seat": {"Mount": "ISO 9409-1-50-4-M6"}}]

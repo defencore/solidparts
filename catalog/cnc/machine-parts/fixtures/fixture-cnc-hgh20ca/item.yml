@@ -1,0 +1,10 @@
+name: "HGH20CA square carriage"
+source: "Purchased"
+standard: "HIWIN HGH20CAZAH"
+family: "machine-stock"
+description: "Use a matched pair of high-accuracy blocks on each rail."
+application: "Used in 16×5 ball screw feed table. Use as an X or Y stage for a small fixture. The support pair and nut carrier are shared with the bridge mills."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["HIWIN HGH20CAZAH", "HIWIN HGH20CAZAH (5-001634)"]
+order: "HIWIN HGH20CAZAH (5-001634)"
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "HIWIN HGH20CAZAH"}, "seat": {"Pattern": "4 × M5 on 36 × 32 mm, 6 mm deep", "Height": "30 mm with rail", "Envelope": "77.5 × 44 mm"}}]

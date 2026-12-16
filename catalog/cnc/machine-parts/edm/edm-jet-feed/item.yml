@@ -1,0 +1,9 @@
+name: "Dual flush manifold"
+source: "Custom"
+standard: "PP Ø10 × 2 tubing"
+family: "machine-stock"
+description: "Feed both stationary nozzles from a common header. Fit independent trimming valves, verify flow and keep both sprays concentric with the wire."
+application: "Used in XY wire EDM with measured pay-off tension. Check travel and workholding for small conductive coupons."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["PP Ø10 × 2 tubing"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "PP Ø10 × 2 tubing"}, "seat": {"Bore": "6 mm", "Branches": "Z158 and Z268 mm"}}]

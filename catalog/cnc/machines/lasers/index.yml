@@ -1,0 +1,6 @@
+name: "XY laser machines"
+description: "Compare belt, moving-table and screw layouts with purchased process equipment."
+items:
+  - laser-diode-xy/item.yml
+  - laser-co2-xy/item.yml
+  - laser-fiber-xy/item.yml

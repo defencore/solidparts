@@ -5,6 +5,7 @@ from math import cos, dist, isclose, radians, sin
 from component import build
 from configure_pairs import read
 from enclosure_parts import angle, box, drill
+from hardware import hexagon, profile
 from motion import CHROME, ROOT, STEEL, Part, run
 from special_bearings import polymer
 
@@ -161,6 +162,36 @@ def verify(slug):
             assert dist(center[:2], [pitch*cos(orbit)/2, pitch*sin(orbit)/2]) < .001, path
 
 
+def locking_screws(p, d):
+    names = []
+    for tag, axis in [('X',[0,1,0]), ('Y',[-1,0,0])]:
+        # Turn the small fasteners along Z before seating them in the collar.
+        name = 'Lock screw '+tag
+        p.cylinder(name+' blank','LockHole','ScrewLength','Bore/2',body_name=name)
+        p.steps.extend(hexagon(name+' socket','HexKey','Bore/2+ScrewLength-SocketDepth'))
+        p.add('solid.extrude',name=name+' drive',distance='SocketDepth+1 mm',
+              operation='cut',targets=[name])
+        p.add('solid.thread',name=name+' thread',modeled=True,tip='start',
+              face=[d['LockHole']/2,0,d['Bore']/2+1])
+        p.add('solid.move',name=name+' installation',bodies=[name],axis=axis,
+              angle=90,translate=[0,0,'LockZ'])
+        names.append(name)
+    p.finish(names,'#465260')
+    return names
+
+
+def bearing_seal(p, side, edge, direction):
+    # Turn the seal as one piece, with a stepped rim and a narrow inner lip.
+    name = side+' seal'
+    section = [('OuterID/2',.08), ('OuterID/2',.56), ('OuterID/2-BallDiameter*.07',.56),
+               ('OuterID/2-BallDiameter*.07',.43), ('InnerOD/2+BallDiameter*.10',.43),
+               ('InnerOD/2+0.10 mm',.68), ('InnerOD/2+0.02 mm',.62),
+               ('InnerOD/2+BallDiameter*.06',.17), ('OuterID/2-BallDiameter*.07',.17),
+               ('OuterID/2-BallDiameter*.07',.08)]
+    p.steps.extend(profile(name+' section',[(r,f'-{edge}+({direction*t}) mm') for r,t in section]))
+    p.add('solid.revolve',name=name,axis='Z',body_name=name)
+
+
 def mounted_bearing(d):
     flange = 'AxisHeight' not in d
     p = Part(**d, OD='Height' if flange else '2*(Height-AxisHeight)',
@@ -168,7 +199,9 @@ def mounted_bearing(d):
              InnerOD='PitchDiameter - 0.74*BallDiameter', OuterID='PitchDiameter + 0.74*BallDiameter',
              Front='Depth/2+RingWidth/2', Back='Depth/2-RingWidth/2',
              LockZ='Front+(Collar-RingWidth)*.55', EdgeBreak='0.07*BallDiameter',
-             CastDepth='Depth' if flange else 'RingWidth + 1.4 mm')
+             CastDepth='Depth' if flange else 'RingWidth + 1.4 mm',
+             CageWidth='1.16*BallDiameter', ScrewLength='max(3 mm, LockHole)',
+             HexKey='max(1.3 mm, LockHole/2)', SocketDepth='0.42*LockHole')
     angle(p, 'ShaftAngle', '5 deg')
     angle(p, 'CageAngle', 'ShaftAngle/2 * (1 - BallDiameter/PitchDiameter)')
     p.cylinder('Housing boss', 'OD', 'CastDepth', '(Depth-CastDepth)/2', body_name='Housing')
@@ -202,20 +235,26 @@ def mounted_bearing(d):
     for ring in ('Inner ring', 'Outer ring'):
         p.add('solid.torus', name=ring+' raceway', operation='cut', targets=[ring],
               major='PitchDiameter/2', minor='BallDiameter*.51', center=[0,0,'Depth/2'])
-    p.add('solid.move', name='Collar rotation', bodies=['Inner ring'], axis=[0,0,1], angle='ShaftAngle')
+    screws = locking_screws(p,d)
+    p.add('solid.move', name='Collar rotation', bodies=['Inner ring',*screws], axis=[0,0,1], angle='ShaftAngle')
     p.finish('Inner ring', CHROME)
     p.finish('Outer ring', STEEL)
+    p.cylinder('Cage blank','PitchDiameter+.32*BallDiameter','CageWidth',
+               '(Depth-CageWidth)/2',body_name='Cage')
+    p.bore('Depth','PitchDiameter-.32*BallDiameter',targets=['Cage'])
+    p.add('solid.sphere',name='Ball pocket',operation='cut',targets=['Cage'],
+          center=['PitchDiameter/2',0,'Depth/2'],diameter='1.04*BallDiameter')
+    p.add('solid.pattern.circular', name='Eight cage seats',features=['Ball pocket'],axis='Z',count=8)
+    p.finish('Cage','#cf963f')
     p.add('solid.sphere', name='Rolling element', operation='new', body_name='Ball 1',
           center=['PitchDiameter/2', 0, 'Depth/2'], diameter='BallDiameter')
     p.add('solid.pattern.circular', name='Ball set', bodies=['Ball 1'], axis='Z', count=8,
           body_name_template='Ball {i}', body_name_start=2)
     balls = [f'Ball {i}' for i in range(1,9)]
-    p.add('solid.move', name='Ball orbit', bodies=balls, axis=[0,0,1], angle='CageAngle')
+    p.add('solid.move', name='Ball orbit', bodies=[*balls,'Cage'], axis=[0,0,1], angle='CageAngle')
     p.finish(balls, CHROME, .14)
-    for side,z in [('Front','Front - 0.5 mm'), ('Rear','Back + 0.1 mm')]:
-        name=side+' seal'
-        p.cylinder(name+' blank', 'OuterID - 0.05 mm', '.4 mm', z, body_name=name)
-        p.bore('Depth', 'InnerOD + 0.05 mm', targets=[name])
+    bearing_seal(p,'Front','Front',1)
+    bearing_seal(p,'Rear','Back',-1)
     polymer(p, ['Front seal','Rear seal'], 'Seal rubber', '#21232a', 1.2)
     return p
 
@@ -240,20 +279,22 @@ def bearings(slug):
     if not flange:
         seat['Axis height'] = 'AxisHeight'
     build(GROUP, slug, 'KFL miniature flange bearing' if flange else 'KP miniature pillow block',
-          mounted_bearing, rows, standard=series, bodies=13,
+          mounted_bearing, rows, standard=series, bodies=16,
           options={'Bore':'Bore','Model':lambda d:codes[d['Bore']]},
           specs={'Width':'Width','Height':'Height','Material':'Aluminum / steel',
                  'Pitch diameter':lambda d:f"{(d['Insert']+d['Bore'])/2:g} mm",
-                 'Ball diameter':lambda d:f"{(d['Insert']-d['Bore'])*.275:g} mm"},
+                 'Ball diameter':lambda d:f"{(d['Insert']-d['Bore'])*.275:g} mm",
+                 'Lock screws':lambda d:f"2 × M{d['LockHole']:g} × {max(3,d['LockHole']):g} mm",
+                 'Hex key':lambda d:f"{max(1.3,d['LockHole']/2):g} mm"},
           seat=seat, notes={'ShaftAngle':'Turn the collar and orbit the balls in degrees.',
                            'Collar':'Overall axial length of the extended inner ring.',
                            'MountPitch':'Center distance between mounting holes.'},
-          description='Compact mounted ball bearing with two seals and an extended locking ring.',
+          description='An eight-ball bearing with a pocketed cage, two lip seals and two radial socket screws in the extended inner ring.',
           application=('Support a rotating shaft through a panel.' if flange else
                        'Align a rotating shaft above the bed of a small machine.'),
-          principle='Vary ShaftAngle to turn the inner ring. Hide both seals to see the ball orbit. '
-                    'The model uses simplified raceways and plain lock holes. It omits the cage, screws, '
-                    'ball spin and insert tilt. Check shaft and mounting fits against the actual unit.',
+          principle='Vary ShaftAngle to rotate the inner ring and both locking screws. Hide the seals to follow the cage and eight balls. '
+                    'The cage angle follows the ball diameter and pitch circle. The study uses an aligned shaft and tracks ball centers. '
+                    'Check mounting dimensions, tap sizes and screw lengths against your insert.',
           keywords=['корпусний підшипник', 'опора вала', 'підшипниковий вузол', 'підшипник у корпусі',
                     'фланцевий підшипник' if flange else 'опорний підшипник',
                     'bearing unit', 'mounted ball bearing', 'CNC'])

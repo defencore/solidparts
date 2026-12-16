@@ -1,0 +1,9 @@
+name: "Flexible jaw coupling · 8 to 10 mm"
+source: "Purchased"
+standard: "STEPPERONLINE MH2530-8-10"
+family: "machine-stock"
+description: "Use the 10 mm hub on the screw, 8 mm on the motor. Leave 6 mm between shaft tips. The model shows the installed envelope."
+application: "Used in Fixed-bridge XYZ mill. Face and pocket flat polymer parts or tooling boards."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["STEPPERONLINE MH2530-8-10"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "STEPPERONLINE MH2530-8-10"}, "seat": {"Body": "Ø25 × 30 mm", "Bores": "8 and 10 mm", "Shaft engagement": "12 mm per hub"}}]

@@ -1,8 +1,9 @@
-import { Mesh, type Group } from 'three'
+import { DynamicDrawUsage, InstancedMesh, Mesh, type BufferGeometry, type Group } from 'three'
 import type { Variant } from './model'
 
 type Point = [number, number]
 type LinkCopy = {source: string, name: string, turn: number, x: number, y: number, z: number}
+const linkName = /^(Inner|Outer) link(?: \((?:Inner|Outer) link:(\d+)\))?$/
 
 // The prototype's vertices are already in assembly coordinates. Share its
 // buffers and material, assigning each copy its relative native transform.
@@ -16,6 +17,41 @@ export function restoreChainLinks(group: Group, copies: LinkCopy[]) {
     mesh.position.set(x,y,z)
     group.add(mesh)
   }
+}
+
+// Fit the camera and bind each link's motion before replacing the visible
+// meshes. The original links still provide exact per-occurrence poses.
+export function instanceChainLinks(group: Group) {
+  const links = new Map<BufferGeometry, Mesh[]>()
+  for (const mesh of group.children) {
+    if (!(mesh instanceof Mesh) || !linkName.test(mesh.name)) continue
+    if (!links.has(mesh.geometry)) links.set(mesh.geometry, [])
+    links.get(mesh.geometry)!.push(mesh)
+  }
+  const batches: {batch: InstancedMesh, members: Mesh[]}[] = []
+  for (const members of links.values()) {
+    const first = members[0]
+    if (members.length < 2 || members.some(m => !m.visible || m.children.length || m.material !== first.material)) continue
+    const batch = new InstancedMesh(first.geometry, first.material, members.length)
+    batch.name = first.name
+    batch.instanceMatrix.setUsage(DynamicDrawUsage)
+    group.remove(...members)
+    group.add(batch)
+    batches.push({batch, members})
+  }
+  if (!batches.length) return
+  const update = () => {
+    for (const {batch, members} of batches) {
+      members.forEach((link, i) => {
+        link.updateMatrix()
+        batch.setMatrixAt(i, link.matrix)
+      })
+      batch.instanceMatrix.needsUpdate = true
+      batch.computeBoundingSphere()
+    }
+  }
+  update()
+  return update
 }
 
 // A pitch counts one roller-to-roller chord on each wheel and one link
@@ -60,7 +96,7 @@ function rollerPath({options, specs}: Variant) {
 // Each inner/outer mesh is one rigid link in assembly coordinates.
 // Rotate it around the first pin and carry it along the closed chain path.
 export function chainMotion(mesh: Mesh, variant: Variant) {
-  const name = /^(Inner|Outer) link(?: \((?:Inner|Outer) link:(\d+)\))?$/.exec(mesh.name)
+  const name = linkName.exec(mesh.name)
   if (!name) return
   const {pin, small} = rollerPath(variant)
   const index = 2 * (Number(name[2] || 1) - 1) + Number(name[1] === 'Outer')

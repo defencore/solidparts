@@ -1,0 +1,26 @@
+name: "Mobile robot drives · parts"
+description: "Components and mounting geometry for mobile robot drives."
+items:
+  - amr-mpw52/item.yml
+  - amr-side-plate/item.yml
+  - amr-axle-plate/item.yml
+  - amr-skid-plate/item.yml
+  - amr-rocker-plate/item.yml
+  - agv-tyd210/item.yml
+  - agv-tysd210/item.yml
+  - agv-bridge-stock/item.yml
+  - amr-tml200/item.yml
+  - amr-rack-rail/item.yml
+  - amr-rack-tray/item.yml
+  - amr-ec5000/item.yml
+  - amr-tote-cradle/item.yml
+  - amr-tote-bin/item.yml
+  - amr-tr1000/item.yml
+  - amr-transit-pallet/item.yml
+  - amr-l12/item.yml
+  - amr-coupling-blank/item.yml
+  - amr-coupler-pin/item.yml
+  - amr-draw-eye/item.yml
+  - amr-dl2/item.yml
+  - amr-d435i/item.yml
+  - amr-camera-bracket/item.yml

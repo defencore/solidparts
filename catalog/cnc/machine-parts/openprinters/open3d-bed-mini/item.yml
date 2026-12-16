@@ -1,0 +1,9 @@
+name: "Build plate · 170 mm"
+source: "Custom"
+standard: "170 × 170 × 7 mm cast plate"
+family: "machine-stock"
+description: "Finish both faces flat. Tap four M4 × 5 mm blind holes. Fit a 1 mm PEI surface and four Ø12 × 4 mm silicone mounts. Heater ordered separately."
+application: "Used in Compact moving-bed FFF printer · 160. Print small brackets and prototype fittings. Leave space ahead of and behind the frame for bed cables."
+principle: "Machine from the specified blank. Check mating fits and clearances on a sample before assembly."
+keywords: ["170 × 170 × 7 mm cast plate"]
+variants: [{"id": "default", "options": {}, "specs": {"Stack": "7 mm heated base + 1 mm sheet"}, "seat": {"Pattern": "140 mm square", "Mount height": "4 mm"}}]

@@ -1,0 +1,9 @@
+name: "Powered LC40B0750-N2 belt axis"
+source: "Purchased"
+standard: "Zaber LC40B0750-N2 with NMS23-E08P1T3A"
+family: "robot-stock"
+description: "Each drive line requires one motor, AC183 coupling and AP187 sensor bracket. Order the matching gantry fastener set K0068 twice."
+application: "Used in XYZ belt palletizing portal. Carry cartons between a pickup point and a pallet grid. Attach the vacuum array to the lower end of the moving ram."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["Zaber LC40B0750-N2 with NMS23-E08P1T3A", "Cartesian robot", "лінійний модуль", "cartesian gantry", "палетизатор", "портальний робот"]
+variants: [{"id": "default", "options": {}, "specs": {"Rail length": "902 mm", "Carriages": "2"}, "seat": {"Base": "40 mm extrusion with 8 mm T-slots", "Carriage": "M4 on 50 × 25 mm centers"}}]

@@ -1,0 +1,9 @@
+name: "Double-triad O-ring gripper"
+source: "Purchased"
+standard: "SCHUNK ORG 85 · 304120"
+family: "robot-stock"
+description: "Pneumatic body with three A jaws, three B jaws and independent axial retraction on A."
+application: "Used in O-ring expansion and stripping head. Plan installation of a 34 × 2.5 mm seal over a Ø36 mm lead-in onto a piston. Confirm allowable elastomer strain and groove fit on a sample."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["SCHUNK ORG 85 · 304120", "SCHUNK", "ORG 85", "304120", "seal assembly", "O-ring", "монтаж ущільнень", "розтискач"]
+variants: [{"id": "default", "options": {}, "specs": {"A stroke": "21 mm radial, 5 mm axial", "B stroke": "15 mm radial"}, "seat": {"Mount": "3 × M5, Ø55 mm pitch circle"}}]

@@ -1,0 +1,10 @@
+name: "400 × 360 ventilated work tray"
+source: "Purchased"
+standard: "Laser bed cartridge · 400 × 360 × 30 mm"
+family: "machine-stock"
+description: "Use a replaceable bed approved for the selected material, including the mounting clips and debris tray. The grid is simplified."
+application: "Used in Diode wood engraving portal. Lay out a compact enclosed wood engraver or cutter for signs and thin craft stock."
+principle: "Request a supplier drawing and quotation for this interface. Dimensions are space allowances for integration."
+keywords: ["Laser bed cartridge · 400 × 360 × 30 mm"]
+quote: true
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "Laser bed cartridge · 400 × 360 × 30 mm"}, "seat": {"Plan size": "400 × 360 mm"}}]

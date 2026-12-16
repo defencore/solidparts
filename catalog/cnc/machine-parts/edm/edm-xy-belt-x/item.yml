@@ -1,0 +1,9 @@
+name: "Lower CoreXY open belt"
+source: "Purchased"
+standard: "Gates LL2MR06 · 1440 mm rough cut"
+family: "machine-stock"
+description: "Route the smooth back around the first truck pulley. Set matching preload at the saddle slots and trim excess. Verify dielectric compatibility of the wet belts."
+application: "Used in Four-axis immersion wire EDM. Straight and tapered wire paths through conductive stock. Check generator, gap control and flushing separately."
+principle: "Nominal installation geometry. Confirm the configuration, mounting dimensions and service connections against the selected supplier drawing."
+keywords: ["Gates LL2MR06 · 1440 mm rough cut"]
+variants: [{"id": "default", "options": {}, "specs": {"Reference": "Gates LL2MR06 · 1440 mm rough cut"}, "seat": {"Pitch": "2 mm", "Width": "6 mm", "Path": "1395.45 mm including the ends in the saddle"}}]

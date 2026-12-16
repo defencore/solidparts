@@ -1,0 +1,10 @@
+name: "T8-16+ hollow rotary actuator"
+source: "Purchased"
+standard: "T8-16+"
+description: "Housing and independently rotating output with eight M5 seats on a 35 mm pitch circle."
+application: "Output plane is 48 mm above the housing datum. Align local Z to the shaft and X along the zero mark."
+principle: "Center1 sets the middle angle. Set Arc1 to zero to hold a pose or play Coordinated cycle in SolidCraft. These are mounting envelopes. Threads, small alignment features, kit screws, internal drives and cabling are omitted."
+keywords: ["HEBI", "T8-16+", "robot joint", "модуль робота"]
+robotAxes: [{"origin": [0, 0, 0], "twist": 0, "law": [0, 75, 0]}]
+variants:
+  - {"id": "default", "options": {}, "specs": {"Cable bore": "15 mm", "Body width": "74 mm", "Axial span": "48 mm", "Flange bolts": "8 × M5"}}
